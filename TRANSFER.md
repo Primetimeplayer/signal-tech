@@ -143,74 +143,13 @@ When both the apex and `www` point at Pages, GitHub redirects one to the hostnam
 4. In GA4, set the web stream URL to the new origin (section 2). The measurement ID stays `G-X1DTQNYD9T`.
 5. Reload the site on the new hostname and confirm the certificate, the feed, and one Analytics hit after Accept All.
 
-## 4. AdSense and sponsorship slots
+## 4. Sponsorship and toolkit
 
-The layout is ready. The slots do not serve ads. `adsbygoogle.js` is omitted on purpose, and every unit uses the placeholder client `ca-pub-xxxxxxxxxxxxxxxx`.
+Package checkouts, active sponsors, affiliate destinations, and the toolkit are set in `data/monetization.json`. The [field reference](README.md#monetization-settings) lists their launch settings. After editing the config, run `npm run build:pages -- --offline` and commit the regenerated pages.
 
-| File | Placement | Attribute | Replace `data-ad-slot` |
-| --- | --- | --- | --- |
-| `public/index.html` | In-feed unit in the story grid (`.in-feed-ad`) | `data-ad-format="fluid"` | `0000000000` |
-| `public/index.html` | Sidebar “Featured Sponsor / Partner” (`.sponsor-slot`), hidden below 768px | `data-ad-format="auto"` | `0000000001` |
-| `public/digests.html` | Banner inserted before the second editorial `h2` (`.digest-ad`) | `data-ad-format="auto"` | `0000000002` |
+## 5. Newsletter subscriber list and checklist delivery
 
-### Connect Google AdSense
-
-1. Apply at [adsense.google.com](https://www.google.com/adsense/) with the production hostname. Approval is a Google decision and can require the custom domain from section 3.
-2. After approval, copy the publisher ID (`ca-pub-` followed by digits).
-3. In AdSense, create three ad units that match the formats above (one in-feed fluid unit, two responsive display units). Copy each slot ID.
-4. Replace `ca-pub-xxxxxxxxxxxxxxxx` and the three `000000000x` slot values in the two HTML files.
-5. Add the official AdSense loader once, on each page that contains a unit. Google’s current snippet is of this form, with the real publisher ID:
-
-   ```html
-   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOURPUBLISHER"
-     crossorigin="anonymous"></script>
-   ```
-
-6. Push to `main` and confirm the units render on a wide desktop window. Confirm the sidebar unit is hidden when the viewport is below 768px, and that the in-feed unit is not marked up as a story card (it must not use the `card` class).
-
-`public/privacy.html` states that the placeholder units set no advertising cookies. Before the loader ships, update the Privacy Policy and the cookie banner so advertising cookies are described and, where the law requires it, loaded only after consent. Analytics consent (`signal_tech_cookie_consent`) does not by itself authorize ad personalization.
-
-### Direct sponsorship
-
-The sidebar block can hold a sponsor image and link instead of an AdSense unit. Keep the existing label, the placement above Picks, and the `max-width: 767px` hide rule. Remove the empty `ins.adsbygoogle` node for that slot if no ad script should run there. Disclose paid placements in the label that is already on the page.
-
-## 5. Newsletter subscriber list export and provider connection
-
-There is no subscriber database in this repository, in GitHub, or on GitHub Pages.
-
-Each successful signup writes one record in that browser only:
-
-- Key: `signal_tech_newsletter`
-- Value: `{ "email": "...", "consent": true, "subscribedAt": "<ISO timestamp>" }`
-- Handler: `public/newsletter.js`
-- Pages: the card on `public/index.html` and `public/digests.html`
-
-Clearing browser data deletes the record. A returning visitor with a stored email and `consent: true` sees “You're subscribed to Signal Tech!” and is not prompted again on that browser. The seller cannot export historical addresses, because they were never sent to a server.
-
-### Connect a provider for new signups
-
-The form posts to a webhook when `data-webhook` is a real `https://` URL. Placeholder values that contain `YOUR_` are ignored. The attributes `data-substack-action`, `data-beehiiv-action`, and `data-convertkit-action` are labels for the buyer. The current script does not read them.
-
-1. Create the list in Substack, Beehiiv, ConvertKit (Kit), Buttondown, or another provider that accepts a server-side subscribe request.
-2. Put that endpoint on the `<form id="newsletterForm">` in both HTML files:
-
-   ```html
-   data-webhook="https://example.com/hooks/signal-tech"
-   ```
-
-3. The browser sends:
-
-   ```json
-   { "email": "reader@example.com", "consent": true, "source": "signal-tech" }
-   ```
-
-4. If the provider expects a different body, form fields, or an API key, adapt `public/newsletter.js` and keep the API key on the provider side of the webhook. Do not put a secret key in the HTML.
-5. Submit one test address, confirm it lands on the provider list, and confirm an invalid address still shows “Enter a valid email address.” and is not stored.
-6. Update `public/privacy.html` so it names the provider, the purpose, and how to unsubscribe. The page currently says the address stays in the browser until a real destination replaces the placeholders.
-
-Provider-hosted embed forms are the other path: replace the card’s form with the embed snippet from Substack, Beehiiv, or ConvertKit, and keep the visible title “Get the Signal Tech Digest” if the product name should stay stable. An embed that loads the provider’s script should be covered by the cookie banner and the Privacy Policy.
-
-Local testing of the card does not require a provider. `npm run serve` and a valid email are enough to see the success state.
+The Friday Signal Briefing subscriber list and welcome email live in beehiiv. Transfer publication access and verify the hosted signup page and embed for that publication. Use the [checklist PDF](https://signaltechnews.com/assets/ai-engineering-decision-checklists.pdf) in the welcome email, and confirm the download after a test subscription.
 
 ## Handover checklist
 
@@ -221,5 +160,5 @@ Local testing of the card does not require a provider. `npm run serve` and a val
 - [ ] Buyer is Administrator on GA4 property `G-X1DTQNYD9T`, and the property has been moved if full ownership was agreed.
 - [ ] Realtime shows a hit after Accept All.
 - [ ] Custom domain DNS matches GitHub’s current A / AAAA / CNAME table, HTTPS is enforced, and canonicals, sitemap, robots, and social image URLs use that host.
-- [ ] Ad client and slot IDs are real, or still placeholders on purpose. Privacy copy matches that choice.
-- [ ] `data-webhook` points at the buyer’s list, or the card still stores addresses only in the browser. Both parties understand there is no historical list to export.
+- [ ] Sponsor checkout links and the active placement registry reflect the campaigns on sale.
+- [ ] beehiiv access and welcome email delivery of the checklist PDF are verified.

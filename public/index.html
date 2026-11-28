@@ -117,11 +117,13 @@
   .mast .search-row{display:flex;align-items:center;flex:1 1 auto;height:40px;min-height:40px;min-width:0}
   .locale-controls select.locale-native{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);border:0}
   .menu-toggle,.sidebar-backdrop,#filters{display:none}
-  #heroSignup{box-sizing:border-box;min-height:118px;background:#fff;border-bottom:1px solid #dadce0;font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+  #heroSignup{box-sizing:border-box;min-height:118px;background:#14294b;border-bottom:1px solid #31476b;font-family:Inter,ui-sans-serif,system-ui,sans-serif}
   #heroSignup .hero-signup-inner{display:flex;align-items:center;justify-content:space-between;gap:10px 32px;min-height:110px;padding-top:12px;padding-bottom:12px}
   #heroSignup .hero-signup-copy{flex:1 1 auto;min-width:0}
-  #heroSignup .hero-signup-title{margin:0;color:#202124;font:700 20px/1.3 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.01em;text-wrap:balance}
-  #heroSignup .tagline{margin:4px 0 0 !important;padding:0 !important;max-width:none !important;color:#5f6368;font-size:14px !important;line-height:20px !important}
+  #heroSignup .hero-signup-title{margin:0;color:#fff;font:700 20px/1.3 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.01em;text-wrap:balance}
+  #heroSignup .tagline{margin:4px 0 0 !important;padding:0 !important;max-width:none !important;color:#d6e3f4;font-size:14px !important;line-height:20px !important}
+  #heroSignup .hero-signup-offer{margin:8px 0 0;color:#f3f8fc;font-size:14px;line-height:1.5}
+  #heroSignup .hero-toolkit{color:#b8d6ff;font-weight:650;text-decoration:underline;text-underline-offset:2px}
   #heroSignup .hero-signup-cta{display:flex;flex:0 0 auto;flex-direction:column;align-items:stretch;gap:6px;width:min(340px,100%)}
   #heroSignup .hero-signup-control{position:relative;height:52px;min-height:52px;border-radius:8px;overflow:hidden;background:#fff}
   #heroSignup .hero-signup-embed{display:block;box-sizing:border-box;width:100%;height:52px;min-height:52px;border:0;background:#fff}
@@ -130,17 +132,13 @@
   #heroSignup .hero-signup-submit{position:absolute;top:0;bottom:0;box-sizing:border-box;pointer-events:none}
   #heroSignup .hero-signup-field{left:0;width:calc(100% - 100px);border:2px solid #dadce0;border-radius:8px 0 0 8px}
   #heroSignup .hero-signup-submit{right:0;width:100px;display:flex;align-items:center;justify-content:center;background:#185abc;color:#fff;border-radius:0 8px 8px 0;font:600 14px/1 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:0}
-  #heroSignup .hero-signup-control:focus-within{outline:2px solid #1a73e8;outline-offset:2px}
+  #heroSignup .hero-signup-control:focus-within{outline:2px solid #8ab4f8;outline-offset:2px}
   #heroSignup .hero-signup-control:focus-within .hero-signup-field{border-color:#1a73e8}
-  #heroSignup .hero-signup-meta{margin:0;color:#5f6368;font-size:12px;line-height:16px;white-space:nowrap}
+  #heroSignup .hero-signup-meta{margin:0;color:#d6e3f4;font-size:12px;line-height:16px;white-space:nowrap}
   #heroSignup .hero-signup-meta span{white-space:nowrap}
-  :root[data-theme="dark"] #heroSignup{background:#202124;border-bottom-color:#3c4043}
-  :root[data-theme="dark"] #heroSignup .hero-signup-title{color:#e8eaed}
-  :root[data-theme="dark"] #heroSignup .tagline,:root[data-theme="dark"] #heroSignup .hero-signup-meta{color:#bdc1c6}
   :root[data-theme="dark"] #heroSignup .hero-signup-control{background:#202124}
   :root[data-theme="dark"] #heroSignup .hero-signup-embed{filter:invert(1) hue-rotate(180deg);background:#202124}
   :root[data-theme="dark"] #heroSignup .hero-signup-field{border-color:#5f6368}
-  :root[data-theme="dark"] #heroSignup .hero-signup-control:focus-within{outline-color:#8ab4f8}
   :root[data-theme="dark"] #heroSignup .hero-signup-control:focus-within .hero-signup-field{border-color:#8ab4f8}
   @media (max-width:899px){
     /* The copy's flex-grow is for the desktop row. In this column it was swallowing the reserved height and opening a band under the tagline. Size the hero to its content instead. */
@@ -420,7 +418,7 @@
     </a>
     <p class="tagline" data-i18n="tagline">Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.</p>
     <p data-i18n="noscript" style="color: var(--text-muted); font-family: 'Space Grotesk', sans-serif; margin-top: 2rem;">This publication requires JavaScript to load and display articles. Please enable JavaScript to continue.</p>
-    <p style="font-family: 'Space Grotesk', sans-serif;"><a href="feed.xml">RSS feed</a> · <a href="digests.html">Weekly digests</a> · <a href="https://dailysignaltech.beehiiv.com/?utm_source=signaltechnews&amp;utm_medium=noscript&amp;utm_campaign=signup_box">Subscribe free</a></p>
+    <p style="font-family: 'Space Grotesk', sans-serif;"><a href="feed.xml">RSS feed</a> · <a href="digests.html">Weekly digests</a> · <a data-newsletter-noscript href="https://dailysignaltech.beehiiv.com/?utm_source=signaltechnews&amp;utm_medium=noscript&amp;utm_campaign=signup_box">Subscribe free</a></p>
   </div></div>
 </noscript>
 
@@ -516,10 +514,11 @@
         <a class="hero-digests" id="heroDigests" href="/digests" data-i18n="digests">Digests</a>
       </div>
       <p class="tagline" data-i18n="tagline">Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.</p>
+      <p class="hero-signup-offer">Subscribe to the Friday Signal Briefing and get the free <a class="hero-toolkit" href="/toolkit">AI Engineering Decision Checklists</a> for API rewrite verification and inference selection.</p>
     </div>
     <div class="hero-signup-cta">
       <div class="hero-signup-control">
-        <iframe class="hero-signup-embed" id="heroSubscribe" src="https://embeds.beehiiv.com/272d8e40-805d-4008-b4c0-75c73e67d0ef?slim=true" title="Email address. Subscribe is the button on the right." height="52" width="340" frameborder="0" scrolling="no"></iframe>
+        <iframe class="hero-signup-embed" id="heroSubscribe" data-newsletter-embed src="https://embeds.beehiiv.com/272d8e40-805d-4008-b4c0-75c73e67d0ef?slim=true" title="Email address. Subscribe is the button on the right." height="52" width="340" frameborder="0" scrolling="no"></iframe>
         <span class="hero-signup-field" aria-hidden="true"></span>
         <span class="hero-signup-submit" aria-hidden="true">Subscribe</span>
       </div>
@@ -654,7 +653,7 @@
         <span class="signal-kicker-label" id="signalKickerLabel" data-i18n="signalKicker">Our take · This week's Signal</span>
         <span class="signal-kicker-meta" id="signalMeta"></span>
       </p>
-      <h3 class="signal-title" id="signalTitle"></h3>
+      <h2 class="signal-title" id="signalTitle"></h2>
       <div class="signal-stories" id="signalStories"></div>
     </div>
     <div class="signal-actions">
@@ -687,7 +686,7 @@
       <h2 id="newsletterTitle">Friday Signal Briefing</h2>
       <p class="newsletter-note" id="newsletterNote">One email every Friday at 9:00 (CET): one big story, quick hits and a Tool of the Week. Free, 5-minute read, and you can unsubscribe in one click.</p>
       <div class="newsletter-embed">
-        <iframe src="https://embeds.beehiiv.com/272d8e40-805d-4008-b4c0-75c73e67d0ef?slim=true" data-test-id="beehiiv-embed" title="Get Signal Tech in your inbox" height="70" width="100%" frameborder="0" scrolling="no" loading="lazy"></iframe>
+        <iframe data-newsletter-embed src="https://embeds.beehiiv.com/272d8e40-805d-4008-b4c0-75c73e67d0ef?slim=true" data-test-id="beehiiv-embed" title="Get Signal Tech in your inbox" height="70" width="100%" frameborder="0" scrolling="no" loading="lazy"></iframe>
         <span class="newsletter-subscribe" aria-hidden="true">Subscribe</span>
       </div>
       <p class="newsletter-success" id="newsletterThanks" role="status" hidden></p>
@@ -698,10 +697,11 @@
   </main>
 
   <footer>
-    <p class="footer-contact">Contact: <a href="mailto:SignalTech.News@gmail.com">SignalTech.News@gmail.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
+    <p class="footer-contact">Contact: <a data-contact-email href="mailto:sponsors@signaltechnews.com">sponsors@signaltechnews.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
     <nav class="footer-legal" aria-label="Publication">
       <a href="/issues">Newsletter archive</a>
       <a href="/blog">Blog</a>
+      <a href="/toolkit">Toolkit</a>
       <a href="/about">About</a>
       <a href="/editorial">Editorial</a>
       <a href="/methodology">How we select</a>
@@ -714,6 +714,8 @@
   </footer>
 </div>
 
+<!-- monetization:home-sponsors -->
+<!-- /monetization:home-sponsors -->
 <script src="ui-i18n.js" defer></script>
 <script src="feed-cache.js" defer></script>
 <script src="assets/home.js" defer></script>
@@ -723,7 +725,7 @@
 <div id="cookieBanner" class="cookie-banner" role="dialog" aria-labelledby="cookieBannerTitle" aria-describedby="cookieBannerText" hidden>
   <div>
     <p class="cookie-banner-title" id="cookieBannerTitle">Cookies on Signal Tech</p>
-    <p class="cookie-banner-copy" id="cookieBannerText">Essential storage remembers your settings on this device. Analytics runs only if you allow it. Read the <a href="/privacy">Privacy Policy</a>.</p>
+    <p class="cookie-banner-copy" id="cookieBannerText">Essential storage remembers your settings on this device. Google Analytics runs only if you allow it. Read the <a href="/privacy">Privacy Policy</a>.</p>
   </div>
   <div class="cookie-banner-actions">
     <button type="button" class="cookie-essential" id="cookieEssential">Essential Only</button>

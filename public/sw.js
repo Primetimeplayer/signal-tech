@@ -4,7 +4,7 @@
    Pages, and at / when served locally. Cloudflare Pages answers /page.html
    with a 308 to /page, so redirects are passed through to the browser and
    cached copies are stored without the redirected flag. */
-const VERSION = 'signal-tech-v48';
+const VERSION = 'signal-tech-v49';
 const CACHE = VERSION;
 const IMAGE_CACHE = VERSION + '-images';
 const IMAGE_LIMIT = 60;
@@ -16,6 +16,7 @@ const SHELL = [
   './about.html',
   './methodology.html',
   './advertise.html',
+  './toolkit.html',
   './contact.html',
   './digests.html',
   './blog.html',
@@ -76,14 +77,14 @@ async function plain(response) {
 // first, GitHub Pages and local servers serve the second.
 function pageKeys(url) {
   const keys = [url.href];
-  const path = url.pathname;
+  const path = url.pathname.replace(/\/$/, '');
   if (path.endsWith('.html')) {
     const pretty = new URL(url.href);
     pretty.pathname = path.slice(0, -5);
     pretty.search = '';
     pretty.hash = '';
     keys.push(pretty.href);
-  } else if (!path.endsWith('/') && !/\.[a-z0-9]+$/i.test(path)) {
+  } else if (path && !/\.[a-z0-9]+$/i.test(path)) {
     const html = new URL(url.href);
     html.pathname = path + '.html';
     html.search = '';
@@ -99,6 +100,7 @@ function isSkipped(url) {
   if (host === 'google-analytics.com' || host.endsWith('.google-analytics.com')) return true;
   if (host === 'googletagmanager.com' || host.endsWith('.googletagmanager.com')) return true;
   if (host === 'analytics.google.com' || host.endsWith('.analytics.google.com')) return true;
+  if (host === 'cloudflareinsights.com' || host.endsWith('.cloudflareinsights.com')) return true;
   if (host === 'doubleclick.net' || host.endsWith('.doubleclick.net')) return true;
   if (host === 'px-cloud.net' || host.endsWith('.px-cloud.net')) return true;
   return false;

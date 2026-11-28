@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
   SITE, sanitiseHtml, extractPostBody, mergeArchive, parseDigest, buildFeed, buildSitemap,
-  readChrome, newsletterBox, sponsorSlot, prepareIssueHtml, issuePage,
+  readChrome, newsletterBox, sponsorSlot, prepareIssueHtml, issuePage, cloudflareBeacon,
 } from '../scripts/build-static-pages.js';
 
 test('sanitiseHtml keeps safe tags and http(s) links only', () => {
@@ -89,22 +89,29 @@ test('issue pages use the site URL, name the curator, and keep every source', ()
   assert.doesNotMatch(html, /Sources:[^<]*<\/p>\s*<p>/);
   assert.match(html, /Oracle<\/a> · <a href="https:\/\/cloud\.google\.com\/blog\/products\/infrastructure\/bringing-google-tpus-to-oracle-cloud-infrastructure"/);
   const chrome = readChrome(fs.readFileSync(new URL('../public/digests.html', import.meta.url), 'utf8'));
-  const page = issuePage(chrome, issue, null, null, {});
+  const page = issuePage(chrome, issue, null, null);
   assert.match(page, /href="https:\/\/signaltechnews\.com\/issues\/2026-11-06">View this issue</);
   assert.match(page, /Also on beehiiv/);
   assert.doesNotMatch(page, /View this issue on beehiiv|Read on beehiiv/);
+  assert.match(page, /AI Engineering Decision Checklists/);
+  assert.match(page, /href="\/toolkit">Explore the toolkit/);
 });
 
-test('sponsorSlot shows the placeholder until data/sponsor.json is filled', () => {
-  const empty = sponsorSlot({ name: '', url: '', tagline: '' });
-  assert.match(empty, /class="sponsor-slot is-empty" aria-label="Sponsor slot"/);
-  assert.match(empty, /href="\/advertise"/);
-  assert.match(empty, /Your brand here/);
-  assert.equal(sponsorSlot({ name: 'Bad', url: 'javascript:alert(1)' }), empty);
-  const filled = sponsorSlot({ name: 'Acme & Co', url: 'https://acme.test/?a=1&b=2', tagline: 'Tools' });
-  assert.match(filled, /class="sponsor-slot is-filled" aria-label="Sponsor"/);
+test('sponsorSlot renders only valid placements and labels them Sponsored', () => {
+  assert.equal(sponsorSlot(undefined, 'digest'), '');
+  assert.equal(sponsorSlot({ name: 'Bad', url: 'javascript:alert(1)' }, 'in-feed'), '');
+  const filled = sponsorSlot({ name: 'Acme & Co', url: 'https://acme.test/?a=1&b=2', tagline: '<Tools>' }, 'sidebar');
+  assert.match(filled, /class="sponsor-slot sponsor-sidebar" aria-label="Sponsored"/);
   assert.match(filled, /href="https:\/\/acme\.test\/\?a=1&amp;b=2"/);
-  assert.match(filled, /rel="sponsored noopener"/);
+  assert.match(filled, /rel="sponsored noopener noreferrer"/);
+  assert.match(filled, /class="sponsor-label">Sponsored</);
   assert.match(filled, /Acme &amp; Co/);
-  assert.match(filled, />Sponsored</);
+  assert.match(filled, /&lt;Tools&gt;/);
+});
+
+test('the Cloudflare beacon requires a token and measures document loads', () => {
+  assert.equal(cloudflareBeacon('  '), '');
+  const beacon = cloudflareBeacon(' test-token ');
+  assert.match(beacon, /src="https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js"/);
+  assert.match(beacon, /data-cf-beacon="{&quot;token&quot;:&quot;test-token&quot;,&quot;spa&quot;:false}"/);
 });

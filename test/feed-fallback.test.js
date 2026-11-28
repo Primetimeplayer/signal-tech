@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { JSDOM, VirtualConsole } from 'jsdom';
+import { JSDOM, ResourceLoader, VirtualConsole } from 'jsdom';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../public');
 const homeCss = await readFile(path.join(root, 'assets/home.css'), 'utf8');
@@ -70,6 +70,13 @@ function matchMedia() {
   };
 }
 
+class DashboardResources extends ResourceLoader {
+  fetch(url, options) {
+    if (new URL(url).hostname !== '127.0.0.1') return null;
+    return super.fetch(url, options);
+  }
+}
+
 async function waitFor(fn, timeoutMs) {
   const started = Date.now();
   let last = null;
@@ -90,13 +97,14 @@ async function openDashboard(port, fetchImpl, { cache = '{malformed json' } = {}
     errors.push(error && error.message ? error.message : String(error));
   });
   let onLoad;
+  let loadTimer;
   const loaded = new Promise((resolve) => {
     onLoad = resolve;
   });
   const dom = new JSDOM(pageHtml, {
     url: `http://127.0.0.1:${port}/`,
     runScripts: 'dangerously',
-    resources: 'usable',
+    resources: new DashboardResources(),
     virtualConsole,
     beforeParse(window) {
       window.matchMedia = matchMedia;
@@ -105,10 +113,19 @@ async function openDashboard(port, fetchImpl, { cache = '{malformed json' } = {}
       window.localStorage.setItem('feed_cache_US_en-US', cache);
     },
   });
-  await Promise.race([
-    loaded,
-    new Promise((_, reject) => setTimeout(() => reject(new Error('page load timed out')), 8000)),
-  ]);
+  try {
+    await Promise.race([
+      loaded,
+      new Promise((_, reject) => {
+        loadTimer = setTimeout(() => reject(new Error('page load timed out')), 8000);
+      }),
+    ]);
+  } catch (error) {
+    dom.window.close();
+    throw error;
+  } finally {
+    clearTimeout(loadTimer);
+  }
   return { dom, errors };
 }
 

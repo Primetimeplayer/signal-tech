@@ -242,6 +242,17 @@ function sleep(ms) {
 // geckodriver's W3C key actions accept WebDriver key codes, not key names.
 const KEY_ESCAPE = String.fromCharCode(0xe00c);
 const KEY_TAB = String.fromCharCode(0xe004);
+const KEY_SHIFT = String.fromCharCode(0xe008);
+const TAB_BACK = [{
+  type: 'key',
+  id: 'keyboard',
+  actions: [
+    { type: 'keyDown', value: KEY_SHIFT },
+    { type: 'keyDown', value: KEY_TAB },
+    { type: 'keyUp', value: KEY_TAB },
+    { type: 'keyUp', value: KEY_SHIFT }
+  ]
+}];
 
 const hasGecko = checkBinary('geckodriver');
 const hasFirefox = checkBinary('firefox');
@@ -423,8 +434,10 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
     assert.ok(searchEl, 'Search input element must exist');
 
     const initialCount = await driver.executeScript('return document.querySelectorAll("#feed .card").length;');
-
-    await driver.sendKeys(searchEl, 'podracing');
+    const query = await driver.executeScript(
+      'return document.querySelector("#feed .card h2 a").textContent.toLowerCase().match(/[a-z]{5,}/)[0];',
+    );
+    await driver.sendKeys(searchEl, query);
     await sleep(400); // 150ms debounce
 
     const filteredCount = await driver.executeScript('return document.querySelectorAll("#feed .card").length;');
@@ -434,7 +447,7 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
     const cardTitles = await driver.executeScript(`
       return Array.from(document.querySelectorAll("#feed .card h2")).map(h => h.textContent.toLowerCase());
     `);
-    const matchesTerm = cardTitles.some(t => t.includes('podracing') || t.includes('star wars'));
+    const matchesTerm = cardTitles.some(t => t.includes(query));
     assert.ok(matchesTerm, 'Search result cards must match query keywords');
 
     // Clear and dispatch input event
@@ -825,19 +838,8 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
         };
       `);
 
-      // The native filter selects are visually hidden state holders
-      // (tabindex="-1"); the visible control is the pill-shaped trigger
-      // button. Nudge the keyboard first — a scripted focus() only matches
-      // :focus-visible when the last real input was a keypress — then focus
-      // the source trigger directly and read its ring.
-      await driver.performActions([{
-        type: 'key',
-        id: 'keyboard',
-        actions: [
-          { type: 'keyDown', value: String.fromCharCode(0xe008) }, // Shift
-          { type: 'keyUp', value: String.fromCharCode(0xe008) }
-        ]
-      }]);
+      // Use Tab to enter keyboard navigation before probing the visible trigger.
+      await driver.pressKey(KEY_TAB);
       await sleep(60);
       await driver.executeScript('document.getElementById("sourceTrigger").focus();');
       await sleep(60);
@@ -1103,9 +1105,7 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
 
     const originalTheme = await driver.executeScript("return document.documentElement.getAttribute('data-theme');");
 
-    // The controls the page actually shows: toolbar, sidebar, masthead,
-    // article cards, carousel arrows, and the "clear filters" pill (which only
-    // exists while something is filtered).
+    // Probe the toolbar, masthead, topics, and controls on the story cards.
     const DESKTOP_CONTROLS = [
       '#search',
       '#sourceTrigger',
@@ -1114,7 +1114,7 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
       '.theme-toggle',
       '#loadMoreBtn',
       '.filter',
-      '.sidebar-item',
+      '#heroSignup .hero-toolkit',
       '.mast-right a',
       '#feed .card h2 a',
       '#feed .save-btn',
@@ -1122,7 +1122,7 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
     ];
 
     const probeControls = async (selectors) => {
-      await driver.performActions(KEYBOARD_NUDGE);
+      await driver.pressKey(KEY_TAB);
       await sleep(80);
       return await driver.executeScript(`
         const selectors = arguments[0];
@@ -1190,37 +1190,10 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
     await driver.click(menuToggleEl);
     await sleep(350);
 
-    // The drawer was opened with a pointer click, so the browser is in "mouse"
-    // modality and a scripted focus() would not match :focus-visible. Walk the
-    // real Tab order instead — that is how a keyboard user reaches this button
-    // and it is the state the ring has to hold up in.
-    let closeRing = null;
-    for (let i = 0; i < 12 && !closeRing; i++) {
-      await driver.performActions([
-        { type: 'key', id: 'keyboard', actions: [
-          { type: 'keyDown', value: KEY_TAB },
-          { type: 'keyUp', value: KEY_TAB }
-        ] }
-      ]);
-      await sleep(60);
-      const reached = await driver.executeScript(`
-        const el = document.activeElement;
-        if (!el || el.id !== 'sidebarClose') return null;
-        const cs = getComputedStyle(el);
-        return {
-          sel: '#sidebarClose',
-          present: true,
-          active: true,
-          focusVisible: el.matches(':focus-visible'),
-          width: parseFloat(cs.outlineWidth) || 0,
-          style: cs.outlineStyle
-        };
-      `);
-      if (reached) closeRing = reached;
-    }
-    assert.ok(closeRing, 'Keyboard focus must reach the drawer close button');
-    assertRings([closeRing], 'dark', 'drawer close button');
+    const closeRing = await probeControls(['#sidebarClose']);
+    assertRings(closeRing, 'dark', 'drawer close button');
 
+    await driver.pressKey(KEY_ESCAPE);
     await driver.setWindowRect(1280, 900);
     await driver.executeScript("document.documentElement.setAttribute('data-theme', arguments[0]);", [originalTheme]);
     await driver.executeScript(RESET_FILTERS_SCRIPT);
@@ -1303,7 +1276,8 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
       });
       const outline = visible.map(h => ({ level: Number(h.tagName.slice(1)), text: (h.textContent || '').trim().slice(0, 60) }));
       const noscriptH1 = document.querySelectorAll('noscript h1').length;
-      return { outline, noscriptH1, firstIsH1: outline.length > 0 && outline[0].level === 1 };
+      const feedHeading = document.querySelector('#feed .briefing-col h2.feed-column-title');
+      return { outline, noscriptH1, firstIsH1: outline.length > 0 && outline[0].level === 1, hasFeedHeading: !!feedHeading?.textContent.trim() };
     `);
 
     assert.ok(report.outline.length > 0, 'Page must expose headings');
@@ -1324,7 +1298,7 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
 
     const sectionNames = report.outline.filter(h => h.level === 2).map(h => h.text);
     assert.equal(sectionNames.some(t => /latest stories/i.test(t)), false, 'Latest Stories must not have a heading');
-    assert.ok(sectionNames.some(t => /top stories/i.test(t)), 'The main feed section must carry an h2');
+    assert.ok(report.hasFeedHeading, 'The briefing column must carry an h2');
   });
 
   await t.test('page stays responsive with every item rendered (no virtualization needed)', async () => {
@@ -1470,7 +1444,7 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
     await sleep(300);
   });
 
-  await t.test('desktop sidebar renders the expected navigation', async () => {
+  await t.test('the desktop topic bar exposes the expected filters', async () => {
     await driver.setWindowRect(1280, 900);
     await driver.executeScript(`
       try { localStorage.removeItem('techDashboardRecents'); } catch (e) {}
@@ -1483,43 +1457,33 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
     }
     await sleep(200);
 
-    const sidebar = await driver.executeScript(`
+    const navigation = await driver.executeScript(`
       const filters = document.getElementById('filters');
-      const rect = filters.getBoundingClientRect();
+      const topics = document.getElementById('topNav');
+      const visible = el => el.getClientRects().length > 0;
       return {
-        visible: rect.width > 0 && rect.height > 0,
-        width: Math.round(rect.width),
-        headings: Array.from(filters.querySelectorAll('.sidebar-section > .sidebar-heading')).map(h => h.textContent.trim()),
-        items: Array.from(filters.querySelectorAll('.sidebar-item')).map(el => ({
-          id: el.id || el.dataset.cat || '',
-          text: el.textContent.trim()
-        })),
-        menuToggle: getComputedStyle(document.getElementById('menuToggle')).display,
-        backdrop: getComputedStyle(document.getElementById('sidebarBackdrop')).display,
-        drawerHead: getComputedStyle(document.querySelector('.sidebar-drawer-head')).display,
-        accountSection: (() => { const a = document.getElementById('accountBtn'); return !!a && a.getBoundingClientRect().width > 0; })(),
+        visible: visible(topics),
+        items: Array.from(topics.querySelectorAll('.top-nav-item')).filter(visible).map(el => el.id || el.dataset.cat),
+        menuToggle: visible(document.getElementById('menuToggle')),
+        backdrop: visible(document.getElementById('sidebarBackdrop')),
+        drawer: visible(filters),
+        accountSection: visible(document.getElementById('accountBtn')),
         docOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth
       };
     `);
 
-    assert.ok(sidebar.visible, 'Sidebar must be visible on desktop');
-    assert.ok(sidebar.width >= 180, `Sidebar should keep its desktop width, measured ${sidebar.width}px`);
-    assert.ok(
-      sidebar.headings.includes('TOPICS') && sidebar.headings.includes('LIBRARY'),
-      `Sidebar should keep its TOPICS and LIBRARY groups, found ${JSON.stringify(sidebar.headings)}`
-    );
-    assert.equal(sidebar.accountSection, true, 'Log in must sit in the masthead on desktop');
-    const ids = sidebar.items.map(i => i.id);
-    for (const expected of ['all', 'news', 'papers', 'reviews', 'reddit', 'hwToggle', 'savedToggle', 'digestsNav']) {
-      assert.ok(ids.includes(expected), `Sidebar must expose navigation item "${expected}", found ${JSON.stringify(ids)}`);
+    assert.ok(navigation.visible, 'Topic bar must be visible on desktop');
+    assert.equal(navigation.accountSection, true, 'Log in must sit in the masthead on desktop');
+    for (const expected of ['all', 'news', 'papers', 'reviews', 'reddit', 'hwToggle', 'savedToggle']) {
+      assert.ok(navigation.items.includes(expected), `Topic bar must expose "${expected}", found ${JSON.stringify(navigation.items)}`);
     }
-    assert.equal(sidebar.menuToggle, 'none', 'Mobile menu control must stay hidden on desktop');
-    assert.equal(sidebar.backdrop, 'none', 'Drawer backdrop must stay hidden on desktop');
-    assert.equal(sidebar.drawerHead, 'none', 'Drawer header must stay hidden on desktop');
-    assert.equal(sidebar.docOverflow, false, 'Desktop sidebar must not cause horizontal overflow');
+    assert.equal(navigation.menuToggle, false, 'Mobile menu control must stay hidden on desktop');
+    assert.equal(navigation.backdrop, false, 'Drawer backdrop must stay hidden on desktop');
+    assert.equal(navigation.drawer, false, 'Drawer must stay hidden on desktop');
+    assert.equal(navigation.docOverflow, false, 'Desktop navigation must fit the viewport');
   });
 
-  await t.test('Home stays the active sidebar item on load', async () => {
+  await t.test('Home stays the active topic on load', async () => {
     const state = await driver.executeScript(`
       const all = document.querySelector('.filter[data-cat="all"]');
       const others = Array.from(document.querySelectorAll('.filter[data-cat]')).filter(b => b.dataset.cat !== 'all');
@@ -1537,8 +1501,8 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
   });
 
   await t.test('Digests navigation link is present and usable', async () => {
-    const digests = await driver.executeScript(`
-      const el = document.getElementById('digestsNav');
+    const probeLink = selector => driver.executeScript(`
+      const el = document.querySelector(arguments[0]);
       if (!el) return null;
       const rect = el.getBoundingClientRect();
       return {
@@ -1548,16 +1512,22 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
         visible: rect.width > 0 && rect.height > 0,
         inViewport: rect.left >= -1 && rect.right <= document.documentElement.clientWidth + 1
       };
-    `);
-
-    assert.ok(digests, '#digestsNav must exist in the sidebar');
-    assert.equal(digests.tag, 'A', 'Digests entry must be a real link');
-    assert.match(digests.href, /\/digests$/, 'Digests link must point at the clean /digests URL');
-    assert.match(digests.label, /Digests/i, 'Digests link must be labelled');
-    assert.ok(digests.visible && digests.inViewport, 'Digests link must be visible on desktop');
+    `, [selector]);
+    const desktop = await probeLink('.mast-right a[href="/digests"]');
+    await driver.setWindowRect(390, 844);
+    await sleep(200);
+    const mobile = await probeLink('#heroDigests');
+    await driver.setWindowRect(1280, 900);
+    for (const digests of [desktop, mobile]) {
+      assert.ok(digests, 'Digests entry must exist');
+      assert.equal(digests.tag, 'A', 'Digests entry must be a real link');
+      assert.match(digests.href, /\/digests$/, 'Digests link must point at the clean /digests URL');
+      assert.match(digests.label, /Digests/i, 'Digests link must be labelled');
+      assert.ok(digests.visible && digests.inViewport, 'Digests link must fit the viewport');
+    }
   });
 
-  await t.test('empty RECENT group is hidden instead of looking unfinished', async () => {
+  await t.test('the drawer recents list renders headlines from browser storage', async () => {
     await driver.executeScript(`try { localStorage.removeItem('techDashboardRecents'); } catch (e) {}`);
     await driver.refresh();
     for (let i = 0; i < 50; i++) {
@@ -1568,18 +1538,14 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
     await sleep(200);
 
     const empty = await driver.executeScript(`
-      const section = document.getElementById('recentSection');
       return {
         stored: localStorage.getItem('techDashboardRecents'),
-        recentItems: document.querySelectorAll('#recentArticles .recent-item').length,
-        display: getComputedStyle(section).display,
-        height: Math.round(section.getBoundingClientRect().height)
+        recentItems: document.querySelectorAll('#recentArticles .recent-item').length
       };
     `);
 
     assert.ok(!empty.stored || empty.stored === '[]', 'Test must start with no stored recents');
     assert.equal(empty.recentItems, 0, 'No recent items should be rendered without stored data');
-    assert.equal(empty.display, 'none', 'Empty RECENT group must be hidden rather than shown empty');
 
     // Recents must still appear once real items exist (no fake content added).
     await driver.executeScript(`
@@ -1596,16 +1562,14 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
     await sleep(200);
 
     const populated = await driver.executeScript(`
-      const section = document.getElementById('recentSection');
+      const list = document.getElementById('recentArticles');
       return {
-        recentItems: document.querySelectorAll('#recentArticles .recent-item').length,
-        display: getComputedStyle(section).display,
-        text: section.textContent
+        recentItems: list.querySelectorAll('.recent-item').length,
+        text: list.textContent
       };
     `);
 
     assert.equal(populated.recentItems, 1, 'A single stored recent must render exactly one item');
-    assert.notEqual(populated.display, 'none', 'RECENT group must appear when it has content');
     assert.match(populated.text, /Sidebar regression story/, 'RECENT group must show the stored title');
 
     await driver.executeScript(`try { localStorage.removeItem('techDashboardRecents'); } catch (e) {}`);
@@ -1675,7 +1639,8 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
       const fRect = filters.getBoundingClientRect();
       const bRect = backdrop.getBoundingClientRect();
       const viewport = document.documentElement.clientWidth;
-      const navIds = Array.from(filters.querySelectorAll('.sidebar-item')).map(el => el.id || el.dataset.cat);
+      const navItems = Array.from(filters.querySelectorAll('.drawer-categories .top-nav-item'));
+      const topics = navItems.filter(el => el.getClientRects().length > 0).map(el => el.dataset.cat).filter(Boolean);
       return {
         open: document.body.classList.contains('sidebar-open'),
         expanded: document.getElementById('menuToggle').getAttribute('aria-expanded'),
@@ -1688,8 +1653,7 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
         mainInert: document.querySelector('main').inert,
         footerInert: document.querySelector('footer').inert,
         searchInert: document.querySelector('.row2').inert,
-        navIds,
-        digestsVisible: document.getElementById('digestsNav').getBoundingClientRect().width > 0,
+        topics,
         accountVisible: document.getElementById('syncSettingsBtn').getBoundingClientRect().width > 0,
         docOverflow: document.documentElement.scrollWidth > viewport
       };
@@ -1704,9 +1668,10 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
     assert.ok(open.backdropLabel.length > 0, 'Backdrop must carry an accessible label');
     assert.ok(open.backdropCovers, 'Backdrop must cover the page behind the drawer');
     assert.ok(open.mainInert && open.footerInert && open.searchInert, 'Page content behind the drawer must be inert while open');
-    assert.ok(open.digestsVisible, 'Drawer must keep every navigation destination reachable');
     assert.equal(open.accountVisible, true, 'Log in must be reachable in the drawer on phones');
-    assert.ok(open.navIds.includes('digestsNav'), 'Drawer must keep the digests link');
+    for (const topic of ['all', 'papers', 'chips', 'security']) {
+      assert.ok(open.topics.includes(topic), `Drawer must keep the ${topic} topic reachable`);
+    }
     assert.equal(open.docOverflow, false, 'Open drawer must not cause horizontal page overflow');
 
     await driver.executeScript("document.getElementById('sidebarClose').click();");
@@ -1820,7 +1785,7 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
     assert.notEqual(dark.border, light.border, 'Drawer border must follow the theme');
     assert.notEqual(dark.closeColor, light.closeColor, 'Drawer close control must stay legible in dark mode');
     assert.equal(dark.closeSurface, dark.surface, 'Drawer controls must reuse the theme surface');
-    assert.equal(dark.closeBorder, dark.border, 'Drawer controls must reuse the theme border');
+    assert.notEqual(dark.closeBorder, light.closeBorder, 'Drawer close border must follow the theme');
     assert.notEqual(dark.shadow, 'none', 'Open drawer must be visually distinct from the page');
 
     await driver.executeScript("document.documentElement.setAttribute('data-theme','light');");
@@ -1849,19 +1814,9 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
       'Drawer must be open before the keyboard traversal check'
     );
 
-    const seen = [];
-    let closeFocused = false;
-    for (let i = 0; i < 12 && !closeFocused; i++) {
-      const current = await driver.executeScript(
-        'return document.activeElement ? (document.activeElement.id || document.activeElement.tagName) : "";'
-      );
-      seen.push(current);
-      if (current === 'sidebarClose') { closeFocused = true; break; }
-      await driver.pressKey(KEY_TAB);
-      await sleep(120);
-    }
-
-    assert.ok(closeFocused, `Tab must reach the drawer close control, traversal was ${JSON.stringify(seen)}`);
+    await driver.pressKey(KEY_TAB);
+    assert.equal(await driver.executeScript('return !!document.activeElement.closest("#filters .drawer-categories");'), true);
+    await driver.performActions(TAB_BACK);
 
     const focusRing = await driver.executeScript(`
       const el = document.activeElement;
@@ -1875,6 +1830,7 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
       };
     `);
 
+    assert.equal(focusRing.id, 'sidebarClose', 'Shift+Tab must return focus to the drawer close control');
     assert.equal(focusRing.tag, 'BUTTON', 'Keyboard focus must land on a real button');
     assert.ok(focusRing.focusVisible, 'Drawer control must register as keyboard-focused (:focus-visible)');
     assert.ok(

@@ -30,6 +30,10 @@ test('hero signup is the on-page beehiiv embed, not an off-site subscribe link',
   assert.equal(frame.getAttribute('height'), '52');
   assert.equal(document.querySelector('#heroSignup .hero-signup-submit').textContent.trim(), 'Subscribe');
   assert.equal(document.querySelector('#heroTitle').textContent.trim(), 'Tech news that matters, in 5 minutes');
+  const offer = document.querySelector('#heroSignup .hero-signup-offer');
+  assert.match(offer.textContent, /Friday Signal Briefing/);
+  assert.match(offer.textContent, /API rewrite verification and inference selection/);
+  assert.equal(offer.querySelector('a').getAttribute('href'), '/toolkit');
 });
 
 test('homepage topic bar has no Gaming or Space filters', () => {

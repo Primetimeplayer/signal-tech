@@ -18,6 +18,7 @@
   var nextEl = document.getElementById('digestNext');
   var shareEl = document.getElementById('digestShare');
   var shareStatusEl = document.getElementById('digestShareStatus');
+  var sponsorTemplate = document.getElementById('digestSponsorTemplate');
   var params = new URLSearchParams(location.search);
   var showTools = params.has('tools');
   var entries = [];
@@ -191,15 +192,17 @@
     rangeEl.textContent = (d.range || entry.dateRange || '') + (entry.itemCount ? ' · ' + entry.itemCount + ' stories' : '');
     document.title = title + ' — Signal Tech';
     var html = toolsHtml(data);
+    var sponsor = sponsorTemplate && sponsorTemplate.dataset.digestId === entry.id ? sponsorTemplate.innerHTML : '';
+    var signup = sponsor + newsletterHtml();
     if (d.intro.length) html += '<div class="digest-intro">' + d.intro.map(function (p) { return '<p>' + inline(p) + '</p>'; }).join('') + '</div>';
     d.sections.forEach(function (s, i) {
       html += '<section class="digest-section" aria-labelledby="digest-s' + i + '">' +
         '<h2 class="digest-section-title" id="digest-s' + i + '">' + esc(s.name) + '</h2>' +
         '<div class="digest-grid">' + s.items.map(function (it) { return card(it, s.name); }).join('') + '</div>' +
         '</section>';
-      if (i === 0) html += newsletterHtml();
+      if (i === 0) html += signup;
     });
-    if (!d.sections.length) html += newsletterHtml();
+    if (!d.sections.length) html += signup;
     if (d.outro.length) html += '<div class="digest-outro">' + d.outro.map(function (p) { return '<p>' + inline(p) + '</p>'; }).join('') + '</div>';
     contentEl.innerHTML = html;
     contentEl.setAttribute('aria-busy', 'false');
