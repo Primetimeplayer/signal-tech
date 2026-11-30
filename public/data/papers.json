@@ -1,10 +1,10 @@
 {
-  "updated": "2026-11-30T13:57:15.460Z",
+  "updated": "2026-11-30T23:42:36.404Z",
   "count": 20,
   "items": [
     {
       "title": "MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses",
-      "summary": "The article introduces MultiVerse, a benchmark for evaluating agents’ ability to use tools in complex, real‑world tasks with incomplete instructions and harness constraints.",
+      "summary": "The article introduces MultiVerse, a benchmark for evaluating agents’ ability to handle complex, multi‑tool tasks with incomplete or changing instructions, especially via user harnesses.",
       "link": "http://arxiv.org/abs/2611.37957v1",
       "published": "2026-11-27T18:59:57Z",
       "authors": [
@@ -41,11 +41,11 @@
         "cs.AI",
         "cs.CL"
       ],
-      "whyItMatters": "It helps developers build more reliable, adaptable AI agents for practical, multi‑service workflows."
+      "whyItMatters": "It helps developers gauge and improve agent reliability for real‑world, multi‑service workflows."
     },
     {
       "title": "Grounded in Imagination: Belief-Guided Embodied Task Planning in Uncertain, Dynamic Environments",
-      "summary": "The paper presents a belief-guided planning approach enabling household robots to act under uncertainty about object locations, preferences, and human behavior.",
+      "summary": "The paper proposes belief-guided embodied task planning for household robots, using imagined states to handle unknown object locations, preferences, and dynamic housemates.",
       "link": "http://arxiv.org/abs/2611.37955v1",
       "published": "2026-11-27T18:59:52Z",
       "authors": [
@@ -59,11 +59,11 @@
         "cs.AI",
         "cs.RO"
       ],
-      "whyItMatters": "It improves robot autonomy in realistic, dynamic homes, a key step toward practical domestic AI."
+      "whyItMatters": "Tech-savvy readers care because it advances robust, adaptable robot autonomy in real-world, uncertain home environments."
     },
     {
       "title": "Local Matters: Calibration Requirements in Online Conformal Forecasting",
-      "summary": "The paper discusses the Local Calibration Requirement (LCR) for online conformal forecasting models and evaluates existing methods against it.",
+      "summary": "The paper discusses Local Calibration Requirement (LCR) for online conformal forecasting, formalizes calibration levels, and evaluates models like Adaptive Conformal Inference.",
       "link": "http://arxiv.org/abs/2611.37953v1",
       "published": "2026-11-27T18:59:45Z",
       "authors": [
@@ -75,11 +75,11 @@
         "cs.AI",
         "cs.LG"
       ],
-      "whyItMatters": "Ensures real‑time predictions are risk‑aware and trustworthy for tech‑savvy decision makers."
+      "whyItMatters": "Tech-savvy readers care because LCR ensures reliable real-time risk predictions for decision support."
     },
     {
       "title": "Native Position Reindexing for Sparse Attention",
-      "summary": "The article proposes rethinking positional encodings for sparse attention, aligning them with limited key interactions to better capture long-range dependencies.",
+      "summary": "The article proposes rethinking positional encodings for sparse attention, aligning them with the limited context each query sees to improve long-range modeling.",
       "link": "http://arxiv.org/abs/2611.37952v1",
       "published": "2026-11-27T18:59:26Z",
       "authors": [
@@ -99,7 +99,7 @@
         "cs.AI",
         "cs.CL"
       ],
-      "whyItMatters": "Tech-savvy readers care because improved sparse attention can boost efficiency and accuracy in large language models."
+      "whyItMatters": "Tech-savvy readers care because better positional design can boost efficiency and accuracy in transformer models handling long sequences."
     },
     {
       "title": "CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation",
@@ -138,11 +138,11 @@
         "cs.CV",
         "cs.LG"
       ],
-      "whyItMatters": "It shows efficient, scalable training can rival complex models, appealing for resource-constrained robotics projects."
+      "whyItMatters": "It shows complex models aren’t always needed, saving resources and accelerating deployment for tech-savvy robotics developers."
     },
     {
       "title": "Agnostic Online Learning with Reliable Abstention",
-      "summary": "The paper proposes an online learning algorithm that can abstain on unknown adversarial inputs while minimizing misclassifications on i.i.d. data.",
+      "summary": "The paper proposes an online learning framework that allows a learner to abstain on adversarially injected instances while minimizing misclassifications on i.i.d. data.",
       "link": "http://arxiv.org/abs/2611.37947v1",
       "published": "2026-11-27T18:59:02Z",
       "authors": [
@@ -152,11 +152,11 @@
         "stat.ML",
         "cs.LG"
       ],
-      "whyItMatters": "It offers robust performance in mixed data settings, appealing to practitioners needing safe, low-error models against unpredictable noise."
+      "whyItMatters": "It offers robust performance guarantees for real‑world systems facing unpredictable data spikes."
     },
     {
       "title": "PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090",
-      "summary": "PocketRL enables training large language models with reinforcement learning on a single RTX 5090, reducing memory and cost barriers.",
+      "summary": "PocketRL enables training large language models (7B and 27B) with reinforcement learning on modest GPUs by reducing memory usage.",
       "link": "http://arxiv.org/abs/2611.37942v1",
       "published": "2026-11-27T18:58:10Z",
       "authors": [
@@ -167,11 +167,11 @@
         "cs.LG",
         "cs.CL"
       ],
-      "whyItMatters": "Tech-savvy readers can democratize RL training, cutting expenses and expanding research accessibility."
+      "whyItMatters": "It lowers barriers for researchers to experiment with RLVR, cutting cost and resource requirements."
     },
     {
       "title": "COMPASS: Bridging Agentic Reasoning and Dexterous Policies via Compiled Task Fields",
-      "summary": "COMPASS combines agentic reasoning with dexterous control by compiling task fields for robots to interpret instructions, track progress, and execute precise actions.",
+      "summary": "COMPASS combines agentic reasoning with dexterous control by compiling task fields, enabling robots to interpret vague commands and execute precise actions efficiently.",
       "link": "http://arxiv.org/abs/2611.37941v1",
       "published": "2026-11-27T18:58:09Z",
       "authors": [
@@ -187,11 +187,11 @@
         "cs.AI",
         "cs.CV"
       ],
-      "whyItMatters": "It promises faster, more accurate robot manipulation by merging reasoning and real-time control."
+      "whyItMatters": "It bridges slow VLM reasoning and fast visuomotor control, improving real-time robotic manipulation."
     },
     {
       "title": "What Can a Time Series of Loss, Weight Norm, or Neuron Activation Reveal About a Neural Network?",
-      "summary": "The article explores using time series of loss, weight norms, or activations to infer internal changes in a neural network via delay vectors and intrinsic dimension estimation.",
+      "summary": "The article explores how time series of loss, weight norms, or neuron activations can be analyzed to infer internal changes in a neural network.",
       "link": "http://arxiv.org/abs/2611.37938v1",
       "published": "2026-11-27T18:57:53Z",
       "authors": [
@@ -201,11 +201,11 @@
       "categories": [
         "cs.LG"
       ],
-      "whyItMatters": "Tech-savvy readers can gain insights into training dynamics and model behavior without intrusive probing."
+      "whyItMatters": "Understanding these dynamics helps diagnose training issues and improve model design."
     },
     {
       "title": "Bench the Weights: Can AI Agents Debug Neural Networks?",
-      "summary": "Bench the Weights evaluates AI agents' ability to debug neural networks by editing weights directly, using 42 pretrained models across seven domains.",
+      "summary": "Bench the Weights evaluates AI agents’ ability to debug neural networks by editing weights directly, using 42 pretrained models across seven domains.",
       "link": "http://arxiv.org/abs/2611.37936v1",
       "published": "2026-11-27T18:57:10Z",
       "authors": [
@@ -220,11 +220,11 @@
         "cs.AI",
         "cs.CL"
       ],
-      "whyItMatters": "It shows how far AI can autonomously improve model performance without gradient training."
+      "whyItMatters": "It shows how AI can autonomously improve large models, impacting efficiency and reliability in AI development."
     },
     {
       "title": "A Quantum Duality for Grokking Transformers",
-      "summary": "The article introduces a quantum duality linking Transformer kernels to bosonic quantum systems, using it to analyze Grokking via quantum-chaos methods.",
+      "summary": "The article introduces a quantum duality linking Transformer kernels to bosonic quantum systems to analyze Grokking via quantum-chaos methods.",
       "link": "http://arxiv.org/abs/2611.37934v1",
       "published": "2026-11-27T18:56:43Z",
       "authors": [
@@ -239,7 +239,7 @@
         "hep-th",
         "quant-ph"
       ],
-      "whyItMatters": "It offers a novel theoretical lens for understanding Transformer training dynamics and emergent learning phenomena."
+      "whyItMatters": "It offers a novel theoretical lens for understanding Transformer training dynamics and potential optimization insights."
     },
     {
       "title": "Sat3D-Bench: Benchmarking Large-Scale 3D Scene Generation from a Single Satellite Image",
@@ -260,7 +260,7 @@
         "cs.CV",
         "cs.AI"
       ],
-      "whyItMatters": "It enables precise assessment of spatial fidelity, crucial for accurate mapping and urban planning applications."
+      "whyItMatters": "It enables precise benchmarking of 3D reconstruction models, crucial for accurate mapping and urban planning applications."
     },
     {
       "title": "Training with Honeypots: Reshaping How LLMs Fail Under Adversarial Attacks",
