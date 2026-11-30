@@ -1,10 +1,10 @@
 {
-  "updated": "2026-11-29T17:57:57.338Z",
+  "updated": "2026-11-30T00:26:27.070Z",
   "count": 20,
   "items": [
     {
       "title": "Spectrum Adaptation of AI-Native Autoencoder Communications with Transfer Learning",
-      "summary": "The paper evaluates how AI-native autoencoder communication systems perform when trained on AWGN but tested on mismatched channel models, highlighting sensitivity to training-test mismatch.",
+      "summary": "The paper examines how AI-native autoencoder communications perform when trained on AWGN but tested on mismatched channel models, revealing sensitivity to training-test mismatch.",
       "link": "http://arxiv.org/abs/2611.34942v1",
       "published": "2026-11-25T18:59:57Z",
       "authors": [
@@ -16,11 +16,11 @@
         "cs.AI",
         "eess.SP"
       ],
-      "whyItMatters": "Tech-savvy readers care because it informs robustness of end-to-end learned radios in real-world, variable channel conditions."
+      "whyItMatters": "Understanding this sensitivity helps engineers design robust AI communication systems that maintain performance across varied real-world channels."
     },
     {
       "title": "Tokenisation is not in APX",
-      "summary": "The paper proves tokenisation is not in APX, showing no polynomial-time algorithm can approximate it within a constant factor for various objectives and alphabets.",
+      "summary": "The paper proves tokenisation is not in APX, showing no polynomial-time algorithm can approximate the optimal tokeniser within a constant factor, for various objectives and alphabets.",
       "link": "http://arxiv.org/abs/2611.34938v1",
       "published": "2026-11-25T18:59:38Z",
       "authors": [
@@ -33,11 +33,11 @@
         "cs.CL",
         "cs.LG"
       ],
-      "whyItMatters": "It highlights fundamental limits on efficient tokenisation, guiding researchers toward alternative approaches or heuristics."
+      "whyItMatters": "It highlights fundamental computational limits for tokenisation, informing researchers about the infeasibility of efficient approximation algorithms."
     },
     {
       "title": "Can image generation help visual reasoning? An empirical study",
-      "summary": "The study tests if generated images aid multimodal models in answering visual questions, finding that image generation actually reduces accuracy across most model pairs.",
+      "summary": "The study tests if generated images aid multimodal models in answering visual questions, finding that image generation actually reduces accuracy across most tested pairs.",
       "link": "http://arxiv.org/abs/2611.34935v1",
       "published": "2026-11-25T18:59:31Z",
       "authors": [
@@ -55,11 +55,11 @@
         "cs.CL",
         "cs.CV"
       ],
-      "whyItMatters": "It challenges assumptions that image generation always improves visual reasoning in AI systems."
+      "whyItMatters": "It challenges assumptions that more visual data always improves AI reasoning, guiding future multimodal model design."
     },
     {
       "title": "Attack Policy Selection can Mislead Monitor Evaluators",
-      "summary": "The article shows that evaluating AI monitors with attack-policy-generated transcripts can produce misleading false-negative rates, depending on policy design and optimization.",
+      "summary": "The article shows that evaluating AI monitors with attack-policy-generated transcripts can produce misleading false-negative rates, depending on policy generation and optimization.",
       "link": "http://arxiv.org/abs/2611.34934v1",
       "published": "2026-11-25T18:59:28Z",
       "authors": [
@@ -75,7 +75,7 @@
         "cs.LG",
         "cs.AI"
       ],
-      "whyItMatters": "Tech-savvy readers should know evaluation methods can distort safety metrics, affecting deployment decisions."
+      "whyItMatters": "Tech-savvy readers should know evaluation methods can bias safety assessments, affecting deployment decisions."
     },
     {
       "title": "A gene informed benchmark for BioScoring of pathology foundation models",
@@ -93,11 +93,11 @@
       "categories": [
         "cs.LG"
       ],
-      "whyItMatters": "It links model performance to biological relevance, guiding developers toward more biologically faithful AI."
+      "whyItMatters": "It links model performance to biological relevance, guiding better model selection for medical imaging tasks."
     },
     {
       "title": "Diverse Alternative Reasoning Traces for Hard Math Problems",
-      "summary": "DART mines diverse reasoning traces from rejected LLM outputs to improve hard math problem solving.",
+      "summary": "The paper introduces DART, a method that mines diverse reasoning traces from rejected LLM outputs to solve hard math problems.",
       "link": "http://arxiv.org/abs/2611.34928v1",
       "published": "2026-11-25T18:59:11Z",
       "authors": [
@@ -115,11 +115,11 @@
         "cs.AI",
         "cs.LG"
       ],
-      "whyItMatters": "It boosts LLM math accuracy by exploring alternative solution paths."
+      "whyItMatters": "It improves LLM math accuracy by generating multiple plausible solution paths, useful for advanced AI research."
     },
     {
       "title": "Mixture-of-Loops Transformer",
-      "summary": "Mixture-of-Loops Transformer (MoLT) enhances looped Transformers by using Mixture-of-Loops Attention (MoLA) to share keys and values as memory across loops.",
+      "summary": "Mixture-of-Loops Transformer (MoLT) enhances looped Transformers by using keys and values as memory in Mixture-of-Loops Attention to balance expressivity and efficiency.",
       "link": "http://arxiv.org/abs/2611.34923v1",
       "published": "2026-11-25T18:58:53Z",
       "authors": [
@@ -134,11 +134,11 @@
         "cs.LG",
         "cs.CL"
       ],
-      "whyItMatters": "It improves expressivity while addressing efficiency, appealing to researchers building scalable, high-performance models."
+      "whyItMatters": "It offers a more efficient, expressive architecture that could improve performance on large-scale language models."
     },
     {
       "title": "μ-Bench: Benchmarking Multi-User Task Completion in Shared Interaction Voice Agents",
-      "summary": "μ-Bench evaluates how voice agents handle multiple users’ interdependent requests in real-time, testing authority, privacy, and task constraints.",
+      "summary": "μ-Bench evaluates how voice assistants handle multiple users’ interdependent requests in real-time, testing authority, privacy, and task constraints.",
       "link": "http://arxiv.org/abs/2611.34920v1",
       "published": "2026-11-25T18:58:42Z",
       "authors": [
@@ -157,11 +157,11 @@
         "cs.CL",
         "cs.AI"
       ],
-      "whyItMatters": "It helps developers build more reliable, privacy‑respecting multi‑user voice assistants for shared environments."
+      "whyItMatters": "It helps developers build more reliable, privacy‑respecting multi‑user voice experiences."
     },
     {
       "title": "Enhancing Maritime Domain Awareness using Latent Space Representations",
-      "summary": "The paper applies Earth Observation embeddings via TerraMind to improve Maritime Domain Awareness by processing compressed latent-space data instead of raw Sentinel-1 imagery.",
+      "summary": "The paper shows how Earth Observation embeddings from TerraMind can improve maritime domain awareness by processing compressed latent-space data instead of raw Sentinel‑1 imagery.",
       "link": "http://arxiv.org/abs/2611.34899v1",
       "published": "2026-11-25T18:51:36Z",
       "authors": [
@@ -178,11 +178,11 @@
         "cs.AI",
         "cs.LG"
       ],
-      "whyItMatters": "It reduces data transfer and storage burdens, enabling faster, more efficient maritime surveillance for tech-savvy operators."
+      "whyItMatters": "It reduces data transfer and storage needs, speeding up maritime surveillance for tech‑savvy operators."
     },
     {
       "title": "What a Drop Reveals: Sim-to-Real Material Estimation for Deformable Objects from Video",
-      "summary": "The paper estimates deformable material properties from a single real video of a drop impact using a simulation-trained predictor.",
+      "summary": "The paper estimates a deformable object's material properties from a single real video of a drop impacting the ground using a simulation-trained predictor.",
       "link": "http://arxiv.org/abs/2611.34894v1",
       "published": "2026-11-25T18:47:56Z",
       "authors": [
@@ -206,7 +206,7 @@
     },
     {
       "title": "Interpretable and Accurate Hybrid Decision Trees with Selective Case-Based Splits",
-      "summary": "The paper introduces a hybrid decision tree that uses selective case-based splits to improve accuracy while preserving interpretability.",
+      "summary": "The paper introduces hybrid decision trees that combine traditional splits with selective case-based splits to improve interpretability and accuracy.",
       "link": "http://arxiv.org/abs/2611.34887v1",
       "published": "2026-11-25T18:45:35Z",
       "authors": [
@@ -218,11 +218,11 @@
         "cs.LG",
         "cs.AI"
       ],
-      "whyItMatters": "Tech-savvy readers value models that balance explainability with higher predictive performance for real-world deployments."
+      "whyItMatters": "Tech-savvy readers gain a more powerful yet transparent model for better decision-making."
     },
     {
       "title": "Stranger Things: When Objects Appear Without Their Typical Neighbors",
-      "summary": "The article discusses how object recognition models can over-rely on contextual cues, leading to typicality bias where predictions depend on neighboring objects rather than the objects themselves.",
+      "summary": "The article discusses how AI models over-rely on contextual cues, leading to typicality bias in object recognition.",
       "link": "http://arxiv.org/abs/2611.34881v1",
       "published": "2026-11-25T18:39:28Z",
       "authors": [
@@ -236,7 +236,7 @@
         "cs.CV",
         "cs.LG"
       ],
-      "whyItMatters": "Tech-savvy readers should know this bias limits AI reliability in varied real-world scenes."
+      "whyItMatters": "Tech-savvy readers should know this limits model robustness and affects real-world AI deployments."
     },
     {
       "title": "How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches",
