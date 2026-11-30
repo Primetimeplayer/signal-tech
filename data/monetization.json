@@ -1,0 +1,59 @@
+{
+  "contactEmail": "SignalTech.News@gmail.com",
+  "analytics": {
+    "cloudflareBeaconToken": ""
+  },
+  "sponsorPackages": {
+    "featuredDevTool": {
+      "name": "Featured Dev Tool / Tool of the Week",
+      "price": "$99",
+      "includes": ["Tool of the Week feature in the Friday Signal Briefing", "7-day dashboard sidebar slot"],
+      "checkoutUrl": "https://innocentcube.gumroad.com/l/xfpjj?wanted=true"
+    },
+    "inFeed": {
+      "name": "In-Feed Native Sponsor Card",
+      "price": "$149/week",
+      "includes": ["Sponsored card in the dashboard feed", "Mention in the Friday Signal Briefing"],
+      "checkoutUrl": "https://innocentcube.gumroad.com/l/htpust?wanted=true"
+    },
+    "fullSignal": {
+      "name": "Full Signal Bundle",
+      "price": "$249/week",
+      "includes": ["Signal Weekly digest banner", "Dashboard sidebar slot", "Dashboard in-feed sponsor card"],
+      "checkoutUrl": "https://innocentcube.gumroad.com/l/hvtut?wanted=true"
+    }
+  },
+  "activeSponsors": [],
+  "toolkit": {
+    "subscribeUrl": "https://dailysignaltech.beehiiv.com",
+    "subscribeEmbedUrl": "https://embeds.beehiiv.com/272d8e40-805d-4008-b4c0-75c73e67d0ef?slim=true",
+    "checkoutUrl": "https://innocentcube.gumroad.com/l/vbetwu?wanted=true",
+    "price": "$29"
+  },
+  "affiliateStack": [
+    {
+      "name": "Fireworks AI",
+      "category": "AI inference",
+      "description": "A hosted inference option for comparing streaming behavior, tail latency and cost per workload.",
+      "referenceUrl": "https://fireworks.ai/",
+      "affiliateUrl": "",
+      "guideSlugs": ["inference-engine-decision-framework", "ai-api-rewrite-parity-checklist"]
+    },
+    {
+      "name": "Runpod",
+      "category": "GPU cloud",
+      "description": "Rent GPU capacity to test performance on another instance type and measure cold starts and idle costs.",
+      "referenceUrl": "https://www.runpod.io/",
+      "affiliateUrl": "",
+      "guideSlugs": ["ai-accelerator-portability-checklist", "inference-engine-decision-framework"]
+    },
+    {
+      "name": "GitHub Copilot",
+      "category": "Coding assistant",
+      "description": "A cloud assistant to evaluate against your code-sharing policy, review workflow and human approval requirements.",
+      "referenceUrl": "https://github.com/features/copilot",
+      "affiliateUrl": "",
+      "guideSlugs": ["how-to-review-ai-agent-pull-requests", "local-vs-cloud-ai-coding-assistants"]
+    }
+  ]
+}

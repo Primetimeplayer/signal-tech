@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseFrontMatter, mdToHtml } from '../scripts/lib/blog-markdown.js';
 import {
-  SITE, buildFeed, readChrome, newsletterBox, loadBlogPosts, blogIndexPage, blogPostPage,
+  SITE, buildFeed, readChrome, newsletterBox, loadBlogPosts, blogIndexPage, blogPostPage, builderStack,
 } from '../scripts/build-static-pages.js';
 
 const chrome = readChrome(fs.readFileSync(new URL('../public/digests.html', import.meta.url), 'utf8'));
@@ -121,10 +121,33 @@ test('blog pages have one h1, canonical URLs, JSON-LD and the beehiiv box', () =
   assert.match(page, /"@type": "BreadcrumbList"/);
   assert.match(page, /utm_campaign=how-to-review-ai-agent-pull-requests/);
   assert.match(page, /class="issue-body blog-body"/);
+  assert.match(page, /<aside class="builder-stack"/);
+  assert.match(page, /Tools &amp; Infrastructure Compared/);
+  assert.match(page, /AI Engineering Decision Checklists/);
+  assert.doesNotMatch(index, /<aside class="builder-stack"/);
   assert.match(page, /href="\/blog">All posts/);
 
   const same = newsletterBox(chrome, 'issue_page');
   assert.match(same, /utm_medium=issue_page&amp;utm_campaign=signup_box/);
   const custom = newsletterBox(chrome, 'blog', { campaign: 'custom-slug' });
   assert.match(custom, /utm_medium=blog&amp;utm_campaign=custom-slug/);
+});
+
+test('Tools & Infrastructure Compared discloses affiliate links and matches tools by guide slug', () => {
+  const entry = {
+    name: 'Inference and Co',
+    category: 'AI inference',
+    description: 'Compare your own workload.',
+    guideSlugs: ['inference'],
+    referenceUrl: 'https://example.com/docs',
+    affiliateUrl: 'https://example.com/?ref=signal',
+  };
+  assert.equal(builderStack('unrelated', [entry]), '');
+  const buy = builderStack('inference', [entry]);
+  assert.match(buy, /earn a commission/);
+  assert.match(buy, /href="https:\/\/example\.com\/\?ref=signal" target="_blank" rel="sponsored noopener noreferrer"/);
+  assert.match(buy, /class="stack-affiliate">Affiliate link/);
+  const reference = builderStack('inference', [{ ...entry, affiliateUrl: '' }]);
+  assert.match(reference, /href="https:\/\/example\.com\/docs"/);
+  assert.doesNotMatch(reference, /class="stack-affiliate"/);
 });

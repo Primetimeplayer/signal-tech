@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI Engineering Decision Checklists — Signal Tech</title>
+<style>
+  @page { size: A4; margin: 17mm 19mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #14294b; font: 11pt/1.5 system-ui, sans-serif; }
+  .page + .page { break-before: page; }
+  header { margin-bottom: 8mm; padding-bottom: 4mm; border-bottom: 2px solid #185abc; }
+  .publication { margin: 0 0 2mm; color: #185abc; font-weight: 750; }
+  h1 { margin: 0; font-size: 25pt; line-height: 1.15; letter-spacing: -.03em; }
+  h2 { margin: 0 0 2mm; font-size: 17pt; }
+  h3 { margin: 6mm 0 2mm; font-size: 12pt; }
+  p { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  li { position: relative; margin-bottom: 2mm; padding-left: 6mm; break-inside: avoid; }
+  li::before { content: ""; position: absolute; top: .45em; left: 0; width: 3mm; height: 3mm; border: 1px solid #5f6368; border-radius: 2px; }
+  .reference { margin-top: 7mm; padding-top: 3mm; border-top: 1px solid #dadce0; }
+  a { color: #185abc; text-underline-offset: 2px; }
+</style>
+</head>
+<body>
+<section class="page">
+  <header>
+    <p class="publication">Signal Tech · Friday Signal Briefing</p>
+    <h1>AI Engineering Decision Checklists</h1>
+  </header>
+  <h2>Verify an AI API rewrite</h2>
+  <p>Use this before switching traffic to a new API implementation. Agree on the differences clients can tolerate and write down what triggers a rollback.</p>
+  <h3>Lock down the contract</h3>
+  <ul>
+    <li>Record request shapes used by real clients, including omitted fields, defaults, and invalid input.</li>
+    <li>Check response schemas, HTTP statuses, errors, streaming event order, and stream termination.</li>
+    <li>Include the retry, cancellation, timeout, and partial-failure paths clients depend on.</li>
+  </ul>
+  <h3>Compare on a repeatable workload</h3>
+  <ul>
+    <li>Use scripted model replies to isolate API behavior from variation in generated text.</li>
+    <li>Replay representative requests against both implementations. Remove secrets and prevent the shadow path from writing or triggering side effects.</li>
+    <li>Track contract mismatches, time to first token, tail latency, and error rates against agreed thresholds.</li>
+  </ul>
+  <h3>Canary and rollback</h3>
+  <ul>
+    <li>Start with a small cohort and assign one owner for the switch, the dashboards, and the rollback decision.</li>
+    <li>Confirm the old path can safely take traffic back. Rehearse that switch before increasing the cohort.</li>
+  </ul>
+  <p class="reference">Full guide <a href="https://signaltechnews.com/blog/ai-api-rewrite-parity-checklist">How to verify an AI API rewrite</a></p>
+</section>
+<section class="page">
+  <header>
+    <p class="publication">Signal Tech · AI Engineering Decision Checklists</p>
+    <h2>Choose an inference engine</h2>
+    <p>Compare candidates on the workload you plan to ship and prove that a second stack can serve it.</p>
+  </header>
+  <h3>Define the workload and service targets</h3>
+  <ul>
+    <li>Pin model weights, tokenizer, chat template, and decoding settings. Record the hardware, runtime version, and quantization for each candidate.</li>
+    <li>Use representative input and output lengths, concurrency, cold starts, streaming requests, and tool calls.</li>
+    <li>Set pass thresholds for output quality, first-token latency, tail latency, throughput, and cost.</li>
+  </ul>
+  <h3>Measure on comparable terms</h3>
+  <ul>
+    <li>Compare quality and schema compliance before comparing speed. Use the same fixtures and scoring criteria across candidates.</li>
+    <li>Record time to first token, time per output token, p95 end-to-end latency, and errors at each load level.</li>
+    <li>Calculate cost per successful request with the same utilization assumptions. Include idle capacity, retries, and startup overhead.</li>
+  </ul>
+  <h3>Prove the fallback</h3>
+  <ul>
+    <li>Run the contract suite against a second deployment, including streaming, timeouts, and tool-call outputs.</li>
+    <li>List hardware-specific kernels, model formats, and runtime assumptions. Check what still works on another accelerator.</li>
+    <li>Write down the switch trigger, rollback path, and which measurements will decide the next review.</li>
+  </ul>
+  <p class="reference">Full guide <a href="https://signaltechnews.com/blog/inference-engine-decision-framework">How to choose and switch an inference engine</a></p>
+</section>
+</body>
+</html>

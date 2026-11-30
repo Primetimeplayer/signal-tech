@@ -5756,102 +5756,65 @@ footer,
 }
 /*__SHEET_BREAK__*/
 
-/* In-feed and sidebar placeholders. Real AdSense ids replace the
-   ca-pub and slot values. The slots are not .card nodes, so feed
-   counts stay tied to stories. */
-#feed .in-feed-ad,
-#feed .sponsor-slot {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 100%;
+/* Paid placements use their own markup so feed counts stay tied to stories. */
+.sponsor-slot {
   min-width: 0;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--panel);
+  border: 1px solid var(--line);
   border-radius: 16px;
-  padding: 16px;
 }
 
-#feed .in-feed-ad {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 10px;
+.sponsor-link {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  padding: 14px 16px;
+  border-radius: inherit;
+  color: var(--text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
-#feed .sponsor-slot {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 10px;
-}
-
-#feed .sponsor-slot-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-#feed .sponsor-title {
-  margin: 0;
-  color: var(--text, #202124);
-  font-size: 15px;
+.sponsor-label {
+  padding: 3px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: -0.01em;
   line-height: 1.3;
 }
 
-#feed .ad-label {
-  flex: none;
-  margin-left: auto;
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.2;
-  color: #9ca3af;
+.sponsor-name {
+  font: 700 16px/1.3 'Space Grotesk', Inter, ui-sans-serif, system-ui, sans-serif;
 }
 
-#feed .in-feed-ad > .ad-label {
-  align-self: flex-end;
+.sponsor-tagline {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.45;
 }
 
-#feed .in-feed-ad .adsbygoogle,
-#feed .sponsor-slot .adsbygoogle {
-  display: block;
-  width: 100%;
-  min-height: 120px;
-  background: #f9fafb;
-  border-radius: 8px;
+.sponsor-cta {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 650;
 }
 
-:root[data-theme="dark"] #feed .in-feed-ad,
-:root[data-theme="dark"] #feed .sponsor-slot {
-  background: var(--panel, #292a2d);
-  border-color: var(--line, #3c4043);
+.sponsor-link:hover .sponsor-cta {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
-:root[data-theme="dark"] #feed .sponsor-title {
-  color: var(--text, #e8eaed);
-}
-
-:root[data-theme="dark"] #feed .in-feed-ad .adsbygoogle,
-:root[data-theme="dark"] #feed .sponsor-slot .adsbygoogle {
-  background: rgba(255, 255, 255, 0.04);
-}
-
-#feed .in-feed-ad:has([data-ad-client="ca-pub-xxxxxxxxxxxxxxxx"]),
-#feed .in-feed-ad:has([data-ad-slot="0000000000"]),
-#feed .sponsor-slot:has([data-ad-client="ca-pub-xxxxxxxxxxxxxxxx"]),
-#feed .sponsor-slot:has([data-ad-slot="0000000001"]) {
-  display: none !important;
+.sponsor-link:focus-visible {
+  outline: 2px solid var(--focus, var(--accent));
+  outline-offset: -2px;
 }
 
 @media (max-width: 767px) {
-  #feed .sponsor-slot {
-    display: none !important;
-  }
-
+  #feed .sponsor-sidebar,
   #feed .picks-col:not(:has(.picks-list)) {
-    display: none !important;
+    display: none;
   }
 }
 /*__SHEET_BREAK__*/

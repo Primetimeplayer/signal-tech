@@ -8,6 +8,8 @@
 //   public/digests/YYYY-MM-DD.html  one page per weekly digest      -> /digests/YYYY-MM-DD
 //   public/blog.html                original guides index           -> /blog
 //   public/blog/<slug>.html         one page per blog post          -> /blog/<slug>
+//   public/advertise.html           sponsor storefront             -> /advertise
+//   public/toolkit.html             free and paid toolkit          -> /toolkit
 //   public/feed.xml                 RSS 2.0 for issues, digests and blog guides -> /feed.xml
 //   public/sitemap.xml              every public page, real lastmod dates
 //
@@ -42,6 +44,7 @@ import {
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = path.join(ROOT, 'public');
+const monetization = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'monetization.json'), 'utf8'));
 export const SITE = 'https://signaltechnews.com';
 const NEWSLETTER = 'https://dailysignaltech.beehiiv.com';
 const USER_AGENT = 'signal-personal-dashboard/1.0 (+https://github.com/Primetimeplayer/signal-tech)';
@@ -66,6 +69,7 @@ const STATIC_PAGES = [
   ['/editorial', 'editorial.html'],
   ['/methodology', 'methodology.html'],
   ['/advertise', 'advertise.html'],
+  ['/toolkit', 'toolkit.html'],
   ['/contact', 'contact.html'],
   ['/privacy', 'privacy.html'],
   ['/terms', 'terms.html'],
@@ -115,6 +119,114 @@ function writeIfChanged(file, content) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, content);
   return true;
+}
+
+// ---------- monetization shared by authored and generated pages ----------
+
+function httpsUrl(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol === 'https:' && !url.username && !url.password) return url.href;
+  } catch {}
+  return '';
+}
+
+export function gumroadCheckoutUrl(value) {
+  const href = httpsUrl(value);
+  if (!href) return '';
+  const url = new URL(href);
+  url.searchParams.set('wanted', 'true');
+  return url.href;
+}
+
+function subscribeUrl(medium, campaign = 'signup_box') {
+  const url = new URL(monetization.toolkit.subscribeUrl);
+  url.searchParams.set('utm_source', 'signaltechnews');
+  url.searchParams.set('utm_medium', medium);
+  url.searchParams.set('utm_campaign', campaign);
+  return url.href;
+}
+
+function contactLink() {
+  const email = esc(monetization.contactEmail);
+  return '<a data-contact-email href="mailto:' + email + '">' + email + '</a>';
+}
+
+function emailRequest(subject, lines) {
+  const body = lines.join('\r\n');
+  return 'mailto:' + monetization.contactEmail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+
+function sponsorRequest(name) {
+  return emailRequest('Signal Tech sponsorship: ' + name, [
+    'Package: ' + name, 'Preferred week:', 'Brand and destination URL:', 'Campaign details:', '',
+  ]);
+}
+
+export function cloudflareBeacon(token) {
+  const value = String(token || '').trim();
+  if (!value) return '';
+  const settings = esc(JSON.stringify({ token: value, spa: false }));
+  return '<script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="' + settings + '"></script>';
+}
+
+function applyMonetization(html, beacon) {
+  return html
+    .replace(/<a data-contact-email href="[^"]*">[^<]*<\/a>/g, contactLink)
+    .replace(/(data-newsletter-embed src=")[^"]*"/g, (_, start) => start + esc(httpsUrl(monetization.toolkit.subscribeEmbedUrl)) + '"')
+    .replace(/(data-newsletter-noscript href=")[^"]*"/g, (_, start) => start + esc(subscribeUrl('noscript')) + '"')
+    .replace(/(<\/title>\n)(?:<script id="cloudflare-web-analytics" [^\n]*\n)?/, (_, title) => title + (beacon ? beacon + '\n' : ''));
+}
+
+function replaceBlock(html, name, content) {
+  const start = '<!-- monetization:' + name + ' -->';
+  const end = '<!-- /monetization:' + name + ' -->';
+  const block = new RegExp(start + '[\\s\\S]*?' + end);
+  if (!block.test(html)) throw new Error('Missing ' + start);
+  return html.replace(block, () => [start, content, end].filter(Boolean).join('\n'));
+}
+
+export function sponsorSlot(sponsor, placement) {
+  const name = String(sponsor?.name || '').trim();
+  const href = httpsUrl(sponsor?.url);
+  if (!name || !href) return '';
+  const tagline = String(sponsor.tagline || '').trim();
+  return (
+    '<aside class="sponsor-slot sponsor-' + esc(placement) + '" aria-label="Sponsored">' +
+    '<a class="sponsor-link" href="' + esc(href) + '" target="_blank" rel="sponsored noopener noreferrer">' +
+    '<span class="sponsor-label">Sponsored</span>' +
+    '<strong class="sponsor-name">' + esc(name) + '</strong>' +
+    (tagline ? '<span class="sponsor-tagline">' + esc(tagline) + '</span>' : '') +
+    '<span class="sponsor-cta" aria-hidden="true">Visit &rarr;</span></a></aside>'
+  );
+}
+
+function activeSponsorSlot(placement) {
+  const configPlacement = placement === 'in-feed' ? 'inFeed' : placement;
+  for (const sponsor of monetization.activeSponsors) {
+    if (sponsor.placements && !sponsor.placements.includes(configPlacement) && !sponsor.placements.includes(placement)) continue;
+    const slot = sponsorSlot(sponsor, placement);
+    if (slot) return slot;
+  }
+  return '';
+}
+
+export function builderStack(slug, entries = monetization.affiliateStack) {
+  const tools = entries.filter((entry) => entry.guideSlugs.includes(slug)).map((entry) => {
+    const affiliateUrl = httpsUrl(entry.affiliateUrl);
+    return { ...entry, url: affiliateUrl || httpsUrl(entry.referenceUrl), affiliate: Boolean(affiliateUrl) };
+  }).filter((entry) => entry.url);
+  if (!tools.length) return '';
+  const items = tools.map((entry) =>
+    '        <li><div><span class="stack-category">' + esc(entry.category) + '</span> ' +
+    '<a href="' + esc(entry.url) + '" target="_blank" rel="sponsored noopener noreferrer">' + esc(entry.name) + '</a>' +
+    (entry.affiliate ? ' <span class="stack-affiliate">Affiliate link</span>' : '') +
+    '</div><p>' + esc(entry.description) + '</p></li>',
+  ).join('\n');
+  return '      <aside class="builder-stack" aria-labelledby="builderStackTitle">\n' +
+    '        <h2 id="builderStackTitle">Tools &amp; Infrastructure Compared</h2>\n' +
+    '        <p class="stack-disclosure">Signal Tech may earn a commission if you buy through an affiliate link. Our editorial comparisons are independent.</p>\n' +
+    '        <ul>\n' + items + '\n        </ul>\n      </aside>';
 }
 
 // ---------- beehiiv post text ----------
@@ -281,41 +393,24 @@ function campaignValue(campaign) {
 }
 
 export function newsletterBox(chrome, medium, campaign) {
-  // The beehiiv home page, not /subscribe: /subscribe redirects there with
-  // &modal=signup, which stacks a pop-up form over the page's own form.
+  // The default publication URL opens the hosted form. Beehiiv's /subscribe
+  // route adds a modal over the same form.
   // The third argument sets utm_campaign (a slug string, or { campaign }).
   // Callers that omit it keep signup_box.
-  const link = `${NEWSLETTER}/?utm_source=signaltechnews&utm_medium=${encodeURIComponent(medium)}&utm_campaign=${encodeURIComponent(campaignValue(campaign))}`;
-  return chrome.newsletter
-    .replace(/(<h2 id="newsletterTitle">)[\s\S]*?(<\/h2>)/, '$1Get Signal Tech every Friday$2')
-    .replace(/(<p class="newsletter-note">)[\s\S]*?(<\/p>)/, '$1One big story, quick hits and a Tool of the Week. Free, 5-minute read.$2')
-    .replace(/\s*<\/section>\s*$/, `\n    <p class="newsletter-alt"><a href="${esc(link)}" target="_blank" rel="noopener">Or subscribe on beehiiv &rarr;</a></p>\n  </section>`);
-}
-
-// The sponsor slot near the top of every issue page. public/data/sponsor.json
-// holds { "name", "url", "tagline" }; while name or url is empty the slot
-// shows a "Your brand here" placeholder that links to /advertise. The box
-// has a fixed height either way (pages.css), so filling it never moves the page.
-export function sponsorSlot(sponsor = {}) {
-  const name = String(sponsor.name || '').trim();
-  const href = safeHref(String(sponsor.url || '').trim());
-  if (name && href) {
-    const tagline = String(sponsor.tagline || '').trim();
-    return `      <aside class="sponsor-slot is-filled" aria-label="Sponsor">
-        <a class="sponsor-link" href="${esc(href)}" target="_blank" rel="sponsored noopener">
-          <span class="sponsor-label">Sponsored</span>
-          <span class="sponsor-text"><strong class="sponsor-name">${esc(name)}</strong>${tagline ? `<span class="sponsor-tagline">${esc(tagline)}</span>` : ''}</span>
-          <span class="sponsor-cta" aria-hidden="true">Visit &rarr;</span>
-        </a>
-      </aside>`;
-  }
-  return `      <aside class="sponsor-slot is-empty" aria-label="Sponsor slot">
-        <a class="sponsor-link" href="/advertise">
-          <span class="sponsor-label">Sponsor slot</span>
-          <span class="sponsor-text"><strong class="sponsor-name">Your brand here</strong><span class="sponsor-tagline">Reach the people who build with AI, chips and dev tools.</span></span>
-          <span class="sponsor-cta">Sponsor Signal Tech &rarr;</span>
-        </a>
-      </aside>`;
+  const link = subscribeUrl(medium, campaignValue(campaign));
+  const checklists = campaign?.checklists === true;
+  const heading = checklists ? 'Friday Signal Briefing + free checklists' : 'Get Signal Tech every Friday';
+  const note = checklists
+    ? 'Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.'
+    : 'One big story, quick hits and a Tool of the Week. Free, 5-minute read.';
+  const toolkit = checklists ? ' · <a href="/toolkit">Explore the toolkit</a>' : '';
+  const template = checklists
+    ? chrome.newsletter.replace('class="newsletter-card page-newsletter"', 'class="newsletter-card page-newsletter lead-magnet"')
+    : chrome.newsletter;
+  return template
+    .replace(/(<h2 id="newsletterTitle">)[\s\S]*?(<\/h2>)/, '$1' + heading + '$2')
+    .replace(/(<p class="newsletter-note">)[\s\S]*?(<\/p>)/, '$1' + note + '$2')
+    .replace(/\s*<\/section>\s*$/, `\n    <p class="newsletter-alt"><a href="${esc(link)}" target="_blank" rel="noopener">Or subscribe on beehiiv &rarr;</a>${toolkit}</p>\n  </section>`);
 }
 
 function page(chrome, { title, description, url, ogType = 'article', graph, bodyClass, main, scripts = [], image }) {
@@ -522,7 +617,7 @@ function issueDescription(issue) {
   return `Signal Tech newsletter #${issue.issueNumber}: ${text}`.replace(/\s+/g, ' ').trim().slice(0, 200);
 }
 
-export function issuePage(chrome, issue, older, newer, sponsor = {}) {
+export function issuePage(chrome, issue, older, newer) {
   const url = `${SITE}/issues/${issue.date}`;
   const beehiiv = /beehiiv\.com/i.test(String(issue.url || '')) ? String(issue.url) : '';
   const also = beehiiv ? ` <a href="${esc(beehiiv)}" rel="noopener">Also on beehiiv</a>.` : '';
@@ -550,10 +645,9 @@ ${(issue.stories || []).map((s) => `<li><strong>${esc(s.headline)}.</strong> ${e
           ${beehiiv ? `<a class="page-btn" href="${esc(beehiiv)}" rel="noopener">Also on beehiiv</a>` : ''}
         </div>
       </header>
-${sponsorSlot(sponsor)}
 ${body}
       <p class="issue-source">First sent by email on ${esc(longDate(issue.date))}. <a href="${esc(url)}">View this issue</a>.${also}</p>
-      ${newsletterBox(chrome, 'issue_page')}
+      ${newsletterBox(chrome, 'issue_page', { checklists: true })}
       <nav class="page-actions issue-nav" aria-label="More issues">
         ${nav}
       </nav>
@@ -605,7 +699,7 @@ export function issuesIndexPage(chrome, issues) {
 ${cards || '          <p class="digest-empty">The first issue is on its way.</p>'}
       </div>
     </section>
-    ${newsletterBox(chrome, 'issues_archive')}`;
+    ${newsletterBox(chrome, 'issues_archive', { checklists: true })}`;
   const graph = [
     ORGANIZATION,
     {
@@ -624,7 +718,7 @@ ${cards || '          <p class="digest-empty">The first issue is on its way.</p>
   });
 }
 
-export function digestPage(chrome, entry, data, entries) {
+export function digestPage(chrome, entry, data, entries, sponsor = '') {
   const url = `${SITE}/digests/${entry.id}`;
   const d = parseDigest(data.markdown);
   const title = d.title || entry.title || 'Signal Weekly';
@@ -642,9 +736,9 @@ export function digestPage(chrome, entry, data, entries) {
 ${s.items.map((it) => `<a class="latest-card digest-card" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer"><div class="cat">${esc(it.source)} · ${esc(s.name)}</div><h3>${esc(it.title)}</h3>${it.summary ? `<p class="digest-card-summary">${esc(it.summary)}</p>` : ''}</a>`).join('\n')}
 </div>
 </section>\n`;
-    if (n === 0) content += `${newsletterBox(chrome, 'digest_page')}\n`;
+    if (n === 0) content += `${sponsor}${newsletterBox(chrome, 'digest_page')}\n`;
   });
-  if (!d.sections.length) content += `${newsletterBox(chrome, 'digest_page')}\n`;
+  if (!d.sections.length) content += `${sponsor}${newsletterBox(chrome, 'digest_page')}\n`;
   if (d.outro.length) content += `<div class="digest-outro">${d.outro.map((p) => `<p>${inline(p)}</p>`).join('')}</div>\n`;
   const chips = entries.map((e) => `<a class="digest-chip${e.id === entry.id ? ' is-active" aria-current="page' : ''}" href="/digests/${e.id}">${esc(e.dateRange || e.id)}</a>`).join('');
   const main = `    <header class="page-head">
@@ -791,7 +885,8 @@ export function blogPostPage(chrome, post, posts) {
       <div class="issue-body blog-body">
 ${mdToHtml(post.body)}
       </div>
-      ${newsletterBox(chrome, 'blog', post.slug)}
+${builderStack(post.slug)}
+      ${newsletterBox(chrome, 'blog', { campaign: post.slug, checklists: true })}
       <nav class="page-actions issue-nav" aria-label="More posts">
         ${nav}
       </nav>
@@ -854,7 +949,7 @@ export function methodologyPage(chrome) {
       <header class="page-head">
         <p class="page-kicker">Desk</p>
         <h1 class="page-title">How we select stories</h1>
-        <p class="page-sub">Last updated <time datetime="2026-11-11">11 November 2026</time></p>
+        <p class="page-sub">Last updated <time datetime="2026-11-28">28 November 2026</time></p>
       </header>
       <div class="issue-body blog-body">
         <h2>Who picks</h2>
@@ -884,7 +979,7 @@ export function methodologyPage(chrome) {
           <li>We do not rewrite a headline to change its meaning. Titles come from the source. Leftover formatting is removed, and a publisher name stuck on the end of a Google News headline is taken off.</li>
           <li>We do not present aggregated material as original reporting. Every card names the publisher, then the headline, then links to the original source.</li>
           <li>A “Why it matters” note is Signal Tech’s view, and it is labelled as such. It is not quoted as the publisher’s words.</li>
-          <li>Sponsored items are not filled in yet. When one is added, it will always be labelled “Sponsored”.</li>
+          <li>Paid placements always carry a “Sponsored” label. Sponsors have no role in story selection, ranking, or guide recommendations.</li>
         </ul>
         <h2>Source list</h2>
         <p>These are the sources configured today. This list is rebuilt from that configuration, so it stays in step with the desk. Nothing is added by hand on this page.</p>
@@ -917,7 +1012,7 @@ export function methodologyPage(chrome) {
       description: 'How Signal Tech chooses stories: the human check, a simple score, and the sources we read.',
       url,
       inLanguage: 'en-GB',
-      dateModified: '2026-11-11',
+      dateModified: '2026-11-28',
       publisher: { '@id': ORGANIZATION['@id'] },
     },
     {
@@ -933,6 +1028,92 @@ export function methodologyPage(chrome) {
     description: 'How Signal Tech chooses stories: the human check, a simple score, and the sources we read.',
     url, ogType: 'website', graph, bodyClass: 'methodology-page', main,
   });
+}
+
+function advertisePage(chrome, issues, posts) {
+  const url = SITE + '/advertise';
+  const title = 'Advertise with Signal Tech';
+  const description = 'Fixed-price sponsorships for developer tools, AI infrastructure, and products built for engineers.';
+  const packages = Object.values(monetization.sponsorPackages).map((offer) => {
+    const checkout = gumroadCheckoutUrl(offer.checkoutUrl);
+    const href = checkout || sponsorRequest(offer.name);
+    const action = checkout ? 'Book on Gumroad' : 'Request this package';
+    const label = checkout ? 'Book ' + offer.name + ' on Gumroad' : 'Request ' + offer.name;
+    const includes = offer.includes.map((item) => '<li>' + esc(item) + '</li>').join('');
+    return `        <article class="offer-card">
+          <h3>${esc(offer.name)}</h3>
+          <p class="offer-price">${esc(offer.price)}</p>
+          <ul>${includes}</ul>
+          <a class="page-btn page-btn-primary" href="${esc(href)}" aria-label="${esc(label)}">${action}</a>
+        </article>`;
+  }).join('\n');
+  const sourceCount = NEWS_FEEDS.length + REVIEW_FEEDS.length + ARXIV_CATEGORIES.length + SUBREDDITS.length;
+  const main = `    <header class="page-head">
+      <h1 class="page-title">${title}</h1>
+      <p class="page-sub">Reach engineers, founders, and tech leads who build with AI, chips, and developer tools.</p>
+    </header>
+    <section aria-labelledby="sponsorPackagesTitle">
+      <h2 class="digest-section-title" id="sponsorPackagesTitle">Sponsorship packages</h2>
+      <div class="offer-grid">
+${packages}
+      </div>
+    </section>
+    <section class="site-facts" aria-labelledby="siteFactsTitle">
+      <h2 class="digest-section-title" id="siteFactsTitle">Verified Site Facts</h2>
+      <dl>
+        <div><dt><a href="/methodology">Configured sources</a></dt><dd>${sourceCount}</dd></div>
+        <div><dt><a href="/issues">Published Friday Briefing issues</a></dt><dd>${issues.length}</dd></div>
+        <div><dt><a href="/blog">Original engineering guides</a></dt><dd>${posts.length}</dd></div>
+      </dl>
+      <p>Source counts come from the configured RSS feeds, arXiv categories, and communities. Issue and guide counts come from the published archives.</p>
+    </section>
+    <section class="offer-details" aria-labelledby="sponsorDetailsTitle">
+      <h2 class="digest-section-title" id="sponsorDetailsTitle">Placement and disclosure</h2>
+      <p>The dashboard sidebar runs above Picks on desktop. The in-feed card sits between story sections. The digest banner appears in the current Signal Weekly digest.</p>
+      <p>Every paid placement carries a <strong>Sponsored</strong> label. The editorial desk retains control of story selection, ranking, and guide recommendations.</p>
+      <p>For available dates or creative questions, email ${contactLink()}. Review the <a href="/methodology">editorial selection rules</a>.</p>
+    </section>`;
+  const graph = [ORGANIZATION, { '@type': 'WebPage', name: title, url, description }];
+  return page(chrome, { title: 'Advertise — Signal Tech', description, url, ogType: 'website', graph, bodyClass: 'advertise-page', main });
+}
+
+function toolkitPage(chrome) {
+  const url = SITE + '/toolkit';
+  const title = 'AI Engineering Toolkit';
+  const description = 'Decision checklists and templates for AI API rewrites, inference selection, and accelerator portability.';
+  const checkout = gumroadCheckoutUrl(monetization.toolkit.checkoutUrl);
+  const paidHref = checkout || emailRequest('Signal Tech toolkit: AI Engineering Decision Pack', [
+    'I’d like to order the AI Engineering Decision Pack.', '',
+  ]);
+  const paidAction = checkout ? 'Buy the decision pack' : 'Request the decision pack';
+  const main = `    <header class="page-head">
+      <h1 class="page-title">${title}</h1>
+      <p class="page-sub">Verify an AI API rewrite, choose an inference stack, and check whether it can move across accelerators.</p>
+    </header>
+    <div class="offer-grid toolkit-offers">
+      <section class="offer-card" aria-labelledby="freeToolkitTitle">
+        <h2 id="freeToolkitTitle">AI Engineering Decision Checklists</h2>
+        <p class="offer-price">Free</p>
+        <p>Get the summary PDF with your Friday Signal Briefing subscription.</p>
+        <ul>
+          <li>API rewrite verification checklist</li>
+          <li>Inference engine selection checklist</li>
+        </ul>
+        <a class="page-btn page-btn-primary" href="${esc(subscribeUrl('toolkit', 'engineering_checklists'))}">Subscribe for the free checklists</a>
+      </section>
+      <section class="offer-card" aria-labelledby="paidToolkitTitle">
+        <h2 id="paidToolkitTitle">Complete AI Engineering Decision Pack</h2>
+        <p class="offer-price">${esc(monetization.toolkit.price)}</p>
+        <ul>
+          <li>API rewrite verification checklist and architecture templates</li>
+          <li>Inference engine matrix with cost and latency benchmark worksheets</li>
+          <li>GPU and TPU portability audit</li>
+        </ul>
+        <a class="page-btn page-btn-primary" href="${esc(paidHref)}">${paidAction}</a>
+      </section>
+    </div>`;
+  const graph = [ORGANIZATION, { '@type': 'WebPage', name: title, url, description }];
+  return page(chrome, { title: title + ' — Signal Tech', description, url, ogType: 'website', graph, bodyClass: 'toolkit-page', main });
 }
 
 // ---------- feed and sitemap ----------
@@ -1024,34 +1205,66 @@ function previousLastmods() {
 // ---------- main ----------
 
 export async function buildStaticPages({ offline = false, request = fetch, log = console.log } = {}) {
-  const chrome = readChrome(fs.readFileSync(path.join(PUBLIC, 'digests.html'), 'utf8'));
+  if (!/^[\w.+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(monetization.contactEmail)) {
+    throw new Error('data/monetization.json requires a valid contactEmail');
+  }
+  if (!httpsUrl(monetization.toolkit.subscribeUrl) || !httpsUrl(monetization.toolkit.subscribeEmbedUrl)) {
+    throw new Error('data/monetization.json requires HTTPS toolkit subscription URLs');
+  }
+
+  const htmlFile = (file) => fs.readFileSync(path.join(PUBLIC, file), 'utf8');
+  const digestIndexHtml = htmlFile('digests.html');
+  const chrome = readChrome(digestIndexHtml);
   const archivePath = path.join(PUBLIC, 'data', 'issue-archive.json');
   const current = readJson(path.join(PUBLIC, 'data', 'signal-issues.json'), { issues: [] });
   const archive = mergeArchive(readJson(archivePath, { issues: [] }), current.issues || []);
   await fillIssueText(archive, { request, offline, log });
   const issues = archive.issues;
+  const beacon = cloudflareBeacon(monetization.analytics.cloudflareBeaconToken);
   const written = [];
-  const put = (rel, content) => { if (writeIfChanged(path.join(PUBLIC, rel), content)) written.push(rel); };
+  const put = (rel, content) => {
+    const output = rel.endsWith('.html') ? applyMonetization(content, beacon) : content;
+    if (writeIfChanged(path.join(PUBLIC, rel), output)) written.push(rel);
+  };
 
   put('data/issue-archive.json', `${JSON.stringify(archive, null, 2)}\n`);
-  const sponsor = readJson(path.join(PUBLIC, 'data', 'sponsor.json'), {}) || {};
-  issues.forEach((issue, i) => put(`issues/${issue.date}.html`, issuePage(chrome, issue, issues[i + 1], i > 0 ? issues[i - 1] : null, sponsor)));
+  issues.forEach((issue, i) => put(`issues/${issue.date}.html`, issuePage(chrome, issue, issues[i + 1], i > 0 ? issues[i - 1] : null)));
   put('issues.html', issuesIndexPage(chrome, issues));
 
   const digests = (readJson(path.join(PUBLIC, 'digests', 'index.json'), []) || []).filter((e) => e && DATE_ID.test(e.id || ''));
+  const digestSponsor = activeSponsorSlot('digest');
   const builtDigests = [];
   for (const entry of digests) {
     const data = readJson(path.join(PUBLIC, 'digests', `${entry.id}.json`), null);
     if (!data || !data.markdown) { log(`digest ${entry.id}: no markdown, skipped`); continue; }
-    put(`digests/${entry.id}.html`, digestPage(chrome, entry, data, digests));
+    const sponsor = builtDigests.length === 0 ? digestSponsor : '';
+    put(`digests/${entry.id}.html`, digestPage(chrome, entry, data, digests, sponsor));
     builtDigests.push(entry);
   }
+  const digestTemplate = digestSponsor && builtDigests.length
+    ? '<template id="digestSponsorTemplate" data-digest-id="' + builtDigests[0].id + '">' + digestSponsor + '</template>'
+    : '';
+  put('digests.html', replaceBlock(digestIndexHtml, 'digest-sponsor', digestTemplate));
+
+  const homeTemplates = ['sidebar', 'in-feed'].map((placement) => {
+    const sponsor = activeSponsorSlot(placement);
+    return sponsor ? '<template id="sponsor-' + placement + '-template">' + sponsor + '</template>' : '';
+  }).filter(Boolean).join('\n');
+  put('index.html', replaceBlock(htmlFile('index.html'), 'home-sponsors', homeTemplates));
+
+  const cloudflareStatus = beacon
+    ? '<p>Cloudflare Web Analytics is currently enabled on this site.</p>'
+    : '<p>Cloudflare Web Analytics is currently disabled on this site.</p>';
+  put('privacy.html', replaceBlock(htmlFile('privacy.html'), 'cloudflare-status', cloudflareStatus));
+  for (const file of ['404.html', 'about.html', 'contact.html', 'editorial.html', 'terms.html']) put(file, htmlFile(file));
 
   put('methodology.html', methodologyPage(chrome));
 
   const posts = loadBlogPosts(path.join(ROOT, 'content', 'blog'));
   posts.forEach((post) => put(`blog/${post.slug}.html`, blogPostPage(chrome, post, posts)));
   put('blog.html', blogIndexPage(chrome, posts));
+  put('advertise.html', advertisePage(chrome, issues, posts));
+  put('toolkit.html', toolkitPage(chrome));
 
   put('feed.xml', buildFeed(issues, builtDigests, posts));
 
@@ -1060,7 +1273,7 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
   const newestIssue = issues[0] ? issues[0].date : '';
   const newestDigest = builtDigests[0] ? day(builtDigests[0].generatedAt) : '';
   const newestPost = posts[0] ? posts[0].date : '';
-  const extra = { '/': dataDay, '/digests': newestDigest, '/issues': newestIssue, '/blog': newestPost };
+  const extra = { '/': dataDay, '/digests': newestDigest, '/issues': newestIssue, '/blog': newestPost, '/advertise': maxDay(newestIssue, newestPost) };
   const urls = STATIC_PAGES.map(([loc, file]) => {
     const full = `${SITE}${loc}`;
     const fromGit = file ? gitDay(`public/${file}`) : '';
@@ -1070,7 +1283,7 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
   builtDigests.forEach((d) => urls.push({ loc: `${SITE}/digests/${d.id}`, lastmod: day(d.generatedAt) }));
   posts.forEach((p) => urls.push({ loc: `${SITE}/blog/${p.slug}`, lastmod: p.date }));
   for (const u of urls) {
-    if (u.loc === `${SITE}/methodology` && !u.lastmod) u.lastmod = '2026-11-11';
+    if (u.loc === `${SITE}/methodology` && !u.lastmod) u.lastmod = '2026-11-28';
   }
   put('sitemap.xml', buildSitemap(urls));
 

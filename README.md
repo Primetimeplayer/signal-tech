@@ -1,6 +1,6 @@
 # Signal Tech — Commercial Asset Overview
 
-Signal Tech is a turn-key news aggregation dashboard for technology, AI research, device reviews, and community discussion. The published site is static HTML, CSS, and vanilla JavaScript. Scheduled Node scripts write JSON into the repository, GitHub Actions deploys the `public/` directory, and the pages read that JSON in the browser. There is no application server and no database in the Pages site.
+Signal Tech is a turn-key news aggregation dashboard for technology, AI research, device reviews, and community discussion. The published site is static HTML, CSS, and vanilla JavaScript. GitHub Actions refreshes the data and rebuilds the committed HTML. Cloudflare Pages serves `public/`, and the dashboard reads the feed JSON in the browser.
 
 Live site: [https://signaltechnews.com/](https://signaltechnews.com/) (Cloudflare Pages). The old address https://primetimeplayer.github.io/signal-tech/ now redirects there (`scripts/build-ghpages-redirect.js`).
 
@@ -18,8 +18,8 @@ Handover steps are in [TRANSFER.md](TRANSFER.md). Marketplace copy is in [LISTIN
 - SEO files, a web app manifest, favicons, and a 1200×630 social preview.
 - Google Analytics 4 measurement ID `G-X1DTQNYD9T`, loaded only after the visitor chooses Accept All.
 - A Privacy Policy, Terms of Service, and a GDPR-style cookie banner.
-- An email capture card, “Get the Signal Tech Digest,” ready for a webhook.
-- Three AdSense / sponsorship placeholders. The AdSense script is not loaded, and the client and slot IDs are placeholders.
+- Friday Signal Briefing signups through beehiiv and an AI Engineering Toolkit with free checklists and a paid pack.
+- Fixed-price sponsor packages and three labelled direct-sponsorship placements.
 - An optional Cloudflare Worker for live Google News proxying and saved-item sync. That worker lives in a separate Cloudflare account and does not move when the GitHub repository is transferred.
 
 ## Product features
@@ -62,7 +62,6 @@ Other browser keys:
 | `feed_cache_${region}_${language}` | Live news cache, 5 minutes |
 | `techDashboardRecents` | Up to five recently opened items |
 | `signal_tech_cookie_consent` | `all` or `essential` |
-| `signal_tech_newsletter` | `{ email, consent, subscribedAt }` for the digest form |
 | `signal-auth-token` | Worker session, only after sign-in |
 
 ### Skeleton screen loading
@@ -71,7 +70,9 @@ While the first feed is loading, the dashboard shows a pulsing skeleton grid (`.
 
 ### GA4 analytics
 
-`public/index.html` and `public/digests.html` define `gtag` and `loadSignalAnalytics`. The function injects `https://www.googletagmanager.com/gtag/js?id=G-X1DTQNYD9T` and calls `gtag('config', 'G-X1DTQNYD9T')` only when `signal_tech_cookie_consent` is `all`, including on later visits. Essential Only stores `essential` and leaves the script unloaded. `privacy.html` and `terms.html` do not load Analytics.
+`public/index.html` and `public/digests.html` define `gtag` and `loadSignalAnalytics`. The function injects `https://www.googletagmanager.com/gtag/js?id=G-X1DTQNYD9T` and calls `gtag('config', 'G-X1DTQNYD9T')` only when `signal_tech_cookie_consent` is `all`, including on later visits. Essential Only stores `essential` and leaves the script unloaded.
+
+The static build can add a separate Cloudflare Web Analytics beacon to the site. It measures document loads independently of the Google Analytics consent choice and uses no browser storage.
 
 ### GDPR cookie banner
 
@@ -79,23 +80,25 @@ While the first feed is loading, the dashboard shows a pulsing skeleton grid (`.
 
 ### Email subscriber widget
 
-Both pages include a card titled “Get the Signal Tech Digest,” an email field, a Subscribe button, and the line “No spam. Unsubscribe anytime.” `public/newsletter.js` checks the address in the browser. A valid address is stored as `signal_tech_newsletter` and the card shows “You're subscribed to Signal Tech!”.
+The homepage, issues, and original guides use the beehiiv embed for Friday Signal Briefing signups. The toolkit links to the same publication’s signup page. beehiiv stores the subscriber list and sends the welcome email.
 
-If `data-webhook` is an `https://` URL and does not contain `YOUR_`, the same submit also POSTs JSON `{ email, consent: true, source: "signal-tech" }`. The form’s Substack, Beehiiv, and ConvertKit `data-*-action` values are placeholders. The current script does not submit to those attributes. Connecting a provider is covered in [TRANSFER.md](TRANSFER.md).
+### Monetization settings
 
-Signups are not collected in a server-side list.
+Edit [data/monetization.json](data/monetization.json), run `npm run build:pages -- --offline`, and commit the config and regenerated `public/` files. Cloudflare Pages serves the committed output.
 
-### Monetization layout
+| Field | Value |
+| --- | --- |
+| `contactEmail` | Inbox for checkout requests, contact links, and the site footer. Use `sponsors@signaltechnews.com` when its Cloudflare Email Routing rule is active. |
+| `analytics.cloudflareBeaconToken` | Optional Web Analytics site token from the manual setup for `signaltechnews.com`. Turn off Cloudflare’s automatic beacon injection when using this field so each page has a single beacon. |
+| `sponsorPackages.featuredDevTool.checkoutUrl`, `sponsorPackages.inFeed.checkoutUrl`, `sponsorPackages.fullSignal.checkoutUrl` | Gumroad product URLs for the $99, $149, and $249 packages. The build adds `wanted=true` for direct checkout. An empty link uses a prefilled email for that package. |
+| `activeSponsors` | Entries with `name`, an HTTPS `url`, optional `tagline`, and optional `placements` containing any of `sidebar`, `inFeed`, or `digest`. Omitting `placements` enables all three. The first valid match fills each slot. |
+| `toolkit.subscribeUrl`, `toolkit.subscribeEmbedUrl` | The beehiiv signup page and form embed for the Friday Signal Briefing. Both are set to the existing publication. |
+| `toolkit.checkoutUrl`, `toolkit.price` | The paid pack’s Gumroad product URL and displayed price ($29). An empty link uses a prefilled email request. |
+| `affiliateStack[].affiliateUrl` | Approved affiliate URL for a tool. Entries show their official reference links by default. `affiliateStack[].guideSlugs` controls which original guides include an entry. |
 
-Three slots ship as `ins.adsbygoogle` elements with client `ca-pub-xxxxxxxxxxxxxxxx`:
+The digest placement appears on the current Signal Weekly digest. Remove an entry and rebuild when its campaign ends. Schedule paid Friday features and mentions in the beehiiv issue and label them **Sponsored**.
 
-| Location | Slot | Format |
-| --- | --- | --- |
-| `public/index.html` in-feed | `0000000000` | fluid |
-| `public/index.html` sidebar, hidden below 768px | `0000000001` | auto |
-| `public/digests.html` between editorial headings | `0000000002` | auto |
-
-`adsbygoogle.js` is not included. The slots set no ad cookies until a real publisher ID, real slot IDs, and the AdSense script are added.
+Configure the beehiiv welcome email to deliver [AI Engineering Decision Checklists](https://signaltechnews.com/assets/ai-engineering-decision-checklists.pdf). The [print source](content/toolkit/ai-engineering-decision-checklists.html) lives in the repository. Attach the complete paid pack to its Gumroad product before publishing its link.
 
 ### SEO, sharing, and install metadata
 
@@ -118,7 +121,7 @@ signal-tech/
 │   ├── digests.html            Weekly digest browser
 │   ├── privacy.html            Privacy Policy
 │   ├── terms.html              Terms of Service
-│   ├── newsletter.js           Digest form handler
+│   ├── toolkit.html            Engineering Toolkit landing page
 │   ├── feed-cache.js           5-minute live-feed cache
 │   ├── recent-items.js         Recent-item list
 │   ├── ui-i18n.js              Interface translations

@@ -53,6 +53,8 @@
   const searchClearEl = document.getElementById('searchClear');
   const searchSuggestEl = document.getElementById('searchSuggest');
   const clearFiltersEl = document.getElementById('clearFilters');
+  const sidebarSponsor = document.getElementById('sponsor-sidebar-template')?.innerHTML || '';
+  const inFeedSponsor = document.getElementById('sponsor-in-feed-template')?.innerHTML || '';
 
 
   const AUTO_REFRESH_MS = 300000;
@@ -1837,23 +1839,13 @@ initAuth();
       lowerSection(t('silicon'), silicon),
       lowerSection(t('moreStories'), rest, 'more-stories'),
     ].filter(Boolean);
-    const inFeedAd = `
-      <aside class="in-feed-ad" aria-label="${escapeAttr(t('sponsored'))}">
-        <span class="ad-label">${escapeHtml(t('sponsored'))}</span>
-        <ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="placeholder" data-ad-client="ca-pub-xxxxxxxxxxxxxxxx" data-ad-slot="0000000000"></ins>
-      </aside>`;
+    const showSponsors = activeFilter === 'all' && !savedOnly && !searchTerm;
+    const inFeed = showSponsors ? inFeedSponsor : '';
+    const sidebar = showSponsors ? sidebarSponsor : '';
     const lowerParts = storySections.length
-      ? [storySections[0], inFeedAd, ...storySections.slice(1)]
-      : [inFeedAd];
+      ? [storySections[0], inFeed, ...storySections.slice(1)]
+      : [inFeed];
     const lower = lowerParts.join('');
-    const sponsorSlot = `
-      <section class="sponsor-slot" aria-label="${escapeAttr(t('featuredSponsor'))}">
-        <div class="sponsor-slot-head">
-          <h2 class="sponsor-title">${escapeHtml(t('featuredSponsor'))}</h2>
-          <span class="ad-label">${escapeHtml(t('sponsored'))}</span>
-        </div>
-        <ins class="adsbygoogle" style="display:block" data-ad-format="auto" data-full-width-responsive="true" data-ad-client="ca-pub-xxxxxxxxxxxxxxxx" data-ad-slot="0000000001"></ins>
-      </section>`;
 
     const pickCards = picks.map((item) => {
       const fields = storyFields(item);
@@ -1884,7 +1876,7 @@ initAuth();
             ${followUps ? `<div class="follow-ups">${followUps}</div>` : ''}
           </div>
         </section>
-        <aside class="picks-col" aria-label="${escapeAttr(t('picks'))}">${sponsorSlot}${pickCards ? `<h2 class="feed-column-title">${escapeHtml(t('picks'))}</h2><div class="picks-list">${pickCards}</div>` : ''}</aside>
+        <aside class="picks-col" aria-label="${escapeAttr(t('picks'))}">${sidebar}${pickCards ? `<h2 class="feed-column-title">${escapeHtml(t('picks'))}</h2><div class="picks-list">${pickCards}</div>` : ''}</aside>
       </div>
       ${lower ? `<div class="lower-feed">${lower}</div>` : ''}`;
 

@@ -44,3 +44,6 @@ https://:version.signal-tech.pages.dev/*
 /site.webmanifest
   Cache-Control: public, max-age=86400
   Content-Type: application/manifest+json
+
+/assets/ai-engineering-decision-checklists.pdf
+  X-Robots-Tag: noindex
