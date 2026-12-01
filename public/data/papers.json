@@ -1,356 +1,339 @@
 {
-  "updated": "2026-12-01T05:53:06.191Z",
+  "updated": "2026-12-01T18:05:49.227Z",
   "count": 20,
   "items": [
     {
-      "title": "A machine learning model to predict proper orbital elements for main-belt asteroid family classification",
-      "summary": "The article discusses a machine-learning model that predicts proper orbital elements to better classify main-belt asteroid families despite orbital phase scrambling.",
-      "link": "http://arxiv.org/abs/2611.40499v1",
-      "published": "2026-11-30T05:42:54Z",
+      "title": "SelfGuard: Self-Supervised Deviation Modeling for Multi-Modal Jailbreak Detection",
+      "summary": "SelfGuard proposes a self-supervised method to detect jailbreaks in multi-modal large language models by modeling deviations in cross-modal cues.",
+      "link": "http://arxiv.org/abs/2611.41910v1",
+      "published": "2026-11-30T18:59:51Z",
       "authors": [
-        "Yang Shen",
-        "Kavi Dey",
-        "Sam Hadden",
-        "Kathryn Volk",
-        "Daniel Tamayo"
+        "Chenchen Jing",
+        "Hongli Guo",
+        "Huarong Jia",
+        "Tianwei Bai",
+        "Che Sun",
+        "Yang Liu",
+        "Chunhua Shen"
       ],
       "categories": [
-        "astro-ph.EP",
-        "astro-ph.IM",
-        "cs.LG"
+        "cs.AI"
       ],
-      "whyItMatters": "Tech-savvy readers care because it improves asteroid family identification, aiding planetary defense and solar system evolution studies."
+      "whyItMatters": "Tech-savvy readers care because it improves safety and robustness of vision‑language AI against evolving jailbreak attacks."
     },
     {
-      "title": "Exact theory of next-token prediction",
-      "summary": "The paper develops an exact statistical mechanics framework for transformer next-token prediction, deriving free energy, state equations, and test-error scaling, revealing double descent.",
-      "link": "http://arxiv.org/abs/2611.40496v1",
-      "published": "2026-11-30T05:41:11Z",
+      "title": "RoboPSer: Reliable and Diverse Robotic Pen Spinning via Guided Model-to-Policy Refinement",
+      "summary": "The paper introduces a three-stage framework that refines simulation-trained policies to reliably perform ten diverse robotic pen-spinning tasks in the real world.",
+      "link": "http://arxiv.org/abs/2611.41908v1",
+      "published": "2026-11-30T18:59:48Z",
       "authors": [
-        "Mengyao An",
-        "Haiping Huang"
-      ],
-      "categories": [
-        "stat.ML",
-        "cond-mat.dis-nn",
-        "cs.AI",
-        "cs.LG"
-      ],
-      "whyItMatters": "Tech-savvy readers learn why transformers exhibit double descent, informing model design and training strategies."
-    },
-    {
-      "title": "X-Box: Hierarchical Cross-Embodiment Boxing for Humanoid Robots",
-      "summary": "The paper introduces a hierarchical cross-embodiment boxing framework enabling humanoid robots to learn dynamic combat skills across varied morphologies.",
-      "link": "http://arxiv.org/abs/2611.40488v1",
-      "published": "2026-11-30T05:36:20Z",
-      "authors": [
-        "Kaige Liu",
-        "Wentao Dong",
-        "Kangning Yin",
-        "Yiming Sun",
-        "Yang Tang",
-        "Yang Li",
-        "Ming Zhou",
-        "Weinan Zhang"
+        "Xueyi Liu",
+        "Haozhe Cui",
+        "Xizhe Feng",
+        "He Wang",
+        "Li Yi"
       ],
       "categories": [
         "cs.RO",
         "cs.AI",
-        "cs.GT",
-        "cs.LG"
+        "cs.CV"
       ],
-      "whyItMatters": "Tech-savvy readers care because it advances autonomous multi-robot combat and cross-model learning, broadening deployment flexibility."
+      "whyItMatters": "It shows how to bridge simulation gaps for precise, contact-sensitive manipulation, crucial for advanced robotic dexterity."
     },
     {
-      "title": "Evaluating LLM Translation for Prompt-Enhanced ACT-R and Soar Models",
-      "summary": "The paper investigates using a Large Language Model to automatically translate cognitive models between ACT‑R and Soar architectures.",
-      "link": "http://arxiv.org/abs/2611.40487v1",
-      "published": "2026-11-30T05:36:18Z",
+      "title": "When and Why Muon Wins: A Complexity-Theoretic Separation from SGD",
+      "summary": "The paper explains why Muon, a matrix-sign optimizer, can outperform SGD in LLM pretraining by breaking classical smoothness barriers.",
+      "link": "http://arxiv.org/abs/2611.41906v1",
+      "published": "2026-11-30T18:59:37Z",
       "authors": [
-        "Parth Ganeriwala",
-        "Siyu Wu",
-        "Siddhartha Bhattacharyya",
-        "Frank E. Ritter"
+        "Hongyi Tao",
+        "Dingzhi Yu",
+        "Difan Zou",
+        "Lijun Zhang"
       ],
       "categories": [
-        "cs.CL",
+        "cs.LG",
         "cs.AI",
-        "cs.LO"
+        "cs.CL",
+        "math.OC",
+        "stat.ML"
       ],
-      "whyItMatters": "It could streamline model reuse and cross‑framework validation, boosting efficiency for cognitive scientists and AI researchers."
+      "whyItMatters": "It offers a theoretical basis for choosing advanced optimizers in large‑scale AI training."
     },
     {
-      "title": "A Shared Future-Attention Direction in Key Space for KV Cache Eviction",
-      "summary": "The paper demonstrates that future attention in transformer KV caches can be approximated by a single linear direction, enabling efficient cache eviction.",
-      "link": "http://arxiv.org/abs/2611.40486v1",
-      "published": "2026-11-30T05:35:59Z",
+      "title": "EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training",
+      "summary": "The paper proposes EnvOpt, a closed-loop system that uses agent behavior to generate training data for recursive self-improvement in executable environments.",
+      "link": "http://arxiv.org/abs/2611.41901v1",
+      "published": "2026-11-30T18:59:23Z",
       "authors": [
-        "Hikaru Shijo",
-        "Yutaka Yoshihama"
+        "Zisu Huang",
+        "Zicong Zhang",
+        "Jingwen Xu",
+        "Rui Wang",
+        "Yifan Yang",
+        "Muzhao Tian",
+        "Xuemei Gao",
+        "Qi Dai",
+        "Bei Liu",
+        "Kai Qiu",
+        "Dongdong Chen",
+        "Xiaoqing Zheng",
+        "Chong Luo"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "whyItMatters": "It enables continuous learning for tool-using agents, improving adaptability and performance in dynamic real-world tasks."
+    },
+    {
+      "title": "Hodge Spectral Concentration in Simplicial Complex Neural Networks",
+      "summary": "The paper introduces a framework using Hodge decomposition to analyze feature propagation dynamics in simplicial neural networks.",
+      "link": "http://arxiv.org/abs/2611.41894v1",
+      "published": "2026-11-30T18:55:24Z",
+      "authors": [
+        "Iris Liao",
+        "Maximilian Krahn",
+        "Emre Ulusoy",
+        "Lennart Bastian",
+        "Tolga Birdal"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "whyItMatters": "It offers deeper insight into higher-order graph learning, helping prevent over-smoothing and improve model performance."
+    },
+    {
+      "title": "FlowSplat: Global Gaussian Allocation for Sparse-View Reconstruction Using Normalizing Flows",
+      "summary": "FlowSplat introduces a global Gaussian allocation method using normalizing flows to optimize sparse-view 3D scene reconstruction, improving primitive placement over heuristic approaches.",
+      "link": "http://arxiv.org/abs/2611.41893v1",
+      "published": "2026-11-30T18:55:21Z",
+      "authors": [
+        "Guy Levy",
+        "Dana Cohen-Bar",
+        "Dor Verbin",
+        "Or Patashnik",
+        "Daniel Cohen-Or"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.GR",
+        "cs.LG"
+      ],
+      "whyItMatters": "It offers a more principled, scalable way to enhance 3D reconstruction quality for tech developers and researchers."
+    },
+    {
+      "title": "The Emergence of Action Spaces in Reinforcement Learning",
+      "summary": "The paper introduces YamRL, a method that learns to generate action spaces via RNNs and a shared decoder during RL training.",
+      "link": "http://arxiv.org/abs/2611.41888v1",
+      "published": "2026-11-30T18:54:08Z",
+      "authors": [
+        "Dengzhe Hou",
+        "Fangzhou Lin",
+        "Xueying Zhan",
+        "Kazunori D Yamada"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "whyItMatters": "It enables agents to discover richer, task‑specific actions, potentially improving performance and flexibility in complex environments."
+    },
+    {
+      "title": "Computational Complexity of Data-Driven Configuration for Integer Programming, Clustering, and Learning Algorithms",
+      "summary": "The paper shows that selecting optimal data-driven configurations for integer programming, clustering, and learning can be computationally hard, e.g., NP-complete for shared multipliers in Chvátal-Gomory cuts.",
+      "link": "http://arxiv.org/abs/2611.41887v1",
+      "published": "2026-11-30T18:53:45Z",
+      "authors": [
+        "Dravyansh Sharma"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "whyItMatters": "Tech-savvy readers care because it highlights limits of automated tuning and informs algorithmic design choices."
+    },
+    {
+      "title": "QFrBLiMa: a Quebec French Benchmark of Regional Linguistic Markers",
+      "summary": "QFrBLiMa is a benchmark testing recognition of regional linguistic markers in Quebec versus Metropolitan French.",
+      "link": "http://arxiv.org/abs/2611.41884v1",
+      "published": "2026-11-30T18:52:48Z",
+      "authors": [
+        "Nasma Chaoui",
+        "Richard Khoury"
       ],
       "categories": [
         "cs.CL"
       ],
-      "whyItMatters": "Tech-savvy readers care because it reduces memory usage and speeds up long-context inference."
+      "whyItMatters": "It helps improve NLP models to handle regional dialect differences in French."
     },
     {
-      "title": "TILES: Measuring What Enterprise Context Adds to Frontier Models on Enterprise Transformation Tasks",
-      "summary": "TILES presents a 42-task benchmark for enterprise transformation, labeling tasks by data source: internal systems, public ERP knowledge, or prompt alone.",
-      "link": "http://arxiv.org/abs/2611.40483v1",
-      "published": "2026-11-30T05:33:07Z",
+      "title": "Seen Is Set in Stone: Do LLM Agents Know When Not to Look?",
+      "summary": "The paper examines whether language‑model agents can recognize when observation is unsafe, using a testbed where reading records can lock future actions.",
+      "link": "http://arxiv.org/abs/2611.41883v1",
+      "published": "2026-11-30T18:52:13Z",
       "authors": [
-        "Anirudh Sriram",
-        "Kabir Nagrecha",
-        "Athena Gao"
+        "Donghua Zhang"
       ],
       "categories": [
-        "cs.AI",
-        "cs.LG"
+        "cs.CL"
       ],
-      "whyItMatters": "It helps gauge how well large models handle organization‑specific data, guiding AI adoption in enterprise workflows."
+      "whyItMatters": "Understanding this limits agent reliability in dynamic environments."
     },
     {
-      "title": "Enabling Formal Verification in a Common Model of Cognition",
-      "summary": "The paper presents a method to embed formal verification into cognitive models using the Common Model of Cognition framework, converting models into state machines.",
-      "link": "http://arxiv.org/abs/2611.40479v1",
-      "published": "2026-11-30T05:32:32Z",
+      "title": "Millie 2: Streaming a 177-Billion-Parameter Language Model on Phones at Million-Token Context",
+      "summary": "Millie 2 runs a 177‑billion‑parameter language model with a million‑token context on a phone, streaming weights to fit 12 GB RAM.",
+      "link": "http://arxiv.org/abs/2611.41874v1",
+      "published": "2026-11-30T18:49:24Z",
       "authors": [
-        "Parth Ganeriwala",
-        "Miki Matsumuro",
-        "Frank E. Ritter",
-        "Siddhartha Bhattacharyya"
-      ],
-      "categories": [
-        "cs.LO",
-        "cs.AI"
-      ],
-      "whyItMatters": "It offers a rigorous way to ensure AI cognitive models are correct and reliable, appealing to researchers seeking trustworthy systems."
-    },
-    {
-      "title": "Cumulative Regret Analysis of the Piyavskii-Shubert Algorithm in Lipschitz Bandits",
-      "summary": "The paper analyzes the cumulative regret of the Piyavskii‑Shubert algorithm and its noisy extension in Lipschitz bandits across input dimensions.",
-      "link": "http://arxiv.org/abs/2611.40477v1",
-      "published": "2026-11-30T05:30:46Z",
-      "authors": [
-        "Yusuke Ozaki",
-        "Chong Liu"
-      ],
-      "categories": [
-        "cs.LG"
-      ],
-      "whyItMatters": "It clarifies performance limits of a classic optimization method, informing algorithm choice for efficient bandit learning."
-    },
-    {
-      "title": "KVSeal: Serving Long-Context LLMs with Losslessly Compressed KV Caches",
-      "summary": "KVSeal compresses KV caches losslessly to reduce serving costs for long-context LLMs.",
-      "link": "http://arxiv.org/abs/2611.40469v1",
-      "published": "2026-11-30T05:24:20Z",
-      "authors": [
-        "Hangyu Liang",
-        "Zeyu Mi"
-      ],
-      "categories": [
-        "cs.DC",
-        "cs.AI"
-      ],
-      "whyItMatters": "Tech readers care because it cuts memory and bandwidth usage, enabling larger contexts without extra hardware."
-    },
-    {
-      "title": "VMEdit: Zero-Shot Video Motion Editing via Proxy-to-Real Transfer",
-      "summary": "VMEdit enables zero-shot video motion editing by transferring edits from proxy data to real videos using language instructions.",
-      "link": "http://arxiv.org/abs/2611.40463v1",
-      "published": "2026-11-30T05:19:07Z",
-      "authors": [
-        "Ziyang Song",
-        "Ran Zhang",
-        "Jinxu Xiang",
-        "Alan Zhao"
-      ],
-      "categories": [
-        "cs.CV",
-        "cs.AI",
-        "cs.GR"
-      ],
-      "whyItMatters": "It allows precise, language-guided action changes without needing large paired editing datasets."
-    },
-    {
-      "title": "Need-Aware Multi-Objective Reinforcement Learning for Emotionally Intelligent LLM Agents",
-      "summary": "The paper proposes a need-aware multi-objective reinforcement learning framework for LLM agents to adapt to shifting emotional support needs in conversations.",
-      "link": "http://arxiv.org/abs/2611.40462v1",
-      "published": "2026-11-30T05:17:46Z",
-      "authors": [
-        "Xiaohe Bo",
-        "Xueyang Feng",
-        "Rui Li",
-        "Zihang Tian",
-        "Xu Chen",
-        "Quanyu Dai"
-      ],
-      "categories": [
-        "cs.AI"
-      ],
-      "whyItMatters": "It enables more responsive, personalized AI support, improving user experience in mental health and customer service contexts."
-    },
-    {
-      "title": "Enhancing sLLM Translation for the Construction Domain via Fine-tuning and Retrieval-Augmented Generation",
-      "summary": "The article presents a real‑time, domain‑specific translation system for construction sites, using fine‑tuned LLMs and retrieval‑augmented generation to handle specialized terminology.",
-      "link": "http://arxiv.org/abs/2611.40458v1",
-      "published": "2026-11-30T05:12:48Z",
-      "authors": [
-        "Min-Young Yu",
-        "Hanul Kim"
+        "Ben Krause"
       ],
       "categories": [
         "cs.CL",
         "cs.LG"
       ],
-      "whyItMatters": "Tech‑savvy readers care because it improves safety and communication for multilingual construction teams, reducing costly accidents."
+      "whyItMatters": "Shows mobile devices can host massive models, enabling powerful on‑device AI without cloud reliance."
     },
     {
-      "title": "PruneCheck: Closed-Loop Selection for Safe Pruning of Vision-Language-Action Policies",
-      "summary": "Vision-language-action (VLA) policies achieve strong results in robot manipulation. Their size makes deployment on robot hardware costly, so they are pruned. Current methods select the components to remove with importance scores borrowed from language-model pruning. These scores are computed without running the policy. They can select components that the closed-loop policy cannot run without. One…",
-      "link": "http://arxiv.org/abs/2611.40453v1",
-      "published": "2026-11-30T05:09:23Z",
+      "title": "Perception Before Simulation: Sketch-Based Generation of Multibody Simulation Code With Vision Language Models",
+      "summary": "The paper explores using Vision Language Models to produce accurate multibody simulation code directly from system sketches, bypassing lengthy textual descriptions.",
+      "link": "http://arxiv.org/abs/2611.41871v1",
+      "published": "2026-11-30T18:48:37Z",
       "authors": [
-        "Duy Tran Thanh",
-        "Thien-Phuc Doan",
-        "Long Nguyen-Vu",
-        "Ngo Tan Vu Khanh"
+        "Tobias Möltner",
+        "Peter Manzl",
+        "Sebastian Weyrer",
+        "Michael Pieber"
       ],
       "categories": [
-        "cs.CV",
-        "cs.LG",
-        "cs.RO"
-      ]
-    },
-    {
-      "title": "Myodyssey: A Muscle-Driven Motion Generalist Trained through a Differentiable Musculoskeletal World Model",
-      "summary": "Generalist motion-tracking policies trained on hundreds of hours of motion capture reproduce diverse human movements with humanoid robots and torque-driven characters. However, extending this capability to musculoskeletal models remains costly because of their more complex joint structures and muscle geometry, together with the need to control hundreds of redundant muscles. We present Myodyssey…",
-      "link": "http://arxiv.org/abs/2611.40448v1",
-      "published": "2026-11-30T05:03:25Z",
-      "authors": [
-        "Yifei Yuan",
-        "Xianlian Zhou"
-      ],
-      "categories": [
-        "cs.RO",
-        "cs.LG"
-      ]
-    },
-    {
-      "title": "Vision Transformers Need Separated Local and Global Information Processing",
-      "summary": "Self-supervised vision transformers have become common foundation models for several applications. However, when trained at scale, these models suffer from degraded local feature representations, in which often uninformative image-background patches store global class information. While several interventions have been proposed to detect and alleviate this problem, the underlying mechanism…",
-      "link": "http://arxiv.org/abs/2611.40443v1",
-      "published": "2026-11-30T04:57:04Z",
-      "authors": [
-        "Mingze Ma",
-        "Ravi Garg",
-        "Simon Lucey"
-      ],
-      "categories": [
-        "cs.CV",
         "cs.AI"
-      ]
+      ],
+      "whyItMatters": "It could streamline engineering workflows, reducing errors and speeding up simulation setup for complex mechanical designs."
     },
     {
-      "title": "The Fault in Our Metrics: Revisiting Generative Model Evaluation with Chamfer Distance",
-      "summary": "Evaluation metrics decide which image generative models are judged better, yet widely used metrics are either uninformative or unreliable. Generative performance should be evaluated across two separate axes: the realism of the generated samples and their coverage of the real distribution. Most popular metrics, like FID and FD_DINOv2, report a single symmetric score that conflates these two axes…",
-      "link": "http://arxiv.org/abs/2611.40442v1",
-      "published": "2026-11-30T04:56:59Z",
+      "title": "Train Once, Transfer Where? Better Alignment Does Not Mean Better Probe Transfer",
+      "summary": "Linear probes on large language model activations are cheap monitors for safety, truthfulness, and prompt injection, but normally require retraining when models change. We ask whether a read-only probe trained on one model can transfer to another from unlabeled text. Across six models from four families (Qwen, Gemma, Llama 3.1, OLMo 3; 30 directed pairs), probes mapped via a 600-sentence SQuAD…",
+      "link": "http://arxiv.org/abs/2611.41870v1",
+      "published": "2026-11-30T18:48:34Z",
       "authors": [
-        "Chirag Vashist",
-        "Vaibhav Santhosh",
-        "Tristan Engst",
-        "Yanshu Zhang",
-        "Ke Li"
+        "Engin Deniz Alpman",
+        "Hüseyin Oktay Altun"
       ],
       "categories": [
-        "cs.CV",
-        "cs.LG"
-      ]
-    },
-    {
-      "title": "What Should Remain After Forgetting? Rethinking LLM Unlearning as Predictive Posterior Correction",
-      "summary": "LLM unlearning is often implemented by assigning surrogate targets, such as refusal, uniformity, or likelihood suppression, to forget-related prompts. We argue that this surrogate assignment view is misaligned with the counterfactual goal of unlearning: recovering the retain-only predictive posterior. This mismatch is especially problematic in mixed-evidence regimes, where a response may be…",
-      "link": "http://arxiv.org/abs/2611.40439v1",
-      "published": "2026-11-30T04:56:07Z",
-      "authors": [
-        "Jingyue Cong",
-        "Andy Song",
-        "Alexis Horde-Vo",
-        "Kai Wei",
-        "Li Shen",
-        "Yameng Peng",
-        "Feng Liu",
-        "Estrid He"
-      ],
-      "categories": [
+        "cs.LG",
         "cs.CL",
-        "cs.LG"
+        "cs.CR"
       ]
     },
     {
-      "title": "Molecular Strings for LLM Reasoning: Unit-Query Alignment and Representational Locality as Design Principles",
-      "summary": "Molecular strings interface chemical structures with large language models (LLMs), yet the features supporting molecular reasoning remain unclear. We propose two design principles: unit-query alignment, whereby units correspond to queried chemical concepts, and representational locality, whereby structural edits remain local in the string. We instantiate both in LAUGHS, a hierarchy of named…",
-      "link": "http://arxiv.org/abs/2611.40429v1",
-      "published": "2026-11-30T04:46:34Z",
+      "title": "MExAS: Measuring Exhaustive Agentic Search",
+      "summary": "Language model-powered agents have become a popular approach to querying document corpora, providing users with easy access to vast amounts of data. However, prior work on agentic search has largely overlooked the problem of exhaustive search: identifying every relevant answer within a large-scale corpus. This setting is particularly important in high-stakes domains such as law and medicine…",
+      "link": "http://arxiv.org/abs/2611.41869v1",
+      "published": "2026-11-30T18:48:23Z",
       "authors": [
-        "Gunwook Nam",
-        "Gaeun Sun",
-        "Yousung Jung"
-      ],
-      "categories": [
-        "cs.LG",
-        "cs.AI"
-      ]
-    },
-    {
-      "title": "RoboMATCH: Monitoring-Augmented Task and Control Hierarchy for Adaptive Multi-Timescale Coordination in Generalist Robot Manipulation",
-      "summary": "While general-purpose large models increasingly demonstrate the ability to directly generate robot actions, their high inference latency creates a fundamental timescale dilemma in continuous physical execution: short execution horizons incur prohibitive decision overhead, whereas fixed long horizons suffer from open-loop blindness during fine-grained contact or unexpected anomalies. To resolve…",
-      "link": "http://arxiv.org/abs/2611.40428v1",
-      "published": "2026-11-30T04:46:16Z",
-      "authors": [
-        "Zihan Yang",
-        "Zhangzheng Tu",
-        "Weiye Hu",
-        "Baijun Chen",
-        "Zanxin Chen",
-        "Xiangwei Jiang",
-        "Xiaokang Yang",
-        "Yao Mu"
-      ],
-      "categories": [
-        "cs.RO",
-        "cs.AI"
-      ]
-    },
-    {
-      "title": "PhysiOmniDuplex-Bench: A Benchmark for Embodied Interactive Agents in Real-World Physical Environments",
-      "summary": "As embodied agents take on customer-facing roles in retail, food service, and reception, evaluating how reliably they interact in shared physical environments becomes a practical requirement for real-world applications. The evidence needed to interpret a request is distributed across people, speech, objects, and actions, and changes as the interaction unfolds. The agent's own actions shape how…",
-      "link": "http://arxiv.org/abs/2611.40424v1",
-      "published": "2026-11-30T04:38:42Z",
-      "authors": [
-        "Kang Feng",
-        "Yi Wang",
-        "Jian Wang",
-        "Lin Shen",
-        "Dong Liu",
-        "Weijie Wang",
-        "Mingcai Yuan",
-        "Chang Xu",
-        "Shaobo Wang",
-        "Huijun Zhang",
-        "Shaolei Yang",
-        "Xiaoye Qu",
-        "Zhijun Tu",
-        "Anna Wang",
-        "Shengqiang Liu",
-        " Rachel"
+        "Lyuxin David Zhang",
+        "Dan Roth",
+        "Tomer Wolfson"
       ],
       "categories": [
         "cs.AI",
-        "cs.HC",
-        "cs.MM"
+        "cs.IR"
+      ]
+    },
+    {
+      "title": "Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards",
+      "summary": "Train-inference mismatch is a well-known problem that degrades reinforcement learning with verifiable rewards (RLVR) performance. This problem is currently framed as training the trainer with samples coming from an imperfect version of itself: a sampler optimized to meet some efficiency criteria. Therefore, current RLVR algorithms are designed to account for the discrepancy in the trainer's…",
+      "link": "http://arxiv.org/abs/2611.41862v1",
+      "published": "2026-11-30T18:45:22Z",
+      "authors": [
+        "Milad Aghajohari",
+        "Kamran Chitsaz",
+        "Sarath Chandar",
+        "Alessandro Sordoni",
+        "Michael Noukhovitch",
+        "Aaron Courville"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ]
+    },
+    {
+      "title": "Security Fix Dynamics: the Case of the Linux Kernel",
+      "summary": "If AI destabilises cybersecurity, it is important to understand the dynamics of the processes by which vulnerabilities are detected and fixed. Using the history of the Linux kernel, this paper measures the size of fixes, the rate at which code of a given age is found to need fixing, and how that rate changed in 2026 as AI tools came into wide use. From 2018 to 2025 the process was stable. Fixes…",
+      "link": "http://arxiv.org/abs/2611.41856v1",
+      "published": "2026-11-30T18:42:30Z",
+      "authors": [
+        "Nicholas CL Beale"
+      ],
+      "categories": [
+        "stat.ML",
+        "cs.CR",
+        "cs.LG",
+        "cs.SE"
+      ]
+    },
+    {
+      "title": "Intrinsic timescale placement shapes temporal computation and learning in recurrent networks",
+      "summary": "Neural systems comprise units with varying intrinsic timescales, but how this heterogeneity contributes to temporal computation and interacts with recurrent dynamics is not fully resolved. We show that intrinsic heterogeneity provides a richer temporal basis for a readout; however, in our temporal tasks, recurrence can largely reduce this advantage as diverse effective dynamics emerge. By fixing…",
+      "link": "http://arxiv.org/abs/2611.41851v1",
+      "published": "2026-11-30T18:41:06Z",
+      "authors": [
+        "Subati Abulikemu",
+        "John Suckling",
+        "Michail Mamalakis"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.LG"
+      ]
+    },
+    {
+      "title": "ABD-TDA:Attention-Based Deep and Topological Feature Fusion for Histopathological Cancer Classification",
+      "summary": "Accurate histopathological image classification remains challenging due to substantial morphological and structural variability across cancer types. While Vision Transformers (ViTs) capture global visual information through self-attention, they do not explicitly represent the topological organization of tissue structures. We propose ABD-TDA, a deep and topological feature fusion framework that…",
+      "link": "http://arxiv.org/abs/2611.41840v1",
+      "published": "2026-11-30T18:36:36Z",
+      "authors": [
+        "Faisal Ahmed"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ]
+    },
+    {
+      "title": "In Search of Machine Normativity: Towards an Approach to Study Normativity in Large Language Models",
+      "summary": "As large language models (LLMs) and other AI systems are integrated into institutions, their individual behaviour no longer explains what they do collectively, whether political bots influence elections or pricing algorithms tacitly collude. Norms are a key ingredient for understanding and steering the emergent behaviour of AI and human-AI collectives, but existing definitions are poorly suited…",
+      "link": "http://arxiv.org/abs/2611.41836v1",
+      "published": "2026-11-30T18:34:57Z",
+      "authors": [
+        "Stavros Anangou",
+        "Christoph Salge"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CY",
+        "cs.MA"
+      ]
+    },
+    {
+      "title": "Reciprocal World Models: Mutual Refinement of Planning and Imagination",
+      "summary": "World models support decision-making by predicting the consequences of actions. In sequential action-then-observation generation, however, the action remains fixed as its imagined outcome unfolds, preventing emerging visual evidence from revising that decision. To address this, we introduce the Reciprocal World Model (RecWM), which enables planning and imagination to refine each other within a…",
+      "link": "http://arxiv.org/abs/2611.41827v1",
+      "published": "2026-11-30T18:30:56Z",
+      "authors": [
+        "Yifei Dong",
+        "Fengyi Wu",
+        "Yetong Sha",
+        "Lingdong Kong",
+        "Wei Chow",
+        "Qi Dai",
+        "Jiachen Li",
+        "Karen Leung",
+        "Zhi-Qi Cheng"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CV"
       ]
     }
   ]
