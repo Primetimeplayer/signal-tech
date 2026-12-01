@@ -1,407 +1,356 @@
 {
-  "updated": "2026-11-30T23:42:36.404Z",
+  "updated": "2026-12-01T05:53:06.191Z",
   "count": 20,
   "items": [
     {
-      "title": "MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses",
-      "summary": "The article introduces MultiVerse, a benchmark for evaluating agents’ ability to handle complex, multi‑tool tasks with incomplete or changing instructions, especially via user harnesses.",
-      "link": "http://arxiv.org/abs/2611.37957v1",
-      "published": "2026-11-27T18:59:57Z",
+      "title": "A machine learning model to predict proper orbital elements for main-belt asteroid family classification",
+      "summary": "The article discusses a machine-learning model that predicts proper orbital elements to better classify main-belt asteroid families despite orbital phase scrambling.",
+      "link": "http://arxiv.org/abs/2611.40499v1",
+      "published": "2026-11-30T05:42:54Z",
       "authors": [
-        "Sohee Yang",
-        "Selcuk Gun",
-        "Nora Kassner",
-        "Rafael Mosquera-Gómez",
-        "Minsuk Chang",
-        "Yennie Jun",
-        "Yuan Shangguan",
-        "Julie Liu",
-        "Idan Heimlich Shtacher",
-        "Michele Bevilacqua",
-        "Yang Song",
-        "Abhijit Rao",
-        "Sun Jae Lee",
-        "Eric Zhu",
-        "Chenmei Li",
-        "Palak Jain",
-        "Abhirut Gupta",
-        "Jifan Zhu",
-        "Shashi Narayan",
-        "Stephan Lee",
-        "Prateek Kolhar",
-        "Anirudha Rayasam",
-        "Xiaowei Li",
-        "Kurt Bollacker",
-        "Peter Mattson",
-        "Mor Geva",
-        "Max Bartolo",
-        "Sebastian Riedel"
+        "Yang Shen",
+        "Kavi Dey",
+        "Sam Hadden",
+        "Kathryn Volk",
+        "Daniel Tamayo"
       ],
       "categories": [
-        "cs.AI",
-        "cs.CL"
+        "astro-ph.EP",
+        "astro-ph.IM",
+        "cs.LG"
       ],
-      "whyItMatters": "It helps developers gauge and improve agent reliability for real‑world, multi‑service workflows."
+      "whyItMatters": "Tech-savvy readers care because it improves asteroid family identification, aiding planetary defense and solar system evolution studies."
     },
     {
-      "title": "Grounded in Imagination: Belief-Guided Embodied Task Planning in Uncertain, Dynamic Environments",
-      "summary": "The paper proposes belief-guided embodied task planning for household robots, using imagined states to handle unknown object locations, preferences, and dynamic housemates.",
-      "link": "http://arxiv.org/abs/2611.37955v1",
-      "published": "2026-11-27T18:59:52Z",
+      "title": "Exact theory of next-token prediction",
+      "summary": "The paper develops an exact statistical mechanics framework for transformer next-token prediction, deriving free energy, state equations, and test-error scaling, revealing double descent.",
+      "link": "http://arxiv.org/abs/2611.40496v1",
+      "published": "2026-11-30T05:41:11Z",
       "authors": [
-        "Anqi Li",
-        "Yijia Weng",
-        "Yang You",
-        "Yining Hong",
-        "Leonidas Guibas"
-      ],
-      "categories": [
-        "cs.AI",
-        "cs.RO"
-      ],
-      "whyItMatters": "Tech-savvy readers care because it advances robust, adaptable robot autonomy in real-world, uncertain home environments."
-    },
-    {
-      "title": "Local Matters: Calibration Requirements in Online Conformal Forecasting",
-      "summary": "The paper discusses Local Calibration Requirement (LCR) for online conformal forecasting, formalizes calibration levels, and evaluates models like Adaptive Conformal Inference.",
-      "link": "http://arxiv.org/abs/2611.37953v1",
-      "published": "2026-11-27T18:59:45Z",
-      "authors": [
-        "Manush Sanchela",
-        "Pritam Anand"
+        "Mengyao An",
+        "Haiping Huang"
       ],
       "categories": [
         "stat.ML",
+        "cond-mat.dis-nn",
         "cs.AI",
         "cs.LG"
       ],
-      "whyItMatters": "Tech-savvy readers care because LCR ensures reliable real-time risk predictions for decision support."
+      "whyItMatters": "Tech-savvy readers learn why transformers exhibit double descent, informing model design and training strategies."
     },
     {
-      "title": "Native Position Reindexing for Sparse Attention",
-      "summary": "The article proposes rethinking positional encodings for sparse attention, aligning them with the limited context each query sees to improve long-range modeling.",
-      "link": "http://arxiv.org/abs/2611.37952v1",
-      "published": "2026-11-27T18:59:26Z",
+      "title": "X-Box: Hierarchical Cross-Embodiment Boxing for Humanoid Robots",
+      "summary": "The paper introduces a hierarchical cross-embodiment boxing framework enabling humanoid robots to learn dynamic combat skills across varied morphologies.",
+      "link": "http://arxiv.org/abs/2611.40488v1",
+      "published": "2026-11-30T05:36:20Z",
       "authors": [
-        "Lei Zhu",
-        "Zexuan Qiu",
-        "Zhiwei Li",
-        "Zhongwei Wan",
-        "Tong Che",
-        "Huayang Li",
-        "Tian Liang",
-        "Hao Gu",
-        "Zhijiang Guo",
-        "Irwin King",
-        "Leo Liang"
-      ],
-      "categories": [
-        "cs.AI",
-        "cs.CL"
-      ],
-      "whyItMatters": "Tech-savvy readers care because better positional design can boost efficiency and accuracy in transformer models handling long sequences."
-    },
-    {
-      "title": "CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation",
-      "summary": "The paper explores how a simple vision-language-action model, when properly pretrained, can achieve strong, generalizable robotic manipulation.",
-      "link": "http://arxiv.org/abs/2611.37948v1",
-      "published": "2026-11-27T18:59:03Z",
-      "authors": [
-        "Yaobo Liang",
-        "Lin Luo",
-        "Chengtang Yao",
-        "Zhenhua Liu",
-        "Xi Chen",
-        "Sicheng Xu",
-        "Xingyuming Liu",
-        "Qingwen Yang",
-        "Huizhi Liang",
-        "Lingyu Kong",
-        "Zili Lin",
-        "Huanshuo Dong",
-        "Zhiyan Zhang",
-        "Qixiu Li",
-        "ZhiYuan Feng",
-        "Yuchen Lin",
-        "Yizhong Zhang",
-        "Hao Chen",
-        "Lijun Sun",
-        "Chenren Xu",
-        "Ziqing GU",
-        "Xin Jin",
-        "Baining Guo",
-        "Jiaolong Yang"
-      ],
-      "categories": [
-        "cs.RO",
-        "cs.AI",
-        "cs.CV",
-        "cs.LG"
-      ],
-      "whyItMatters": "It shows complex models aren’t always needed, saving resources and accelerating deployment for tech-savvy robotics developers."
-    },
-    {
-      "title": "Agnostic Online Learning with Reliable Abstention",
-      "summary": "The paper proposes an online learning framework that allows a learner to abstain on adversarially injected instances while minimizing misclassifications on i.i.d. data.",
-      "link": "http://arxiv.org/abs/2611.37947v1",
-      "published": "2026-11-27T18:59:02Z",
-      "authors": [
-        "Omar Montasser"
-      ],
-      "categories": [
-        "stat.ML",
-        "cs.LG"
-      ],
-      "whyItMatters": "It offers robust performance guarantees for real‑world systems facing unpredictable data spikes."
-    },
-    {
-      "title": "PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090",
-      "summary": "PocketRL enables training large language models (7B and 27B) with reinforcement learning on modest GPUs by reducing memory usage.",
-      "link": "http://arxiv.org/abs/2611.37942v1",
-      "published": "2026-11-27T18:58:10Z",
-      "authors": [
-        "Stephen Chung",
-        "Wenyu Du"
-      ],
-      "categories": [
-        "cs.LG",
-        "cs.CL"
-      ],
-      "whyItMatters": "It lowers barriers for researchers to experiment with RLVR, cutting cost and resource requirements."
-    },
-    {
-      "title": "COMPASS: Bridging Agentic Reasoning and Dexterous Policies via Compiled Task Fields",
-      "summary": "COMPASS combines agentic reasoning with dexterous control by compiling task fields, enabling robots to interpret vague commands and execute precise actions efficiently.",
-      "link": "http://arxiv.org/abs/2611.37941v1",
-      "published": "2026-11-27T18:58:09Z",
-      "authors": [
-        "Xiaoshen Han",
-        "Jiahang Cao",
-        "Xinghang Li",
-        "Tao Kong",
-        "Hang Lai",
+        "Kaige Liu",
+        "Wentao Dong",
+        "Kangning Yin",
+        "Yiming Sun",
+        "Yang Tang",
+        "Yang Li",
+        "Ming Zhou",
         "Weinan Zhang"
       ],
       "categories": [
         "cs.RO",
         "cs.AI",
-        "cs.CV"
-      ],
-      "whyItMatters": "It bridges slow VLM reasoning and fast visuomotor control, improving real-time robotic manipulation."
-    },
-    {
-      "title": "What Can a Time Series of Loss, Weight Norm, or Neuron Activation Reveal About a Neural Network?",
-      "summary": "The article explores how time series of loss, weight norms, or neuron activations can be analyzed to infer internal changes in a neural network.",
-      "link": "http://arxiv.org/abs/2611.37938v1",
-      "published": "2026-11-27T18:57:53Z",
-      "authors": [
-        "Nickolay Karlov",
-        "Alexey Kravatskiy"
-      ],
-      "categories": [
+        "cs.GT",
         "cs.LG"
       ],
-      "whyItMatters": "Understanding these dynamics helps diagnose training issues and improve model design."
+      "whyItMatters": "Tech-savvy readers care because it advances autonomous multi-robot combat and cross-model learning, broadening deployment flexibility."
     },
     {
-      "title": "Bench the Weights: Can AI Agents Debug Neural Networks?",
-      "summary": "Bench the Weights evaluates AI agents’ ability to debug neural networks by editing weights directly, using 42 pretrained models across seven domains.",
-      "link": "http://arxiv.org/abs/2611.37936v1",
-      "published": "2026-11-27T18:57:10Z",
+      "title": "Evaluating LLM Translation for Prompt-Enhanced ACT-R and Soar Models",
+      "summary": "The paper investigates using a Large Language Model to automatically translate cognitive models between ACT‑R and Soar architectures.",
+      "link": "http://arxiv.org/abs/2611.40487v1",
+      "published": "2026-11-30T05:36:18Z",
       "authors": [
-        "Robin Faro",
-        "Antonio Lopardo",
-        "Andrea Miele",
-        "Aurelien Lucchi",
-        "Ilija Bogunovic"
+        "Parth Ganeriwala",
+        "Siyu Wu",
+        "Siddhartha Bhattacharyya",
+        "Frank E. Ritter"
       ],
       "categories": [
-        "cs.LG",
+        "cs.CL",
         "cs.AI",
+        "cs.LO"
+      ],
+      "whyItMatters": "It could streamline model reuse and cross‑framework validation, boosting efficiency for cognitive scientists and AI researchers."
+    },
+    {
+      "title": "A Shared Future-Attention Direction in Key Space for KV Cache Eviction",
+      "summary": "The paper demonstrates that future attention in transformer KV caches can be approximated by a single linear direction, enabling efficient cache eviction.",
+      "link": "http://arxiv.org/abs/2611.40486v1",
+      "published": "2026-11-30T05:35:59Z",
+      "authors": [
+        "Hikaru Shijo",
+        "Yutaka Yoshihama"
+      ],
+      "categories": [
         "cs.CL"
       ],
-      "whyItMatters": "It shows how AI can autonomously improve large models, impacting efficiency and reliability in AI development."
+      "whyItMatters": "Tech-savvy readers care because it reduces memory usage and speeds up long-context inference."
     },
     {
-      "title": "A Quantum Duality for Grokking Transformers",
-      "summary": "The article introduces a quantum duality linking Transformer kernels to bosonic quantum systems to analyze Grokking via quantum-chaos methods.",
-      "link": "http://arxiv.org/abs/2611.37934v1",
-      "published": "2026-11-27T18:56:43Z",
+      "title": "TILES: Measuring What Enterprise Context Adds to Frontier Models on Enterprise Transformation Tasks",
+      "summary": "TILES presents a 42-task benchmark for enterprise transformation, labeling tasks by data source: internal systems, public ERP knowledge, or prompt alone.",
+      "link": "http://arxiv.org/abs/2611.40483v1",
+      "published": "2026-11-30T05:33:07Z",
       "authors": [
-        "Yu-An Chen",
-        "Henry Liao",
-        "Jerry Yao-Chieh Hu"
+        "Anirudh Sriram",
+        "Kabir Nagrecha",
+        "Athena Gao"
       ],
       "categories": [
-        "cs.LG",
-        "cond-mat.dis-nn",
-        "cs.AI",
-        "hep-th",
-        "quant-ph"
-      ],
-      "whyItMatters": "It offers a novel theoretical lens for understanding Transformer training dynamics and potential optimization insights."
-    },
-    {
-      "title": "Sat3D-Bench: Benchmarking Large-Scale 3D Scene Generation from a Single Satellite Image",
-      "summary": "Sat3D-Bench evaluates large-scale 3D urban scene generation from single satellite images using 550 paired image–3D reference datasets.",
-      "link": "http://arxiv.org/abs/2611.37929v1",
-      "published": "2026-11-27T18:56:01Z",
-      "authors": [
-        "Congyi Fan",
-        "Dezhi Zhu",
-        "Youtian Lin",
-        "Xuanjia Zhao",
-        "Pengming Feng",
-        "Guangjun He",
-        "Haiwei Pan",
-        "Jian Guan"
-      ],
-      "categories": [
-        "cs.CV",
-        "cs.AI"
-      ],
-      "whyItMatters": "It enables precise benchmarking of 3D reconstruction models, crucial for accurate mapping and urban planning applications."
-    },
-    {
-      "title": "Training with Honeypots: Reshaping How LLMs Fail Under Adversarial Attacks",
-      "summary": "Automated red-teaming of Large Language Models (LLMs) commonly relies on attack success rates (ASR) as a proxy for real-world harm, implicitly assuming that judge-detected violations correspond to actionable risk. In practice, safety judges are imperfect, and outputs that satisfy automated criteria for harm can vary widely in their operational usefulness. In this work, we investigate whether…",
-      "link": "http://arxiv.org/abs/2611.37917v1",
-      "published": "2026-11-27T18:52:43Z",
-      "authors": [
-        "Samuel Simko",
-        "Punya Syon Pandey",
-        "Zhijing Jin",
-        "Bernhard Schölkopf"
-      ],
-      "categories": [
-        "cs.CL",
         "cs.AI",
         "cs.LG"
-      ]
+      ],
+      "whyItMatters": "It helps gauge how well large models handle organization‑specific data, guiding AI adoption in enterprise workflows."
     },
     {
-      "title": "A Proactive Longitudinal Clinical Agent for ICU Monitoring",
-      "summary": "Intensive care unit (ICU) monitoring requires continuous integration of evolving patient records, yet conventional alarm systems lack comprehensive contextual explanations and patient-specific adaptability, generating redundant alerts and still burdening clinicians with repeated review. We developed ICUGuardian, a longitudinal clinical agentic assistant powered by large-language models. It is a…",
-      "link": "http://arxiv.org/abs/2611.37906v1",
-      "published": "2026-11-27T18:48:28Z",
+      "title": "Enabling Formal Verification in a Common Model of Cognition",
+      "summary": "The paper presents a method to embed formal verification into cognitive models using the Common Model of Cognition framework, converting models into state machines.",
+      "link": "http://arxiv.org/abs/2611.40479v1",
+      "published": "2026-11-30T05:32:32Z",
       "authors": [
-        "Qian Yang",
-        "Pengcheng Qiu",
-        "Qiaoyu Zheng",
-        "Kai Wang",
-        "Shanhua Tang",
-        "Yue Qiu",
-        "Weidi Xie",
-        "Ya Zhang",
-        "Chaoyi Wu"
+        "Parth Ganeriwala",
+        "Miki Matsumuro",
+        "Frank E. Ritter",
+        "Siddhartha Bhattacharyya"
       ],
       "categories": [
+        "cs.LO",
         "cs.AI"
-      ]
+      ],
+      "whyItMatters": "It offers a rigorous way to ensure AI cognitive models are correct and reliable, appealing to researchers seeking trustworthy systems."
     },
     {
-      "title": "Neurosymbolic disaster assessment from satellite imagery",
-      "summary": "After disasters, responders use satellite imagery to quickly assess damage and guide response at scale. As priorities evolve, they need timely answers about affected areas, such as how many homes were destroyed or the density of blocked roads. Yet answering these questions accurately and efficiently remains challenging. Here, we introduce SIREN, a neurosymbolic framework that predicts properties…",
-      "link": "http://arxiv.org/abs/2611.37905v1",
-      "published": "2026-11-27T18:47:03Z",
+      "title": "Cumulative Regret Analysis of the Piyavskii-Shubert Algorithm in Lipschitz Bandits",
+      "summary": "The paper analyzes the cumulative regret of the Piyavskii‑Shubert algorithm and its noisy extension in Lipschitz bandits across input dimensions.",
+      "link": "http://arxiv.org/abs/2611.40477v1",
+      "published": "2026-11-30T05:30:46Z",
       "authors": [
-        "Arushi Gupta",
-        "Tianyuan Huang",
-        "Zhecheng Wang",
-        "Joy Hsu",
-        "Jiajun Wu"
+        "Yusuke Ozaki",
+        "Chong Liu"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "whyItMatters": "It clarifies performance limits of a classic optimization method, informing algorithm choice for efficient bandit learning."
+    },
+    {
+      "title": "KVSeal: Serving Long-Context LLMs with Losslessly Compressed KV Caches",
+      "summary": "KVSeal compresses KV caches losslessly to reduce serving costs for long-context LLMs.",
+      "link": "http://arxiv.org/abs/2611.40469v1",
+      "published": "2026-11-30T05:24:20Z",
+      "authors": [
+        "Hangyu Liang",
+        "Zeyu Mi"
+      ],
+      "categories": [
+        "cs.DC",
+        "cs.AI"
+      ],
+      "whyItMatters": "Tech readers care because it cuts memory and bandwidth usage, enabling larger contexts without extra hardware."
+    },
+    {
+      "title": "VMEdit: Zero-Shot Video Motion Editing via Proxy-to-Real Transfer",
+      "summary": "VMEdit enables zero-shot video motion editing by transferring edits from proxy data to real videos using language instructions.",
+      "link": "http://arxiv.org/abs/2611.40463v1",
+      "published": "2026-11-30T05:19:07Z",
+      "authors": [
+        "Ziyang Song",
+        "Ran Zhang",
+        "Jinxu Xiang",
+        "Alan Zhao"
       ],
       "categories": [
         "cs.CV",
         "cs.AI",
-        "cs.LG"
-      ]
+        "cs.GR"
+      ],
+      "whyItMatters": "It allows precise, language-guided action changes without needing large paired editing datasets."
     },
     {
-      "title": "Generative Ising Models on a Quantum Annealer",
-      "summary": "We distill a configuration-dependent generative energy into an Ising model with fixed pairwise couplings for a quantum annealer. The student contains auxiliary spins whose Boltzmann weights can be summed exactly to obtain a visible free energy. We fit this score to the frozen HyperIsing teacher's energy differences within each class, centered energies, and class probabilities. The visible score…",
-      "link": "http://arxiv.org/abs/2611.37899v1",
-      "published": "2026-11-27T18:44:42Z",
+      "title": "Need-Aware Multi-Objective Reinforcement Learning for Emotionally Intelligent LLM Agents",
+      "summary": "The paper proposes a need-aware multi-objective reinforcement learning framework for LLM agents to adapt to shifting emotional support needs in conversations.",
+      "link": "http://arxiv.org/abs/2611.40462v1",
+      "published": "2026-11-30T05:17:46Z",
       "authors": [
-        "Nicolas Armando Cabrera Carpio",
-        "Tiago de Souza Farias",
-        "Gabriel P. L. M. Fernandes",
-        "Antonio Paes",
-        "Celso Jorge Villas-Boas"
+        "Xiaohe Bo",
+        "Xueyang Feng",
+        "Rui Li",
+        "Zihang Tian",
+        "Xu Chen",
+        "Quanyu Dai"
       ],
       "categories": [
-        "quant-ph",
-        "cs.LG"
-      ]
-    },
-    {
-      "title": "Exploring the Potential of Multi-objective Optimization for Single-task Model Learning",
-      "summary": "Single-task neural networks are often trained on a weighted sum of several criteria. Generative models balance reconstruction against latent regularization, self-supervised segmentation combines spatial and biological constraints, and reinforcement learning rewards aggregate several properties of one output. Even cross-entropy decomposes into class-conditional risks. The weighted sum of…",
-      "link": "http://arxiv.org/abs/2611.37884v1",
-      "published": "2026-11-27T18:35:51Z",
-      "authors": [
-        "Rasa Khosrowshahli",
-        "Brendan Park",
-        "Aws Al Jumaily",
-        "Tsz Yi Kwok",
-        "Qi Chen Gao",
-        "Maysara Al Jumaily",
-        "Beatrice Ombuki-Berman",
-        "Shahryar Rahnamayan",
-        "Yifeng Li"
+        "cs.AI"
       ],
-      "categories": [
-        "cs.LG"
-      ]
+      "whyItMatters": "It enables more responsive, personalized AI support, improving user experience in mental health and customer service contexts."
     },
     {
-      "title": "Spatial But Not Temporal Reward Sparsity Drives Slow Policy Learning",
-      "summary": "A primary difference between reinforcement and supervised learning is that rewards are generally sparse in both space and time: few actions yield high reward (spatial sparsity), and rewards may only be provided after temporally extended sequences of actions (temporal sparsity). How these factors impact policy learning dynamics is undertheorized, especially because it is difficult to design a…",
-      "link": "http://arxiv.org/abs/2611.37882v1",
-      "published": "2026-11-27T18:35:27Z",
+      "title": "Enhancing sLLM Translation for the Construction Domain via Fine-tuning and Retrieval-Augmented Generation",
+      "summary": "The article presents a real‑time, domain‑specific translation system for construction sites, using fine‑tuned LLMs and retrieval‑augmented generation to handle specialized terminology.",
+      "link": "http://arxiv.org/abs/2611.40458v1",
+      "published": "2026-11-30T05:12:48Z",
       "authors": [
-        "John J. Vastola",
-        "Kanaka Rajan"
-      ],
-      "categories": [
-        "cs.LG"
-      ]
-    },
-    {
-      "title": "Puns Lost in Translation: A Location-Based Measure and Benchmark for English-French Pun Translation",
-      "summary": "Existing machine translation measures and LLM-as-a-judge setups focus on global fluency and adequacy, so they fail to assess whether English-French translations preserve a pun or wordplay. Pun translation is a hard testbed for creative generation, requiring reconstruction of ambiguity and wordplay, where literal but unfunny outputs can still score highly under current evaluation paradigms. We…",
-      "link": "http://arxiv.org/abs/2611.37881v1",
-      "published": "2026-11-27T18:35:21Z",
-      "authors": [
-        "Liana Ermakova",
-        "Igor Kuzmin",
-        "Jaap Kamps"
+        "Min-Young Yu",
+        "Hanul Kim"
       ],
       "categories": [
         "cs.CL",
-        "cs.AI"
-      ]
+        "cs.LG"
+      ],
+      "whyItMatters": "Tech‑savvy readers care because it improves safety and communication for multilingual construction teams, reducing costly accidents."
     },
     {
-      "title": "Argus: From Rasterized-Camera Self-Play to Real-Camera Driving",
-      "summary": "Self-play reinforcement learning (RL) in simulation lets driving scale with compute rather than with logged human data, but learning from scratch takes billions of steps, so observations must be cheap to render. Rasterized camera views show what driving mostly depends on, the road, lanes, road users, and traffic lights, at a fraction of the cost of realistic images, and through a pretrained image…",
-      "link": "http://arxiv.org/abs/2611.37876v1",
-      "published": "2026-11-27T18:28:46Z",
+      "title": "PruneCheck: Closed-Loop Selection for Safe Pruning of Vision-Language-Action Policies",
+      "summary": "Vision-language-action (VLA) policies achieve strong results in robot manipulation. Their size makes deployment on robot hardware costly, so they are pruned. Current methods select the components to remove with importance scores borrowed from language-model pruning. These scores are computed without running the policy. They can select components that the closed-loop policy cannot run without. One…",
+      "link": "http://arxiv.org/abs/2611.40453v1",
+      "published": "2026-11-30T05:09:23Z",
       "authors": [
-        "Yuan Yin",
-        "Elias Ramzi",
-        "Tuan-Hung Vu",
-        "Marc Lafon",
-        "Yihong Xu",
-        "Éloi Zablocki",
-        "Alexandre Boulch",
-        "Andrei Bursuc",
-        "Matthieu Cord"
+        "Duy Tran Thanh",
+        "Thien-Phuc Doan",
+        "Long Nguyen-Vu",
+        "Ngo Tan Vu Khanh"
       ],
       "categories": [
         "cs.CV",
         "cs.LG",
         "cs.RO"
+      ]
+    },
+    {
+      "title": "Myodyssey: A Muscle-Driven Motion Generalist Trained through a Differentiable Musculoskeletal World Model",
+      "summary": "Generalist motion-tracking policies trained on hundreds of hours of motion capture reproduce diverse human movements with humanoid robots and torque-driven characters. However, extending this capability to musculoskeletal models remains costly because of their more complex joint structures and muscle geometry, together with the need to control hundreds of redundant muscles. We present Myodyssey…",
+      "link": "http://arxiv.org/abs/2611.40448v1",
+      "published": "2026-11-30T05:03:25Z",
+      "authors": [
+        "Yifei Yuan",
+        "Xianlian Zhou"
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.LG"
+      ]
+    },
+    {
+      "title": "Vision Transformers Need Separated Local and Global Information Processing",
+      "summary": "Self-supervised vision transformers have become common foundation models for several applications. However, when trained at scale, these models suffer from degraded local feature representations, in which often uninformative image-background patches store global class information. While several interventions have been proposed to detect and alleviate this problem, the underlying mechanism…",
+      "link": "http://arxiv.org/abs/2611.40443v1",
+      "published": "2026-11-30T04:57:04Z",
+      "authors": [
+        "Mingze Ma",
+        "Ravi Garg",
+        "Simon Lucey"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "The Fault in Our Metrics: Revisiting Generative Model Evaluation with Chamfer Distance",
+      "summary": "Evaluation metrics decide which image generative models are judged better, yet widely used metrics are either uninformative or unreliable. Generative performance should be evaluated across two separate axes: the realism of the generated samples and their coverage of the real distribution. Most popular metrics, like FID and FD_DINOv2, report a single symmetric score that conflates these two axes…",
+      "link": "http://arxiv.org/abs/2611.40442v1",
+      "published": "2026-11-30T04:56:59Z",
+      "authors": [
+        "Chirag Vashist",
+        "Vaibhav Santhosh",
+        "Tristan Engst",
+        "Yanshu Zhang",
+        "Ke Li"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ]
+    },
+    {
+      "title": "What Should Remain After Forgetting? Rethinking LLM Unlearning as Predictive Posterior Correction",
+      "summary": "LLM unlearning is often implemented by assigning surrogate targets, such as refusal, uniformity, or likelihood suppression, to forget-related prompts. We argue that this surrogate assignment view is misaligned with the counterfactual goal of unlearning: recovering the retain-only predictive posterior. This mismatch is especially problematic in mixed-evidence regimes, where a response may be…",
+      "link": "http://arxiv.org/abs/2611.40439v1",
+      "published": "2026-11-30T04:56:07Z",
+      "authors": [
+        "Jingyue Cong",
+        "Andy Song",
+        "Alexis Horde-Vo",
+        "Kai Wei",
+        "Li Shen",
+        "Yameng Peng",
+        "Feng Liu",
+        "Estrid He"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ]
+    },
+    {
+      "title": "Molecular Strings for LLM Reasoning: Unit-Query Alignment and Representational Locality as Design Principles",
+      "summary": "Molecular strings interface chemical structures with large language models (LLMs), yet the features supporting molecular reasoning remain unclear. We propose two design principles: unit-query alignment, whereby units correspond to queried chemical concepts, and representational locality, whereby structural edits remain local in the string. We instantiate both in LAUGHS, a hierarchy of named…",
+      "link": "http://arxiv.org/abs/2611.40429v1",
+      "published": "2026-11-30T04:46:34Z",
+      "authors": [
+        "Gunwook Nam",
+        "Gaeun Sun",
+        "Yousung Jung"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "RoboMATCH: Monitoring-Augmented Task and Control Hierarchy for Adaptive Multi-Timescale Coordination in Generalist Robot Manipulation",
+      "summary": "While general-purpose large models increasingly demonstrate the ability to directly generate robot actions, their high inference latency creates a fundamental timescale dilemma in continuous physical execution: short execution horizons incur prohibitive decision overhead, whereas fixed long horizons suffer from open-loop blindness during fine-grained contact or unexpected anomalies. To resolve…",
+      "link": "http://arxiv.org/abs/2611.40428v1",
+      "published": "2026-11-30T04:46:16Z",
+      "authors": [
+        "Zihan Yang",
+        "Zhangzheng Tu",
+        "Weiye Hu",
+        "Baijun Chen",
+        "Zanxin Chen",
+        "Xiangwei Jiang",
+        "Xiaokang Yang",
+        "Yao Mu"
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "PhysiOmniDuplex-Bench: A Benchmark for Embodied Interactive Agents in Real-World Physical Environments",
+      "summary": "As embodied agents take on customer-facing roles in retail, food service, and reception, evaluating how reliably they interact in shared physical environments becomes a practical requirement for real-world applications. The evidence needed to interpret a request is distributed across people, speech, objects, and actions, and changes as the interaction unfolds. The agent's own actions shape how…",
+      "link": "http://arxiv.org/abs/2611.40424v1",
+      "published": "2026-11-30T04:38:42Z",
+      "authors": [
+        "Kang Feng",
+        "Yi Wang",
+        "Jian Wang",
+        "Lin Shen",
+        "Dong Liu",
+        "Weijie Wang",
+        "Mingcai Yuan",
+        "Chang Xu",
+        "Shaobo Wang",
+        "Huijun Zhang",
+        "Shaolei Yang",
+        "Xiaoye Qu",
+        "Zhijun Tu",
+        "Anna Wang",
+        "Shengqiang Liu",
+        " Rachel"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.HC",
+        "cs.MM"
       ]
     }
   ]

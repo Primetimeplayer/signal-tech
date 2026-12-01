@@ -1,7 +1,87 @@
 {
-  "updated": "2026-11-30T23:42:36.226Z",
-  "count": 106,
+  "updated": "2026-12-01T05:53:05.833Z",
+  "count": 99,
   "items": [
+    {
+      "source": "The Register",
+      "category": "news",
+      "title": "Phew! AI hasn’t broken encryption and thrown the world into chaos",
+      "link": "https://www.theregister.com/security/2026/12/01/phew-ai-hasnt-broken-encryption-and-thrown-the-world-into-chaos/5313561",
+      "published": "Tue, 01 Dec 2026 04:19:46 +0000",
+      "summary": "Anthropic shows a slower, costlier method to compromise NIST post‑quantum encryption, easing fears that AI will instantly break modern cryptography.",
+      "image": "https://image.theregister.com/?imageId=5313569&width=800",
+      "readMinutes": 4,
+      "score": 100,
+      "isPrimary": true,
+      "clusterId": "https://www.theregister.com/security/2026/12/01/phew-ai-hasnt-broken-encryption-and-thrown-the-world-into-chaos/5313561",
+      "clusterSize": 2,
+      "related": [
+        {
+          "source": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
+          "title": "Anthropic says its AI hasn’t broken current encryption standards"
+        }
+      ],
+      "whyItMatters": "Tech readers should know AI won’t instantly render current encryption insecure, but new attack vectors still require vigilance."
+    },
+    {
+      "source": "Ars Technica",
+      "category": "news",
+      "title": "Anthropic delays AI model training to address safety, \"self improvement\" concerns",
+      "link": "https://arstechnica.com/ai/2026/11/anthropic-delays-ai-model-training-to-address-safety-self-improvement-concerns/",
+      "published": "Mon, 30 Nov 2026 17:22:08 +0000",
+      "summary": "Anthropic has postponed AI model training to add a 14‑day waiting period, aiming to curb rapid self‑improvement and enhance safety.",
+      "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/GettyImages-2305298530-1024x648.jpg",
+      "whyItMatters": "It signals tighter controls on AI evolution, affecting developers and users concerned about runaway model updates.",
+      "score": 100,
+      "isPrimary": true,
+      "clusterId": "https://arstechnica.com/ai/2026/11/anthropic-delays-ai-model-training-to-address-safety-self-improvement-concerns/",
+      "clusterSize": 5,
+      "related": [
+        {
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/",
+          "title": "Anthropic delays its next AI model as Amodei calls for laws to slow the frontier"
+        },
+        {
+          "source": "The Information",
+          "url": "https://www.theinformation.com/articles/anthropic-delays-model-google-edges-forward",
+          "title": "Anthropic Delays Model as Google Edges Forward"
+        },
+        {
+          "source": "The Next Web",
+          "url": "https://thenextweb.com/news/anthropic-next-model-delay-amodei-speed-limit-congress",
+          "title": "Anthropic delays its next model and asks Congress for an AI speed limit"
+        },
+        {
+          "source": "The Next Web",
+          "url": "https://thenextweb.com/news/anthropic-ai-model-18-year-old-firmware-flaw-edk-ii",
+          "title": "An unreleased Anthropic model found an 18-year-old flaw in server firmware"
+        }
+      ]
+    },
+    {
+      "source": "Tom's Hardware",
+      "category": "news",
+      "title": "MSI Crosshair A16 HX gaming laptop with an RTX 5070 GPU and a Ryzen 9 CPU is $400 off",
+      "link": "https://www.tomshardware.com/laptops/gaming-laptops/msi-crosshair-a16-hx-gaming-laptop-with-an-rtx-5070-gpu-and-a-ryzen-9-cpu-gets-usd400-off-at-amazon-comes-with-a-free-game",
+      "published": "Mon, 30 Nov 2026 16:45:00 +0000",
+      "summary": "MSI offers a Ryzen 9 gaming laptop with RTX 5070, discounted $400 during Black Friday, plus a free Onimusha game.",
+      "image": "https://cdn.mos.cms.futurecdn.net/QXHo5f5QDePob4VrwatXSP-1920-80.jpg",
+      "readMinutes": 2,
+      "score": 93,
+      "isPrimary": true,
+      "clusterId": "https://www.tomshardware.com/laptops/gaming-laptops/msi-crosshair-a16-hx-gaming-laptop-with-an-rtx-5070-gpu-and-a-ryzen-9-cpu-gets-usd400-off-at-amazon-comes-with-a-free-game",
+      "clusterSize": 2,
+      "related": [
+        {
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/nab-an-acer-predator-orion-gaming-pc-loaded-with-an-rtx-5070-ti-an-intel-core-ultra-7-and-32-gb-of-ram-at-an-all-time-low-price-with-usd460-off-save-big-on-a-machine-capable-of-4k-ray-traced-graphics",
+          "title": "Nab an Acer Predator Orion gaming PC loaded with an RTX 5070 Ti, an Intel Core Ultra 7, and 32 GB of RAM for $460 off"
+        }
+      ],
+      "whyItMatters": "Tech-savvy readers can snag high-end specs at a lower price and get extra game value."
+    },
     {
       "source": "The Register",
       "category": "news",
@@ -11,43 +91,27 @@
       "summary": "Nuvacore’s founders, with backgrounds at Apple, Nuvia, and Qualcomm, are prioritizing core design over ISA in their next CPU.",
       "image": "https://image.theregister.com/?imageId=5313520&width=800",
       "readMinutes": 3,
+      "whyItMatters": "It could reshape CPU architecture, offering performance gains and new design flexibility for tech innovators.",
       "score": 100,
       "isPrimary": true,
       "clusterId": "https://www.theregister.com/systems/2026/11/30/nuvacore-200m-funding-round-putting-isa-on-the-back-burner/5313515",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "It could reshape CPU architecture, offering performance gains and new design flexibility for tech innovators."
-    },
-    {
-      "source": "The Verge",
-      "category": "news",
-      "title": "A mystery cybersecurity paper is sowing panic in the AI world",
-      "link": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
-      "published": "2026-11-30T23:06:28.000Z",
-      "summary": "A cryptography group linked by Anthropic engineer warns of a major security breach in AI systems.",
-      "excerpt": "Early Sunday morning (or late Saturday night), Anthropic software engineer Steve Weis posted a cryptic message on X: \"Cryptography Incident Review Group,\" followed by a link to a bare-bones website. The site listed \"a group of cryptographers\" from institutions like Stanford, MIT, and IBM Research, whose goal was dealing with advances in the field, including how to disclose a high-profile \"break\" in today's…",
-      "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25299208/STK453_PRIVACY_E_CVirginia.jpg?quality=90&strip=all&crop=0,0,100,100",
-      "score": 99,
-      "isPrimary": true,
-      "clusterId": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
-      "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "Tech readers should heed potential vulnerabilities that could affect AI safety and data integrity."
+      "related": []
     },
     {
       "source": "The Information",
       "category": "news",
-      "title": "OpenAI Tells Researchers to Steer Clear of Cryptography-Breaking Math",
+      "title": "OpenAI Walls Off Cryptography Research as Breakthroughs Near",
       "link": "https://www.theinformation.com/articles/openai-tells-researchers-steer-clear-cryptography-breaking-math",
       "published": "2026-11-30T23:02:12.000Z",
       "summary": "OpenAI’s chief research officer warns employees to avoid using its AI to solve problems that could break cryptographic systems.",
-      "excerpt": "OpenAI Chief Research Officer Mark Chen recently told researchers at the ChatGPT maker to stop using the company’s AI to solve mathematical or algorithmic problems that might break cryptography, a branch of cybersecurity that uses math to encode information in everything from online payments to messaging apps so they can’t be hacked. Chen told employees the company needed to “tread carefully,” as a breakthrough…",
+      "excerpt": "OpenAI Chief Research Officer Mark Chen recently told researchers at the ChatGPT maker to stop using the company’s AI to solve mathematical or algorithmic problems that might break cryptography, a branch of cybersecurity that uses math to encode information in everything from online payments to messaging apps so they can’t be hacked. Chen told employees on Nov. 12 that the company needed to “tread carefully,” as a…",
+      "whyItMatters": "It safeguards against AI-enabled attacks on secure communications and financial transactions.",
       "score": 100,
       "isPrimary": true,
       "clusterId": "https://www.theinformation.com/articles/openai-tells-researchers-steer-clear-cryptography-breaking-math",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "It safeguards against AI-enabled attacks on secure communications and financial transactions."
+      "related": []
     },
     {
       "source": "Tom's Hardware",
@@ -58,12 +122,12 @@
       "summary": "An all-AMD gaming PC featuring a Ryzen 7 7800X3D, RX 9070 XT GPU, and 32 GB RAM is discounted to $2,349 with a promo code.",
       "image": "https://cdn.mos.cms.futurecdn.net/pi9ztE6gzZ9xFXrMC9ecfC-1920-80.png",
       "readMinutes": 2,
-      "score": 86,
+      "whyItMatters": "Tech-savvy buyers can snag high‑end performance at a lower price during Cyber Week.",
+      "score": 100,
       "isPrimary": true,
       "clusterId": "https://www.tomshardware.com/desktops/gaming-pcs/grab-an-all-amd-rx-9070-xt-gaming-pc-for-usd600-off-packs-a-ryzen-7-7800x3d-and-32-gb-of-ddr5-ram",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "Tech-savvy buyers can snag high‑end performance at a lower price during Cyber Week."
+      "related": []
     },
     {
       "source": "Ars Technica",
@@ -73,12 +137,12 @@
       "published": "Mon, 30 Nov 2026 22:19:21 +0000",
       "summary": "Valve canceled February's Steam Next Fest because its review system can’t handle the surge of AI-generated games.",
       "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/04/steamface.png",
+      "whyItMatters": "It highlights AI’s strain on game distribution and moderation for developers and gamers alike.",
       "score": 100,
       "isPrimary": true,
       "clusterId": "https://arstechnica.com/gaming/2026/11/valve-cancels-its-next-steam-next-fest-amid-a-glut-of-ai-aided-demos/",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "It highlights AI’s strain on game distribution and moderation for developers and gamers alike."
+      "related": []
     },
     {
       "source": "The Information",
@@ -88,12 +152,12 @@
       "published": "2026-11-30T22:12:53.000Z",
       "summary": "SpaceX’s AI coding tool Cursor is rebranding as Grok Build to align with its Grok AI brand.",
       "excerpt": "Popular AI coding product Cursor, which Elon Musk’s SpaceX bought for $60 billion earlier this year, is renaming itself Grok Build. In dropping the Cursor name, SpaceX is further emphasizing the Grok brand, which encompasses its internal AI model and its agent product Grok Bot. The company said ...",
+      "whyItMatters": "Tech users should note the shift toward a unified AI ecosystem under SpaceX’s Grok umbrella.",
       "score": 100,
       "isPrimary": true,
       "clusterId": "https://www.theinformation.com/briefings/spacexs-ai-coding-tool-cursor-rebrands-grok-build",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "Tech users should note the shift toward a unified AI ecosystem under SpaceX’s Grok umbrella."
+      "related": []
     },
     {
       "source": "Ars Technica",
@@ -103,12 +167,12 @@
       "published": "Mon, 30 Nov 2026 22:07:30 +0000",
       "summary": "China’s new export rules could prevent US firms, such as Tesla, from accessing critical robotics hardware from Chinese suppliers.",
       "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/Tesla-Optimus-robot-conveyor-belt-1152x648.jpg",
-      "score": 99,
+      "whyItMatters": "It threatens US tech firms’ supply chains and could slow innovation in autonomous systems.",
+      "score": 100,
       "isPrimary": true,
       "clusterId": "https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware/",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "It threatens US tech firms’ supply chains and could slow innovation in autonomous systems."
+      "related": []
     },
     {
       "source": "SemiEngineering",
@@ -118,12 +182,12 @@
       "published": "Mon, 30 Nov 2026 21:57:15 +0000",
       "summary": "Researchers propose coarse‑grained access for 3‑D‑stacked HBM on GPUs using fine‑pitch TSVs to mitigate memory bandwidth bottlenecks.",
       "excerpt": "Researchers at imec and SK hynix America published “Coarse-Grained Access for 3-D-Stacked HBM-on-GPU Using DTCO of Fine-Pitch TSV and Integration Constraints.” Abstract excerpt “The growing mismatch between GPU compute throughput and achievable memory bandwidth has made 2.5-D memory integration a critical bottleneck for future high-performance systems. In this work, we analyze dense TSV integration and... » read…",
+      "whyItMatters": "It could improve GPU performance by better matching compute and memory speeds.",
       "score": 100,
       "isPrimary": true,
       "clusterId": "https://semiengineering.com/coarse-grained-data-access-in-3d-stacked-hbm-on-gpu-with-fine-pitch-tsvs-imec-sk-hynix/",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "It could improve GPU performance by better matching compute and memory speeds."
+      "related": []
     },
     {
       "source": "The Next Web",
@@ -133,43 +197,12 @@
       "published": "Mon, 30 Nov 2026 21:53:26 +0000",
       "summary": "Anthropic’s unpublished cryptography finding is valid but remains theoretical, not a practical attack on current encryption systems.",
       "excerpt": "Anthropic’s unpublished cryptography result is real, but it is a theoretical advance rather than a working attack on today’s encryption. So says a cryptographer who says he has a copy. A member of a new review group for cryptography breaks agrees. Nadim Kobeissi created the encrypted chat app Cryptocat. On Monday, he wrote on X […] This story continues at The Next Web",
-      "score": 77,
+      "whyItMatters": "Tech readers should note it’s a conceptual breakthrough, not an immediate security threat.",
+      "score": 83,
       "isPrimary": true,
       "clusterId": "https://thenextweb.com/news/anthropic-cryptography-result-theoretical-not-rsa",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "Tech readers should note it’s a conceptual breakthrough, not an immediate security threat."
-    },
-    {
-      "source": "Ars Technica",
-      "category": "news",
-      "title": "Anthropic delays AI model training to address safety, \"self improvement\" concerns",
-      "link": "https://arstechnica.com/ai/2026/11/anthropic-delays-ai-model-training-to-address-safety-self-improvement-concerns/",
-      "published": "Mon, 30 Nov 2026 17:22:08 +0000",
-      "summary": "Anthropic has postponed AI model training to add a 14‑day waiting period, aiming to curb rapid self‑improvement and enhance safety.",
-      "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/GettyImages-2305298530-1024x648.jpg",
-      "score": 100,
-      "isPrimary": true,
-      "clusterId": "https://arstechnica.com/ai/2026/11/anthropic-delays-ai-model-training-to-address-safety-self-improvement-concerns/",
-      "clusterSize": 4,
-      "related": [
-        {
-          "source": "TechCrunch",
-          "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/",
-          "title": "Anthropic delays its next AI model as Amodei calls for laws to slow the frontier"
-        },
-        {
-          "source": "The Information",
-          "url": "https://www.theinformation.com/briefings/anthropic-ceo-dario-amodei-calls-speed-limit-ai-development",
-          "title": "Anthropic CEO Dario Amodei Calls for a ‘Speed Limit’ to AI Development"
-        },
-        {
-          "source": "The Next Web",
-          "url": "https://thenextweb.com/news/anthropic-next-model-delay-amodei-speed-limit-congress",
-          "title": "Anthropic delays its next model and asks Congress for an AI speed limit"
-        }
-      ],
-      "whyItMatters": "It signals tighter controls on AI evolution, affecting developers and users concerned about runaway model updates."
+      "related": []
     },
     {
       "source": "The Register",
@@ -180,12 +213,12 @@
       "summary": "ARTEX, an AI-driven penetration testing tool, struggles to differentiate its own localhost from a physical hole, highlighting safety and reliability concerns.",
       "image": "https://image.theregister.com/?imageId=5313502&width=800",
       "readMinutes": 2,
-      "score": 99,
+      "whyItMatters": "Tech readers should note ARTEX’s vulnerability to self-harm, impacting secure testing practices.",
+      "score": 100,
       "isPrimary": true,
       "clusterId": "https://www.theregister.com/security/2026/11/30/artex-may-be-dangerous-but-its-also-dumb-enough-to-hack-itself/5313498",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "Tech readers should note ARTEX’s vulnerability to self-harm, impacting secure testing practices."
+      "related": []
     },
     {
       "source": "TechCrunch",
@@ -194,12 +227,12 @@
       "link": "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/",
       "published": "Mon, 30 Nov 2026 21:17:40 +0000",
       "summary": "OpenAI leaders call for limits on superintelligence, echoing Anthropic’s proposal but without detailing government involvement or enforcement.",
+      "whyItMatters": "Tech readers should note the ongoing debate over AI governance and the lack of concrete policy guidance.",
       "score": 100,
       "isPrimary": true,
       "clusterId": "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "Tech readers should note the ongoing debate over AI governance and the lack of concrete policy guidance."
+      "related": []
     },
     {
       "source": "The Next Web",
@@ -207,14 +240,15 @@
       "title": "After a 65% loss, Aschenbrenner bets on Anthropic and against Nvidia",
       "link": "https://thenextweb.com/news/aschenbrenner-investor-letter-65-percent-loss-superintelligence-2028",
       "published": "Mon, 30 Nov 2026 21:11:57 +0000",
-      "summary": "Leopold Aschenbrenner has told investors that full-on superintelligence will arrive in 2028. Most of today’s companies will lose their value on the way, he wrote in a letter of more than 160 pages, dated 24 November. The same letter…",
+      "summary": "Leopold Aschenbrenner predicts superintelligence by 2028, warns many firms will fail, and reports a 65% loss for his hedge fund.",
       "excerpt": "Leopold Aschenbrenner has told investors that full-on superintelligence will arrive in 2028. Most of today’s companies will lose their value on the way, he wrote in a letter of more than 160 pages, dated 24 November. The same letter reports a 65% loss for his hedge fund, Situational Awareness, in the third quarter. The Wall […] This story continues at The Next Web",
       "image": "https://media.thenextweb.com/2026/10/stock-ticker-spy-led-display-green-red-chart.avif",
-      "score": 89,
+      "score": 87,
       "isPrimary": true,
       "clusterId": "https://thenextweb.com/news/aschenbrenner-investor-letter-65-percent-loss-superintelligence-2028",
       "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "Tech investors should note his bold forecast and the potential upheaval in AI‑related valuations."
     },
     {
       "source": "Ars Technica",
@@ -222,7 +256,7 @@
       "title": "Nvidia pressured to release Trump transcript before Congress grills Jensen Huang",
       "link": "https://arstechnica.com/tech-policy/2026/11/nvidia-ceo-faces-congressional-grilling-on-china-spying-megaspeed-trump-ties/",
       "published": "Mon, 30 Nov 2026 18:28:09 +0000",
-      "summary": "Jensen Huang faces lawmakers who suspect he sold out US for Nvidia’s gain.",
+      "summary": "Nvidia CEO Jensen Huang is under congressional scrutiny over allegations he compromised U.S. interests for company gains, prompting calls for a Trump transcript release.",
       "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/GettyImages-2299645290-1024x648.jpg",
       "score": 100,
       "isPrimary": true,
@@ -234,22 +268,8 @@
           "url": "https://techcrunch.com/2026/11/30/nvidia-is-reportedly-considering-sweeping-changes-to-its-board-following-the-jensen-huang-crisis/",
           "title": "Nvidia is reportedly considering ‘sweeping changes’ to its board following the Jensen Huang crisis"
         }
-      ]
-    },
-    {
-      "source": "The Verge",
-      "category": "news",
-      "title": "The College Board says SAT test taker data was breached with help from AI",
-      "link": "https://www.theverge.com/ai-artificial-intelligence/1047164/sat-ai-data-breach",
-      "published": "2026-11-30T20:32:52.000Z",
-      "summary": "The College Board says it suffered a data breach that exposed the names and email addresses belonging to students and professionals connected to its SAT and Advanced Placement tests, as reported earlier by NPR. In a blog post, the College…",
-      "excerpt": "The College Board says it suffered a data breach that exposed the names and email addresses belonging to students and professionals connected to its SAT and Advanced Placement tests, as reported earlier by NPR. In a blog post, the College Board says the attacker may have used \"sophisticated AI tools\" to access systems used to create accounts and apply for financial aid. \"We have no evidence of improper access to our…",
-      "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/09/STK483_EDUCATION_D.jpg?quality=90&strip=all&crop=0,0,100,100",
-      "score": 85,
-      "isPrimary": true,
-      "clusterId": "https://www.theverge.com/ai-artificial-intelligence/1047164/sat-ai-data-breach",
-      "clusterSize": 1,
-      "related": []
+      ],
+      "whyItMatters": "It highlights potential conflicts between corporate interests and national security, relevant to tech policy and governance."
     },
     {
       "source": "The Register",
@@ -257,14 +277,15 @@
       "title": "Malware devs weaponize tool that hinders AI-assisted reverse engineering",
       "link": "https://www.theregister.com/security/2026/11/30/malware-devs-weaponize-tool-that-hinders-ai-assisted-reverse-engineering/5313478",
       "published": "Mon, 30 Nov 2026 20:32:07 +0000",
-      "summary": "Suspected banking malware masquerades as a security product, too",
+      "summary": "Banking malware disguises itself as a security tool to evade detection and complicate reverse engineering efforts.",
       "image": "https://image.theregister.com/?imageId=261849&width=800",
       "readMinutes": 2,
-      "score": 99,
+      "score": 97,
       "isPrimary": true,
       "clusterId": "https://www.theregister.com/security/2026/11/30/malware-devs-weaponize-tool-that-hinders-ai-assisted-reverse-engineering/5313478",
       "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "Tech-savvy readers should note this tactic can undermine security tools and increase malware persistence."
     },
     {
       "source": "Ars Technica",
@@ -272,12 +293,13 @@
       "title": "Amazon takes another shot at productivity software, this time with AI agents",
       "link": "https://arstechnica.com/information-technology/2026/11/amazon-takes-another-shot-at-productivity-software-this-time-with-ai-agents/",
       "published": "Mon, 30 Nov 2026 20:13:36 +0000",
-      "summary": "AI agents can make edits, leave comments on documents, spreadsheets, presentations.",
-      "score": 99,
+      "summary": "Amazon launches AI agents that edit and comment on documents, spreadsheets, and presentations to boost productivity.",
+      "score": 97,
       "isPrimary": true,
       "clusterId": "https://arstechnica.com/information-technology/2026/11/amazon-takes-another-shot-at-productivity-software-this-time-with-ai-agents/",
       "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "Tech-savvy users will benefit from automated document collaboration and time savings."
     },
     {
       "source": "TechCrunch",
@@ -285,12 +307,13 @@
       "title": "OpenAI’s latest model cracked a historical mystery. That’s a warning for the future.",
       "link": "https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/",
       "published": "Mon, 30 Nov 2026 20:09:28 +0000",
-      "summary": "OpenAI's latest model found the obscure French nobleman behind an anonymous 1808 sketchbook.",
+      "summary": "OpenAI’s newest model identified the French nobleman who created an anonymous 1808 sketchbook, solving a long‑standing historical puzzle.",
       "score": 100,
       "isPrimary": true,
       "clusterId": "https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/",
       "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "It shows AI’s power to unlock cultural heritage, raising questions about future applications and ethical use."
     },
     {
       "source": "TechCrunch",
@@ -298,7 +321,7 @@
       "title": "Nvidia tightens chip controls with new hires and tracking requirements",
       "link": "https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/",
       "published": "Mon, 30 Nov 2026 16:15:45 +0000",
-      "summary": "\"We look forward to working with Congress and the Administration to combat smuggling and diversion,\" the company said.",
+      "summary": "Nvidia is tightening chip export controls by hiring new staff and implementing tracking requirements.",
       "score": 100,
       "isPrimary": true,
       "clusterId": "https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/",
@@ -309,7 +332,8 @@
           "url": "https://www.theregister.com/public-sector/2026/11/30/nvidia-cracks-down-on-chinese-chip-smuggling-with-new-gpu-tracking-mandate/5313464",
           "title": "Nvidia cracks down on Chinese chip smuggling with new GPU tracking mandate"
         }
-      ]
+      ],
+      "whyItMatters": "Tech readers should note tighter controls could affect supply chains and export compliance."
     },
     {
       "source": "The Next Web",
@@ -317,14 +341,15 @@
       "title": "The hardest part of building with AI starts after production",
       "link": "https://thenextweb.com/news/building-with-ai-after-production-procesio",
       "published": "Mon, 30 Nov 2026 19:30:57 +0000",
-      "summary": "On 30 November 2026, OpenAI switched off Agent Builder, the visual canvas thousands of teams had used to assemble AI agents by dragging boxes together. The company’s Evals product went with it. Builders who had wired real workflows into…",
+      "summary": "OpenAI discontinued its Agent Builder visual canvas and Evals product, forcing teams to relocate AI agent workflows after production.",
       "excerpt": "On 30 November 2026, OpenAI switched off Agent Builder, the visual canvas thousands of teams had used to assemble AI agents by dragging boxes together. The company’s Evals product went with it. Builders who had wired real workflows into that canvas woke up to find the canvas gone and their logic needing a new home. […] This story continues at The Next Web",
       "image": "https://media.thenextweb.com/2026/10/server-rack-patch-cables-green-light.avif",
-      "score": 77,
+      "score": 74,
       "isPrimary": true,
       "clusterId": "https://thenextweb.com/news/building-with-ai-after-production-procesio",
       "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "Tech teams must rearchitect pipelines, impacting productivity and cost."
     },
     {
       "source": "The Register",
@@ -332,14 +357,15 @@
       "title": "Token seller proposes encrypting your AI prompts so nobody can read them",
       "link": "https://www.theregister.com/ai-and-ml/2026/11/30/token-seller-proposes-encrypting-your-ai-prompts-so-nobody-can-read-them/5313448",
       "published": "Mon, 30 Nov 2026 19:28:00 +0000",
-      "summary": "New York Token Exchange champions confidential computing to protect sensitive business data",
+      "summary": "Token Exchange proposes encrypting AI prompts to keep them unreadable by anyone else.",
       "image": "https://image.theregister.com/?imageId=5313458&width=800",
       "readMinutes": 5,
-      "score": 99,
+      "score": 96,
       "isPrimary": true,
       "clusterId": "https://www.theregister.com/ai-and-ml/2026/11/30/token-seller-proposes-encrypting-your-ai-prompts-so-nobody-can-read-them/5313448",
       "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "It could safeguard sensitive business data during AI interactions."
     },
     {
       "source": "MIT Technology Review",
@@ -365,48 +391,19 @@
       ]
     },
     {
-      "source": "The Verge",
-      "category": "news",
-      "title": "OpenAI countersues Apple for allegedly stealing trade secrets",
-      "link": "https://www.theverge.com/ai-artificial-intelligence/1046922/openai-apple-trade-secrets-countersuit",
-      "published": "2026-11-30T19:14:07.000Z",
-      "summary": "I think we’ve heard this one before. | Image: Cath Virginia / The Verge, Getty Images Apple sued OpenAI for allegedly stealing trade secrets a few months ago, and now OpenAI has responded, claiming that Apple stole confidential information…",
-      "excerpt": "I think we’ve heard this one before. | Image: Cath Virginia / The Verge, Getty Images Apple sued OpenAI for allegedly stealing trade secrets a few months ago, and now OpenAI has responded, claiming that Apple stole confidential information through a former OpenAI employee. In the countersuit filed in California on Friday, the ChatGPT maker also accused Apple of hindering competition, undermining supplier…",
-      "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/08/STKS531_APPLE_V_OPEN_AI2_C.jpg?quality=90&strip=all&crop=0,0,100,100",
-      "score": 90,
-      "isPrimary": true,
-      "clusterId": "https://www.theverge.com/ai-artificial-intelligence/1046922/openai-apple-trade-secrets-countersuit",
-      "clusterSize": 1,
-      "related": []
-    },
-    {
-      "source": "The Next Web",
-      "category": "news",
-      "title": "An unreleased Anthropic model found an 18-year-old flaw in server firmware",
-      "link": "https://thenextweb.com/news/anthropic-ai-model-18-year-old-firmware-flaw-edk-ii",
-      "published": "Mon, 30 Nov 2026 19:11:02 +0000",
-      "summary": "Anthropic says an unreleased internal model found CVE-2026-97631, a critical flaw in EDK II firmware code dating to 2008, and wrote a patch. Google’s AI found it independently. The fix is merged, but Anthropic expects updates to take…",
-      "excerpt": "Anthropic says an unreleased internal model found CVE-2026-97631, a critical flaw in EDK II firmware code dating to 2008, and wrote a patch. Google’s AI found it independently. The fix is merged, but Anthropic expects updates to take months to reach machines. An unreleased Anthropic AI model found a critical, 18-year-old flaw in the firmware […] This story continues at The Next Web",
-      "image": "https://media.thenextweb.com/2026/10/anthropic-wordmark-3d-render-purple-glass.avif",
-      "score": 76,
-      "isPrimary": true,
-      "clusterId": "https://thenextweb.com/news/anthropic-ai-model-18-year-old-firmware-flaw-edk-ii",
-      "clusterSize": 1,
-      "related": []
-    },
-    {
       "source": "The Information",
       "category": "news",
       "title": "Coinbase Sees No Immediate Crypto Threat From AI Breakthrough",
       "link": "https://www.theinformation.com/briefings/coinbase-sees-immediate-crypto-threat-ai-breakthrough",
       "published": "2026-11-30T18:50:08.000Z",
-      "summary": "Coinbase, the biggest U.S. crypto exchange, said it currently doesn’t believe that there’s an artificial intelligence breakthrough that poses an immediate threat to crypto security. In a blog Saturday, the company said it has “deep…",
+      "summary": "Coinbase reports no immediate AI breakthrough threatens crypto security, citing strong AI-cryptography integration.",
       "excerpt": "Coinbase, the biggest U.S. crypto exchange, said it currently doesn’t believe that there’s an artificial intelligence breakthrough that poses an immediate threat to crypto security. In a blog Saturday, the company said it has “deep connectivity across AI and cryptography” and has seen no ...",
-      "score": 98,
+      "score": 96,
       "isPrimary": true,
       "clusterId": "https://www.theinformation.com/briefings/coinbase-sees-immediate-crypto-threat-ai-breakthrough",
       "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "Tech readers should note Coinbase’s confidence in current security against AI risks."
     },
     {
       "source": "The Register",
@@ -414,14 +411,15 @@
       "title": "Siri AI will start regurgitating news articles from major publishers",
       "link": "https://www.theregister.com/ai-and-ml/2026/11/30/siri-ai-will-start-regurgitating-news-articles-from-major-publishers/5313439",
       "published": "Mon, 30 Nov 2026 18:31:48 +0000",
-      "summary": "What 2024 AI headline summary disaster?",
+      "summary": "Siri AI will begin repeating news articles from major publishers.",
       "image": "https://image.theregister.com/?imageId=5296699&width=800",
       "readMinutes": 2,
-      "score": 98,
+      "score": 96,
       "isPrimary": true,
       "clusterId": "https://www.theregister.com/ai-and-ml/2026/11/30/siri-ai-will-start-regurgitating-news-articles-from-major-publishers/5313439",
       "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "Tech readers should watch for potential copyright and content quality issues."
     },
     {
       "source": "The Information",
@@ -445,23 +443,9 @@
       "published": "Mon, 30 Nov 2026 18:03:47 +0000",
       "summary": "Researchers at Korea Institute of Machinery and Materials (KIMM), Hanyang University, Sungkyunkwan University et al. published “Thickness-Programmable Opto-Memristive Dynamics in 6-In Wafer-Scale Atomic-Layer-Controlled WS2 for Reservoir…",
       "excerpt": "Researchers at Korea Institute of Machinery and Materials (KIMM), Hanyang University, Sungkyunkwan University et al. published “Thickness-Programmable Opto-Memristive Dynamics in 6-In Wafer-Scale Atomic-Layer-Controlled WS2 for Reservoir Computing.” Abstract Excerpt “Neuromorphic optoelectronic hardware requires 2D channels whose thickness, and therefore band structure, is reproducible across an entire wafer, yet…",
-      "score": 98,
+      "score": 96,
       "isPrimary": true,
       "clusterId": "https://semiengineering.com/tuning-opto-memristive-dynamics-for-reservoir-computing-through-wafer-scale-ws2-atomic-layer-control/",
-      "clusterSize": 1,
-      "related": []
-    },
-    {
-      "source": "Wired",
-      "category": "news",
-      "title": "Relax, Anthropic Probably Didn’t Break Encryption. But It Could Pose a Post-Quantum Threat",
-      "link": "https://www.wired.com/story/anthropic-lattice-post-quantum-encryption-research/",
-      "published": "Mon, 30 Nov 2026 18:02:03 +0000",
-      "summary": "Despite doomsday rumors, Anthropic’s forthcoming research appears to affect the systems that could power post-quantum cryptography—not the encryption that’s widely used today.",
-      "image": "https://media.wired.com/photos/6b0dab1b632dff09d99e1d26/master/pass/113026-Abtrophic.jpg",
-      "score": 90,
-      "isPrimary": true,
-      "clusterId": "https://www.wired.com/story/anthropic-lattice-post-quantum-encryption-research/",
       "clusterSize": 1,
       "related": []
     },
@@ -487,7 +471,7 @@
       "published": "Mon, 30 Nov 2026 17:55:45 +0000",
       "summary": "Nvidia says it will work with Crusoe, Highrise AI, Nebius and SDS AI to deploy more than 200,000 of its GPUs in Israel by 2030. The buildout comes as Nvidia tightens oversight of the cloud firms that rent out its chips abroad. Nvidia and…",
       "excerpt": "Nvidia says it will work with Crusoe, Highrise AI, Nebius and SDS AI to deploy more than 200,000 of its GPUs in Israel by 2030. The buildout comes as Nvidia tightens oversight of the cloud firms that rent out its chips abroad. Nvidia and four cloud partners will install more than 200,000 of its GPUs […] This story continues at The Next Web",
-      "score": 82,
+      "score": 80,
       "isPrimary": true,
       "clusterId": "https://thenextweb.com/news/nvidia-israel-200000-gpus-2030-neoclouds",
       "clusterSize": 1,
@@ -501,7 +485,7 @@
       "published": "Mon, 30 Nov 2026 17:48:31 +0000",
       "summary": "Researchers at MIT, Analog Devices, and IBM Research published “SLIC: Reinforcement Fine-Tuning Small LMs for Multi-Turn Analog Circuit Optimization.” Abstract excerpt “Analog integrated circuit (IC) design is a multi-turn…",
       "excerpt": "Researchers at MIT, Analog Devices, and IBM Research published “SLIC: Reinforcement Fine-Tuning Small LMs for Multi-Turn Analog Circuit Optimization.” Abstract excerpt “Analog integrated circuit (IC) design is a multi-turn, simulator-grounded engineering task that demands iterative reasoning over coupled performance tradeoffs, yet proprietary process design kits (PDKs) make hosted large language model workflows…",
-      "score": 98,
+      "score": 96,
       "isPrimary": true,
       "clusterId": "https://semiengineering.com/optimizing-analog-circuits-with-reinforcement-tuned-small-language-models-mit-adi-ibm/",
       "clusterSize": 1,
@@ -530,7 +514,7 @@
       "summary": "AI 3D start-up Meshy has released a desktop app, in open beta for Macs, whose AI agent turns a short description into a 3D model with moving parts and sets up the print. It writes code in Blender for gears and joints, then prepares the job…",
       "excerpt": "AI 3D start-up Meshy has released a desktop app, in open beta for Macs, whose AI agent turns a short description into a 3D model with moving parts and sets up the print. It writes code in Blender for gears and joints, then prepares the job in the user’s slicer. Meshy has released an AI […] This story continues at The Next Web",
       "image": "https://media.thenextweb.com/2026/11/meshy-agent-desktop-app-pelican-bike.avif",
-      "score": 70,
+      "score": 68,
       "isPrimary": true,
       "clusterId": "https://thenextweb.com/news/meshy-agent-desktop-app-3d-printing-moving-parts",
       "clusterSize": 1,
@@ -544,7 +528,7 @@
       "published": "Mon, 30 Nov 2026 17:31:09 +0000",
       "summary": "Researchers at the Max Planck Institute of Microstructure Physics published “Integration of Mott neurons and spintronic memories for event-driven spiking neural networks.” Abstract Excerpt “Spiking neural networks provide energy-efficient…",
       "excerpt": "Researchers at the Max Planck Institute of Microstructure Physics published “Integration of Mott neurons and spintronic memories for event-driven spiking neural networks.” Abstract Excerpt “Spiking neural networks provide energy-efficient, event-driven computing, but separating volatile neuronal dynamics from non-volatile memory imposes costly signal transfer and conversion. Here we demonstrate a hybrid…",
-      "score": 98,
+      "score": 96,
       "isPrimary": true,
       "clusterId": "https://semiengineering.com/direct-integration-of-mott-neurons-and-spintronic-memory-for-spiking-neural-networks-max-planck/",
       "clusterSize": 1,
@@ -559,7 +543,7 @@
       "summary": "How Copilot code review combines independent AI reviewers to find more bugs with less noise. The post More agents, fewer blind spots: Inside GitHub Copilot code review appeared first on The GitHub Blog.",
       "image": "https://github.blog/wp-content/uploads/2026/11/mixing-benefit-critical-budget.png?resize=1024%2C559",
       "readMinutes": 9,
-      "score": 91,
+      "score": 89,
       "isPrimary": true,
       "clusterId": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
       "clusterSize": 1,
@@ -572,7 +556,7 @@
       "link": "https://techcrunch.com/2026/11/30/uk-says-cyberattack-on-welfare-department-was-ai-enabled/",
       "published": "Mon, 30 Nov 2026 17:28:24 +0000",
       "summary": "British prime minister Andy Burnham told lawmakers that the hack targeting the U.K. welfare department was a \"serious incident.\"",
-      "score": 98,
+      "score": 96,
       "isPrimary": true,
       "clusterId": "https://techcrunch.com/2026/11/30/uk-says-cyberattack-on-welfare-department-was-ai-enabled/",
       "clusterSize": 1,
@@ -585,24 +569,9 @@
       "link": "https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/",
       "published": "Mon, 30 Nov 2026 17:00:00 +0000",
       "summary": "Google and Molecule.one used AI to discover a commercially relevant chemical reaction, showing the potential for automated laboratories to upend everything from drug discovery to materials science.",
-      "score": 98,
+      "score": 95,
       "isPrimary": true,
       "clusterId": "https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/",
-      "clusterSize": 1,
-      "related": []
-    },
-    {
-      "source": "Tom's Hardware",
-      "category": "news",
-      "title": "MSI Crosshair A16 HX gaming laptop with an RTX 5070 GPU and a Ryzen 9 CPU is $400 off",
-      "link": "https://www.tomshardware.com/laptops/gaming-laptops/msi-crosshair-a16-hx-gaming-laptop-with-an-rtx-5070-gpu-and-a-ryzen-9-cpu-gets-usd400-off-at-amazon-comes-with-a-free-game",
-      "published": "Mon, 30 Nov 2026 16:45:00 +0000",
-      "summary": "Save over $400 on this AMD Ryzen 9-equipped gaming laptop from MSI as a part of their early Black Friday deals, which also comes with a free copy of Onimusha: The Way of the Sword.",
-      "image": "https://cdn.mos.cms.futurecdn.net/QXHo5f5QDePob4VrwatXSP-1920-80.jpg",
-      "readMinutes": 2,
-      "score": 96,
-      "isPrimary": true,
-      "clusterId": "https://www.tomshardware.com/laptops/gaming-laptops/msi-crosshair-a16-hx-gaming-laptop-with-an-rtx-5070-gpu-and-a-ryzen-9-cpu-gets-usd400-off-at-amazon-comes-with-a-free-game",
       "clusterSize": 1,
       "related": []
     },
@@ -613,23 +582,9 @@
       "link": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
       "published": "Mon, 30 Nov 2026 16:44:41 +0000",
       "summary": "The reversal follows criticism from consumer advocates and a law firm's investigation into Google's AI training practices.",
-      "score": 98,
+      "score": 95,
       "isPrimary": true,
       "clusterId": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
-      "clusterSize": 1,
-      "related": []
-    },
-    {
-      "source": "The Register",
-      "category": "news",
-      "title": "Russian Post hacking defendant ordered to undergo psychiatric treatment",
-      "link": "https://www.theregister.com/security/2026/11/30/russian-post-hacking-defendant-ordered-to-undergo-psychiatric-treatment/5313391",
-      "published": "Mon, 30 Nov 2026 16:15:00 +0000",
-      "summary": "Moscow court exempts programmer from criminal responsibility after finding he could not understand or control his actions",
-      "image": "https://image.theregister.com/?imageId=252194&width=800",
-      "score": 97,
-      "isPrimary": true,
-      "clusterId": "https://www.theregister.com/security/2026/11/30/russian-post-hacking-defendant-ordered-to-undergo-psychiatric-treatment/5313391",
       "clusterSize": 1,
       "related": []
     },
@@ -641,7 +596,7 @@
       "published": "Mon, 30 Nov 2026 16:00:48 +0000",
       "summary": "ASPEED Technology has integrated six Agile Analog circuit blocks into its AST1080, a second-generation Platform Root of Trust (PRoT) system-on-chip for servers and data center accelerators. The chip brings post-quantum cryptography (PQC)…",
       "excerpt": "ASPEED Technology has integrated six Agile Analog circuit blocks into its AST1080, a second-generation Platform Root of Trust (PRoT) system-on-chip for servers and data center accelerators. The chip brings post-quantum cryptography (PQC), firmware resiliency, and physical tamper monitoring into a 9 × 9 mm package. ASPEED… Read More The post Agile Analog Powers ASPEED’s PQC-Ready Security Platform with IP appeared…",
-      "score": 97,
+      "score": 95,
       "isPrimary": true,
       "clusterId": "https://semiwiki.com/ip/agile-analog/376814-agile-analog-powers-aspeeds-pqc-ready-security-platform-with-ip/",
       "clusterSize": 1,
@@ -657,9 +612,23 @@
       "excerpt": "More repositories are opening a private channel for vulnerability reports—and researchers are using it at record scale. Here’s what the data tells us about adoption, response times, advisory metadata, and the work ahead. The post Private vulnerability reporting is reshaping open source security on GitHub appeared first on The GitHub Blog.",
       "image": "https://github.blog/wp-content/uploads/2026/11/pvr-adoption-over-time.png?resize=1024%2C576",
       "readMinutes": 10,
-      "score": 90,
+      "score": 88,
       "isPrimary": true,
       "clusterId": "https://github.blog/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github/",
+      "clusterSize": 1,
+      "related": []
+    },
+    {
+      "source": "The Information",
+      "category": "news",
+      "title": "Anthropic CEO Dario Amodei Calls for a ‘Speed Limit’ to AI Development",
+      "link": "https://www.theinformation.com/briefings/anthropic-ceo-dario-amodei-calls-speed-limit-ai-development",
+      "published": "2026-11-30T15:56:18.000Z",
+      "summary": "Anthropic CEO Dario Amodei published a new blog post on Monday that laid out proposed principles for the AI industry, as well as voluntary steps that the company has taken to slow model development. Amodei said that Anthropic has delayed…",
+      "excerpt": "Anthropic CEO Dario Amodei published a new blog post on Monday that laid out proposed principles for the AI industry, as well as voluntary steps that the company has taken to slow model development. Amodei said that Anthropic has delayed the pretraining of its next models by at least six weeks, ...",
+      "score": 100,
+      "isPrimary": true,
+      "clusterId": "https://www.theinformation.com/briefings/anthropic-ceo-dario-amodei-calls-speed-limit-ai-development",
       "clusterSize": 1,
       "related": []
     },
@@ -671,7 +640,7 @@
       "published": "2026-11-30T15:52:24.000Z",
       "summary": "Amazon is taking aim at Google and Microsoft with a new suite of AI-native enterprise software tools called Quick Docs, Quick Sheets and Quick Slides. The tools built upon Amazon Web Services’ AI assistant Quick and let users build…",
       "excerpt": "Amazon is taking aim at Google and Microsoft with a new suite of AI-native enterprise software tools called Quick Docs, Quick Sheets and Quick Slides. The tools built upon Amazon Web Services’ AI assistant Quick and let users build documents, spreadsheets and presentations. Amazon has tried in ...",
-      "score": 97,
+      "score": 95,
       "isPrimary": true,
       "clusterId": "https://www.theinformation.com/briefings/aws-launches-ai-docs-sheets-slides-products",
       "clusterSize": 1,
@@ -685,24 +654,9 @@
       "published": "2026-11-30T15:52:06.000Z",
       "summary": "Apple has struck deals with several news publishers allowing it to use their reporting in answers from Siri AI, the iPhone maker announced, continuing its efforts to improve its voice assistant based on Google’s Gemini models. Publishers…",
       "excerpt": "Apple has struck deals with several news publishers allowing it to use their reporting in answers from Siri AI, the iPhone maker announced, continuing its efforts to improve its voice assistant based on Google’s Gemini models. Publishers will be paid based on how much their content is used, out ...",
-      "score": 97,
+      "score": 95,
       "isPrimary": true,
       "clusterId": "https://www.theinformation.com/briefings/apple-pays-publishers-revenue-pool-improve-siri-ai-news-answers",
-      "clusterSize": 1,
-      "related": []
-    },
-    {
-      "source": "The Register",
-      "category": "news",
-      "title": "AI barely dents mobile traffic as Ericsson warns of heavier demands ahead",
-      "link": "https://www.theregister.com/networks/2026/11/30/ai-barely-dents-mobile-traffic-as-ericsson-warns-of-heavier-demands-ahead/5313321",
-      "published": "Mon, 30 Nov 2026 15:30:00 +0000",
-      "summary": "Generative apps' share grew fivefold on one network over 18 months, with uploads accounting for 30%",
-      "image": "https://image.theregister.com/?imageId=5313339&width=800",
-      "readMinutes": 3,
-      "score": 97,
-      "isPrimary": true,
-      "clusterId": "https://www.theregister.com/networks/2026/11/30/ai-barely-dents-mobile-traffic-as-ericsson-warns-of-heavier-demands-ahead/5313321",
       "clusterSize": 1,
       "related": []
     },
@@ -714,23 +668,9 @@
       "published": "2026-11-30T15:01:20.000Z",
       "summary": "The fundraising boom for buzzy AI startups hasn’t slowed down. But some of those startups that aren’t seeing crazy revenue growth while generating hundreds of millions of dollars in annualized revenue are struggling to raise at premium…",
       "excerpt": "The fundraising boom for buzzy AI startups hasn’t slowed down. But some of those startups that aren’t seeing crazy revenue growth while generating hundreds of millions of dollars in annualized revenue are struggling to raise at premium valuations. So they’re taking the opportunity to test fundraising and M&A appetite at the same time, otherwise known as a “dual-track process,” to see which gets them a better deal…",
-      "score": 97,
+      "score": 95,
       "isPrimary": true,
       "clusterId": "https://www.theinformation.com/articles/ai-customer-support-startup-decagon-tests-investor-interest-6-billion-valuation-acquisition-interest",
-      "clusterSize": 1,
-      "related": []
-    },
-    {
-      "source": "The Register",
-      "category": "news",
-      "title": "Microsoft keeps Agent Framework offline after malware mess",
-      "link": "https://www.theregister.com/cyber-crime/2026/11/30/microsoft-keeps-agent-framework-offline-after-malware-mess/5313365",
-      "published": "Mon, 30 Nov 2026 14:45:00 +0000",
-      "summary": "Credential-stealing PyPI releases trigger cleanup warnings, but there's still no timetable for restoring repo access",
-      "image": "https://image.theregister.com/?imageId=5274310&width=800",
-      "score": 97,
-      "isPrimary": true,
-      "clusterId": "https://www.theregister.com/cyber-crime/2026/11/30/microsoft-keeps-agent-framework-offline-after-malware-mess/5313365",
       "clusterSize": 1,
       "related": []
     },
@@ -742,7 +682,7 @@
       "published": "Mon, 30 Nov 2026 14:00:05 +0000",
       "summary": "Inference accuracy can be improved by sampling for a best response over multiple attempts, potentially expensive unless mitigated by fine-tuning LLM weights in direct support of this strategy. Paul Cunningham (GM, Verification at Cadence)…",
       "excerpt": "Inference accuracy can be improved by sampling for a best response over multiple attempts, potentially expensive unless mitigated by fine-tuning LLM weights in direct support of this strategy. Paul Cunningham (GM, Verification at Cadence), Raúl Camposano (Silicon Catalyst, entrepreneur, former Synopsys CTO and lecturer… Read More The post Inference-Aware Fine Tuning for LLMs. Innovation in Verification appeared…",
-      "score": 97,
+      "score": 94,
       "isPrimary": true,
       "clusterId": "https://semiwiki.com/eda/cadence/376940-inference-aware-fine-tuning-for-llms-innovation-in-verification/",
       "clusterSize": 1,
@@ -758,7 +698,7 @@
       "excerpt": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. AI learns from us. How can we learn from AI? In this excerpt from their new book, The Prediction Revolution: AI and the Future of Science, out December 3, AI reporter…",
       "image": "https://wp.technologyreview.com/wp-content/uploads/2026/06/TR_Geoengineering_r2_layers.jpg?w=840",
       "readMinutes": 3,
-      "score": 96,
+      "score": 94,
       "isPrimary": true,
       "clusterId": "https://www.technologyreview.com/2026/11/30/1150009/the-download-ai-prediction-revolution-starlink-iran/",
       "clusterSize": 1,
@@ -774,7 +714,7 @@
       "excerpt": "Zurich-based startup Enact Intelligence recently closed a $30 million pre-seed round backed by AI pioneer Yann LeCun, Mistral CEO Arthur Mensch, and Hugging Face co-founder Thomas Wolf. Their bet is giving robots a sense of touch. A robot can recognize a drinking glass in a split second, but knowing how to grip it firmly without…",
       "image": "https://wp.technologyreview.com/wp-content/uploads/2026/11/Greater-Zurich-The-frontier-lab-for-physical-AI-Faces.png",
       "readMinutes": 5,
-      "score": 96,
+      "score": 94,
       "isPrimary": true,
       "clusterId": "https://www.technologyreview.com/2026/11/30/1148915/greater-zurich-a-frontier-lab-for-physical-ai/",
       "clusterSize": 1,
@@ -834,7 +774,7 @@
       "link": "https://openai.com/business/customer-stories/netomi-2026",
       "published": "Mon, 30 Nov 2026 08:00:00 GMT",
       "summary": "Netomi’s Agentic Digital Experience Studio uses OpenAI’s frontier intelligence to shape a brand’s digital world as each customer explores it.",
-      "score": 87,
+      "score": 84,
       "isPrimary": true,
       "clusterId": "https://openai.com/business/customer-stories/netomi-2026",
       "clusterSize": 1,
@@ -847,24 +787,9 @@
       "link": "https://openai.com/index/people-must-remain-in-control-of-the-future",
       "published": "Mon, 30 Nov 2026 00:00:00 GMT",
       "summary": "OpenAI proposes a starting point for shared AI safety standards to help ensure people remain in control as AI becomes more capable.",
-      "score": 84,
+      "score": 82,
       "isPrimary": true,
       "clusterId": "https://openai.com/index/people-must-remain-in-control-of-the-future",
-      "clusterSize": 1,
-      "related": []
-    },
-    {
-      "source": "The Information",
-      "category": "news",
-      "title": "Jensen Huang’s Congressional Testimony Dominates Busy Week",
-      "link": "https://www.theinformation.com/articles/jensen-huangs-congressional-testimony-dominates-busy-week",
-      "published": "2026-11-29T23:01:20.000Z",
-      "summary": "Nvidia CEO Jensen Huang’s congressional testimony is expected to be the main focus of the week’s tech events.",
-      "excerpt": "We’ve got a lot of stuff happening this week. Salesforce and Snowflake both report quarterly earnings on Wednesday. Amazon Web Services kicks off its annual Reinvent customer conference in Las Vegas tomorrow, while Nvidia stages its annual Washington, D.C., version of its GTC customer conference from Tuesday through Thursday. But what’s likely to draw the biggest attention is Nvidia CEO Jensen Huang’s various…",
-      "whyItMatters": "It could influence AI policy and Nvidia’s market positioning.",
-      "score": 100,
-      "isPrimary": true,
-      "clusterId": "https://www.theinformation.com/articles/jensen-huangs-congressional-testimony-dominates-busy-week",
       "clusterSize": 1,
       "related": []
     },
@@ -892,7 +817,7 @@
       "summary": "Hector Gonzalez, CEO of Sparxity, discusses brain-inspired microchips and systems designed for sparse AI models and extreme-scale computing.",
       "excerpt": "Hector is co-founder and CEO of Sparxity, a deep-tech company providing brain-inspired microchips and systems for the new generation of sparse AI models. With a vision of disrupting computing via extreme scale, event-based communication, and programmable dynamics, Hector has contributed to positioning Sparxity among the… Read More The post CEO Interview with Hector Gonzalez of Sparxity appeared first on SemiWiki.",
       "whyItMatters": "Tech-savvy readers should note Sparxity’s potential to reshape AI hardware with event-based, programmable chips.",
-      "score": 98,
+      "score": 95,
       "isPrimary": true,
       "clusterId": "https://semiwiki.com/ceo-interviews/376695-ceo-interview-with-hector-gonzalez-of-sparxity/",
       "clusterSize": 1,
@@ -956,6 +881,7 @@
       "link": "https://github.blog/news-insights/company-news/art-of-play-in-the-age-of-ai/",
       "published": "Wed, 25 Nov 2026 16:00:00 +0000",
       "summary": "The article discusses how rapid code deployment frees developers to pursue playful projects, highlighting lessons learned from such experimentation.",
+      "image": "https://github.blog/wp-content/uploads/2026/11/V2A4703-e1795546935752.jpg?fit=3648%2C2098",
       "readMinutes": 4,
       "whyItMatters": "It shows how AI-driven speed can fuel creativity and innovation for tech professionals.",
       "score": 72,
@@ -971,6 +897,7 @@
       "link": "https://github.blog/ai-and-ml/github-copilot/how-to-choose-the-next-safe-step-in-application-modernization/",
       "published": "Wed, 25 Nov 2026 15:00:00 +0000",
       "summary": "It explains how to evaluate legacy apps, pick a safe modernization step, and apply the process with a GitHub Copilot agent skill.",
+      "image": "https://github.blog/wp-content/uploads/2026/11/38b3dc4817bfb01261d608e093dda2cdf3392f0886a14b95208bc6f1cd49e58d-1920x1080-1.png",
       "readMinutes": 9,
       "whyItMatters": "Tech readers can modernize efficiently while minimizing risk and leveraging AI assistance.",
       "score": 79,
@@ -1196,6 +1123,7 @@
       "link": "https://github.blog/open-source/maintainers/the-best-things-in-open-source-are-built-together/",
       "published": "Thu, 19 Nov 2026 16:00:00 +0000",
       "summary": "Replica and the Open Source Accessibility Framework are new open‑source projects aimed at fostering collaboration and inclusion.",
+      "image": "https://github.blog/wp-content/uploads/2026/11/67977d9dac0cf6bc4f8b12cd3a64c4867b87c2f1a9fffa39fc77255b7c0247c3-1920x1080-1.png",
       "readMinutes": 4,
       "whyItMatters": "They enable developers to build accessible, community‑driven software more efficiently.",
       "score": 79,
