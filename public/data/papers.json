@@ -1,348 +1,414 @@
 {
-  "updated": "2026-12-01T18:05:49.227Z",
+  "updated": "2026-12-02T15:47:24.411Z",
   "count": 20,
   "items": [
     {
-      "title": "SelfGuard: Self-Supervised Deviation Modeling for Multi-Modal Jailbreak Detection",
-      "summary": "SelfGuard proposes a self-supervised method to detect jailbreaks in multi-modal large language models by modeling deviations in cross-modal cues.",
-      "link": "http://arxiv.org/abs/2611.41910v1",
-      "published": "2026-11-30T18:59:51Z",
+      "title": "Knowing Where Is Not Enough: Evaluating Multimodal Evidence Acquisition in Search Agents",
+      "summary": "The paper presents InSite-Bench, a benchmark of 802 tasks on 145 websites to evaluate how search agents acquire multimodal evidence beyond just locating sources.",
+      "link": "http://arxiv.org/abs/2612.02456v1",
+      "published": "2026-12-01T18:59:57Z",
       "authors": [
-        "Chenchen Jing",
-        "Hongli Guo",
-        "Huarong Jia",
-        "Tianwei Bai",
-        "Che Sun",
-        "Yang Liu",
-        "Chunhua Shen"
+        "John Lau",
+        "Ziheng Tan",
+        "Chenyu Lu",
+        "Sing Wing Shu",
+        "Ben Fei",
+        "Qiushi Sun",
+        "Hao Zhu",
+        "Qifeng Chen"
       ],
       "categories": [
         "cs.AI"
       ],
-      "whyItMatters": "Tech-savvy readers care because it improves safety and robustness of vision‑language AI against evolving jailbreak attacks."
+      "whyItMatters": "Tech-savvy readers care because it helps diagnose and improve agent reliability in complex, real‑world information environments."
     },
     {
-      "title": "RoboPSer: Reliable and Diverse Robotic Pen Spinning via Guided Model-to-Policy Refinement",
-      "summary": "The paper introduces a three-stage framework that refines simulation-trained policies to reliably perform ten diverse robotic pen-spinning tasks in the real world.",
-      "link": "http://arxiv.org/abs/2611.41908v1",
-      "published": "2026-11-30T18:59:48Z",
+      "title": "Sequence-Level Score Centering Stabilizes Off-Policy LLM Reinforcement Learning",
+      "summary": "The paper shows that centering token-level scores eliminates drift from differing rollout and training engines, improving stability in off-policy LLM reinforcement learning.",
+      "link": "http://arxiv.org/abs/2612.02448v1",
+      "published": "2026-12-01T18:59:31Z",
       "authors": [
-        "Xueyi Liu",
-        "Haozhe Cui",
-        "Xizhe Feng",
-        "He Wang",
-        "Li Yi"
+        "Ruixiang Zhang"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "whyItMatters": "It enables more reliable policy updates for large language models, boosting performance and safety in AI applications."
+    },
+    {
+      "title": "WASD: Writing Agents Steer Dreams",
+      "summary": "WASD combines general-purpose agents with robotic foundation models to enable fast, reliable closed-loop control by steering a World Action Model.",
+      "link": "http://arxiv.org/abs/2612.02446v1",
+      "published": "2026-12-01T18:59:27Z",
+      "authors": [
+        "Xi Lin",
+        "Zhixu Li",
+        "Wenqian Zhang",
+        "Zhenghao Ni",
+        "Dayong Fang",
+        "Jiachen Li"
       ],
       "categories": [
         "cs.RO",
         "cs.AI",
-        "cs.CV"
+        "cs.LG"
       ],
-      "whyItMatters": "It shows how to bridge simulation gaps for precise, contact-sensitive manipulation, crucial for advanced robotic dexterity."
+      "whyItMatters": "It could improve real-time robot autonomy while preserving high-level reasoning."
     },
     {
-      "title": "When and Why Muon Wins: A Complexity-Theoretic Separation from SGD",
-      "summary": "The paper explains why Muon, a matrix-sign optimizer, can outperform SGD in LLM pretraining by breaking classical smoothness barriers.",
-      "link": "http://arxiv.org/abs/2611.41906v1",
-      "published": "2026-11-30T18:59:37Z",
+      "title": "SpatialPaw: Delegating Spatial Reasoning for Fast, Lightweight Training-Free Agents",
+      "summary": "SpatialPaw delegates spatial reasoning to lightweight agents, using tool-calling code to enable fast, training-free 3D/4D problem solving without heavy decoding.",
+      "link": "http://arxiv.org/abs/2612.02447v1",
+      "published": "2026-12-01T18:59:27Z",
       "authors": [
-        "Hongyi Tao",
-        "Dingzhi Yu",
-        "Difan Zou",
-        "Lijun Zhang"
+        "Minkyeong Jeon",
+        "Seokju Cho",
+        "Eunju Yang",
+        "Donghwan Shin",
+        "Honggyu An",
+        "Seojeong Park",
+        "Wooseok Jang",
+        "Jaewoo Jung",
+        "Mungyeom Kim",
+        "Min-Hung Chen",
+        "Hyunjung Shim",
+        "Seungryong Kim"
       ],
       "categories": [
-        "cs.LG",
-        "cs.AI",
-        "cs.CL",
-        "math.OC",
-        "stat.ML"
+        "cs.CV",
+        "cs.AI"
       ],
-      "whyItMatters": "It offers a theoretical basis for choosing advanced optimizers in large‑scale AI training."
+      "whyItMatters": "Tech readers care because it offers efficient, low-resource spatial AI without costly training."
     },
     {
-      "title": "EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training",
-      "summary": "The paper proposes EnvOpt, a closed-loop system that uses agent behavior to generate training data for recursive self-improvement in executable environments.",
-      "link": "http://arxiv.org/abs/2611.41901v1",
-      "published": "2026-11-30T18:59:23Z",
+      "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+      "summary": "The article explains how the Bitter Lesson—favoring general methods over built-in knowledge—now applies to agent harnesses, affecting prompts, tools, and memory.",
+      "link": "http://arxiv.org/abs/2612.02442v1",
+      "published": "2026-12-01T18:59:11Z",
       "authors": [
-        "Zisu Huang",
-        "Zicong Zhang",
-        "Jingwen Xu",
-        "Rui Wang",
-        "Yifan Yang",
+        "Zezi Zeng",
+        "Yuke Zhao",
         "Muzhao Tian",
-        "Xuemei Gao",
+        "Yifan Yang",
         "Qi Dai",
         "Bei Liu",
         "Kai Qiu",
-        "Dongdong Chen",
+        "Bohan Zhuang",
+        "Jihua Zhu",
+        "Chong Luo"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.SE"
+      ],
+      "whyItMatters": "Tech-savvy readers should understand this shift to improve AI system design and avoid costly overengineering."
+    },
+    {
+      "title": "Evaluating Open-Ended Decision-Making with LLM-as-Environment",
+      "summary": "The paper examines how well large language models handle long‑term, open‑ended decision problems like career and business strategy.",
+      "link": "http://arxiv.org/abs/2612.02437v1",
+      "published": "2026-12-01T18:58:55Z",
+      "authors": [
+        "Caroline Choi",
+        "Neil Band",
+        "Nick Rui",
+        "Sandra Yang",
+        "Zeyneb Kaya",
+        "Ludwig Schmidt",
+        "Tengyu Ma"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "whyItMatters": "Tech readers should know LLMs’ limits in complex, real‑world planning."
+    },
+    {
+      "title": "When Budget Forcing Fails: Forced \"Wait\" Extensions Add Little Beyond the Token Cap and Run-to-Run Noise",
+      "summary": "The article examines how budget forcing, especially the forced 'Wait' extension, improves a reasoning model’s accuracy but mainly due to token caps, not the extension itself.",
+      "link": "http://arxiv.org/abs/2612.02436v1",
+      "published": "2026-12-01T18:58:48Z",
+      "authors": [
+        "Luis Leal"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "whyItMatters": "Tech readers should know that simple token limits drive performance gains, not complex prompt tricks."
+    },
+    {
+      "title": "OpenEmbed: A Family of Frontier Multimodal Embedding Models with Open Data, Code, and Weights",
+      "summary": "OpenEmbed offers 0.8B‑9B multimodal embedding models with competitive performance, fully open post‑training data, recipes, and code built on Qwen3.5 backbones.",
+      "link": "http://arxiv.org/abs/2612.02432v1",
+      "published": "2026-12-01T18:58:11Z",
+      "authors": [
+        "Yanqing Liu",
+        "Letian Zhang",
+        "Huaxiu Yao",
+        "Zeyu Zheng",
+        "Yuyin Zhou",
+        "Cihang Xie"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.CL",
+        "cs.IR"
+      ],
+      "whyItMatters": "Tech readers can freely use, modify, and benchmark these models without vendor lock‑in."
+    },
+    {
+      "title": "EvalOpt: Evolving Evaluators for Open-Ended Tasks with Human Feedback",
+      "summary": "EvalOpt develops a method to evolve evaluator models for open-ended tasks using human feedback, improving alignment with human preferences over proxy metrics.",
+      "link": "http://arxiv.org/abs/2612.02431v1",
+      "published": "2026-12-01T18:58:02Z",
+      "authors": [
+        "Muzhao Tian",
+        "Anzhe Cheng",
+        "Zezi Zeng",
+        "Yifan Yang",
+        "Yan Li",
+        "Xin Gao",
+        "Zisu Huang",
+        "Jingwen Xu",
+        "Mingxi Cheng",
+        "Bei Liu",
+        "Kai Qiu",
+        "Qi Dai",
+        "Dong Chen",
+        "Yue Dong",
         "Xiaoqing Zheng",
         "Chong Luo"
       ],
       "categories": [
         "cs.AI"
       ],
-      "whyItMatters": "It enables continuous learning for tool-using agents, improving adaptability and performance in dynamic real-world tasks."
+      "whyItMatters": "Tech-savvy readers care because better evaluator alignment boosts AI reliability and reduces costly manual oversight."
     },
     {
-      "title": "Hodge Spectral Concentration in Simplicial Complex Neural Networks",
-      "summary": "The paper introduces a framework using Hodge decomposition to analyze feature propagation dynamics in simplicial neural networks.",
-      "link": "http://arxiv.org/abs/2611.41894v1",
-      "published": "2026-11-30T18:55:24Z",
+      "title": "Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond",
+      "summary": "The article discusses how modern video generation systems separate content creation from rendering, using detailed prompts, reference media, and spatial proxies to guide generation.",
+      "link": "http://arxiv.org/abs/2612.02428v1",
+      "published": "2026-12-01T18:57:01Z",
       "authors": [
-        "Iris Liao",
-        "Maximilian Krahn",
-        "Emre Ulusoy",
-        "Lennart Bastian",
-        "Tolga Birdal"
-      ],
-      "categories": [
-        "cs.LG"
-      ],
-      "whyItMatters": "It offers deeper insight into higher-order graph learning, helping prevent over-smoothing and improve model performance."
-    },
-    {
-      "title": "FlowSplat: Global Gaussian Allocation for Sparse-View Reconstruction Using Normalizing Flows",
-      "summary": "FlowSplat introduces a global Gaussian allocation method using normalizing flows to optimize sparse-view 3D scene reconstruction, improving primitive placement over heuristic approaches.",
-      "link": "http://arxiv.org/abs/2611.41893v1",
-      "published": "2026-11-30T18:55:21Z",
-      "authors": [
-        "Guy Levy",
-        "Dana Cohen-Bar",
-        "Dor Verbin",
-        "Or Patashnik",
-        "Daniel Cohen-Or"
+        "Xinye Li",
+        "Liuzhou Zhang",
+        "Te Sun",
+        "Shipeng Luo",
+        "Lingshuai Lin",
+        "Yijie Jin",
+        "Zirui Lang",
+        "Guian Fang",
+        "Haoqin Hong",
+        "Xuyang Liu",
+        "Yuxuan Tian",
+        "Chaoran Feng",
+        "Yue Su",
+        "Enjun Du",
+        "Shihong Huang",
+        "Yuzhe Chen",
+        "Jiarui Chen",
+        "Jiaxin Fang",
+        "Kexu Cheng",
+        "Hanqing Wang",
+        "Xiangnan Wu",
+        "Jingwen Wu",
+        "Haojing Chen",
+        "Ye Huang",
+        "Zhenhao Zhang",
+        "Siyuan Li",
+        "Dengpeng Wu",
+        "Haodong Chen",
+        "Disen Lan",
+        "Yuanlei Wang",
+        "Tinghe Zhang",
+        "Wulin Xie",
+        "Shu Wu",
+        "Yan Huang",
+        "Yanbiao Ma",
+        "Shaofeng Zhang",
+        "Yuchao Gu",
+        "Kevin Qinghong Lin",
+        "Zhijie Deng",
+        "Fangqiang Ding",
+        "Linfeng Zhang",
+        "Wai Lam"
       ],
       "categories": [
         "cs.CV",
-        "cs.GR",
-        "cs.LG"
+        "cs.AI"
       ],
-      "whyItMatters": "It offers a more principled, scalable way to enhance 3D reconstruction quality for tech developers and researchers."
+      "whyItMatters": "It shows how AI can produce higher‑quality, controllable videos, benefiting creators and tech developers alike."
     },
     {
-      "title": "The Emergence of Action Spaces in Reinforcement Learning",
-      "summary": "The paper introduces YamRL, a method that learns to generate action spaces via RNNs and a shared decoder during RL training.",
-      "link": "http://arxiv.org/abs/2611.41888v1",
-      "published": "2026-11-30T18:54:08Z",
+      "title": "Understanding how Island Connectivity Effects Lineage in Evolutionary Quantum Circuit Search",
+      "summary": "The article investigates how different island connectivity patterns influence the evolution of quantum circuit designs in an asynchronous neuroevolution framework.",
+      "link": "http://arxiv.org/abs/2612.02426v1",
+      "published": "2026-12-01T18:56:51Z",
       "authors": [
-        "Dengzhe Hou",
-        "Fangzhou Lin",
-        "Xueying Zhan",
-        "Kazunori D Yamada"
+        "Devroop Kar",
+        "Ryan Vogt",
+        "Travis Desell"
+      ],
+      "categories": [
+        "cs.NE",
+        "cs.AI",
+        "cs.LG",
+        "quant-ph"
+      ],
+      "whyItMatters": "It informs how to balance diversity and convergence when training quantum circuits, crucial for efficient quantum algorithm development."
+    },
+    {
+      "title": "Characterizing Latent Reasoning Dynamics in LLMs",
+      "summary": "The article investigates how large language models internally refine continuous latent states during reasoning, revealing dynamics beyond token generation.",
+      "link": "http://arxiv.org/abs/2612.02425v1",
+      "published": "2026-12-01T18:56:32Z",
+      "authors": [
+        "Prateek Humane",
+        "Supriyo Chakraborty",
+        "Atharv Naphade",
+        "Sabmit Sahu",
+        "Irina Rish"
       ],
       "categories": [
         "cs.LG",
         "cs.AI"
       ],
-      "whyItMatters": "It enables agents to discover richer, task‑specific actions, potentially improving performance and flexibility in complex environments."
+      "whyItMatters": "Understanding these dynamics can guide more efficient inference and better model design for advanced reasoning tasks."
     },
     {
-      "title": "Computational Complexity of Data-Driven Configuration for Integer Programming, Clustering, and Learning Algorithms",
-      "summary": "The paper shows that selecting optimal data-driven configurations for integer programming, clustering, and learning can be computationally hard, e.g., NP-complete for shared multipliers in Chvátal-Gomory cuts.",
-      "link": "http://arxiv.org/abs/2611.41887v1",
-      "published": "2026-11-30T18:53:45Z",
+      "title": "Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug",
+      "summary": "Coding agents are asked to make continuous integration (CI) pass, and many pipelines accept a repair once the static-analysis warning is gone and the build is green. We ask whether a green build means the bug is fixed. We study one trap: a flagged exception handler in a function whose docstring says the exception must propagate. Hidden tests check the documented behavior. In two synthetic-code…",
+      "link": "http://arxiv.org/abs/2612.02421v1",
+      "published": "2026-12-01T18:54:17Z",
       "authors": [
-        "Dravyansh Sharma"
+        "Xiaobo Chen",
+        "Yan Mo",
+        "Sihong He"
       ],
       "categories": [
-        "cs.LG"
-      ],
-      "whyItMatters": "Tech-savvy readers care because it highlights limits of automated tuning and informs algorithmic design choices."
-    },
-    {
-      "title": "QFrBLiMa: a Quebec French Benchmark of Regional Linguistic Markers",
-      "summary": "QFrBLiMa is a benchmark testing recognition of regional linguistic markers in Quebec versus Metropolitan French.",
-      "link": "http://arxiv.org/abs/2611.41884v1",
-      "published": "2026-11-30T18:52:48Z",
-      "authors": [
-        "Nasma Chaoui",
-        "Richard Khoury"
-      ],
-      "categories": [
-        "cs.CL"
-      ],
-      "whyItMatters": "It helps improve NLP models to handle regional dialect differences in French."
-    },
-    {
-      "title": "Seen Is Set in Stone: Do LLM Agents Know When Not to Look?",
-      "summary": "The paper examines whether language‑model agents can recognize when observation is unsafe, using a testbed where reading records can lock future actions.",
-      "link": "http://arxiv.org/abs/2611.41883v1",
-      "published": "2026-11-30T18:52:13Z",
-      "authors": [
-        "Donghua Zhang"
-      ],
-      "categories": [
-        "cs.CL"
-      ],
-      "whyItMatters": "Understanding this limits agent reliability in dynamic environments."
-    },
-    {
-      "title": "Millie 2: Streaming a 177-Billion-Parameter Language Model on Phones at Million-Token Context",
-      "summary": "Millie 2 runs a 177‑billion‑parameter language model with a million‑token context on a phone, streaming weights to fit 12 GB RAM.",
-      "link": "http://arxiv.org/abs/2611.41874v1",
-      "published": "2026-11-30T18:49:24Z",
-      "authors": [
-        "Ben Krause"
-      ],
-      "categories": [
-        "cs.CL",
-        "cs.LG"
-      ],
-      "whyItMatters": "Shows mobile devices can host massive models, enabling powerful on‑device AI without cloud reliance."
-    },
-    {
-      "title": "Perception Before Simulation: Sketch-Based Generation of Multibody Simulation Code With Vision Language Models",
-      "summary": "The paper explores using Vision Language Models to produce accurate multibody simulation code directly from system sketches, bypassing lengthy textual descriptions.",
-      "link": "http://arxiv.org/abs/2611.41871v1",
-      "published": "2026-11-30T18:48:37Z",
-      "authors": [
-        "Tobias Möltner",
-        "Peter Manzl",
-        "Sebastian Weyrer",
-        "Michael Pieber"
-      ],
-      "categories": [
+        "cs.SE",
         "cs.AI"
-      ],
-      "whyItMatters": "It could streamline engineering workflows, reducing errors and speeding up simulation setup for complex mechanical designs."
+      ]
     },
     {
-      "title": "Train Once, Transfer Where? Better Alignment Does Not Mean Better Probe Transfer",
-      "summary": "The study explores if linear probes trained on one language model can be transferred to others without retraining, using unlabeled text and SQuAD sentences.",
-      "link": "http://arxiv.org/abs/2611.41870v1",
-      "published": "2026-11-30T18:48:34Z",
+      "title": "TextPredOpt: A Testbed for LLM Predict-then-Optimize with Textual Information",
+      "summary": "Predict-then-optimize maps a forecast to a decision, and the lowest prediction loss does not always yield the lowest decision cost. Much decision-relevant context arrives as text, such as news, customer reviews, and vulnerability reports. Embedding models and LLMs convert this text into features or direct forecasts. Text-aware forecasting benchmarks evaluate the forecast itself, so they cannot…",
+      "link": "http://arxiv.org/abs/2612.02419v1",
+      "published": "2026-12-01T18:53:13Z",
       "authors": [
-        "Engin Deniz Alpman",
-        "Hüseyin Oktay Altun"
+        "Tinghan Ye",
+        "Pascal Van Hentenryck"
       ],
       "categories": [
         "cs.LG",
         "cs.CL",
-        "cs.CR"
-      ],
-      "whyItMatters": "It could reduce monitoring costs and improve safety checks across evolving AI models."
+        "math.OC"
+      ]
     },
     {
-      "title": "MExAS: Measuring Exhaustive Agentic Search",
-      "summary": "The paper introduces MExAS, a framework for ensuring language‑model agents perform exhaustive search to retrieve all relevant answers from large corpora.",
-      "link": "http://arxiv.org/abs/2611.41869v1",
-      "published": "2026-11-30T18:48:23Z",
+      "title": "The 48 Laws of LLM Power: Benchmarking and Mitigating Machiavellian Agent Advice",
+      "summary": "Large language models (LLMs) increasingly act as strategic advisers in social and professional settings, creating a safety risk poorly captured by benchmarks focused on direct model-to-user manipulation. We introduce 48LawsBench, which operationalizes Robert Greene's The 48 Laws of Power, a distillation of three millennia of power seeking, to systematically evaluate whether LLMs act as harmful…",
+      "link": "http://arxiv.org/abs/2612.02409v1",
+      "published": "2026-12-01T18:47:45Z",
       "authors": [
-        "Lyuxin David Zhang",
-        "Dan Roth",
-        "Tomer Wolfson"
+        "Maciej Besta",
+        "Robert Gerstenberger",
+        "Iris Zoder",
+        "Konrad Patyński",
+        "Tommaso Kilian Sciolla",
+        "Felix Zimmer",
+        "Hubert Niewiadomski",
+        "Torsten Hoefler"
       ],
       "categories": [
         "cs.AI",
-        "cs.IR"
-      ],
-      "whyItMatters": "Tech‑savvy readers care because exhaustive retrieval improves reliability in critical fields like law and medicine."
-    },
-    {
-      "title": "Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards",
-      "summary": "The article discusses addressing train‑inference mismatch in RL with verifiable rewards by training the sampler instead of the trainer to improve performance.",
-      "link": "http://arxiv.org/abs/2611.41862v1",
-      "published": "2026-11-30T18:45:22Z",
-      "authors": [
-        "Milad Aghajohari",
-        "Kamran Chitsaz",
-        "Sarath Chandar",
-        "Alessandro Sordoni",
-        "Michael Noukhovitch",
-        "Aaron Courville"
-      ],
-      "categories": [
-        "cs.LG",
-        "cs.AI",
-        "cs.CL"
-      ],
-      "whyItMatters": "Tech‑savvy readers care because it offers a new strategy to reduce sample inefficiency in RL systems."
-    },
-    {
-      "title": "Security Fix Dynamics: the Case of the Linux Kernel",
-      "summary": "The paper analyzes Linux kernel vulnerability fixes, measuring fix sizes, detection rates, and changes after AI tools became widespread in 2026.",
-      "link": "http://arxiv.org/abs/2611.41856v1",
-      "published": "2026-11-30T18:42:30Z",
-      "authors": [
-        "Nicholas CL Beale"
-      ],
-      "categories": [
-        "stat.ML",
-        "cs.CR",
-        "cs.LG",
-        "cs.SE"
-      ],
-      "whyItMatters": "Tech readers should know how AI impacts patching speed and security stability in major open-source projects."
-    },
-    {
-      "title": "Intrinsic timescale placement shapes temporal computation and learning in recurrent networks",
-      "summary": "The study shows that varying intrinsic timescales in recurrent networks give a richer temporal basis, but recurrence often diminishes this benefit.",
-      "link": "http://arxiv.org/abs/2611.41851v1",
-      "published": "2026-11-30T18:41:06Z",
-      "authors": [
-        "Subati Abulikemu",
-        "John Suckling",
-        "Michail Mamalakis"
-      ],
-      "categories": [
-        "q-bio.NC",
-        "cs.LG"
-      ],
-      "whyItMatters": "Understanding this trade‑off can guide design of more efficient temporal neural architectures."
-    },
-    {
-      "title": "ABD-TDA:Attention-Based Deep and Topological Feature Fusion for Histopathological Cancer Classification",
-      "summary": "ABD‑TDA fuses Vision Transformer features with topological tissue structure analysis to improve histopathological cancer classification accuracy.",
-      "link": "http://arxiv.org/abs/2611.41840v1",
-      "published": "2026-11-30T18:36:36Z",
-      "authors": [
-        "Faisal Ahmed"
-      ],
-      "categories": [
-        "cs.CV",
-        "cs.LG"
-      ],
-      "whyItMatters": "It offers a more comprehensive model that could boost diagnostic precision for diverse cancer types."
-    },
-    {
-      "title": "In Search of Machine Normativity: Towards an Approach to Study Normativity in Large Language Models",
-      "summary": "The article proposes a framework to study how norms emerge and shape the collective behavior of large language models in institutional contexts.",
-      "link": "http://arxiv.org/abs/2611.41836v1",
-      "published": "2026-11-30T18:34:57Z",
-      "authors": [
-        "Stavros Anangou",
-        "Christoph Salge"
-      ],
-      "categories": [
-        "cs.AI",
+        "cs.CL",
         "cs.CY",
-        "cs.MA"
-      ],
-      "whyItMatters": "Understanding AI norms helps tech leaders design safer, more predictable systems in politics, economics, and beyond."
+        "cs.LG"
+      ]
     },
     {
-      "title": "Reciprocal World Models: Mutual Refinement of Planning and Imagination",
-      "summary": "RecWM lets planning and imagination iteratively refine each other, updating actions as imagined outcomes evolve.",
-      "link": "http://arxiv.org/abs/2611.41827v1",
-      "published": "2026-11-30T18:30:56Z",
+      "title": "Auditing Geometric Change in Grokking: Centroid Configuration versus Within-Class Geometry",
+      "summary": "Geometric statistics often change when networks grok, but a global measurement does not show whether the classes moved apart or the geometry within classes changed. We separate these effects by writing each activation as a class centroid (the class mean) plus a within-class residual, then intervening on and recombining the two components: we move only the centroids while keeping every residual…",
+      "link": "http://arxiv.org/abs/2612.02402v1",
+      "published": "2026-12-01T18:45:43Z",
       "authors": [
-        "Yifei Dong",
-        "Fengyi Wu",
-        "Yetong Sha",
-        "Lingdong Kong",
-        "Wei Chow",
-        "Qi Dai",
-        "Jiachen Li",
-        "Karen Leung",
-        "Zhi-Qi Cheng"
+        "Felix Baastad Berg",
+        "Ulrik Unneberg"
+      ],
+      "categories": [
+        "cs.LG",
+        "stat.ML"
+      ]
+    },
+    {
+      "title": "Long-Term Risks of Risk-Based Allocation",
+      "summary": "Algorithmic risk predictors are increasingly being used to inform resource allocation in healthcare and other high-stakes domains. Common in many such settings, the public decision maker delegates service provision to private organizations and compensates them according to each individual's predicted cost of service. We show that this common allocation mechanism can fail when organizations engage…",
+      "link": "http://arxiv.org/abs/2612.02395v1",
+      "published": "2026-12-01T18:41:23Z",
+      "authors": [
+        "Jivat Neet Kaur",
+        "Jane H. Lee",
+        "Manolis Zampetakis"
+      ],
+      "categories": [
+        "cs.CY",
+        "cs.LG"
+      ]
+    },
+    {
+      "title": "Tagging Accuracy Analysis on Part-of-Speech Taggers",
+      "summary": "Part of Speech (POS) Tagging can be applied by several tools and several programming languages. This work focuses on the Natural Language Toolkit (NLTK) library in the Python environment and the gold standard corpora installable. The corpora and tagging methods are analyzed and com- pared by using the Python language. Different taggers are analyzed according to their tagging ac- curacies with…",
+      "link": "http://arxiv.org/abs/2612.02391v1",
+      "published": "2026-12-01T18:38:34Z",
+      "authors": [
+        "Semih Yumusak",
+        "Erdogan Dogdu",
+        "Halife Kodaz"
+      ],
+      "categories": [
+        "cs.CL"
+      ]
+    },
+    {
+      "title": "Can the General Public Teach Robots Using Vision-Language-Action Models? A Study on the Utility of VLAs and Data Collection Interfaces for Diverse User Populations",
+      "summary": "Recent vision-language-action (VLA) models have shown promising capabilities for learning general-purpose robotic behaviors from large-scale expert demonstrations and few-shot fine-tuning. However, little is studied about how effectively the general population can control and teach novel skills to robots using these general-purpose VLA models. We investigate these questions with a…",
+      "link": "http://arxiv.org/abs/2612.02385v1",
+      "published": "2026-12-01T18:35:23Z",
+      "authors": [
+        "Weiwei Gu",
+        "Prabin Kumar Rath",
+        "Prabhath Adireddi",
+        "Kartikay Milind Pangaonkar",
+        "Anmol Gupta",
+        "Anant Sah",
+        "Anudeep Sai Gottapu",
+        "Nakul Gopalan"
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "Explainable Modeling of Picture Description Behavior with Vision-Language Alignment for Alzheimer's Detection",
+      "summary": "Alzheimer's disease (AD) is a growing global health burden, yet established diagnostic pathways, which combine cognitive testing, neuroimaging, and fluid biomarkers, remain invasive, costly, or of limited accessibility. Picture description speech offers a low-cost, non-invasive window onto early cognitive and linguistic change, but the high-performing models applied to it are typically opaque…",
+      "link": "http://arxiv.org/abs/2612.02381v1",
+      "published": "2026-12-01T18:32:11Z",
+      "authors": [
+        "Lukas Mulzer",
+        "Tomás Arias-Vergara",
+        "Andreas Maier",
+        "Christian Bergler",
+        "Paula Andrea Pérez-Toro"
       ],
       "categories": [
         "cs.AI",
-        "cs.CV"
-      ],
-      "whyItMatters": "It improves AI decision accuracy by allowing dynamic feedback between predicted results and action choices."
+        "cs.CL"
+      ]
     }
   ]
 }
