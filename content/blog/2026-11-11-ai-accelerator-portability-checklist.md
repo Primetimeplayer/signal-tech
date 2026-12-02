@@ -70,6 +70,8 @@ Portability you do not test is portability you do not have.
 
 ## The checklist
 
+Use [Signal Engine](/engine) to compare GPU rental and hosted API estimates before pricing a second back end with measured throughput.
+
 | Area | Check | Done? |
 |---|---|---|
 | Code | Device chosen in config, no hard-coded `"cuda"` | ☐ |

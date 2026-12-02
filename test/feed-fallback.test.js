@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { JSDOM, VirtualConsole } from 'jsdom';
+import { JSDOM, ResourceLoader, VirtualConsole } from 'jsdom';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../public');
 const homeCss = await readFile(path.join(root, 'assets/home.css'), 'utf8');
@@ -54,7 +54,8 @@ function startServer() {
       res.end('missing');
     }
   });
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
+    server.once('error', reject);
     server.listen(0, '127.0.0.1', () => resolve(server));
   });
 }
@@ -93,10 +94,18 @@ async function openDashboard(port, fetchImpl, { cache = '{malformed json' } = {}
   const loaded = new Promise((resolve) => {
     onLoad = resolve;
   });
+  const origin = `http://127.0.0.1:${port}`;
+  // Load the dashboard's local scripts while keeping the feed tests independent
+  // of external styles, analytics, and newsletter frames.
+  class LocalResources extends ResourceLoader {
+    fetch(url, options) {
+      return new URL(url).origin === origin ? super.fetch(url, options) : null;
+    }
+  }
   const dom = new JSDOM(pageHtml, {
-    url: `http://127.0.0.1:${port}/`,
+    url: `${origin}/`,
     runScripts: 'dangerously',
-    resources: 'usable',
+    resources: new LocalResources(),
     virtualConsole,
     beforeParse(window) {
       window.matchMedia = matchMedia;
@@ -105,10 +114,18 @@ async function openDashboard(port, fetchImpl, { cache = '{malformed json' } = {}
       window.localStorage.setItem('feed_cache_US_en-US', cache);
     },
   });
-  await Promise.race([
-    loaded,
-    new Promise((_, reject) => setTimeout(() => reject(new Error('page load timed out')), 8000)),
-  ]);
+  let loadTimeout;
+  try {
+    await Promise.race([
+      loaded,
+      new Promise((_, reject) => { loadTimeout = setTimeout(() => reject(new Error('page load timed out')), 8000); }),
+    ]);
+  } catch (error) {
+    dom.window.close();
+    throw error;
+  } finally {
+    clearTimeout(loadTimeout);
+  }
   return { dom, errors };
 }
 
@@ -444,4 +461,89 @@ test('headlines with feed markup render as plain text', async (t) => {
   assert.equal(dom.window.__pwned, undefined);
   const recent = [...doc.querySelectorAll('#feed [data-recent-title]')].map((el) => el.getAttribute('data-recent-title'));
   assert.equal(recent.some((text) => /<span|<img/.test(text)), false);
+});
+
+test('Signal Brief keeps attribution and excerpts on site and leaves promotions out of the feed', async (t) => {
+  const server = await startServer();
+  const { port } = server.address();
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+
+  const story = {
+    source: 'Example Research Desk',
+    category: 'news',
+    title: 'A new GPU for model serving',
+    link: 'https://example.test/gpu?edition=eu&build=1',
+    published: '2026-12-01T04:30:00.000Z',
+    summary: 'The card summary.',
+    excerpt: 'A new GPU changes how engineers plan inference capacity. ' + 'An existing sentence from the feed. '.repeat(24) + 'End of full transcript.',
+    whyItMatters: 'Teams should compare serving capacity under the same token load.',
+  };
+  const unrelated = {
+    ...staticStory,
+    title: 'The internet turns forty',
+    summary: 'A look back at the original network.',
+    link: 'https://example.test/internet',
+  };
+  const promo = {
+    ...story,
+    title: 'Take 25% off a GPU rental',
+    link: 'https://example.test/discount',
+  };
+  const requests = [];
+  const fetchImpl = emptyFeeds((href) => {
+    requests.push(href);
+    return Promise.resolve(jsonResponse({ items: [story, unrelated, promo] }));
+  });
+  const { dom } = await openDashboard(port, fetchImpl, { cache: '' });
+  t.after(() => dom.window.close());
+  const { document, Event } = dom.window;
+  const buttonFor = (item) => [...document.querySelectorAll('#feed .brief-btn')]
+    .find((button) => button.dataset.link === item.link);
+  const trigger = await waitFor(() => buttonFor(story), 2000);
+  const card = trigger.closest('article');
+  const dialog = document.getElementById('signalBrief');
+  // jsdom has a dialog element but delegates opening and focus to the browser.
+  dialog.showModal = () => { dialog.open = true; dialog.querySelector('[autofocus]').focus(); };
+  dialog.close = () => { dialog.open = false; dialog.dispatchEvent(new Event('close')); };
+
+  assert.equal(card.querySelector('h2 a').href, story.link);
+  assert.equal(card.querySelector('.source-name').textContent, story.source);
+  assert.equal(trigger.textContent, 'Brief');
+  assert.equal(trigger.getAttribute('aria-haspopup'), 'dialog');
+  assert.equal(trigger.getAttribute('aria-controls'), dialog.id);
+  assert.equal(buttonFor(promo), undefined);
+  assert.doesNotMatch(document.getElementById('feed').textContent, /25% off/);
+  assert.equal(dialog.open, false);
+
+  trigger.click();
+  assert.equal(dialog.open, true);
+  assert.equal(document.activeElement.className, 'signal-brief-close');
+  assert.equal(dialog.querySelector('#signalBriefTitle').textContent, story.title);
+  assert.match(dialog.querySelector('.signal-brief-meta').textContent, /Example Research Desk/);
+  assert.equal(dialog.querySelector('time').dateTime, story.published);
+  const excerpt = dialog.querySelector('.signal-brief-excerpt').textContent;
+  assert.match(excerpt, /^A new GPU changes/);
+  assert.match(excerpt, /…$/);
+  assert.ok(excerpt.length <= 420);
+  assert.doesNotMatch(dialog.textContent, /End of full transcript/);
+  assert.equal(dialog.querySelector('.signal-brief-why strong').textContent, 'Signal Tech · Why it matters');
+  assert.match(dialog.querySelector('.signal-brief-why').textContent, /Teams should compare/);
+
+  const source = dialog.querySelector('.signal-brief-source');
+  assert.equal(source.href, story.link);
+  assert.match(source.textContent, /Read primary source on Example Research Desk/);
+  assert.equal(source.rel, 'noopener noreferrer');
+  assert.ok(dialog.querySelector('.signal-brief-related a[href="/blog/ai-accelerator-portability-checklist"]'));
+  assert.ok(dialog.querySelector('.signal-brief-related a[href="/engine"]'));
+  assert.ok(dialog.querySelector('.signal-brief-offers a[href="/toolkit"]'));
+  assert.match(dialog.querySelector('.signal-brief-offers').textContent, /Subscribe to the Friday Signal Briefing/);
+  assert.equal(dialog.querySelector('article .signal-brief-offers, [rel~="sponsored"], .sponsor-slot'), null);
+  assert.ok(requests.every((url) => new URL(url).hostname === '127.0.0.1'));
+
+  dialog.querySelector('.signal-brief-close').click();
+  assert.equal(dialog.open, false);
+  assert.equal(document.activeElement, trigger);
+  buttonFor(unrelated).click();
+  assert.equal(dialog.open, true);
+  assert.equal(dialog.querySelector('.signal-brief-related, .signal-brief-why'), null);
 });

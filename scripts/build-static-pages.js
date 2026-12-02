@@ -10,6 +10,7 @@
 //   public/blog/<slug>.html         one page per blog post          -> /blog/<slug>
 //   public/advertise.html           sponsor storefront             -> /advertise
 //   public/toolkit.html             free and paid toolkit          -> /toolkit
+//   public/engine.html              inference cost calculator      -> /engine
 //   public/feed.xml                 RSS 2.0 for issues, digests and blog guides -> /feed.xml
 //   public/sitemap.xml              every public page, real lastmod dates
 //
@@ -34,6 +35,8 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { mdToHtml, parseFrontMatter } from './lib/blog-markdown.js';
 import { decodeEntities } from './lib/decode-entities.js';
+import { enginePageOptions } from './lib/engine-page.js';
+import { validatePricingConfig } from '../public/assets/engine-math.js';
 import { FEEDS as NEWS_FEEDS } from './fetch-news.js';
 import { FEEDS as REVIEW_FEEDS } from './fetch-reviews.js';
 import { CATEGORIES as ARXIV_CATEGORIES, MAX_RESULTS as ARXIV_MAX } from './fetch-papers.js';
@@ -65,6 +68,7 @@ const STATIC_PAGES = [
   ['/digests', 'digests.html'],
   ['/issues', null],
   ['/blog', 'blog.html'],
+  ['/engine', 'engine.html'],
   ['/about', 'about.html'],
   ['/editorial', 'editorial.html'],
   ['/methodology', 'methodology.html'],
@@ -413,7 +417,7 @@ export function newsletterBox(chrome, medium, campaign) {
     .replace(/\s*<\/section>\s*$/, `\n    <p class="newsletter-alt"><a href="${esc(link)}" target="_blank" rel="noopener">Or subscribe on beehiiv &rarr;</a>${toolkit}</p>\n  </section>`);
 }
 
-function page(chrome, { title, description, url, ogType = 'article', graph, bodyClass, main, scripts = [], image }) {
+function page(chrome, { title, description, url, ogType = 'article', graph, bodyClass, main, scripts = [], styles = [], modules = [], image }) {
   const t = esc(title);
   const d = esc(description);
   const imageUrl = esc(image || `${SITE}/assets/og-preview.png`);
@@ -440,7 +444,7 @@ function page(chrome, { title, description, url, ogType = 'article', graph, body
 <meta name="twitter:image" content="${imageUrl}">
 ${jsonLd(graph)}
 ${chrome.assets}
-</head>
+${styles.map((href) => `<link rel="stylesheet" href="${href}">\n`).join('')}</head>
 <body class="site-page ${bodyClass}">
 <a class="skip-link" href="#main">Skip to main content</a>
 
@@ -456,7 +460,7 @@ ${main}
 
 ${chrome.cookie}
 <script src="/assets/site-chrome.js" defer></script>
-${scripts.map((s) => `<script src="${s}" defer></script>`).join('\n')}
+${[...scripts.map((src) => `<script src="${src}" defer></script>`), ...modules.map((src) => `<script type="module" src="${src}"></script>`)].join('\n')}
 </body>
 </html>
 `;
@@ -1089,6 +1093,7 @@ function toolkitPage(chrome) {
   const main = `    <header class="page-head">
       <h1 class="page-title">${title}</h1>
       <p class="page-sub">Verify an AI API rewrite, choose an inference stack, and check whether it can move across accelerators.</p>
+      <div class="page-actions"><a class="page-btn" href="/engine">Estimate inference costs in Signal Engine</a></div>
     </header>
     <div class="offer-grid toolkit-offers">
       <section class="offer-card" aria-labelledby="freeToolkitTitle">
@@ -1114,6 +1119,29 @@ function toolkitPage(chrome) {
     </div>`;
   const graph = [ORGANIZATION, { '@type': 'WebPage', name: title, url, description }];
   return page(chrome, { title: title + ' — Signal Tech', description, url, ogType: 'website', graph, bodyClass: 'toolkit-page', main });
+}
+
+function enginePage(chrome, pricing) {
+  const options = enginePageOptions({
+    site: SITE,
+    monetization,
+    pricing,
+    subscribeHref: subscribeUrl('engine', 'engineering_checklists'),
+    checkoutHref: httpsUrl(monetization.toolkit.checkoutUrl) || emailRequest('Signal Tech toolkit: AI Engineering Decision Pack', [
+      'I’d like to order the AI Engineering Decision Pack.', '',
+    ]),
+  });
+  const graph = [ORGANIZATION, {
+    '@type': 'WebApplication',
+    name: 'Signal Engine',
+    url: options.url,
+    description: options.description,
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Web',
+    isAccessibleForFree: true,
+  }];
+  const mast = chrome.mast.replace('href="/engine">', 'href="/engine" aria-current="page">');
+  return page({ ...chrome, mast }, { ...options, graph });
 }
 
 // ---------- feed and sitemap ----------
@@ -1211,6 +1239,8 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
   if (!httpsUrl(monetization.toolkit.subscribeUrl) || !httpsUrl(monetization.toolkit.subscribeEmbedUrl)) {
     throw new Error('data/monetization.json requires HTTPS toolkit subscription URLs');
   }
+  const pricingSource = fs.readFileSync(path.join(ROOT, 'data', 'engine-pricing.json'), 'utf8');
+  const pricing = validatePricingConfig(JSON.parse(pricingSource));
 
   const htmlFile = (file) => fs.readFileSync(path.join(PUBLIC, file), 'utf8');
   const digestIndexHtml = htmlFile('digests.html');
@@ -1250,7 +1280,9 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
     const sponsor = activeSponsorSlot(placement);
     return sponsor ? '<template id="sponsor-' + placement + '-template">' + sponsor + '</template>' : '';
   }).filter(Boolean).join('\n');
-  put('index.html', replaceBlock(htmlFile('index.html'), 'home-sponsors', homeTemplates));
+  const home = replaceBlock(htmlFile('index.html'), 'home-sponsors', homeTemplates);
+  const briefOffers = `<template id="signalBriefOffers" data-subscribe-url="${esc(subscribeUrl('signal_brief'))}" data-toolkit-url="/toolkit" data-toolkit-price="${esc(monetization.toolkit.price)}"></template>`;
+  put('index.html', replaceBlock(home, 'signal-brief', briefOffers));
 
   const cloudflareStatus = beacon
     ? '<p>Cloudflare Web Analytics is currently enabled on this site.</p>'
@@ -1265,6 +1297,8 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
   put('blog.html', blogIndexPage(chrome, posts));
   put('advertise.html', advertisePage(chrome, issues, posts));
   put('toolkit.html', toolkitPage(chrome));
+  put('engine.html', enginePage(chrome, pricing));
+  put('data/engine-pricing.json', pricingSource);
 
   put('feed.xml', buildFeed(issues, builtDigests, posts));
 
@@ -1273,7 +1307,7 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
   const newestIssue = issues[0] ? issues[0].date : '';
   const newestDigest = builtDigests[0] ? day(builtDigests[0].generatedAt) : '';
   const newestPost = posts[0] ? posts[0].date : '';
-  const extra = { '/': dataDay, '/digests': newestDigest, '/issues': newestIssue, '/blog': newestPost, '/advertise': maxDay(newestIssue, newestPost) };
+  const extra = { '/': dataDay, '/digests': newestDigest, '/issues': newestIssue, '/blog': newestPost, '/engine': pricing.lastUpdated, '/advertise': maxDay(newestIssue, newestPost) };
   const urls = STATIC_PAGES.map(([loc, file]) => {
     const full = `${SITE}${loc}`;
     const fromGit = file ? gitDay(`public/${file}`) : '';

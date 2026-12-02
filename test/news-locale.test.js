@@ -113,6 +113,17 @@ test('Google News RSS items drop the publisher suffix and link-list description'
   assert.equal(items[0].published, 'Fri, 09 Oct 2026 21:11:00 GMT');
 });
 
+test('Google News filters coupons and sale headlines before applying its item limit', () => {
+  const entry = (title, slug) => `<item><title>${title} - Example</title><link>https://news.google.com/${slug}</link></item>`;
+  const xml = `<rss><channel>
+    ${entry('GPU server on sale', 'sale')}
+    ${entry('GPU rental for 20 % off', 'percent')}
+    ${entry('New developer tool promo-codes', 'coupon')}
+    ${entry('Researchers compare inference accelerators', 'research')}
+  </channel></rss>`;
+  assert.deepEqual(parseGoogleNewsXml(xml, 1).map((item) => item.title), ['Researchers compare inference accelerators']);
+});
+
 test('header region and language options match the feed locale list', async () => {
   const html = [
     await readFile(new URL('../public/index.html', import.meta.url), 'utf8'),

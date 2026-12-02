@@ -94,11 +94,13 @@ Edit [data/monetization.json](data/monetization.json), run `npm run build:pages 
 | `activeSponsors` | Entries with `name`, an HTTPS `url`, optional `tagline`, and optional `placements` containing any of `sidebar`, `inFeed`, or `digest`. Omitting `placements` enables all three. The first valid match fills each slot. |
 | `toolkit.subscribeUrl`, `toolkit.subscribeEmbedUrl` | The beehiiv signup page and form embed for the Friday Signal Briefing. Both are set to the existing publication. |
 | `toolkit.checkoutUrl`, `toolkit.price` | The paid pack’s Gumroad product URL and displayed price ($29). An empty link uses a prefilled email request. |
-| `affiliateStack[].affiliateUrl` | Approved affiliate URL for a tool. Entries show their official reference links by default. `affiliateStack[].guideSlugs` controls which original guides include an entry. |
+| `affiliateStack[].affiliateUrl` | Approved affiliate URL for a tool. Entries show their official reference links by default. `affiliateStack[].guideSlugs` controls which original guides include an entry. `affiliateStack[].key` matches a provider's `monetizationKey` in the Engine pricing config. |
 
 The digest placement appears on the current Signal Weekly digest. Remove an entry and rebuild when its campaign ends. Schedule paid Friday features and mentions in the beehiiv issue and label them **Sponsored**.
 
 Configure the beehiiv welcome email to deliver [AI Engineering Decision Checklists](https://signaltechnews.com/assets/ai-engineering-decision-checklists.pdf). The [print source](content/toolkit/ai-engineering-decision-checklists.html) lives in the repository. Attach the complete paid pack to its Gumroad product before publishing its link.
+
+Signal Engine uses [data/engine-pricing.json](data/engine-pricing.json) for its reference prices, sources, and capacity assumptions. The static build validates the config and publishes it alongside `public/engine.html`. Commit both generated files when updating the benchmarks.
 
 ### SEO, sharing, and install metadata
 

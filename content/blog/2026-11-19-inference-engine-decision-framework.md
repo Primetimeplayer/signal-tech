@@ -35,6 +35,8 @@ Pick a baseline and one credible alternative. Put the rest aside until you have 
 
 ## 3. Compare work that meets your targets
 
+Use [Signal Engine](/engine) to estimate API and GPU costs at your request volume before running the load test.
+
 Replay the same sanitised requests, arrival pattern, and output limits. Keep the model revision, tokenizer, and precision fixed for the first comparison where possible. If a candidate needs different weights or quantisation, record that difference and rerun the quality checks before comparing cost.
 
 1. **Run warm and cold tests.** Include a steady load, a burst, and a cold replica. Record p95 first-token and end-to-end latency alongside errors, timeouts, and queue depth. A run built around one repeated prompt can overstate the benefit of prefix caching.

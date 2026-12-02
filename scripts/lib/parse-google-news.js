@@ -5,6 +5,7 @@
 import { excerpt } from './excerpt.js';
 import { decodeEntities } from './decode-entities.js';
 import { cleanTitle } from './clean-title.js';
+import { isPromo } from './promo-filter.js';
 
 const ITEM_LIMIT = 20;
 
@@ -43,7 +44,7 @@ export function parseGoogleNewsXml(xml, limit = ITEM_LIMIT) {
     const chunk = block.split(/<\/item>/i)[0];
     const headline = splitGoogleTitle(cleanTitle(tagText(chunk, 'title')));
     const link = tagText(chunk, 'link');
-    if (!headline.title || !link) continue;
+    if (!headline.title || !link || isPromo(headline.title)) continue;
     items.push({
       source: headline.source,
       category: 'news',

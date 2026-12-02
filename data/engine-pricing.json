@@ -1,0 +1,325 @@
+{
+  "lastUpdated": "2026-12-02",
+  "disclaimer": "Figures are reference estimates in USD for architectural planning. Check current provider pricing, regional availability and contract terms, and measure performance on your workload before committing.",
+  "assumptions": {
+    "daysPerMonth": 30,
+    "gpuUtilization": 0.65,
+    "serverlessOverheadSeconds": 0.15
+  },
+  "performanceAssumptions": [
+    "Hosted latency and speed tiers describe typical short prompts and are estimates. Groq lists 500 output tokens/s for its gpt-oss-120b endpoint.",
+    "GPU speeds are rounded planning estimates for a warm inference server with continuous batching, based on a representative 8B–14B model and a quantized dense 70B model. Speeds are aggregate per replica. They vary with model, quantization, concurrency, context length, runtime and hardware interconnect.",
+    "A model tier groups architecture options by weight class or hosting type. Test output quality and context requirements on your workload before using its cost comparison to choose a model.",
+    "One replica uses one GPU where the assumed model fits with memory headroom. The 70B estimate uses two 40–48 GB GPUs or one 80 GB GPU. Larger models, higher precision and longer contexts can require more GPUs.",
+    "Hourly rates are per GPU. A dedicated replica runs 24/7. The utilization allowance reserves serving headroom. The serverless allowance models billable overhead per request, so measure cold starts, warm pool time and batching on your own deployment.",
+    "API estimates assume uncached standard text rates. They exclude tools, batch discounts and commitments. GPU estimates exclude cloud storage, egress, general-purpose compute and operating labor. Private networking, regional capacity and data retention depend on the specific plan and setup."
+  ],
+  "hostedApis": [
+    {
+      "id": "openai-gpt-6-2-astra",
+      "provider": "OpenAI",
+      "model": "GPT-6.2 Astra",
+      "tier": "frontier",
+      "inputPerMillion": 8,
+      "outputPerMillion": 40,
+      "ttft": "Variable · reasoning dependent",
+      "throughput": "Moderate",
+      "privateVpc": false,
+      "euRegion": true,
+      "privateMultiplier": 1.1,
+      "privacyNote": "EU Standard processing adds 10% and requires an eligible regional setup.",
+      "monetizationKey": "openai",
+      "officialUrl": "https://developers.openai.com/api/docs/pricing",
+      "sources": [
+        { "label": "OpenAI pricing", "url": "https://developers.openai.com/api/docs/pricing" },
+        { "label": "Regional eligibility", "url": "https://developers.openai.com/api/docs/guides/data-residency" }
+      ]
+    },
+    {
+      "id": "openai-gpt-5-4-mini",
+      "provider": "OpenAI",
+      "model": "GPT-5.4 mini",
+      "tier": "frontier",
+      "inputPerMillion": 0.75,
+      "outputPerMillion": 4.5,
+      "ttft": "Fast · ~0.3–1 s",
+      "throughput": "High",
+      "privateVpc": false,
+      "euRegion": true,
+      "privateMultiplier": 1.1,
+      "privacyNote": "EU Standard processing adds 10% and requires an eligible regional setup.",
+      "monetizationKey": "openai",
+      "officialUrl": "https://developers.openai.com/api/docs/models/gpt-5.4-mini",
+      "sources": [
+        { "label": "GPT-5.4 mini pricing", "url": "https://developers.openai.com/api/docs/models/gpt-5.4-mini" },
+        { "label": "Regional eligibility", "url": "https://developers.openai.com/api/docs/guides/data-residency" }
+      ]
+    },
+    {
+      "id": "anthropic-opus-5-5",
+      "provider": "Anthropic",
+      "model": "Claude Opus 5.5",
+      "tier": "frontier",
+      "inputPerMillion": 4,
+      "outputPerMillion": 20,
+      "ttft": "Variable · reasoning dependent",
+      "throughput": "Moderate",
+      "privateVpc": false,
+      "euRegion": false,
+      "privacyNote": "The first-party API offers global or US-only inference. Third-party cloud deployments have their own pricing and regional controls.",
+      "monetizationKey": "anthropic",
+      "officialUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "sources": [
+        { "label": "Claude pricing", "url": "https://platform.claude.com/docs/en/about-claude/pricing" },
+        { "label": "Claude geographic controls", "url": "https://platform.claude.com/docs/en/manage-claude/data-residency" }
+      ]
+    },
+    {
+      "id": "anthropic-haiku-5-5",
+      "provider": "Anthropic",
+      "model": "Claude Haiku 5.5",
+      "tier": "frontier",
+      "inputPerMillion": 0.1,
+      "outputPerMillion": 0.5,
+      "longContext": { "aboveInputTokens": 100000, "inputPerMillion": 0.5, "outputPerMillion": 2.5 },
+      "ttft": "Fast · ~0.3–1 s",
+      "throughput": "High",
+      "privateVpc": false,
+      "euRegion": false,
+      "privacyNote": "The first-party API offers global or US-only inference. Third-party cloud deployments have their own pricing and regional controls.",
+      "monetizationKey": "anthropic",
+      "officialUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "sources": [
+        { "label": "Claude base and long-context pricing", "url": "https://platform.claude.com/docs/en/about-claude/pricing" },
+        { "label": "Claude geographic controls", "url": "https://platform.claude.com/docs/en/manage-claude/data-residency" }
+      ]
+    },
+    {
+      "id": "groq-gpt-oss-120b",
+      "provider": "Groq",
+      "model": "gpt-oss-120b",
+      "tier": "large",
+      "inputPerMillion": 0.33,
+      "outputPerMillion": 0.71,
+      "ttft": "Fast · ~0.2–0.7 s",
+      "throughput": "Very high · 500 output tok/s listed",
+      "privateVpc": false,
+      "euRegion": true,
+      "privateQuote": true,
+      "privacyNote": "Regional processing is available on Enterprise plans. Ask Groq about Finland availability and model rates.",
+      "monetizationKey": "groq",
+      "officialUrl": "https://console.groq.com/docs/models",
+      "sources": [
+        { "label": "Groq model pricing and speed", "url": "https://console.groq.com/docs/models" },
+        { "label": "Groq regional processing", "url": "https://trust.groq.com/faq" }
+      ]
+    },
+    {
+      "id": "together-qwen-3-5-9b",
+      "provider": "Together AI",
+      "model": "Qwen3.5 9B",
+      "tier": "small",
+      "inputPerMillion": 0.17,
+      "outputPerMillion": 0.25,
+      "ttft": "Fast · ~0.3–1 s",
+      "throughput": "High",
+      "privateVpc": false,
+      "euRegion": true,
+      "privateQuote": true,
+      "privacyNote": "EU-targeted dedicated endpoints require a Scale or Enterprise plan. The public serverless rate is for the shared service.",
+      "monetizationKey": "together",
+      "officialUrl": "https://www.together.ai/pricing",
+      "sources": [
+        { "label": "Together serverless pricing", "url": "https://www.together.ai/pricing" },
+        { "label": "Together dedicated EU deployments", "url": "https://support.together.ai/articles/8079447813-eu-data-centers-and-dedicated-model-deployment" }
+      ]
+    },
+    {
+      "id": "together-gpt-oss-120b",
+      "provider": "Together AI",
+      "model": "gpt-oss-120b",
+      "tier": "large",
+      "inputPerMillion": 0.15,
+      "outputPerMillion": 0.6,
+      "ttft": "Fast · ~0.3–1 s",
+      "throughput": "High",
+      "privateVpc": false,
+      "euRegion": true,
+      "privateQuote": true,
+      "privacyNote": "EU-targeted dedicated endpoints require a Scale or Enterprise plan. The public serverless rate is for the shared service.",
+      "monetizationKey": "together",
+      "officialUrl": "https://www.together.ai/pricing",
+      "sources": [
+        { "label": "Together serverless pricing", "url": "https://www.together.ai/pricing" },
+        { "label": "Together dedicated EU deployments", "url": "https://support.together.ai/articles/8079447813-eu-data-centers-and-dedicated-model-deployment" }
+      ]
+    },
+    {
+      "id": "fireworks-gpt-oss-120b",
+      "provider": "Fireworks AI",
+      "model": "gpt-oss-120b",
+      "tier": "large",
+      "inputPerMillion": 0.15,
+      "outputPerMillion": 0.6,
+      "ttft": "Fast · ~0.3–1 s",
+      "throughput": "High",
+      "privateVpc": true,
+      "euRegion": false,
+      "privateQuote": true,
+      "privacyNote": "Bring-your-own-cloud deployment has separate contract pricing. The public serverless rate is for the shared service.",
+      "monetizationKey": "fireworks",
+      "officialUrl": "https://fireworks.ai/models/fireworks/gpt-oss-120b",
+      "sources": [
+        { "label": "Fireworks serverless pricing and private deployments", "url": "https://fireworks.ai/pricing" }
+      ]
+    },
+    {
+      "id": "mistral-ministral-3-8b",
+      "provider": "Mistral AI",
+      "model": "Ministral 3 8B",
+      "tier": "small",
+      "inputPerMillion": 0.15,
+      "outputPerMillion": 0.15,
+      "ttft": "Fast · ~0.3–1 s",
+      "throughput": "High",
+      "privateVpc": false,
+      "euRegion": true,
+      "privateMultiplier": 1.1,
+      "privacyNote": "EU regional inference adds 10%. Billing and some operational metadata can be handled elsewhere.",
+      "monetizationKey": "mistral",
+      "officialUrl": "https://docs.mistral.ai/inference/pricing",
+      "sources": [
+        { "label": "Mistral model pricing", "url": "https://docs.mistral.ai/inference/pricing" },
+        { "label": "Mistral regional inference", "url": "https://docs.mistral.ai/inference/regional-inference" }
+      ]
+    }
+  ],
+  "gpuRentals": [
+    {
+      "id": "runpod-flex-workers",
+      "provider": "Runpod Flex Workers",
+      "mode": "serverless",
+      "privateVpc": false,
+      "euRegion": false,
+      "privacyNote": "Workers can be restricted to selected data centers. Verify routing, logs and storage separately for a residency requirement.",
+      "monetizationKey": "runpod",
+      "officialUrl": "https://www.runpod.io/pricing",
+      "sources": [
+        { "label": "Runpod GPU cloud prices", "url": "https://www.runpod.io/pricing" },
+        { "label": "Runpod worker billing", "url": "https://docs.runpod.io/serverless/pricing" }
+      ],
+      "gpus": [
+        { "name": "L40S 48 GB", "hourlyRate": 1.89, "performance": {
+          "small": { "prefillTokensPerSecond": 9000, "outputTokensPerSecond": 1600, "gpusPerReplica": 1 },
+          "large": { "prefillTokensPerSecond": 4500, "outputTokensPerSecond": 700, "gpusPerReplica": 2 }
+        } },
+        { "name": "A100 80 GB", "hourlyRate": 2.99, "performance": {
+          "small": { "prefillTokensPerSecond": 11000, "outputTokensPerSecond": 2000, "gpusPerReplica": 1 },
+          "large": { "prefillTokensPerSecond": 6000, "outputTokensPerSecond": 700, "gpusPerReplica": 1 }
+        } },
+        { "name": "H100 80 GB", "hourlyRate": 5.89, "performance": {
+          "small": { "prefillTokensPerSecond": 18000, "outputTokensPerSecond": 3400, "gpusPerReplica": 1 },
+          "large": { "prefillTokensPerSecond": 11000, "outputTokensPerSecond": 1300, "gpusPerReplica": 1 }
+        } }
+      ]
+    },
+    {
+      "id": "runpod-secure-cloud-pods",
+      "provider": "Runpod Secure Cloud Pods",
+      "mode": "dedicated",
+      "privateVpc": false,
+      "euRegion": true,
+      "privacyNote": "Secure Cloud supports account-scoped private Pod networking and region selection. Confirm private connectivity, region and GPU availability.",
+      "monetizationKey": "runpod",
+      "officialUrl": "https://www.runpod.io/pricing",
+      "sources": [
+        { "label": "Runpod Secure Cloud Pod prices", "url": "https://www.runpod.io/pricing" },
+        { "label": "Runpod privacy and networking controls", "url": "https://www.runpod.io/articles/guides/keep-data-secure-cloud-gpus" }
+      ],
+      "gpus": [
+        { "name": "L40S 48 GB", "hourlyRate": 1.09, "performance": {
+          "small": { "prefillTokensPerSecond": 9000, "outputTokensPerSecond": 1600, "gpusPerReplica": 1 },
+          "large": { "prefillTokensPerSecond": 4500, "outputTokensPerSecond": 700, "gpusPerReplica": 2 }
+        } },
+        { "name": "A100 PCIe 80 GB", "hourlyRate": 2.09, "performance": {
+          "small": { "prefillTokensPerSecond": 11000, "outputTokensPerSecond": 2000, "gpusPerReplica": 1 },
+          "large": { "prefillTokensPerSecond": 6000, "outputTokensPerSecond": 700, "gpusPerReplica": 1 }
+        } },
+        { "name": "H100 PCIe 80 GB", "hourlyRate": 2.89, "performance": {
+          "small": { "prefillTokensPerSecond": 18000, "outputTokensPerSecond": 3400, "gpusPerReplica": 1 },
+          "large": { "prefillTokensPerSecond": 11000, "outputTokensPerSecond": 1300, "gpusPerReplica": 1 }
+        } }
+      ]
+    },
+    {
+      "id": "modal-gpu-tasks",
+      "provider": "Modal GPU Tasks",
+      "mode": "serverless",
+      "privateVpc": false,
+      "euRegion": true,
+      "privateMultiplier": 1.15,
+      "privacyNote": "Broad EU compute pinning adds 15%. Set EU routing and review residency limits. Large or asynchronous function payloads and native durable storage use US infrastructure.",
+      "monetizationKey": "modal",
+      "officialUrl": "https://modal.com/pricing",
+      "sources": [
+        { "label": "Modal per-second resource rates", "url": "https://modal.com/pricing" },
+        { "label": "Modal region pricing", "url": "https://modal.com/docs/guide/region-selection" },
+        { "label": "Modal data residency", "url": "https://modal.com/docs/guide/data-residency" }
+      ],
+      "gpus": [
+        { "name": "L40S 48 GB", "hourlyRate": 1.9908, "performance": {
+          "small": { "prefillTokensPerSecond": 9000, "outputTokensPerSecond": 1600, "gpusPerReplica": 1 },
+          "large": { "prefillTokensPerSecond": 4500, "outputTokensPerSecond": 700, "gpusPerReplica": 2 }
+        } },
+        { "name": "A100 80 GB", "hourlyRate": 2.6892, "performance": {
+          "small": { "prefillTokensPerSecond": 11000, "outputTokensPerSecond": 2000, "gpusPerReplica": 1 },
+          "large": { "prefillTokensPerSecond": 6000, "outputTokensPerSecond": 700, "gpusPerReplica": 1 }
+        } },
+        { "name": "H100 SXM 80 GB", "hourlyRate": 4.2912, "performance": {
+          "small": { "prefillTokensPerSecond": 20000, "outputTokensPerSecond": 3800, "gpusPerReplica": 1 },
+          "large": { "prefillTokensPerSecond": 12000, "outputTokensPerSecond": 1500, "gpusPerReplica": 1 }
+        } }
+      ]
+    },
+    {
+      "id": "lambda-on-demand-instances",
+      "provider": "Lambda On-Demand Instances",
+      "mode": "dedicated",
+      "privateVpc": false,
+      "euRegion": true,
+      "privacyNote": "Instances can be deployed in Germany subject to capacity by hardware type. Lambda Private Cloud is a separate offer.",
+      "monetizationKey": "lambda",
+      "officialUrl": "https://lambda.com/pricing",
+      "sources": [
+        { "label": "Lambda on-demand instance rates", "url": "https://lambda.com/pricing" },
+        { "label": "Lambda on-demand regions", "url": "https://docs.lambda.com/public-cloud/on-demand/" }
+      ],
+      "gpus": [
+        { "name": "A100 PCIe 40 GB", "hourlyRate": 1.99, "performance": {
+          "small": { "prefillTokensPerSecond": 10000, "outputTokensPerSecond": 1700, "gpusPerReplica": 1 },
+          "large": { "prefillTokensPerSecond": 6000, "outputTokensPerSecond": 800, "gpusPerReplica": 2 }
+        } },
+        { "name": "H100 PCIe 80 GB", "hourlyRate": 3.79, "performance": {
+          "small": { "prefillTokensPerSecond": 18000, "outputTokensPerSecond": 3400, "gpusPerReplica": 1 },
+          "large": { "prefillTokensPerSecond": 11000, "outputTokensPerSecond": 1300, "gpusPerReplica": 1 }
+        } }
+      ]
+    },
+    {
+      "id": "local-workstation",
+      "provider": "Your hardware",
+      "mode": "local",
+      "privateVpc": false,
+      "euRegion": false,
+      "privacyNote": "Illustrative always-on budget. The small workstation assumes $3,600 amortized over 36 months plus ~$30 per month for electricity. The large workstation assumes $9,000 over 36 months plus ~$45 per month for electricity.",
+      "gpus": [
+        { "name": "24 GB workstation GPU", "hourlyRate": 0.18, "performance": {
+          "small": { "prefillTokensPerSecond": 2300, "outputTokensPerSecond": 340, "gpusPerReplica": 1 }
+        } },
+        { "name": "48 GB workstation GPU", "hourlyRate": 0.205, "performance": {
+          "large": { "prefillTokensPerSecond": 2400, "outputTokensPerSecond": 280, "gpusPerReplica": 2 }
+        } }
+      ]
+    }
+  ]
+}

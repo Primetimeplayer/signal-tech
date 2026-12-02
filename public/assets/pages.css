@@ -6,15 +6,14 @@
 .site-page .page-main { display: block; min-width: 0; }
 .site-page footer { margin-top: 40px; }
 
-/* Header: keep the Digests link on phones (home moves it into the topic bar). */
-/* and keep the Log in icon (home moves it into the drawer, which these pages do not have). */
+/* Secondary pages keep navigation and account controls in the mast on phones. */
 @media (max-width: 800px) {
   .site-page .mast-right .mast-link { display: inline-flex !important; align-items: center; }
   .site-page .mast-right .mast-account { display: inline-flex; }
 }
-@media (max-width: 360px) {
-  .site-page .mast-row { column-gap: 8px !important; }
-  .site-page .mast-right { gap: 4px; }
+@media (max-width: 480px) {
+  .site-page .mast-row { flex-wrap: wrap; gap: 8px 6px !important; }
+  .site-page .mast-right { gap: 4px !important; flex-wrap: wrap; min-width: 0; }
   .site-page .mast-right a.mast-link { padding-inline: 6px !important; }
 }
 .site-page .mast-link[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }

@@ -32,6 +32,7 @@
   },
   "affiliateStack": [
     {
+      "key": "fireworks",
       "name": "Fireworks AI",
       "category": "AI inference",
       "description": "A hosted inference option for comparing streaming behavior, tail latency and cost per workload.",
@@ -40,6 +41,7 @@
       "guideSlugs": ["inference-engine-decision-framework", "ai-api-rewrite-parity-checklist"]
     },
     {
+      "key": "runpod",
       "name": "Runpod",
       "category": "GPU cloud",
       "description": "Rent GPU capacity to test performance on another instance type and measure cold starts and idle costs.",
@@ -48,6 +50,7 @@
       "guideSlugs": ["ai-accelerator-portability-checklist", "inference-engine-decision-framework"]
     },
     {
+      "key": "github-copilot",
       "name": "GitHub Copilot",
       "category": "Coding assistant",
       "description": "A cloud assistant to evaluate against your code-sharing policy, review workflow and human approval requirements.",

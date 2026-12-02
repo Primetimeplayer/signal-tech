@@ -55,6 +55,8 @@ Rehearse switching new requests back. Decide how the routing layer will drain in
 
 ## Conclusion
 
+If the rewrite changes inference providers, use [Signal Engine](/engine) to compare serving costs, then run the same contract tests against each backend.
+
 Take one route this week and build the check around a scripted tool reply. Run the same client against both versions and account for each difference before you add another route. By the time real traffic reaches the candidate, you should know which behaviours matter, how you will spot a regression and who can switch traffic back.
 
 *If this was useful, Signal Tech sends a five-minute Friday briefing on AI engineering, chips and dev tools. You can* [*subscribe free on beehiiv*](https://dailysignaltech.beehiiv.com/?utm_source=signaltechnews&utm_medium=blog&utm_campaign=ai-api-rewrite-parity-checklist).

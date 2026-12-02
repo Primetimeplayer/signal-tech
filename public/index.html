@@ -23,6 +23,7 @@
   } catch (e) {}
 </script>
 <title>Signal Tech — Curated briefing on AI engineering, chips, and dev tools</title>
+<script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;731d92636416465190a18afdda9b0619&quot;,&quot;spa&quot;:false}"></script>
 <meta name="description" content="Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.">
 <meta name="author" content="Signal Tech">
 <meta name="copyright" content="Signal Tech">
@@ -445,6 +446,7 @@
         </button>
         <a class="mast-link" href="/digests" data-i18n="digests">Digests</a>
         <a class="mast-link" href="/blog">Blog</a>
+        <a class="mast-link" href="/engine">Engine</a>
         <div class="status" id="status">loading feed…</div>
         <div class="locale-controls" role="group" data-i18n-aria="localeGroup" aria-label="News region and language">
           <div class="locale-field">
@@ -572,6 +574,7 @@
   </div>
   <!-- Desktop horizontal navigation bar -->
   <nav class="top-nav" data-i18n-aria="libraryNav" aria-label="Library">
+    <a class="top-nav-item" id="drawerEngineNav" href="/engine">Engine</a>
     <div class="top-nav-section drawer-categories">
       <span class="top-nav-label" data-i18n="topics">Topics</span>
       <button type="button" class="filter top-nav-item" data-cat="all" data-i18n="catAll" aria-pressed="true">All News</button>
@@ -598,7 +601,7 @@
 
     <div class="top-nav-divider"></div>
 
-    <div class="top-nav-section">
+    <div class="top-nav-section sidebar-recents">
       <span class="top-nav-label" data-i18n="recents">Recents</span>
       <div id="recentArticles"></div>
       <div class="recent-empty">
@@ -701,6 +704,7 @@
     <nav class="footer-legal" aria-label="Publication">
       <a href="/issues">Newsletter archive</a>
       <a href="/blog">Blog</a>
+      <a href="/engine">Engine</a>
       <a href="/toolkit">Toolkit</a>
       <a href="/about">About</a>
       <a href="/editorial">Editorial</a>
@@ -716,6 +720,9 @@
 
 <!-- monetization:home-sponsors -->
 <!-- /monetization:home-sponsors -->
+<!-- monetization:signal-brief -->
+<template id="signalBriefOffers" data-subscribe-url="https://dailysignaltech.beehiiv.com/?utm_source=signaltechnews&amp;utm_medium=signal_brief&amp;utm_campaign=signup_box" data-toolkit-url="/toolkit" data-toolkit-price="$29"></template>
+<!-- /monetization:signal-brief -->
 <script src="ui-i18n.js" defer></script>
 <script src="feed-cache.js" defer></script>
 <script src="assets/home.js" defer></script>

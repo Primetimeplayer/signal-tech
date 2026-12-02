@@ -1044,7 +1044,7 @@ initAuth();
           <div class="card-actions">
             <button type="button" class="icon-btn save-btn${saved ? ' active' : ''}" data-link="${escapeAttr(item.link)}" aria-pressed="${saved ? 'true' : 'false'}" aria-label="${escapeAttr(saveLabel)}">${saved ? `${BOOKMARK_SVG.replace('FILL', 'currentColor')} ${escapeHtml(t('savedStar'))}` : `${BOOKMARK_SVG.replace('FILL', 'none')} ${escapeHtml(t('save'))}`}</button>
             <button type="button" class="icon-btn share-btn" data-link="${escapeAttr(item.link)}" aria-label="${escapeAttr(t('shareStory', { title }))}">⇪ ${escapeHtml(t('share'))}</button>
-            <button type="button" class="icon-btn preview-btn" data-link="${escapeAttr(item.link)}" aria-label="${escapeAttr(t('previewStory', { title }))}">⤢ ${escapeHtml(t('preview'))}</button>
+            <button type="button" class="icon-btn brief-btn" data-link="${escapeHtml(item.link)}" aria-haspopup="dialog" aria-controls="signalBrief" aria-label="${escapeHtml(t('previewStory', { title }))}">${escapeHtml(t('preview'))}</button>
           </div>
           ${saved ? `
           <div class="note-box">
@@ -1054,7 +1054,10 @@ initAuth();
   }
 
   function isPromoItem(item) {
-    return /\b(coupons?|promo[\s-]*codes?|discounts?|lingerie)\b/i.test((item && item.title) || '');
+    // Keep cached locale editions subject to the checkout-language filter
+    // from scripts/lib/promo-filter.js as well as the existing browser guard.
+    const title = cleanTitle(item?.title);
+    return /\b(deals?|coupons?|promo[\s-]*codes?|discounts?|for only|save \$|price drop|lowest price|on sale|black friday|cyber monday|prime day|lingerie)\b|\d+\s*%\s*off\b|\$\d+(\.\d+)?\s*(off)?\b.*\b(deal|only|sale)\b/i.test(title);
   }
 
   window.addEventListener('resize', () => {
@@ -2002,18 +2005,21 @@ initAuth();
   // --- Story preview popover ---
   // Desktop (hover + fine pointer): resting on a card for 1s opens a large
   // preview beside it. Keyboard: focusing a card headline for 1s does the same.
-  // Touch: the card's "Preview" button opens it as a bottom sheet.
   // Opening plays a "genie" effect: the popup pours out of the card through a
   // pinched funnel (clip-path + transform only); closing sucks it back in.
   const PREVIEW_DELAY_MS = 1000;
   const PREVIEW_GRACE_MS = 250;
   const GENIE_OPEN_MS = 300;
-  const GENIE_SHEET_MS = 280;
   const GENIE_CLOSE_MS = 200;
   const hoverQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
   const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const signalBriefEl = document.createElement('dialog');
+  signalBriefEl.id = 'signalBrief';
+  signalBriefEl.className = 'signal-brief';
+  signalBriefEl.setAttribute('aria-labelledby', 'signalBriefTitle');
+  document.body.append(signalBriefEl);
+  let signalBriefTrigger = null;
   let previewEl = null;
-  let previewBackdropEl = null;
   let previewTimer = null;
   let previewHideTimer = null;
   let previewCard = null;
@@ -2022,9 +2028,14 @@ initAuth();
   let previewGenie = null; // { side, at } saved at open so close can reverse it
 
   function previewItemFor(card) {
-    const link = card && card.querySelector('h2 a[href]');
-    const href = link && link.getAttribute('href');
-    return href ? allItems.find((i) => i.link === href) || null : null;
+    const href = card?.querySelector('.brief-btn')?.dataset.link;
+    if (!href) return null;
+    const live = allItems.find((item) => item.link === href);
+    if (live || !savedOnly) return live;
+    const saved = getFilteredItems().find((item) => item.link === href);
+    // Older saved cards can outlive the feed. Keep their source link without
+    // presenting the day the reader saved it as the publication timestamp.
+    return saved ? { ...saved, published: null } : null;
   }
 
   function previewImageSrc(item) {
@@ -2038,10 +2049,6 @@ initAuth();
 
   function ensurePreviewEl() {
     if (previewEl) return previewEl;
-    previewBackdropEl = document.createElement('div');
-    previewBackdropEl.className = 'story-preview-backdrop';
-    previewBackdropEl.hidden = true;
-    document.body.appendChild(previewBackdropEl);
     previewEl = document.createElement('div');
     previewEl.id = 'storyPreview';
     previewEl.className = 'story-preview';
@@ -2049,20 +2056,6 @@ initAuth();
     previewEl.setAttribute('aria-modal', 'false');
     previewEl.setAttribute('aria-labelledby', 'storyPreviewTitle');
     previewEl.hidden = true;
-    previewEl.addEventListener('keydown', (e) => {
-      if (e.key !== 'Tab' || !previewEl.classList.contains('is-sheet')) return;
-      const items = Array.from(previewEl.querySelectorAll('button, a[href]')).filter((el) => !el.disabled);
-      if (!items.length) return;
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    });
     previewEl.addEventListener('mouseenter', () => clearTimeout(previewHideTimer));
     previewEl.addEventListener('mouseleave', () => schedulePreviewHide());
     previewEl.addEventListener('click', (e) => {
@@ -2072,13 +2065,12 @@ initAuth();
     return previewEl;
   }
 
-  // Which popup edge faces the source (card or Preview button), and where
+  // Which popup edge faces the source card, and where
   // along that edge (0-100%) the funnel's narrow end should sit.
-  function genieAnchor(popupRect, sourceRect, sheet) {
+  function genieAnchor(popupRect, sourceRect) {
     const cx = sourceRect.left + sourceRect.width / 2;
     const cy = sourceRect.top + sourceRect.height / 2;
     const along = (value, start, size) => Math.max(6, Math.min(94, ((value - start) / size) * 100));
-    if (sheet) return { side: 'bottom', at: along(cx, popupRect.left, popupRect.width) };
     if (popupRect.left >= sourceRect.right - 2) return { side: 'left', at: along(cy, popupRect.top, popupRect.height) };
     if (popupRect.right <= sourceRect.left + 2) return { side: 'right', at: along(cy, popupRect.top, popupRect.height) };
     const side = cy < popupRect.top + popupRect.height / 2 ? 'top' : 'bottom';
@@ -2134,7 +2126,7 @@ initAuth();
     }
     const frames = genieFrames(previewGenie || { side: 'bottom', at: 50 });
     previewAnim = previewEl.animate(opening ? frames : frames.slice().reverse().map((f) => ({ ...f, offset: 1 - f.offset })), {
-      duration: opening ? (previewEl.classList.contains('is-sheet') ? GENIE_SHEET_MS : GENIE_OPEN_MS) : GENIE_CLOSE_MS,
+      duration: opening ? GENIE_OPEN_MS : GENIE_CLOSE_MS,
       easing: opening ? 'cubic-bezier(0.25, 0.1, 0.25, 1)' : 'cubic-bezier(0.4, 0, 0.7, 0.2)',
     });
     return previewAnim;
@@ -2144,23 +2136,17 @@ initAuth();
     clearTimeout(previewHideTimer);
     if (!previewIsOpen()) { previewCard = null; return; }
     const el = previewEl;
-    const wasSheet = el.classList.contains('is-sheet');
     const card = previewCard;
     previewCard = null;
     el.classList.add('is-closing');
-    if (previewBackdropEl) previewBackdropEl.classList.remove('is-visible');
     const finish = () => {
       if (!el.classList.contains('is-closing')) return; // reopened meanwhile
       el.hidden = true;
-      el.classList.remove('is-closing', 'is-sheet');
-      if (previewBackdropEl) previewBackdropEl.hidden = true;
+      el.classList.remove('is-closing');
     };
     const anim = playPreviewAnim(false);
     if (anim) anim.onfinish = finish; else finish();
-    if (restoreFocus && card) {
-      const focusTarget = (wasSheet && card.querySelector('.preview-btn')) || card.querySelector('h2 a');
-      if (focusTarget) focusTarget.focus({ preventScroll: true });
-    }
+    if (restoreFocus && card) card.querySelector('h2 a')?.focus({ preventScroll: true });
   }
 
   // Cancels a pending open as well as closing an open preview.
@@ -2171,14 +2157,13 @@ initAuth();
 
   function schedulePreviewHide() {
     clearTimeout(previewHideTimer);
-    if (previewEl && previewEl.classList.contains('is-sheet')) return;
     previewHideTimer = setTimeout(() => hidePreview(false), PREVIEW_GRACE_MS);
   }
 
-  function showPreview(card, sheet, source) {
+  function showPreview(card) {
     const item = previewItemFor(card);
     if (!String(item?.title || '').trim()) return;
-    const body = String(item.excerpt || item.summary || '').trim();
+    const body = briefText(item.excerpt || item.summary, 420);
     const why = whyItMattersFor(item);
     const el = ensurePreviewEl();
     const img = previewImageSrc(item);
@@ -2189,52 +2174,141 @@ initAuth();
       <div class="story-preview-body">
         <p class="story-preview-meta">${textHtml(item.source || '')}${when ? ` · ${escapeHtml(when)}` : ''}</p>
         <h3 class="story-preview-title" id="storyPreviewTitle">${textHtml(item.title)}</h3>
-        ${body ? `<p class="story-preview-summary">${textHtml(body)}</p>` : ''}
-        <p class="story-preview-why${why.fallback ? ' is-fallback' : ''}"><b>${escapeHtml(t('whyItMatters'))}</b> ${textHtml(why.text)}</p>
+        ${body ? `<p class="story-preview-summary">${escapeHtml(body)}</p>` : ''}
+        <p class="story-preview-why${why.fallback ? ' is-fallback' : ''}"><b>Signal Tech · ${escapeHtml(t('whyItMatters'))}</b> ${escapeHtml(briefText(why.text, 240))}</p>
         <a class="story-preview-open" href="${escapeAttr(item.link)}" target="_blank" rel="noopener noreferrer" data-recent-title="${textAttr(item.title)}">${escapeHtml(t('openOriginal'))} ↗</a>
       </div>`;
     previewCard = card;
     previewScrollY = window.scrollY;
     el.classList.remove('is-closing');
-    el.classList.toggle('is-sheet', !!sheet);
-    el.setAttribute('aria-modal', sheet ? 'true' : 'false');
     el.style.left = '';
     el.style.top = '';
     el.hidden = false;
-    if (sheet) {
-      previewBackdropEl.hidden = false;
-      requestAnimationFrame(() => previewBackdropEl.classList.add('is-visible'));
-    } else {
-      const rect = card.getBoundingClientRect();
-      const gap = 12;
-      const width = el.offsetWidth;
-      const height = el.offsetHeight;
-      let left;
-      if (rect.right + gap + width <= window.innerWidth - 16) left = rect.right + gap;
-      else if (rect.left - gap - width >= 16) left = rect.left - gap - width;
-      else left = rect.left + (rect.width - width) / 2;
-      left = Math.max(16, Math.min(left, window.innerWidth - width - 16));
-      const top = Math.max(16, Math.min(rect.top, window.innerHeight - height - 16));
-      el.style.left = `${Math.round(left)}px`;
-      el.style.top = `${Math.round(top)}px`;
-    }
-    // One layout read for the geometry, then the animation runs on the
-    // compositor (transform, clip-path, opacity only).
-    const sourceRect = (source || card).getBoundingClientRect();
-    previewGenie = genieAnchor(el.getBoundingClientRect(), sourceRect, sheet);
+    const rect = card.getBoundingClientRect();
+    const gap = 12;
+    const width = el.offsetWidth;
+    const height = el.offsetHeight;
+    let left;
+    if (rect.right + gap + width <= window.innerWidth - 16) left = rect.right + gap;
+    else if (rect.left - gap - width >= 16) left = rect.left - gap - width;
+    else left = rect.left + (rect.width - width) / 2;
+    left = Math.max(16, Math.min(left, window.innerWidth - width - 16));
+    const top = Math.max(16, Math.min(rect.top, window.innerHeight - height - 16));
+    el.style.left = `${Math.round(left)}px`;
+    el.style.top = `${Math.round(top)}px`;
+    previewGenie = genieAnchor(el.getBoundingClientRect(), rect);
     playPreviewAnim(true);
-    if (sheet) el.querySelector('.story-preview-close').focus({ preventScroll: true });
   }
 
   function armPreview(card) {
+    if (signalBriefEl.open) return;
     if (!card || card === previewCard) { clearTimeout(previewHideTimer); return; }
     clearTimeout(previewTimer);
     // Start loading the picture now so it is there when the popup opens.
     const item = previewItemFor(card);
     const src = item && previewImageSrc(item);
     if (src) new Image().src = src;
-    previewTimer = setTimeout(() => showPreview(card, false), PREVIEW_DELAY_MS);
+    previewTimer = setTimeout(() => showPreview(card), PREVIEW_DELAY_MS);
   }
+
+  const signalBriefGuides = [
+    {
+      keywords: ['pull request', 'pull requests', 'code review', 'code reviews', 'CI/CD'],
+      slug: 'how-to-review-ai-agent-pull-requests',
+      title: 'How to review AI agent pull requests',
+    },
+    {
+      keywords: ['coding assistant', 'coding assistants', 'coding agent', 'coding agents', 'AI coding', 'Copilot', 'Claude Code', 'Codex', 'dev tools', 'developer tools', 'GitHub', 'IDE', 'SDK'],
+      slug: 'local-vs-cloud-ai-coding-assistants',
+      title: 'Local vs cloud AI coding assistants',
+    },
+    {
+      keywords: ['AI API', 'LLM API', 'model API', 'API rewrite', 'API migration', 'OpenAI-compatible'],
+      slug: 'ai-api-rewrite-parity-checklist',
+      title: 'How to verify an AI API rewrite',
+    },
+    {
+      keywords: [...VERTICALS.chips, 'GPUs', 'TPU', 'TPUs', 'accelerator', 'accelerators', 'inference chip', 'data center hardware'],
+      slug: 'ai-accelerator-portability-checklist',
+      title: 'How to keep your AI stack portable across GPUs and TPUs',
+    },
+    {
+      keywords: [...VERTICALS.ai, 'inference', 'RAG', 'vLLM', 'SGLang', 'TensorRT-LLM', 'llama.cpp', 'open weights', 'open-weight'],
+      slug: 'inference-engine-decision-framework',
+      title: 'How to choose (and switch) an inference engine',
+    },
+  ];
+
+  function briefText(value, limit) {
+    const text = cleanTitle(value);
+    if (text.length <= limit) return text;
+    const head = text.slice(0, limit - 1);
+    return (head.replace(/\s+\S*$/, '').trim() || head) + '…';
+  }
+
+  function openSignalBrief(button) {
+    const item = previewItemFor(button.closest('article.card'));
+    if (!item || signalBriefEl.open || !/^https?:\/\//i.test(item.link) || isPromoItem(item)) return;
+    const original = safeSignalUrl(item.link);
+    if (!original) return;
+    cancelPreview();
+
+    const publisher = cleanTitle(item.source || publisherHost(original));
+    const date = item.published ? new Date(item.published) : null;
+    const when = date && Number.isFinite(date.getTime())
+      ? ` · <time datetime="${date.toISOString()}">${escapeHtml(date.toLocaleString(document.documentElement.lang, { dateStyle: 'medium', timeStyle: 'short' }))}</time>`
+      : '';
+    const body = briefText(item.excerpt || item.summary, 420);
+    const why = briefText(item.whyItMatters, 240);
+    const subject = { title: item.title, summary: `${body} ${briefText(item.summary, 240)}` };
+    const guide = signalBriefGuides.find(({ keywords }) => matchesKeywords(subject, keywords));
+    const offers = document.getElementById('signalBriefOffers')?.dataset;
+    const subscribe = offers?.subscribeUrl || '#newsletterCard';
+    const toolkit = offers?.toolkitUrl || '/toolkit';
+    const price = offers?.toolkitPrice || '$29';
+
+    signalBriefEl.innerHTML = `
+      <div class="signal-brief-panel">
+        <div class="signal-brief-bar">
+          <span>Signal Brief</span>
+          <button type="button" class="signal-brief-close" aria-label="${escapeHtml(t('closePreview'))}" autofocus>×</button>
+        </div>
+        <article class="signal-brief-story" aria-labelledby="signalBriefTitle">
+          <p class="signal-brief-meta">${escapeHtml(publisher)}${when}</p>
+          <h2 id="signalBriefTitle">${textHtml(item.title)}</h2>
+          ${body && body !== why ? `<p class="signal-brief-excerpt">${escapeHtml(body)}</p>` : ''}
+          ${why ? `<p class="signal-brief-why"><strong>Signal Tech · ${escapeHtml(t('whyItMatters'))}</strong>${escapeHtml(why)}</p>` : ''}
+          <a class="signal-brief-source" href="${escapeHtml(original)}" target="_blank" rel="noopener noreferrer" data-recent-title="${escapeHtml(item.title)}">${escapeHtml(t('readPrimarySource', { publisher }))} <span aria-hidden="true">↗</span></a>
+        </article>
+        ${guide ? `<div class="signal-brief-related">
+          <a href="/blog/${guide.slug}" lang="en">${escapeHtml(guide.title)}</a>
+          <a href="/engine">${escapeHtml(t('runSignalEngine'))} <span aria-hidden="true">→</span></a>
+        </div>` : ''}
+        <div class="signal-brief-offers" role="group" aria-label="Signal Tech">
+          <a href="${escapeHtml(subscribe)}"${subscribe.startsWith('#') ? '' : ' target="_blank" rel="noopener noreferrer"'}>${escapeHtml(t('subscribeSignalBrief'))}</a>
+          <a href="${escapeHtml(toolkit)}">${escapeHtml(t('paidToolkit', { price }))}</a>
+        </div>
+      </div>`;
+    signalBriefTrigger = button;
+    signalBriefEl.scrollTop = 0;
+    signalBriefEl.showModal();
+  }
+
+  signalBriefEl.addEventListener('click', (e) => {
+    if (e.target === signalBriefEl) {
+      const { left, right, top, bottom } = signalBriefEl.getBoundingClientRect();
+      if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom) signalBriefEl.close();
+    } else if (e.target.closest('.signal-brief-close, a[href="#newsletterCard"]')) {
+      signalBriefEl.close();
+    }
+  });
+  signalBriefEl.addEventListener('close', () => {
+    if (!signalBriefTrigger || signalBriefEl.open) return;
+    const trigger = signalBriefTrigger.isConnected ? signalBriefTrigger
+      : Array.from(feedEl.querySelectorAll('.brief-btn')).find((button) => button.dataset.link === signalBriefTrigger.dataset.link);
+    (trigger || document.getElementById('main'))?.focus({ preventScroll: true });
+    signalBriefTrigger = null;
+  });
 
   function bindPreview() {
     if (!feedEl || feedEl.dataset.previewBound === '1') return;
@@ -2258,17 +2332,14 @@ initAuth();
     });
     feedEl.addEventListener('focusout', (e) => {
       if (previewEl && previewEl.contains(e.relatedTarget)) return;
-      if (previewEl && previewEl.classList.contains('is-sheet')) return;
       cancelPreview();
     });
     feedEl.addEventListener('click', (e) => {
-      const btn = e.target.closest('.preview-btn');
-      if (!btn) return;
-      e.preventDefault();
-      showPreview(btn.closest('article.card'), true, btn);
+      const button = e.target.closest('.brief-btn');
+      if (button) openSignalBrief(button);
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape') return;
+      if (e.key !== 'Escape' || signalBriefEl.open) return;
       clearTimeout(previewTimer);
       if (!previewIsOpen()) return;
       e.preventDefault();
@@ -2277,15 +2348,10 @@ initAuth();
     });
     document.addEventListener('click', (e) => {
       if (!previewIsOpen()) return;
-      if (previewEl.contains(e.target) || e.target.closest('.preview-btn')) return;
-      // A sheet is a modal: dismissing it from outside returns focus to the
-      // Preview button. A hover card is not, so it closes without a focus move.
-      const sheet = previewEl.classList.contains('is-sheet');
-      clearTimeout(previewTimer);
-      hidePreview(sheet);
+      if (previewEl.contains(e.target)) return;
+      cancelPreview();
     });
     window.addEventListener('scroll', () => {
-      if (previewEl && previewEl.classList.contains('is-sheet')) return;
       if (previewIsOpen() && Math.abs(window.scrollY - previewScrollY) < 40) return;
       cancelPreview();
     }, { passive: true });
@@ -2765,7 +2831,7 @@ initAuth();
   });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
-    if (previewIsOpen()) return;
+    if (previewIsOpen() || signalBriefEl.open) return;
     if (isSearchSuggestOpen()) {
       e.preventDefault();
       closeSearchSuggest();
@@ -3496,7 +3562,7 @@ initAuth();
     history.replaceState(null, '', location.pathname + location.search + (name ? `#${name}` : ''));
   }
 
-  setInterval(() => { if (!previewIsOpen()) renderAll(); }, 60 * 1000);
+  setInterval(() => { if (!previewIsOpen() && !signalBriefEl.open) renderAll(); }, 60 * 1000);
   setInterval(() => refresh({ quiet: true }), AUTO_REFRESH_MS);
 
   function formatSignalDate(value) {
