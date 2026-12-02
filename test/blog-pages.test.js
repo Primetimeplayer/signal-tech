@@ -78,7 +78,7 @@ test('loadBlogPosts skips drafts and reads the published sample', () => {
   assert.equal(sample.date, '2026-11-05');
   assert.equal(sample.title, 'How to review AI agent pull requests without becoming the bottleneck');
   assert.match(sample.body, /\/issues\//);
-  assert.match(sample.body, /\/digests\//);
+  assert.match(sample.body, /\]\(\/digests\)/);
   assert.match(sample.body, /\/editorial/);
   assert.match(sample.body, /about five minutes/);
 });

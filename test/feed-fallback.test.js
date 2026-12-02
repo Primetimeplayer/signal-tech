@@ -668,6 +668,12 @@ test('Signal Brief matches all nine guides and favors concrete headline subjects
   await waitFor(() => items.every(buttonFor), 2000);
   const dialog = prepareSignalBrief(dom.window);
 
+  for (const slug of new Set(cases.map((scenario) => scenario.slug).filter(Boolean))) {
+    await assert.doesNotReject(() => readFile(path.join(root, 'blog', `${slug}.html`)), `Brief guide ${slug} must be published`);
+  }
+  await assert.doesNotReject(() => readFile(path.join(root, 'engine.html')), 'Brief Engine link must be published');
+  await assert.doesNotReject(() => readFile(path.join(root, 'toolkit.html')), 'Brief Toolkit link must be published');
+
   cases.forEach(({ title, slug, workload }, index) => {
     buttonFor(items[index]).click();
     assert.equal(dialog.querySelector('#signalBriefTitle').textContent, title);

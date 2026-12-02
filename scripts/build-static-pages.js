@@ -11,6 +11,7 @@
 //   public/advertise.html           sponsor storefront             -> /advertise
 //   public/toolkit.html             free and paid toolkit          -> /toolkit
 //   public/engine.html              inference cost calculator      -> /engine
+//   public/sw.js                   published guides in the offline precache
 //   public/feed.xml                 RSS 2.0 for issues, digests and blog guides -> /feed.xml
 //   public/sitemap.xml              every public page, real lastmod dates
 //
@@ -32,6 +33,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { mdToHtml, parseFrontMatter } from './lib/blog-markdown.js';
 import { decodeEntities } from './lib/decode-entities.js';
@@ -1230,6 +1232,21 @@ function previousLastmods() {
   return map;
 }
 
+function updateGuidePrecache(worker, posts, readPage) {
+  const pages = posts.map((post) => `./blog/${post.slug}.html`).sort();
+  const revision = createHash('sha256');
+  for (const page of pages) revision.update(page).update('\0').update(readPage(page)).update('\0');
+  const markup = /^\/\/ BEGIN GENERATED GUIDE PRECACHE\n[\s\S]*?^\/\/ END GENERATED GUIDE PRECACHE$/m;
+  if (!markup.test(worker)) throw new Error('Missing guide precache block in public/sw.js');
+  const digest = revision.digest('hex').slice(0, 12);
+  return worker.replace(markup, () => [
+    '// BEGIN GENERATED GUIDE PRECACHE',
+    `const GUIDE_REVISION = '${digest}';`,
+    `const GUIDE_PAGES = ${JSON.stringify(pages, null, 2)};`,
+    '// END GENERATED GUIDE PRECACHE',
+  ].join('\n'));
+}
+
 // ---------- main ----------
 
 export async function buildStaticPages({ offline = false, request = fetch, log = console.log } = {}) {
@@ -1294,6 +1311,7 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
 
   const posts = loadBlogPosts(path.join(ROOT, 'content', 'blog'));
   posts.forEach((post) => put(`blog/${post.slug}.html`, blogPostPage(chrome, post, posts)));
+  put('sw.js', updateGuidePrecache(htmlFile('sw.js'), posts, htmlFile));
   put('blog.html', blogIndexPage(chrome, posts));
   put('advertise.html', advertisePage(chrome, issues, posts));
   put('toolkit.html', toolkitPage(chrome));

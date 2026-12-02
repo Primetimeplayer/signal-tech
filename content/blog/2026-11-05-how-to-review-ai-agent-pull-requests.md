@@ -11,7 +11,7 @@ Agents open the pull request. You still own the merge. Most teams miss that spli
 
 Some rubber-stamp a green suite. Others read every line, and the queue becomes the work. Neither scales when an agent can open five pull requests before lunch.
 
-Review the decision, then the diff. If you cannot say what the change is for in one sentence, do not approve it. The agents theme is in [Issue #3](/issues/2026-10-30), the source stories sit in the [weekly digests](/digests/), and the [editorial standards](/editorial) are how we separate a claim from a judgement.
+Review the decision, then the diff. If you cannot say what the change is for in one sentence, do not approve it. The agents theme is in [Issue #3](/issues/2026-10-30), the source stories sit in the [weekly digests](/digests), and the [editorial standards](/editorial) are how we separate a claim from a judgement.
 
 Where the agent ran is a separate choice. A model on your machine and a hosted one can both produce a tidy, wrong diff. That trade-off is in [Local vs cloud AI coding assistants: when to keep code on your machine](/blog/local-vs-cloud-ai-coding-assistants). Once the diff exists, the review is the same either way.
 

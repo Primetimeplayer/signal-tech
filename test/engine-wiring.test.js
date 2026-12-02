@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 import { JSDOM } from 'jsdom';
 
 const root = new URL('../', import.meta.url);
 const read = (file) => readFileSync(new URL(file, root), 'utf8');
+const guides = readdirSync(new URL('public/blog/', root))
+  .filter((name) => name.endsWith('.html')).map((name) => `/blog/${name.slice(0, -5)}`);
 
 function html(file) {
   return new JSDOM(read(`public/${file}`)).window.document;
@@ -36,10 +38,42 @@ test('committed Engine output has its sitemap entry, source config and shared an
   assert.equal(read('public/data/engine-pricing.json'), read('data/engine-pricing.json'));
 });
 
-test('service worker updates a single Engine page cache for shared URLs and keeps pricing available offline', async () => {
+test('Engine, Toolkit, Advertise and published guides link to existing internal pages and fragments', () => {
+  const origin = 'https://signaltechnews.com';
+  const pages = ['/', '/blog', '/engine', '/toolkit', '/advertise', ...guides];
+  const sitemap = new JSDOM(read('public/sitemap.xml'), { contentType: 'text/xml' });
+  const locations = new Set([...sitemap.window.document.getElementsByTagName('loc')].map((element) => element.textContent));
+  sitemap.window.close();
+  const checkedLinks = new Set();
+  for (const page of pages) {
+    assert.ok(locations.has(origin + page), `missing sitemap entry for ${page}`);
+    const document = html(page === '/' ? 'index.html' : `${page.slice(1)}.html`);
+    try {
+      for (const anchor of document.querySelectorAll('a[href]')) {
+        const href = new URL(anchor.getAttribute('href'), origin + page);
+        if (href.origin !== origin || checkedLinks.has(href.href)) continue;
+        checkedLinks.add(href.href);
+        let file = href.pathname.replace(/^\//, '').replace(/\/$/, '') || 'index.html';
+        if (!/\.[a-z0-9]+$/i.test(file)) file += '.html';
+        assert.doesNotThrow(() => read(`public/${file}`), `${page} links to ${href.pathname}`);
+        if (!href.hash || !file.endsWith('.html')) continue;
+        const target = file === (page === '/' ? 'index.html' : `${page.slice(1)}.html`) ? document : html(file);
+        try {
+          assert.ok(target.getElementById(decodeURIComponent(href.hash.slice(1))), `${page} links to ${href.pathname}${href.hash}`);
+        } finally {
+          if (target !== document) target.defaultView.close();
+        }
+      }
+    } finally {
+      document.defaultView.close();
+    }
+  }
+});
+
+test('service worker precaches all guides and reuses a single cache key for Engine and guide URL variants', async () => {
   const scope = 'https://signaltechnews.test/';
   const listeners = new Map();
-  const oldVersion = 'signal-tech-v51';
+  const oldVersion = 'signal-tech-v52';
   const stores = new Map([[oldVersion, new Map()]]);
   const keyOf = (request) => typeof request === 'string' ? request : request.url;
   const caches = {
@@ -93,14 +127,23 @@ test('service worker updates a single Engine page cache for shared URLs and keep
   assert.equal(await dispatch('fetch', '/engine?reqs=123'), 'initial /engine.html');
   assert.equal(await dispatch('fetch', '/data/engine-pricing.json'), 'initial /data/engine-pricing.json');
   assert.equal(await dispatch('fetch', '/assets/engine-math.js'), 'initial /assets/engine-math.js');
+  for (const guide of guides) {
+    assert.equal(await dispatch('fetch', guide), `initial ${guide}.html`);
+    assert.equal(await dispatch('fetch', `${guide}/?utm_medium=brief`), `initial ${guide}.html`);
+  }
+  const [guide] = guides;
   release = 'updated';
   offline = false;
   assert.equal(await dispatch('fetch', '/engine?reqs=123'), 'updated /engine');
+  assert.equal(await dispatch('fetch', `${guide}?utm_medium=brief`), `updated ${guide}`);
   assert.equal(await dispatch('fetch', '/data/engine-pricing.json'), 'updated /data/engine-pricing.json');
   assert.equal(await dispatch('fetch', '/assets/engine.js'), 'updated /assets/engine.js');
   offline = true;
   assert.equal(await dispatch('fetch', '/engine?reqs=456'), 'updated /engine');
   assert.equal(await dispatch('fetch', '/engine.html'), 'updated /engine');
+  assert.equal(await dispatch('fetch', `${guide}.html`), `updated ${guide}`);
   assert.equal(await dispatch('fetch', '/data/engine-pricing.json'), 'updated /data/engine-pricing.json');
-  assert.equal([...stores.values()].some((entries) => [...entries.keys()].some((url) => url.includes('?reqs='))), false);
+  const keys = [...stores.values()].flatMap((entries) => [...entries.keys()]);
+  assert.equal(keys.filter((url) => new URL(url).pathname.startsWith('/blog/')).length, guides.length);
+  assert.equal(keys.some((url) => /[?&](?:reqs|utm_medium)=/.test(url)), false);
 });

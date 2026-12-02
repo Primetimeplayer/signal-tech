@@ -4,7 +4,21 @@
    Pages, and at / when served locally. Cloudflare Pages answers /page.html
    with a 308 to /page, so redirects are passed through to the browser and
    cached copies are stored without the redirected flag. */
-const VERSION = 'signal-tech-v52';
+// BEGIN GENERATED GUIDE PRECACHE
+const GUIDE_REVISION = '0ab8b1f274fe';
+const GUIDE_PAGES = [
+  "./blog/8b-vs-70b-open-weights-production.html",
+  "./blog/ai-accelerator-portability-checklist.html",
+  "./blog/ai-api-rewrite-parity-checklist.html",
+  "./blog/hosted-llm-apis-vs-dedicated-gpus.html",
+  "./blog/how-to-review-ai-agent-pull-requests.html",
+  "./blog/inference-engine-decision-framework.html",
+  "./blog/local-vs-cloud-ai-coding-assistants.html",
+  "./blog/production-rag-cost-traps.html",
+  "./blog/sandboxing-ai-coding-agents-mcp.html"
+];
+// END GENERATED GUIDE PRECACHE
+const VERSION = 'signal-tech-v53-' + GUIDE_REVISION;
 const CACHE = VERSION;
 const IMAGE_CACHE = VERSION + '-images';
 const IMAGE_LIMIT = 60;
@@ -23,6 +37,7 @@ const SHELL = [
   './contact.html',
   './digests.html',
   './blog.html',
+  ...GUIDE_PAGES,
   './editorial.html',
   './offline.html',
   './privacy.html',
@@ -70,10 +85,14 @@ function scopeUrl(path) {
   return new URL(path, self.registration.scope);
 }
 
-function isEnginePage(url) {
-  const path = url.pathname.replace(/\/$/, '');
-  return url.origin === self.location.origin &&
-    (path === scopeUrl('./engine').pathname || path === scopeUrl(ENGINE_PAGE).pathname);
+const PRECACHED_PAGE_KEYS = new Map([ENGINE_PAGE, ...GUIDE_PAGES].flatMap((page) => {
+  const { pathname, href } = scopeUrl(page);
+  return [[pathname, href], [pathname.slice(0, -5), href]];
+}));
+
+function precachedPageKey(url) {
+  if (url.origin !== self.location.origin) return undefined;
+  return PRECACHED_PAGE_KEYS.get(url.pathname.replace(/\/$/, ''));
 }
 
 // A response that followed a redirect cannot answer a navigation, so keep a
@@ -125,7 +144,7 @@ function isHtml(request, url) {
   if (url.origin !== self.location.origin) return false;
   if (request.mode === 'navigate' || request.destination === 'document') return true;
   const path = url.pathname;
-  return path.endsWith('.html') || path.endsWith('/') || isEnginePage(url);
+  return path.endsWith('.html') || path.endsWith('/') || Boolean(precachedPageKey(url));
 }
 
 function isDataJson(url) {
@@ -188,9 +207,10 @@ self.addEventListener('activate', (event) => {
 
 async function matchPage(request) {
   const url = new URL(request.url);
-  if (isEnginePage(url)) {
+  const precachedKey = precachedPageKey(url);
+  if (precachedKey) {
     const cache = await caches.open(CACHE);
-    return plain(await cache.match(scopeUrl(ENGINE_PAGE).href));
+    return plain(await cache.match(precachedKey));
   }
   for (const key of pageKeys(url)) {
     const cached = await caches.match(key, { ignoreSearch: key !== url.href });
@@ -207,9 +227,8 @@ function remember(event, request, response) {
 }
 
 async function networkFirstHtml(event, request) {
-  // Engine calculation parameters are read in the browser. Each shared URL
-  // can use the same cached page, keeping the offline copy current and small.
-  const key = isEnginePage(new URL(request.url)) ? scopeUrl(ENGINE_PAGE).href : request;
+  // Keep one cached response per guide or Engine page across URL variants.
+  const key = precachedPageKey(new URL(request.url)) || request;
   const networked = fetch(request).then((response) => {
     remember(event, key, response);
     return response;

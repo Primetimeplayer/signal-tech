@@ -35,7 +35,7 @@ Local wins when leaving the machine is the expensive failure, not the slow answe
 
 **Offline, and a spend you can see.** On a flight, a locked-down customer site, or a tether you do not trust, a model already on disk still works. A local assistant also cannot surprise you with a usage invoice. A too-small machine fails in front of you. A hosted loop fails later, as a bill.
 
-[Issue #3](/issues/2026-10-30) is the Friday edition on agents. Its Tool of the Week was a free, open-source assistant for the Mac that runs on the machine. That is the shape of this category: useful for the files in front of you, not a claim that it out-thinks a hosted model. The week's source stories sit in the [weekly digests](/digests/).
+[Issue #3](/issues/2026-10-30) is the Friday edition on agents. Its Tool of the Week was a free, open-source assistant for the Mac that runs on the machine. That is the shape of this category: useful for the files in front of you, not a claim that it out-thinks a hosted model. The week's source stories sit in the [weekly digests](/digests).
 
 ## When cloud still wins (hard tasks, tools, multi-repo agents)
 
