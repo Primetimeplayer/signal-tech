@@ -38,7 +38,13 @@
       "description": "A hosted inference option for comparing streaming behavior, tail latency and cost per workload.",
       "referenceUrl": "https://fireworks.ai/",
       "affiliateUrl": "",
-      "guideSlugs": ["inference-engine-decision-framework", "ai-api-rewrite-parity-checklist"]
+      "guideSlugs": [
+        "inference-engine-decision-framework",
+        "ai-api-rewrite-parity-checklist",
+        "hosted-llm-apis-vs-dedicated-gpus",
+        "production-rag-cost-traps",
+        "8b-vs-70b-open-weights-production"
+      ]
     },
     {
       "key": "runpod",
@@ -47,7 +53,12 @@
       "description": "Rent GPU capacity to test performance on another instance type and measure cold starts and idle costs.",
       "referenceUrl": "https://www.runpod.io/",
       "affiliateUrl": "",
-      "guideSlugs": ["ai-accelerator-portability-checklist", "inference-engine-decision-framework"]
+      "guideSlugs": [
+        "ai-accelerator-portability-checklist",
+        "inference-engine-decision-framework",
+        "hosted-llm-apis-vs-dedicated-gpus",
+        "8b-vs-70b-open-weights-production"
+      ]
     },
     {
       "key": "github-copilot",
@@ -56,7 +67,11 @@
       "description": "A cloud assistant to evaluate against your code-sharing policy, review workflow and human approval requirements.",
       "referenceUrl": "https://github.com/features/copilot",
       "affiliateUrl": "",
-      "guideSlugs": ["how-to-review-ai-agent-pull-requests", "local-vs-cloud-ai-coding-assistants"]
+      "guideSlugs": [
+        "how-to-review-ai-agent-pull-requests",
+        "local-vs-cloud-ai-coding-assistants",
+        "sandboxing-ai-coding-agents-mcp"
+      ]
     }
   ]
 }

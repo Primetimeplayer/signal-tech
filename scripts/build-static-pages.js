@@ -223,7 +223,7 @@ export function builderStack(slug, entries = monetization.affiliateStack) {
   if (!tools.length) return '';
   const items = tools.map((entry) =>
     '        <li><div><span class="stack-category">' + esc(entry.category) + '</span> ' +
-    '<a href="' + esc(entry.url) + '" target="_blank" rel="sponsored noopener noreferrer">' + esc(entry.name) + '</a>' +
+    '<a href="' + esc(entry.url) + '" target="_blank" rel="' + (entry.affiliate ? 'sponsored ' : '') + 'noopener noreferrer">' + esc(entry.name) + '</a>' +
     (entry.affiliate ? ' <span class="stack-affiliate">Affiliate link</span>' : '') +
     '</div><p>' + esc(entry.description) + '</p></li>',
   ).join('\n');

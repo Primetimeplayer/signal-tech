@@ -5,13 +5,45 @@
     <link>https://signaltechnews.com/</link>
     <description>The Signal Tech newsletter, weekly digests and original blog guides: AI engineering, chips and dev tools in plain English.</description>
     <language>en-gb</language>
-    <lastBuildDate>Tue, 01 Dec 2026 05:24:18 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://signaltechnews.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://signaltechnews.com/assets/icon-192.png</url>
       <title>Signal Tech</title>
       <link>https://signaltechnews.com/</link>
     </image>
+    <item>
+      <title>Running 8B vs. 70B Open-Weights Models in Production: Quantization, Latency, and Memory Math</title>
+      <link>https://signaltechnews.com/blog/8b-vs-70b-open-weights-production</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/8b-vs-70b-open-weights-production</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>Size an 8B or 70B model for real traffic with worked weights and KV cache calculations, then compare quantization, latency, quality, and serving cost.</description>
+    </item>
+    <item>
+      <title>Hosted LLM APIs vs. Renting Dedicated GPUs: Where the Break-Even Line Actually Sits</title>
+      <link>https://signaltechnews.com/blog/hosted-llm-apis-vs-dedicated-gpus</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/hosted-llm-apis-vs-dedicated-gpus</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>Calculate when a dedicated GPU can beat pay-per-token inference, then test how traffic bursts, spare capacity, caching and output quality move the line.</description>
+    </item>
+    <item>
+      <title>Production RAG Cost Traps: Chunking, Reranking, and Vector DB Trade-Offs for Small Teams</title>
+      <link>https://signaltechnews.com/blog/production-rag-cost-traps</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/production-rag-cost-traps</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>A practical guide to controlling production RAG costs with chunk overlap math, a reranking budget, and a Postgres versus vector database decision checklist.</description>
+    </item>
+    <item>
+      <title>Sandboxing AI Coding Agents and MCP Tools in Production Without Slowing Down Engineers</title>
+      <link>https://signaltechnews.com/blog/sandboxing-ai-coding-agents-mcp</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/sandboxing-ai-coding-agents-mcp</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>A deployment checklist for scoped agent workspaces, MCP tool permissions and approval gates, with a way to measure security costs in a real engineering queue.</description>
+    </item>
     <item>
       <title>Signal Weekly — Nov 24–Dec 1, 2026</title>
       <link>https://signaltechnews.com/digests/2026-12-01</link>

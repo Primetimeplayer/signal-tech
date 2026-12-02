@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>
+  // Apply the saved theme before first paint (same key and default as home).
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('signal-theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<!-- Google tag (gtag.js). Loaded only after Accept All, including on later visits. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.loadSignalAnalytics = function () {
+    if (window.__signalGaLoaded) return;
+    window.__signalGaLoaded = true;
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-X1DTQNYD9T';
+    document.head.appendChild(script);
+    gtag('js', new Date());
+    gtag('config', 'G-X1DTQNYD9T');
+  };
+  try {
+    if (localStorage.getItem('signal_tech_cookie_consent') === 'all') window.loadSignalAnalytics();
+  } catch (e) {}
+</script>
+<title>Production RAG Cost Traps: Chunking, Reranking, and Vector DB Trade-Offs for Small Teams — Signal Tech</title>
+<script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;731d92636416465190a18afdda9b0619&quot;,&quot;spa&quot;:false}"></script>
+<meta name="description" content="A practical guide to controlling production RAG costs with chunk overlap math, a reranking budget, and a Postgres versus vector database decision checklist.">
+<meta name="author" content="Signal Tech">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://signaltechnews.com/blog/production-rag-cost-traps">
+<link rel="alternate" type="application/rss+xml" title="Signal Tech: newsletter issues and weekly digests" href="https://signaltechnews.com/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Signal Tech">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Production RAG Cost Traps: Chunking, Reranking, and Vector DB Trade-Offs for Small Teams — Signal Tech">
+<meta property="og:description" content="A practical guide to controlling production RAG costs with chunk overlap math, a reranking budget, and a Postgres versus vector database decision checklist.">
+<meta property="og:url" content="https://signaltechnews.com/blog/production-rag-cost-traps">
+<meta property="og:image" content="https://signaltechnews.com/assets/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SignalTechNews">
+<meta name="twitter:title" content="Production RAG Cost Traps: Chunking, Reranking, and Vector DB Trade-Offs for Small Teams — Signal Tech">
+<meta name="twitter:description" content="A practical guide to controlling production RAG costs with chunk overlap math, a reranking budget, and a Postgres versus vector database decision checklist.">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/og-preview.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://signaltechnews.com/#organization",
+      "name": "Signal Tech",
+      "url": "https://signaltechnews.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://signaltechnews.com/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://x.com/SignalTechNews",
+        "https://www.linkedin.com/company/signaltechnews",
+        "https://dailysignaltech.beehiiv.com"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://signaltechnews.com/blog/production-rag-cost-traps#post",
+      "headline": "Production RAG Cost Traps: Chunking, Reranking, and Vector DB Trade-Offs for Small Teams",
+      "description": "A practical guide to controlling production RAG costs with chunk overlap math, a reranking budget, and a Postgres versus vector database decision checklist.",
+      "datePublished": "2026-12-02",
+      "dateModified": "2026-12-02",
+      "inLanguage": "en-GB",
+      "url": "https://signaltechnews.com/blog/production-rag-cost-traps",
+      "image": "https://signaltechnews.com/assets/og-preview.png",
+      "author": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://signaltechnews.com/blog#page",
+        "url": "https://signaltechnews.com/blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://signaltechnews.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://signaltechnews.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Production RAG Cost Traps: Chunking, Reranking, and Vector DB Trade-Offs for Small Teams",
+          "item": "https://signaltechnews.com/blog/production-rag-cost-traps"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/assets/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/home.css">
+<link rel="stylesheet" href="/assets/pages.css">
+</head>
+<body class="site-page blog-post">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="mast">
+  <div class="wrap">
+    <div class="mast-row">
+      <a href="/" class="wordmark" aria-label="Signal Tech home">
+        <img class="wordmark-mark" src="/assets/wordmark-s.svg?v=2" width="30" height="30" alt="">
+        <span>Tech</span>
+      </a>
+      <div class="mast-right">
+        <a class="mast-link" href="/digests">Digests</a>
+        <a class="mast-link" href="/blog">Blog</a>
+        <a class="mast-link" href="/engine">Engine</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="mast-account" id="accountBtn" data-account-btn aria-label="Log in to sync saved stories" title="Sign in with Google">
+          <span class="account-pill">
+            <svg class="account-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+            <span class="account-label">Log in</span>
+          </span>
+        </button>
+      </div>
+    </div>
+    <p class="tagline">Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.</p>
+  </div>
+</div>
+
+<div class="wrap page-wrap">
+  <main class="page-main" id="main" tabindex="-1">
+    <article class="issue-article">
+      <header class="page-head">
+        <p class="page-kicker">Guide</p>
+        <h1 class="page-title">Production RAG Cost Traps: Chunking, Reranking, and Vector DB Trade-Offs for Small Teams</h1>
+        <p class="page-sub">Innocent Ncube, based in Poland · <time datetime="2026-12-02">Wednesday, 2 December 2026</time></p>
+      </header>
+      <div class="issue-body blog-body">
+<p>A support assistant answers the right question in staging. In production, the same page shows up in six near-identical passages, the reranker runs on every search, and the next documentation import forces a database upgrade. Each stage looked cheap on its own. The request taken end to end is where the bill appears.</p>
+<p>Pick one route and measure it from document import to final answer. Separate ingestion and re-embedding from recurring storage, query embedding, retrieval, reranking, and generation. Divide recurring spend by the number of answers that pass your quality and latency checks. A low cost per request can hide retries and answers the support team has to correct.</p>
+<h2>1. Count what chunk overlap creates</h2>
+<p>With 500-token windows and 100 tokens of overlap, the next window starts 400 tokens later. Over a long corpus, that produces about 25% more chunks than a 500-token stride. A library setting expressed in tokens becomes a line item in the embedding, storage, and index budgets. Managed retrieval services can expose both window size and overlap as ingestion settings. <a href="https://developers.openai.com/api/docs/guides/retrieval#chunking" rel="noopener">OpenAI retrieval documentation</a></p>
+<p>Say you have 40 million source tokens across long documents. Ignore document ends and metadata for this estimate.</p>
+<div class="blog-table">
+<table>
+<thead>
+<tr><th>Chunk setting</th><th>Vectors to index</th><th>Tokens to embed</th><th>Raw 1,536-dimension float32 vectors</th></tr>
+</thead>
+<tbody>
+<tr><td>500 tokens, no overlap</td><td>80,000</td><td>40 million</td><td>492 MB</td></tr>
+<tr><td>500 tokens, 100 overlap</td><td>100,000</td><td>50 million</td><td>614 MB</td></tr>
+</tbody>
+</table>
+</div>
+<p>Storage here is vector count × 1,536 × 4 bytes, rounded to decimal MB. Add stored text, metadata, indexes, replicas and backups when you size the database. Use the actual provider&#39;s tokenizer and a representative import to count chunk ends, heading text and repeated boilerplate.</p>
+<p>For manuals and runbooks, split on headings first and keep the path to the heading on each chunk. Test cases where a prerequisite and its procedure fall on opposite sides of a boundary. Add overlap or fetch a neighbouring passage where it rescues those cases. Keep a document content hash plus the chunker and embedding-model versions so a routine import can update changed chunks and remove stale ones. Budget for both indexes during a full re-embed if you need to keep serving and retain a rollback path.</p>
+<h2>2. Give the reranker a job and a budget</h2>
+<p>A reranker orders an existing candidate set. Log whether the right passage reached that set before you tune the ranking stage. If retrieval missed it, try a better chunk boundary, lexical matching for exact terms, or a wider authorised candidate set. Apply tenant and document permissions before passing text to the reranker. For requests that reach it, record candidates sent, rerank latency, and passages retained. <a href="https://docs.cohere.com/docs/rerank-overview" rel="noopener">Cohere rerank documentation</a></p>
+<p>Start the replay with up to 20 unique candidates and four passages in the final prompt. Compare it with the same four-passage budget without reranking. Include codes and product names that need exact matches, questions that need two sections, and questions with no authorised answer. Count evidence found in the candidate set, evidence retained in the prompt, correct citations, correct refusals, and p95 end-to-end latency. Evaluate long prompts on your own model because evidence position changed answer accuracy in published long-context experiments. <a href="https://arxiv.org/abs/2307.03172" rel="noopener">Lost in the Middle</a></p>
+<p>Here is how the price test could look at 4,000 answer requests per day. Assume 30 days, 600 input tokens for the question and instructions, 400 tokens per passage and 300 output tokens per answer. Use illustrative rates of $1 per million input tokens, $4 per million output tokens and $1 per 1,000 reranker calls.</p>
+<div class="blog-table">
+<table>
+<thead>
+<tr><th>Scenario</th><th>Input tokens per answer</th><th>Monthly generation</th><th>Monthly reranking</th><th>Combined</th></tr>
+</thead>
+<tbody>
+<tr><td>Eight passages, no reranking</td><td>3,800</td><td>$600</td><td>$0</td><td>$600</td></tr>
+<tr><td>Four passages, no reranking</td><td>2,200</td><td>$408</td><td>$0</td><td>$408</td></tr>
+<tr><td>Four passages, rerank every request</td><td>2,200</td><td>$408</td><td>$120</td><td>$528</td></tr>
+</tbody>
+</table>
+</div>
+<p>Dropping four passages saves 192 million input tokens, or $192 per month at the illustrative rate. Reranking every request leaves a $72 monthly saving compared with eight passages. Against four passages without reranking, it has to earn its $120 through better answers or fewer retries. If the gain is concentrated in hard queries, test a gate for those queries and decide whether a timeout should fall back to the original ranking or return search results. Check how your reranker counts billable work and add database and ingestion costs separately.</p>
+<p>Use the <a href="/engine?workload=rag&amp;reqs=4000&amp;in=2200&amp;out=300">RAG workload in Signal Engine</a> to compare your generation spend at those traffic and token volumes. Add the separate stages from your own measurements.</p>
+<h2>3. Compare databases with real filters and writes</h2>
+<p>If the source documents and permissions already live in Postgres, start with a tenant-filtered exact vector search on a realistic slice. Keep PostgreSQL full-text search as another candidate source for keywords and names. Measure recall and query p95 under normal writes and a backfill. This can establish a useful baseline before you add a new index or another service. <a href="https://www.postgresql.org/docs/current/textsearch.html" rel="noopener">PostgreSQL full-text search</a> · <a href="https://github.com/pgvector/pgvector#indexing" rel="noopener">pgvector documentation</a></p>
+<p>If exact search misses the latency target, test an approximate index against the exact results using the same tenant and metadata filters. HNSW generally buys a better speed–recall trade-off than IVFFlat in pgvector at the cost of more memory and slower builds. Selective filters can yield too few neighbours after an approximate index scan. Measure the effect of iterative scans or a different index layout on both recall and p95. <a href="https://github.com/pgvector/pgvector#filtering" rel="noopener">pgvector index trade-offs and filtering</a></p>
+<p>Compare a dedicated vector store when retrieval competes with application transactions, or when filtered search needs a different scaling plan. Give it the same access filters, ingest rate, delete requests and replay questions. A store such as Qdrant uses payload indexes for filtered search, and those indexes also take memory and disk. Put primary and replica resources, backups, network charges, index rebuild headroom, and time to restore in the same comparison. A second store also needs a way to replay missed updates and verify that deleted documents stop appearing. <a href="https://qdrant.tech/documentation/manage-data/indexing/" rel="noopener">Qdrant indexing documentation</a></p>
+<h2>Production checklist</h2>
+<ul>
+<li><strong>Ingestion.</strong> Run a representative import with two chunk settings. Record chunk count, embedded tokens, index size, build time and the evidence recovered by overlap.</li>
+<li><strong>Retrieval and ranking.</strong> Replay exact terms, multi-section questions and no-answer cases. Check permission filtering before reranking and record candidate recall and citation accuracy.</li>
+<li><strong>Unit cost.</strong> Compare short prompts with and without reranking at the same answer-quality target. Include retries and reranker timeouts in the measurement.</li>
+<li><strong>Database.</strong> Test the normal tenant filter mix during writes and backfills. Record peak memory, p95, restore time and the cost of serving a replica.</li>
+<li><strong>Rollout.</strong> Set an answer-quality floor and a latency ceiling before changing traffic. Put the candidate limit, context budget and reranker switch in configuration so the on-call owner can roll back.</li>
+</ul>
+<p>Take one support route this week and compare the two prompt budgets on the same questions. Save the input lengths, quality scores, spend and rollback trigger in a short decision record. The <a href="/toolkit">AI Engineering Toolkit</a> has checklists and worksheets for the inference and rollout decisions that follow.</p>
+      </div>
+      <aside class="builder-stack" aria-labelledby="builderStackTitle">
+        <h2 id="builderStackTitle">Tools &amp; Infrastructure Compared</h2>
+        <p class="stack-disclosure">Signal Tech may earn a commission if you buy through an affiliate link. Our editorial comparisons are independent.</p>
+        <ul>
+        <li><div><span class="stack-category">AI inference</span> <a href="https://fireworks.ai/" target="_blank" rel="noopener noreferrer">Fireworks AI</a></div><p>A hosted inference option for comparing streaming behavior, tail latency and cost per workload.</p></li>
+        </ul>
+      </aside>
+      <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
+    <h2 id="newsletterTitle">Friday Signal Briefing + free checklists</h2>
+    <p class="newsletter-note">Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.</p>
+    <div class="newsletter-embed">
+      <iframe data-newsletter-embed src="https://embeds.beehiiv.com/272d8e40-805d-4008-b4c0-75c73e67d0ef?slim=true" data-test-id="beehiiv-embed" title="Get Signal Tech in your inbox" height="70" width="100%" frameborder="0" scrolling="no" loading="lazy"></iframe>
+      <span class="newsletter-subscribe" aria-hidden="true">Subscribe</span>
+    </div>
+    <p class="newsletter-success" id="newsletterThanks" role="status" hidden></p>
+    <p class="newsletter-alt"><a href="https://dailysignaltech.beehiiv.com/?utm_source=signaltechnews&amp;utm_medium=blog&amp;utm_campaign=production-rag-cost-traps" target="_blank" rel="noopener">Or subscribe on beehiiv &rarr;</a> · <a href="/toolkit">Explore the toolkit</a></p>
+  </section>
+      <nav class="page-actions issue-nav" aria-label="More posts">
+        <a class="page-btn" rel="prev" href="/blog/sandboxing-ai-coding-agents-mcp">&larr; Previous</a>
+        <a class="page-btn" href="/blog">All posts</a>
+        <a class="page-btn" rel="next" href="/blog/hosted-llm-apis-vs-dedicated-gpus">Next &rarr;</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer>
+    <p class="footer-contact">Contact: <a data-contact-email href="mailto:SignalTech.News@gmail.com">SignalTech.News@gmail.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
+    <nav class="footer-legal" aria-label="Publication">
+      <a href="/issues">Newsletter archive</a>
+      <a href="/blog">Blog</a>
+      <a href="/engine">Engine</a>
+      <a href="/toolkit">Toolkit</a>
+      <a href="/about">About</a>
+      <a href="/editorial">Editorial</a>
+      <a href="/methodology">How we select</a>
+      <a href="/advertise">Advertise</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+    </nav>
+    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech. All rights reserved.</p>
+  </footer>
+</div>
+
+<div id="cookieBanner" class="cookie-banner" role="dialog" aria-labelledby="cookieBannerTitle" aria-describedby="cookieBannerText" hidden>
+  <div>
+    <p class="cookie-banner-title" id="cookieBannerTitle">Cookies on Signal Tech</p>
+    <p class="cookie-banner-copy" id="cookieBannerText">Essential storage remembers your settings on this device. Google Analytics runs only if you allow it. Read the <a href="/privacy">Privacy Policy</a>.</p>
+  </div>
+  <div class="cookie-banner-actions">
+    <button type="button" class="cookie-essential" id="cookieEssential">Essential Only</button>
+    <button type="button" class="cookie-accept" id="cookieAccept">Accept All</button>
+  </div>
+</div>
+<script src="/assets/site-chrome.js" defer></script>
+
+</body>
+</html>

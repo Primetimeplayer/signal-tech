@@ -39,7 +39,7 @@ test('committed Engine output has its sitemap entry, source config and shared an
 test('service worker updates a single Engine page cache for shared URLs and keeps pricing available offline', async () => {
   const scope = 'https://signaltechnews.test/';
   const listeners = new Map();
-  const oldVersion = 'signal-tech-v50';
+  const oldVersion = 'signal-tech-v51';
   const stores = new Map([[oldVersion, new Map()]]);
   const keyOf = (request) => typeof request === 'string' ? request : request.url;
   const caches = {

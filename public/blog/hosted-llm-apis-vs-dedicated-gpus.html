@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>
+  // Apply the saved theme before first paint (same key and default as home).
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('signal-theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<!-- Google tag (gtag.js). Loaded only after Accept All, including on later visits. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.loadSignalAnalytics = function () {
+    if (window.__signalGaLoaded) return;
+    window.__signalGaLoaded = true;
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-X1DTQNYD9T';
+    document.head.appendChild(script);
+    gtag('js', new Date());
+    gtag('config', 'G-X1DTQNYD9T');
+  };
+  try {
+    if (localStorage.getItem('signal_tech_cookie_consent') === 'all') window.loadSignalAnalytics();
+  } catch (e) {}
+</script>
+<title>Hosted LLM APIs vs. Renting Dedicated GPUs: Where the Break-Even Line Actually Sits — Signal Tech</title>
+<script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;731d92636416465190a18afdda9b0619&quot;,&quot;spa&quot;:false}"></script>
+<meta name="description" content="Calculate when a dedicated GPU can beat pay-per-token inference, then test how traffic bursts, spare capacity, caching and output quality move the line.">
+<meta name="author" content="Signal Tech">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://signaltechnews.com/blog/hosted-llm-apis-vs-dedicated-gpus">
+<link rel="alternate" type="application/rss+xml" title="Signal Tech: newsletter issues and weekly digests" href="https://signaltechnews.com/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Signal Tech">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Hosted LLM APIs vs. Renting Dedicated GPUs: Where the Break-Even Line Actually Sits — Signal Tech">
+<meta property="og:description" content="Calculate when a dedicated GPU can beat pay-per-token inference, then test how traffic bursts, spare capacity, caching and output quality move the line.">
+<meta property="og:url" content="https://signaltechnews.com/blog/hosted-llm-apis-vs-dedicated-gpus">
+<meta property="og:image" content="https://signaltechnews.com/assets/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SignalTechNews">
+<meta name="twitter:title" content="Hosted LLM APIs vs. Renting Dedicated GPUs: Where the Break-Even Line Actually Sits — Signal Tech">
+<meta name="twitter:description" content="Calculate when a dedicated GPU can beat pay-per-token inference, then test how traffic bursts, spare capacity, caching and output quality move the line.">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/og-preview.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://signaltechnews.com/#organization",
+      "name": "Signal Tech",
+      "url": "https://signaltechnews.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://signaltechnews.com/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://x.com/SignalTechNews",
+        "https://www.linkedin.com/company/signaltechnews",
+        "https://dailysignaltech.beehiiv.com"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://signaltechnews.com/blog/hosted-llm-apis-vs-dedicated-gpus#post",
+      "headline": "Hosted LLM APIs vs. Renting Dedicated GPUs: Where the Break-Even Line Actually Sits",
+      "description": "Calculate when a dedicated GPU can beat pay-per-token inference, then test how traffic bursts, spare capacity, caching and output quality move the line.",
+      "datePublished": "2026-12-02",
+      "dateModified": "2026-12-02",
+      "inLanguage": "en-GB",
+      "url": "https://signaltechnews.com/blog/hosted-llm-apis-vs-dedicated-gpus",
+      "image": "https://signaltechnews.com/assets/og-preview.png",
+      "author": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://signaltechnews.com/blog#page",
+        "url": "https://signaltechnews.com/blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://signaltechnews.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://signaltechnews.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Hosted LLM APIs vs. Renting Dedicated GPUs: Where the Break-Even Line Actually Sits",
+          "item": "https://signaltechnews.com/blog/hosted-llm-apis-vs-dedicated-gpus"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/assets/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/home.css">
+<link rel="stylesheet" href="/assets/pages.css">
+</head>
+<body class="site-page blog-post">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="mast">
+  <div class="wrap">
+    <div class="mast-row">
+      <a href="/" class="wordmark" aria-label="Signal Tech home">
+        <img class="wordmark-mark" src="/assets/wordmark-s.svg?v=2" width="30" height="30" alt="">
+        <span>Tech</span>
+      </a>
+      <div class="mast-right">
+        <a class="mast-link" href="/digests">Digests</a>
+        <a class="mast-link" href="/blog">Blog</a>
+        <a class="mast-link" href="/engine">Engine</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="mast-account" id="accountBtn" data-account-btn aria-label="Log in to sync saved stories" title="Sign in with Google">
+          <span class="account-pill">
+            <svg class="account-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+            <span class="account-label">Log in</span>
+          </span>
+        </button>
+      </div>
+    </div>
+    <p class="tagline">Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.</p>
+  </div>
+</div>
+
+<div class="wrap page-wrap">
+  <main class="page-main" id="main" tabindex="-1">
+    <article class="issue-article">
+      <header class="page-head">
+        <p class="page-kicker">Guide</p>
+        <h1 class="page-title">Hosted LLM APIs vs. Renting Dedicated GPUs: Where the Break-Even Line Actually Sits</h1>
+        <p class="page-sub">Innocent Ncube, based in Poland · <time datetime="2026-12-02">Wednesday, 2 December 2026</time></p>
+      </header>
+      <div class="issue-body blog-body">
+<p>A support assistant that sends 1,000 input tokens and generates 300 output tokens per request can cross from pay-per-token pricing to a cheaper dedicated GPU at <strong>134,154 requests per day</strong>. At 190,000 requests per day, the same GPU configuration needs a second replica and the hosted API becomes cheaper again. Both estimates depend on how much useful work one replica can handle.</p>
+<p>Start with one route and a representative day of traffic. Enter its request count and token mix in <a href="/engine">Signal Engine</a>, then use the estimates to choose which deployments to benchmark.</p>
+<h2>1. Work out the cost of a request and a replica</h2>
+<p>For the API, multiply input and output tokens separately by their respective rates per million. Sum those amounts to get the cost per request. Use a standard uncached price for the first pass, then rerun the model with the cache hits, retries and routing mix you actually observe. Include billed reasoning tokens where the provider reports them.</p>
+<p>For a dedicated replica, multiply the hourly GPU rate by the GPUs in each replica and the hours you keep it running. A 30-day month has 720 hours. If two GPUs are needed to fit the model and its working memory, both are on the bill whenever the replica runs. Add a second replica when the first can no longer serve the workload within its latency and error targets.</p>
+<p>With that setup, the first whole daily request count at which the rented GPU is cheaper is <code>floor(monthly replica cost / (30 × API cost per request)) + 1</code>. Use the result only if a replica can sustain that many requests a day. Repeat the check with the capacity and cost of any spare replicas you plan to carry.</p>
+<h2>2. Run the numbers for a support assistant</h2>
+<p>This example uses 2 December 2026 reference prices in USD. Mistral lists Ministral 3 8B at $0.15 per million input tokens and $0.15 per million output tokens. Runpod lists an L40S Secure Cloud Pod at $1.09 per GPU-hour. That puts the API at <strong>$0.000195 per request</strong> and the always-on GPU at <strong>$784.80 per month</strong>. The rental estimate assumes a representative small open-weight model. Use the same weights and revision where possible when you measure both deployments. <a href="https://docs.mistral.ai/inference/pricing" rel="noopener">Mistral API pricing</a> · <a href="https://www.runpod.io/pricing" rel="noopener">Runpod GPU pricing</a></p>
+<p>The Engine planning assumption for this GPU is 9,000 input tokens per second for prompt processing and 1,600 output tokens per second for generation. At 65% effective utilisation, the capacity estimate is about 188,070 requests per day. Those are aggregate planning rates for a warm serving replica with continuous batching. Actual capacity depends on the runtime, precision, context lengths and arrival pattern.</p>
+<div class="blog-table">
+<table>
+<thead>
+<tr><th>Requests per day</th><th>Monthly tokens</th><th>Hosted API</th><th>L40S rental</th></tr>
+</thead>
+<tbody>
+<tr><td>100,000</td><td>3.90 billion</td><td>$585.00</td><td>$784.80 for one replica</td></tr>
+<tr><td>134,154</td><td>5,232,006,000</td><td>$784.8009</td><td>$784.80 for one replica</td></tr>
+<tr><td>150,000</td><td>5.85 billion</td><td>$877.50</td><td>$784.80 for one replica</td></tr>
+<tr><td>190,000</td><td>7.41 billion</td><td>$1,111.50</td><td>$1,569.60 for two replicas</td></tr>
+</tbody>
+</table>
+</div>
+<p>Extra digits show which bill is lower at the first whole request count. At 150,000 requests per day, the gross saving is $92.70 per month before storage, egress, additional headroom or operations. A single always-on spare would erase it. <a href="/engine?workload=chat&amp;reqs=150000&amp;in=1000&amp;out=300&amp;tier=small&amp;privacy=cloud">Open this workload in Signal Engine</a></p>
+<h2>3. Price the levers on both sides</h2>
+<div class="blog-table">
+<table>
+<thead>
+<tr><th>If the workload changes</th><th>Check on the hosted API</th><th>Check on the GPU rental</th></tr>
+</thead>
+<tbody>
+<tr><td>Requests share a long prefix</td><td>Use billed cache reads, writes and misses to calculate an effective rate.</td><td>Test prefix reuse alongside cold prompts and concurrent sessions. Check how much memory the cache occupies.</td></tr>
+<tr><td>Traffic has short, sharp peaks</td><td>Check throughput limits, throttling and retry behaviour in the busiest window.</td><td>Replay the same peaks. Compare extra always-on replicas with GPU workers that start on demand, including billed startup and warm time.</td></tr>
+<tr><td>A job can finish later</td><td>Check batch pricing, the completion window and how failed requests are retried.</td><td>Test larger batches against the job deadline. Price any replicas that need to stay warm between jobs.</td></tr>
+<tr><td>Outputs get longer</td><td>Recalculate with the actual output mix and any reasoning charges.</td><td>Measure generation capacity and end-to-end latency as responses get longer. Recheck how many replicas the busy hour needs.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Set gates for output quality, time to first token, end-to-end latency and stream errors. Replay the same sanitised requests and arrival pattern on both candidates, then divide the full bill by the requests that met those gates. Use your peak window and a restart under load to set the required capacity. A tokens-per-second reading from one stream gives you limited evidence about a busy replica. <a href="https://docs.vllm.ai/en/latest/benchmarking/cli/" rel="noopener">vLLM benchmark documentation</a> · <a href="/blog/inference-engine-decision-framework">Inference engine decision framework</a></p>
+<h2>Decision checklist</h2>
+<ul>
+<li>Record average and long-tail token counts, peak concurrency and the required region for one workload.</li>
+<li>Price the observed API bill, the GPUs per replica, idle time, spare capacity and the work of running the service.</li>
+<li>Verify model quality and serving behaviour on both paths before comparing cost per successful request.</li>
+<li>Find the crossover and check which side wins after the next replica is added.</li>
+<li>Rehearse switching backends before depending on an alternate provider or accelerator. <a href="/blog/ai-accelerator-portability-checklist">GPU and TPU portability checklist</a> · <a href="/blog/ai-api-rewrite-parity-checklist">AI API rewrite verification</a></li>
+</ul>
+<p>Keep the assumptions, measured rates and rollback conditions together in the decision record. The benchmark worksheets and architecture templates are available in the <a href="/toolkit">AI Engineering Decision Toolkit</a>.</p>
+      </div>
+      <aside class="builder-stack" aria-labelledby="builderStackTitle">
+        <h2 id="builderStackTitle">Tools &amp; Infrastructure Compared</h2>
+        <p class="stack-disclosure">Signal Tech may earn a commission if you buy through an affiliate link. Our editorial comparisons are independent.</p>
+        <ul>
+        <li><div><span class="stack-category">AI inference</span> <a href="https://fireworks.ai/" target="_blank" rel="noopener noreferrer">Fireworks AI</a></div><p>A hosted inference option for comparing streaming behavior, tail latency and cost per workload.</p></li>
+        <li><div><span class="stack-category">GPU cloud</span> <a href="https://www.runpod.io/" target="_blank" rel="noopener noreferrer">Runpod</a></div><p>Rent GPU capacity to test performance on another instance type and measure cold starts and idle costs.</p></li>
+        </ul>
+      </aside>
+      <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
+    <h2 id="newsletterTitle">Friday Signal Briefing + free checklists</h2>
+    <p class="newsletter-note">Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.</p>
+    <div class="newsletter-embed">
+      <iframe data-newsletter-embed src="https://embeds.beehiiv.com/272d8e40-805d-4008-b4c0-75c73e67d0ef?slim=true" data-test-id="beehiiv-embed" title="Get Signal Tech in your inbox" height="70" width="100%" frameborder="0" scrolling="no" loading="lazy"></iframe>
+      <span class="newsletter-subscribe" aria-hidden="true">Subscribe</span>
+    </div>
+    <p class="newsletter-success" id="newsletterThanks" role="status" hidden></p>
+    <p class="newsletter-alt"><a href="https://dailysignaltech.beehiiv.com/?utm_source=signaltechnews&amp;utm_medium=blog&amp;utm_campaign=hosted-llm-apis-vs-dedicated-gpus" target="_blank" rel="noopener">Or subscribe on beehiiv &rarr;</a> · <a href="/toolkit">Explore the toolkit</a></p>
+  </section>
+      <nav class="page-actions issue-nav" aria-label="More posts">
+        <a class="page-btn" rel="prev" href="/blog/production-rag-cost-traps">&larr; Previous</a>
+        <a class="page-btn" href="/blog">All posts</a>
+        <a class="page-btn" rel="next" href="/blog/8b-vs-70b-open-weights-production">Next &rarr;</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer>
+    <p class="footer-contact">Contact: <a data-contact-email href="mailto:SignalTech.News@gmail.com">SignalTech.News@gmail.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
+    <nav class="footer-legal" aria-label="Publication">
+      <a href="/issues">Newsletter archive</a>
+      <a href="/blog">Blog</a>
+      <a href="/engine">Engine</a>
+      <a href="/toolkit">Toolkit</a>
+      <a href="/about">About</a>
+      <a href="/editorial">Editorial</a>
+      <a href="/methodology">How we select</a>
+      <a href="/advertise">Advertise</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+    </nav>
+    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech. All rights reserved.</p>
+  </footer>
+</div>
+
+<div id="cookieBanner" class="cookie-banner" role="dialog" aria-labelledby="cookieBannerTitle" aria-describedby="cookieBannerText" hidden>
+  <div>
+    <p class="cookie-banner-title" id="cookieBannerTitle">Cookies on Signal Tech</p>
+    <p class="cookie-banner-copy" id="cookieBannerText">Essential storage remembers your settings on this device. Google Analytics runs only if you allow it. Read the <a href="/privacy">Privacy Policy</a>.</p>
+  </div>
+  <div class="cookie-banner-actions">
+    <button type="button" class="cookie-essential" id="cookieEssential">Essential Only</button>
+    <button type="button" class="cookie-accept" id="cookieAccept">Accept All</button>
+  </div>
+</div>
+<script src="/assets/site-chrome.js" defer></script>
+
+</body>
+</html>

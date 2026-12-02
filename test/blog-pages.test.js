@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { JSDOM } from 'jsdom';
 import { parseFrontMatter, mdToHtml } from '../scripts/lib/blog-markdown.js';
 import {
   SITE, buildFeed, readChrome, newsletterBox, loadBlogPosts, blogIndexPage, blogPostPage, builderStack,
@@ -148,6 +149,67 @@ test('Tools & Infrastructure Compared discloses affiliate links and matches tool
   assert.match(buy, /href="https:\/\/example\.com\/\?ref=signal" target="_blank" rel="sponsored noopener noreferrer"/);
   assert.match(buy, /class="stack-affiliate">Affiliate link/);
   const reference = builderStack('inference', [{ ...entry, affiliateUrl: '' }]);
-  assert.match(reference, /href="https:\/\/example\.com\/docs"/);
+  assert.match(reference, /href="https:\/\/example\.com\/docs" target="_blank" rel="noopener noreferrer"/);
   assert.doesNotMatch(reference, /class="stack-affiliate"/);
+});
+
+test('new engineering guides publish with discoverable URLs, relevant tool links and worked-scenario CTAs', () => {
+  const cases = [
+    {
+      slug: 'hosted-llm-apis-vs-dedicated-gpus',
+      engine: '/engine?workload=chat&reqs=150000&in=1000&out=300&tier=small&privacy=cloud',
+      tools: ['fireworks', 'runpod'],
+    },
+    {
+      slug: 'production-rag-cost-traps',
+      engine: '/engine?workload=rag&reqs=4000&in=2200&out=300',
+      tools: ['fireworks'],
+    },
+    {
+      slug: '8b-vs-70b-open-weights-production',
+      engine: '/engine',
+      related: '/blog/inference-engine-decision-framework',
+      tools: ['fireworks', 'runpod'],
+    },
+    {
+      slug: 'sandboxing-ai-coding-agents-mcp',
+      engine: '/engine?workload=coding',
+      related: '/blog/how-to-review-ai-agent-pull-requests',
+      tools: ['github-copilot'],
+    },
+  ];
+  const readPublic = (file) => fs.readFileSync(new URL(`../public/${file}`, import.meta.url), 'utf8');
+  const index = readPublic('blog.html');
+  const feed = readPublic('feed.xml');
+  const sitemap = readPublic('sitemap.xml');
+  const { affiliateStack } = JSON.parse(fs.readFileSync(new URL('../data/monetization.json', import.meta.url), 'utf8'));
+  for (const { slug, engine, related, tools } of cases) {
+    const route = `/blog/${slug}`;
+    const canonical = `${SITE}${route}`;
+    const { window } = new JSDOM(readPublic(`blog/${slug}.html`));
+    try {
+      const { document } = window;
+      const article = document.querySelector('.blog-body');
+      assert.equal(document.querySelector('link[rel="canonical"]').getAttribute('href'), canonical);
+      assert.ok(document.querySelector('h1.page-title'), slug);
+      assert.ok(article.querySelector('table'), slug);
+      assert.ok(article.querySelector(`a[href="${engine}"]`), slug);
+      assert.ok(article.querySelector('a[href="/toolkit"]'), slug);
+      if (related) assert.ok(article.querySelector(`a[href="${related}"]`), slug);
+      const stack = document.querySelector('.builder-stack');
+      assert.ok(stack.querySelector('.stack-disclosure'), slug);
+      for (const key of tools) {
+        const entry = affiliateStack.find((provider) => provider.key === key);
+        const href = new URL(entry.affiliateUrl || entry.referenceUrl).href;
+        const link = [...stack.querySelectorAll('a')].find((item) => item.href === href);
+        assert.ok(link, `${slug} should link to ${key}`);
+        assert.equal(link.relList.contains('sponsored'), Boolean(entry.affiliateUrl), key);
+      }
+      assert.ok(index.includes(`href="${route}"`), slug);
+      assert.ok(feed.includes(`<link>${canonical}</link>`), slug);
+      assert.ok(sitemap.includes(`<loc>${canonical}</loc>`), slug);
+    } finally {
+      window.close();
+    }
+  }
 });

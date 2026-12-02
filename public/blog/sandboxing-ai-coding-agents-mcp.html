@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>
+  // Apply the saved theme before first paint (same key and default as home).
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('signal-theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<!-- Google tag (gtag.js). Loaded only after Accept All, including on later visits. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.loadSignalAnalytics = function () {
+    if (window.__signalGaLoaded) return;
+    window.__signalGaLoaded = true;
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-X1DTQNYD9T';
+    document.head.appendChild(script);
+    gtag('js', new Date());
+    gtag('config', 'G-X1DTQNYD9T');
+  };
+  try {
+    if (localStorage.getItem('signal_tech_cookie_consent') === 'all') window.loadSignalAnalytics();
+  } catch (e) {}
+</script>
+<title>Sandboxing AI Coding Agents and MCP Tools in Production Without Slowing Down Engineers — Signal Tech</title>
+<script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;731d92636416465190a18afdda9b0619&quot;,&quot;spa&quot;:false}"></script>
+<meta name="description" content="A deployment checklist for scoped agent workspaces, MCP tool permissions and approval gates, with a way to measure security costs in a real engineering queue.">
+<meta name="author" content="Signal Tech">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://signaltechnews.com/blog/sandboxing-ai-coding-agents-mcp">
+<link rel="alternate" type="application/rss+xml" title="Signal Tech: newsletter issues and weekly digests" href="https://signaltechnews.com/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Signal Tech">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Sandboxing AI Coding Agents and MCP Tools in Production Without Slowing Down Engineers — Signal Tech">
+<meta property="og:description" content="A deployment checklist for scoped agent workspaces, MCP tool permissions and approval gates, with a way to measure security costs in a real engineering queue.">
+<meta property="og:url" content="https://signaltechnews.com/blog/sandboxing-ai-coding-agents-mcp">
+<meta property="og:image" content="https://signaltechnews.com/assets/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SignalTechNews">
+<meta name="twitter:title" content="Sandboxing AI Coding Agents and MCP Tools in Production Without Slowing Down Engineers — Signal Tech">
+<meta name="twitter:description" content="A deployment checklist for scoped agent workspaces, MCP tool permissions and approval gates, with a way to measure security costs in a real engineering queue.">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/og-preview.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://signaltechnews.com/#organization",
+      "name": "Signal Tech",
+      "url": "https://signaltechnews.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://signaltechnews.com/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://x.com/SignalTechNews",
+        "https://www.linkedin.com/company/signaltechnews",
+        "https://dailysignaltech.beehiiv.com"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://signaltechnews.com/blog/sandboxing-ai-coding-agents-mcp#post",
+      "headline": "Sandboxing AI Coding Agents and MCP Tools in Production Without Slowing Down Engineers",
+      "description": "A deployment checklist for scoped agent workspaces, MCP tool permissions and approval gates, with a way to measure security costs in a real engineering queue.",
+      "datePublished": "2026-12-02",
+      "dateModified": "2026-12-02",
+      "inLanguage": "en-GB",
+      "url": "https://signaltechnews.com/blog/sandboxing-ai-coding-agents-mcp",
+      "image": "https://signaltechnews.com/assets/og-preview.png",
+      "author": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://signaltechnews.com/blog#page",
+        "url": "https://signaltechnews.com/blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://signaltechnews.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://signaltechnews.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Sandboxing AI Coding Agents and MCP Tools in Production Without Slowing Down Engineers",
+          "item": "https://signaltechnews.com/blog/sandboxing-ai-coding-agents-mcp"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/assets/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/home.css">
+<link rel="stylesheet" href="/assets/pages.css">
+</head>
+<body class="site-page blog-post">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="mast">
+  <div class="wrap">
+    <div class="mast-row">
+      <a href="/" class="wordmark" aria-label="Signal Tech home">
+        <img class="wordmark-mark" src="/assets/wordmark-s.svg?v=2" width="30" height="30" alt="">
+        <span>Tech</span>
+      </a>
+      <div class="mast-right">
+        <a class="mast-link" href="/digests">Digests</a>
+        <a class="mast-link" href="/blog">Blog</a>
+        <a class="mast-link" href="/engine">Engine</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="mast-account" id="accountBtn" data-account-btn aria-label="Log in to sync saved stories" title="Sign in with Google">
+          <span class="account-pill">
+            <svg class="account-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+            <span class="account-label">Log in</span>
+          </span>
+        </button>
+      </div>
+    </div>
+    <p class="tagline">Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.</p>
+  </div>
+</div>
+
+<div class="wrap page-wrap">
+  <main class="page-main" id="main" tabindex="-1">
+    <article class="issue-article">
+      <header class="page-head">
+        <p class="page-kicker">Guide</p>
+        <h1 class="page-title">Sandboxing AI Coding Agents and MCP Tools in Production Without Slowing Down Engineers</h1>
+        <p class="page-sub">Innocent Ncube, based in Poland · <time datetime="2026-12-02">Wednesday, 2 December 2026</time></p>
+      </header>
+      <div class="issue-body blog-body">
+<p>A coding agent can run a test, read an issue through Model Context Protocol (MCP), and propose a fix in the same session. Each action needs a different permission. A test needs a writable worktree. An issue lookup needs access to a particular repository. A merge changes what ships. Give the agent the first two capabilities within the job it was assigned, then put the merge behind the repository&#39;s normal review.</p>
+<p>Start with one repository, one common task, and the tools an engineer already uses for it. A useful pilot makes the safe path quick enough that people finish the job there.</p>
+<h2>1. Put the workspace and the tool credentials behind different boundaries</h2>
+<p>Start each job from a pinned, patched image and a fresh checkout. Run as an unprivileged user with a writable worktree and a bounded temporary directory. Apply CPU, memory, process and time limits. Keep the host home directory, SSH agent, developer credentials and container daemon socket outside the workspace. A rootless container reduces privileges on the host. A VM or microVM gives workloads with different trust levels a separate guest kernel, at the cost of more startup and image maintenance. <a href="https://docs.docker.com/engine/security/rootless/" rel="noopener">Docker rootless mode</a> · <a href="https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md" rel="noopener">Firecracker design</a></p>
+<p>Give package installation an approved registry or mirror and a lockfile. Enforce outbound rules outside the worker so they apply to subprocesses as well as the agent. Block access to services such as cloud metadata and private admin endpoints by default. Keep approved build inputs in a read-only cache keyed by trusted inputs such as the base image and lockfile. Keep caches that workers can write scoped to a job or trust boundary.</p>
+<p>Treat local MCP servers as executable dependencies. Pin their versions, start them with an explicit environment, and give them their own filesystem and network restrictions. An HTTP MCP server runs outside the job and can still act with the credentials you gave it. Grant that service only the repository or environment access its tool requires. <a href="https://modelcontextprotocol.io/specification/latest/basic/security_best_practices#local-mcp-server-compromise" rel="noopener">MCP guidance on local server security</a></p>
+<h2>2. Grant tools by action and target</h2>
+<p>Put authorization in the tool service or broker. Tool names, descriptions and annotations help clients present tools, while the service decides what the authenticated caller can do with the arguments. For HTTP MCP, validate the issuer and confirm the token was issued for that server. Use separately scoped, short-lived credentials for downstream systems. <a href="https://modelcontextprotocol.io/specification/latest/server/tools" rel="noopener">MCP tools specification</a> · <a href="https://modelcontextprotocol.io/specification/latest/basic/authorization" rel="noopener">MCP authorization</a></p>
+<div class="blog-table">
+<table>
+<thead>
+<tr><th>Action</th><th>Default for the pilot</th><th>Boundary to check</th></tr>
+</thead>
+<tbody>
+<tr><td>Read an issue or file</td><td>Allow within the assigned repository</td><td>Resolve the target against the caller&#39;s repository grant. Treat issue text and tool output as untrusted input.</td></tr>
+<tr><td>Edit files and run tests</td><td>Allow in the disposable workspace</td><td>Mount only the assigned checkout. Run tests without release credentials.</td></tr>
+<tr><td>Push a branch or open a draft PR</td><td>Allow through a scoped publishing tool</td><td>Bind the grant to the assigned repository and agent branch. Require standard branch protection.</td></tr>
+<tr><td>Modify release workflows, publish a package, or change deployment state</td><td>Hand off to a human-owned workflow</td><td>Show the exact destination and change. Recheck permissions before any approved operation runs.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Make an approval specific to the action, target and revision. If the branch head or arguments change, the approval expires. For tools that can change shared state, have the broker check whether that exact operation already ran before retrying after a timeout. Record the actor, job, tool, destination and decision. Redact credentials and keep source files or full tool replies out of routine logs.</p>
+<p>An agent branch can contain edits to the CI configuration as well as application code. Run checks for agent-authored branches in an unprivileged context, with controlled access to secrets and publishing credentials. GitHub&#39;s Copilot cloud agent is one managed example to evaluate against your branch restrictions, network controls and workflow approval settings. <a href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations" rel="noopener">GitHub cloud agent risks and mitigations</a></p>
+<h2>3. Measure the minutes engineers actually spend</h2>
+<p>Track worker startup, dependency setup, agent execution, approval wait and time until a reviewer sees the draft. Measure the whole job at p50 and p95. A rare approval can dominate the slowest jobs even when the average improves. Record policy denials by tool and reason so engineers can distinguish a missing registry route from a legitimate access denial.</p>
+<p>For example, suppose a pilot runs 40 jobs per day, each with a 90-second setup. If a pinned image and read-only dependency cache remove 60 seconds from every setup, that saves 40 worker-minutes per day. If four jobs wait five minutes for a publishing approval, that&#39;s 20 minutes of elapsed queue time across those jobs. Measure those two figures independently and track whether an engineer actually had to stop and wait. Speed up setup for everyone and keep approvals for actions that change a shared system.</p>
+<p>Repeat two representative tasks with the network allow-list and tool policy enabled. Check that the ordinary path works without manual exceptions. Replay a synthetic request aimed at an out-of-scope repository, a denied destination and an expired approval. Each should fail with a reason an operator can act on. Finish by revoking one test job&#39;s access and checking that it cannot use a cached credential to keep calling tools.</p>
+<h2>Pilot checklist</h2>
+<ul>
+<li>The job starts from a known image, can write only inside its workspace, and has no access to the host&#39;s developer credentials.</li>
+<li>Network restrictions cover child processes. Each enabled MCP tool enforces the assigned identity, action and target.</li>
+<li>The agent can open a reviewable draft. Protected branch merges, release credentials and deploy permissions stay with the normal release workflow.</li>
+<li>An approval expires if the action, destination or revision changes. Retrying an approved write does not repeat the side effect.</li>
+<li>The team can see policy denials and setup and approval times, and has rehearsed revoking access for a job.</li>
+</ul>
+<p>Once the draft reaches a reviewer, use the <a href="/blog/how-to-review-ai-agent-pull-requests">AI agent pull request review guide</a> for the scope, correctness and blast-radius checks. Use <a href="/engine?workload=coding">Signal Engine&#39;s coding assistant workload</a> to compare the cost of model calls with the token volume you measured. The <a href="/toolkit">AI Engineering Toolkit</a> includes checklists and templates for documenting the decisions and verifying the rollout.</p>
+      </div>
+      <aside class="builder-stack" aria-labelledby="builderStackTitle">
+        <h2 id="builderStackTitle">Tools &amp; Infrastructure Compared</h2>
+        <p class="stack-disclosure">Signal Tech may earn a commission if you buy through an affiliate link. Our editorial comparisons are independent.</p>
+        <ul>
+        <li><div><span class="stack-category">Coding assistant</span> <a href="https://github.com/features/copilot" target="_blank" rel="noopener noreferrer">GitHub Copilot</a></div><p>A cloud assistant to evaluate against your code-sharing policy, review workflow and human approval requirements.</p></li>
+        </ul>
+      </aside>
+      <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
+    <h2 id="newsletterTitle">Friday Signal Briefing + free checklists</h2>
+    <p class="newsletter-note">Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.</p>
+    <div class="newsletter-embed">
+      <iframe data-newsletter-embed src="https://embeds.beehiiv.com/272d8e40-805d-4008-b4c0-75c73e67d0ef?slim=true" data-test-id="beehiiv-embed" title="Get Signal Tech in your inbox" height="70" width="100%" frameborder="0" scrolling="no" loading="lazy"></iframe>
+      <span class="newsletter-subscribe" aria-hidden="true">Subscribe</span>
+    </div>
+    <p class="newsletter-success" id="newsletterThanks" role="status" hidden></p>
+    <p class="newsletter-alt"><a href="https://dailysignaltech.beehiiv.com/?utm_source=signaltechnews&amp;utm_medium=blog&amp;utm_campaign=sandboxing-ai-coding-agents-mcp" target="_blank" rel="noopener">Or subscribe on beehiiv &rarr;</a> · <a href="/toolkit">Explore the toolkit</a></p>
+  </section>
+      <nav class="page-actions issue-nav" aria-label="More posts">
+        <a class="page-btn" rel="prev" href="/blog/ai-api-rewrite-parity-checklist">&larr; Previous</a>
+        <a class="page-btn" href="/blog">All posts</a>
+        <a class="page-btn" rel="next" href="/blog/production-rag-cost-traps">Next &rarr;</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer>
+    <p class="footer-contact">Contact: <a data-contact-email href="mailto:SignalTech.News@gmail.com">SignalTech.News@gmail.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
+    <nav class="footer-legal" aria-label="Publication">
+      <a href="/issues">Newsletter archive</a>
+      <a href="/blog">Blog</a>
+      <a href="/engine">Engine</a>
+      <a href="/toolkit">Toolkit</a>
+      <a href="/about">About</a>
+      <a href="/editorial">Editorial</a>
+      <a href="/methodology">How we select</a>
+      <a href="/advertise">Advertise</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+    </nav>
+    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech. All rights reserved.</p>
+  </footer>
+</div>
+
+<div id="cookieBanner" class="cookie-banner" role="dialog" aria-labelledby="cookieBannerTitle" aria-describedby="cookieBannerText" hidden>
+  <div>
+    <p class="cookie-banner-title" id="cookieBannerTitle">Cookies on Signal Tech</p>
+    <p class="cookie-banner-copy" id="cookieBannerText">Essential storage remembers your settings on this device. Google Analytics runs only if you allow it. Read the <a href="/privacy">Privacy Policy</a>.</p>
+  </div>
+  <div class="cookie-banner-actions">
+    <button type="button" class="cookie-essential" id="cookieEssential">Essential Only</button>
+    <button type="button" class="cookie-accept" id="cookieAccept">Accept All</button>
+  </div>
+</div>
+<script src="/assets/site-chrome.js" defer></script>
+
+</body>
+</html>

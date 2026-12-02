@@ -2211,33 +2211,98 @@ initAuth();
     previewTimer = setTimeout(() => showPreview(card), PREVIEW_DELAY_MS);
   }
 
+  const briefModels = /\b(?:llms?|large language models?|ai models?|foundation models?|generative models?|open[- ]weights?|model serving|model inference|llama|qwen|mistral)\b/i;
+  const briefCoding = /\b(?:ai coding|coding (?:assistants?|agents?)|github copilot|claude code|codex|cursor ide|agent[- ](?:authored|generated|written))\b/i;
+  const briefAccelerators = /\b(?:gpus?|tpus?|accelerators?|a100|h100|h200|l40s|mi300x|cuda|rocm|trainium\d*|inferentia\d*|ai chips?)\b/i;
+  const briefSpending = /\b(?:costs?|pricing|prices?|rates?|spend|bills?|utili[sz]ation|break[- ]even)\b/i;
+  const briefTokenPricing = /\b(?:pay[- ]per[- ]token|per (?:million )?tokens?|token (?:pricing|prices?|costs?))\b/i;
+  const briefSmallModel = /(?:^|[^$€£\w])8\s?b\b/i;
+  const briefLargeModel = /(?:^|[^$€£\w])70\s?b\b/i;
+
   const signalBriefGuides = [
     {
-      keywords: ['pull request', 'pull requests', 'code review', 'code reviews', 'CI/CD'],
-      slug: 'how-to-review-ai-agent-pull-requests',
-      title: 'How to review AI agent pull requests',
+      slug: 'hosted-llm-apis-vs-dedicated-gpus',
+      title: 'Hosted LLM APIs vs. Renting Dedicated GPUs: Where the Break-Even Line Actually Sits',
+      match: (text) => briefAccelerators.test(text)
+        && ((/\b(?:dedicated|reserved|rent\w*|always[- ]on)\b/i.test(text)
+            && (briefSpending.test(text) || /\b(?:hosted|managed)\b[^.!?]*\bapis?\b/i.test(text)))
+          || (/\bbreak[- ]even\b/i.test(text) && /\b(?:apis?|inference)\b/i.test(text))),
+      fallback: (text) => briefTokenPricing.test(text)
+        && (briefModels.test(text) || briefAccelerators.test(text) || /\b(?:apis?|inference)\b/i.test(text)),
     },
     {
-      keywords: ['coding assistant', 'coding assistants', 'coding agent', 'coding agents', 'AI coding', 'Copilot', 'Claude Code', 'Codex', 'dev tools', 'developer tools', 'GitHub', 'IDE', 'SDK'],
-      slug: 'local-vs-cloud-ai-coding-assistants',
-      title: 'Local vs cloud AI coding assistants',
+      slug: 'production-rag-cost-traps',
+      title: 'Production RAG Cost Traps: Chunking, Reranking, and Vector DB Trade-Offs for Small Teams',
+      workload: 'rag',
+      match: (text) => /\b(?:retrieval[- ]augmented generation|rag (?:in production|costs?))\b/i.test(text)
+        || (/\brag\b/i.test(text) && /\b(?:retrieval|rerank\w*|chunk\w*|vector|embeddings?|pipelines?|llms?|generation|inference)\b/i.test(text))
+        || (/\b(?:pgvector|hnsw|hybrid (?:vector )?search)\b/i.test(text) && /\b(?:retrieval|rerank\w*|chunk\w*)\b/i.test(text))
+        || (briefModels.test(text) && /\b(?:rerank\w*|chunking)\b/i.test(text) && /\b(?:retrieval|vector (?:db|database|search)|embeddings?)\b/i.test(text)),
     },
     {
-      keywords: ['AI API', 'LLM API', 'model API', 'API rewrite', 'API migration', 'OpenAI-compatible'],
+      slug: 'sandboxing-ai-coding-agents-mcp',
+      title: 'Sandboxing AI Coding Agents and MCP Tools in Production Without Slowing Down Engineers',
+      workload: 'coding',
+      match: (text) => (briefCoding.test(text)
+        || /\b(?:mcp (?:servers?|clients?|tools?|connectors?|integrations?|sandbox\w*)|sandbox\w* (?:for )?mcp|model context protocol|agent tool calls?)\b/i.test(text))
+        && /\b(?:sandbox\w*|isolat\w*|least privilege|permissions?|allowlists?|untrusted|tool execution|tool approvals?)\b/i.test(text),
+    },
+    {
+      slug: '8b-vs-70b-open-weights-production',
+      title: 'Running 8B vs. 70B Open-Weights Models in Production: Quantization, Latency, and Memory Math',
+      match: (text) => (briefModels.test(text)
+        && /\b(?:quantiz\w*|vram|memory (?:math|footprint|bandwidth)|gguf|weights? format|model size|[48][ -]bit)\b/i.test(text))
+        || (briefSmallModel.test(text) && briefLargeModel.test(text)
+          && (briefModels.test(text) || /\b(?:models?|inference|serving)\b/i.test(text))),
+      fallback: (text) => briefModels.test(text) && (briefSmallModel.test(text) || briefLargeModel.test(text)),
+    },
+    {
       slug: 'ai-api-rewrite-parity-checklist',
       title: 'How to verify an AI API rewrite',
+      match: (text) => /\bopenai[- ]compatible\b/i.test(text)
+        || ((/\b(?:ai|inference) (?:apis?|endpoints?)\b/i.test(text) || (briefModels.test(text) && /\b(?:apis?|endpoints?)\b/i.test(text)))
+          && /\b(?:rewrit\w*|migrat\w*|parity|compatib\w*|regression|drop[- ]in)\b/i.test(text)),
     },
     {
-      keywords: [...VERTICALS.chips, 'GPUs', 'TPU', 'TPUs', 'accelerator', 'accelerators', 'inference chip', 'data center hardware'],
+      slug: 'how-to-review-ai-agent-pull-requests',
+      title: 'How to review AI agent pull requests',
+      workload: 'coding',
+      match: (text) => (briefCoding.test(text) || /\b(?:ai agents?|ai[- ]generated code)\b/i.test(text))
+        && /\b(?:pull requests?|code reviews?|merge gates?|review gates?|review automation)\b/i.test(text),
+    },
+    {
+      slug: 'local-vs-cloud-ai-coding-assistants',
+      title: 'Local vs cloud AI coding assistants',
+      workload: 'coding',
+      match: (text) => briefCoding.test(text) && /\b(?:local|offline|on[- ]device|self[- ]host\w*|cloud|code privacy)\b/i.test(text),
+      fallback: (text) => briefCoding.test(text),
+    },
+    {
       slug: 'ai-accelerator-portability-checklist',
       title: 'How to keep your AI stack portable across GPUs and TPUs',
+      match: (text) => (briefAccelerators.test(text)
+        && /\b(?:portab\w*|migrat\w*|cross[- ]hardware|cross[- ]vendor|fallback|lock[- ]in|backends?)\b/i.test(text))
+        || (/\bcuda\b/i.test(text) && /\brocm\b/i.test(text)),
+      fallback: (text) => briefAccelerators.test(text)
+        && (briefModels.test(text) || /\b(?:inference|serving|training|compute|cluster|tpus?|cuda|rocm|ai chips?)\b/i.test(text)),
     },
     {
-      keywords: [...VERTICALS.ai, 'inference', 'RAG', 'vLLM', 'SGLang', 'TensorRT-LLM', 'llama.cpp', 'open weights', 'open-weight'],
       slug: 'inference-engine-decision-framework',
       title: 'How to choose (and switch) an inference engine',
+      match: (text) => /\b(?:vllm|sglang|tensorrt[- ]llm|llama\.cpp|ollama|local model serving|inference (?:engine|server|runtime)|continuous batching|kv cache)\b/i.test(text),
+      fallback: (text) => briefModels.test(text),
     },
   ];
+
+  function matchSignalBriefGuide(title, excerpt, summary) {
+    const story = `${title} ${excerpt} ${summary}`;
+    // Prefer a concrete subject in the headline over context that may simply
+    // mention another topic. Broader matches only apply after both checks.
+    return signalBriefGuides.find((guide) => guide.match(title))
+      || signalBriefGuides.find((guide) => guide.match(story))
+      || signalBriefGuides.find((guide) => guide.fallback?.(title))
+      || signalBriefGuides.find((guide) => guide.fallback?.(story));
+  }
 
   function briefText(value, limit) {
     const text = cleanTitle(value);
@@ -2260,8 +2325,8 @@ initAuth();
       : '';
     const body = briefText(item.excerpt || item.summary, 420);
     const why = briefText(item.whyItMatters, 240);
-    const subject = { title: item.title, summary: `${body} ${briefText(item.summary, 240)}` };
-    const guide = signalBriefGuides.find(({ keywords }) => matchesKeywords(subject, keywords));
+    const guide = matchSignalBriefGuide(item.title, body, briefText(item.summary, 240));
+    const engineUrl = guide?.workload ? `/engine?workload=${guide.workload}` : '/engine';
     const offers = document.getElementById('signalBriefOffers')?.dataset;
     const subscribe = offers?.subscribeUrl || '#newsletterCard';
     const toolkit = offers?.toolkitUrl || '/toolkit';
@@ -2282,7 +2347,7 @@ initAuth();
         </article>
         ${guide ? `<div class="signal-brief-related">
           <a href="/blog/${guide.slug}" lang="en">${escapeHtml(guide.title)}</a>
-          <a href="/engine">${escapeHtml(t('runSignalEngine'))} <span aria-hidden="true">→</span></a>
+          <a href="${engineUrl}">${escapeHtml(t('runSignalEngine'))} <span aria-hidden="true">→</span></a>
         </div>` : ''}
         <div class="signal-brief-offers" role="group" aria-label="Signal Tech">
           <a href="${escapeHtml(subscribe)}"${subscribe.startsWith('#') ? '' : ' target="_blank" rel="noopener noreferrer"'}>${escapeHtml(t('subscribeSignalBrief'))}</a>

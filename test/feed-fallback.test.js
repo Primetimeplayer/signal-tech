@@ -463,6 +463,14 @@ test('headlines with feed markup render as plain text', async (t) => {
   assert.equal(recent.some((text) => /<span|<img/.test(text)), false);
 });
 
+function prepareSignalBrief(window) {
+  const dialog = window.document.getElementById('signalBrief');
+  // jsdom has a dialog element but delegates opening and focus to the browser.
+  dialog.showModal = () => { dialog.open = true; dialog.querySelector('[autofocus]').focus(); };
+  dialog.close = () => { dialog.open = false; dialog.dispatchEvent(new window.Event('close')); };
+  return dialog;
+}
+
 test('Signal Brief keeps attribution and excerpts on site and leaves promotions out of the feed', async (t) => {
   const server = await startServer();
   const { port } = server.address();
@@ -496,15 +504,12 @@ test('Signal Brief keeps attribution and excerpts on site and leaves promotions 
   });
   const { dom } = await openDashboard(port, fetchImpl, { cache: '' });
   t.after(() => dom.window.close());
-  const { document, Event } = dom.window;
+  const { document } = dom.window;
   const buttonFor = (item) => [...document.querySelectorAll('#feed .brief-btn')]
     .find((button) => button.dataset.link === item.link);
   const trigger = await waitFor(() => buttonFor(story), 2000);
   const card = trigger.closest('article');
-  const dialog = document.getElementById('signalBrief');
-  // jsdom has a dialog element but delegates opening and focus to the browser.
-  dialog.showModal = () => { dialog.open = true; dialog.querySelector('[autofocus]').focus(); };
-  dialog.close = () => { dialog.open = false; dialog.dispatchEvent(new Event('close')); };
+  const dialog = prepareSignalBrief(dom.window);
 
   assert.equal(card.querySelector('h2 a').href, story.link);
   assert.equal(card.querySelector('.source-name').textContent, story.source);
@@ -546,4 +551,130 @@ test('Signal Brief keeps attribution and excerpts on site and leaves promotions 
   buttonFor(unrelated).click();
   assert.equal(dialog.open, true);
   assert.equal(dialog.querySelector('.signal-brief-related, .signal-brief-why'), null);
+});
+
+test('Signal Brief matches all nine guides and favors concrete headline subjects', async (t) => {
+  const server = await startServer();
+  const { port } = server.address();
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+
+  const cases = [
+    {
+      title: 'RAG pipeline costs climb when teams add reranking',
+      summary: 'The extra GPU capacity raises dedicated rental rates.',
+      slug: 'production-rag-cost-traps',
+      workload: 'rag',
+    },
+    {
+      title: 'Isolating an MCP server for coding agents',
+      summary: 'Engineers also review AI agent pull requests.',
+      slug: 'sandboxing-ai-coding-agents-mcp',
+      workload: 'coding',
+    },
+    {
+      title: 'Comparing Llama 8B and 70B in production',
+      summary: 'A team uses the vLLM inference runtime.',
+      slug: '8b-vs-70b-open-weights-production',
+    },
+    {
+      title: 'Dedicated H100 rental reaches break-even for RAG inference',
+      summary: 'A new report compares it with hosted LLM API rates.',
+      slug: 'hosted-llm-apis-vs-dedicated-gpus',
+    },
+    {
+      title: 'Checking inference API parity after an endpoint migration',
+      summary: 'Examples also cover the cost of renting dedicated GPUs.',
+      slug: 'ai-api-rewrite-parity-checklist',
+    },
+    {
+      title: 'Reviewing AI agent pull requests before merge',
+      summary: 'MCP sandboxing for coding assistants is discussed as a follow-up.',
+      slug: 'how-to-review-ai-agent-pull-requests',
+      workload: 'coding',
+    },
+    {
+      title: 'Local vs cloud coding assistants for proprietary code',
+      summary: 'The team also tracks MCP tool permissions.',
+      slug: 'local-vs-cloud-ai-coding-assistants',
+      workload: 'coding',
+    },
+    {
+      title: 'Moving an AI inference stack from CUDA to ROCm',
+      summary: 'Their first release also improves a RAG pipeline.',
+      slug: 'ai-accelerator-portability-checklist',
+    },
+    {
+      title: 'How vLLM and SGLang compare on continuous batching',
+      summary: 'The same paper mentions GPU migration and RAG vector indexes.',
+      slug: 'inference-engine-decision-framework',
+    },
+    {
+      title: 'Reducing query latency for the support team',
+      summary: 'The rollout is this week.',
+      excerpt: 'A new retrieval-augmented generation pipeline uses fewer embeddings.',
+      slug: 'production-rag-cost-traps',
+      workload: 'rag',
+    },
+    {
+      title: 'Combining hybrid vector search and reranking in pgvector',
+      summary: 'The migration improves HNSW retrieval on a document collection.',
+      slug: 'production-rag-cost-traps',
+      workload: 'rag',
+    },
+    {
+      title: 'Ollama adds a smaller server for local model serving',
+      summary: 'The new release starts faster on laptops.',
+      slug: 'inference-engine-decision-framework',
+    },
+    {
+      title: 'AWS expands model serving with Trainium3 and Inferentia2',
+      summary: 'The accelerator clusters are available in more regions.',
+      slug: 'ai-accelerator-portability-checklist',
+    },
+    {
+      title: 'Engineering teams map red amber green project status',
+      summary: 'The internal production dashboard shows RAG status ratings.',
+    },
+    {
+      title: 'The company rewrites its billing API',
+      summary: 'The change affects CI/CD and GitHub pull requests.',
+    },
+    {
+      title: 'A vector database helps retailers rank inventory',
+      summary: 'Dashboards query product dimensions for the accounting team.',
+    },
+    {
+      title: 'A graphics platform moves $8B in revenue and targets $70B',
+      summary: 'Consumer GPU shipments drive the forecast.',
+    },
+    {
+      title: 'Causal inference model estimates local wages',
+      summary: 'Researchers used a natural experiment.',
+    },
+  ];
+  const items = cases.map(({ title, summary, excerpt }, index) => ({
+    ...staticStory,
+    title,
+    summary,
+    excerpt,
+    link: `https://example.test/guide-match-${index}`,
+  }));
+  const fetchImpl = emptyFeeds(() => Promise.resolve(jsonResponse({ items })));
+  const { dom } = await openDashboard(port, fetchImpl, { cache: '' });
+  t.after(() => dom.window.close());
+  const { document } = dom.window;
+  const buttonFor = (item) => [...document.querySelectorAll('#feed .brief-btn')]
+    .find((button) => button.dataset.link === item.link);
+  await waitFor(() => items.every(buttonFor), 2000);
+  const dialog = prepareSignalBrief(dom.window);
+
+  cases.forEach(({ title, slug, workload }, index) => {
+    buttonFor(items[index]).click();
+    assert.equal(dialog.querySelector('#signalBriefTitle').textContent, title);
+    const links = [...dialog.querySelectorAll('.signal-brief-related a')];
+    const destinations = slug ? [`/blog/${slug}`, workload ? `/engine?workload=${workload}` : '/engine'] : [];
+    assert.deepEqual(links.map((link) => link.getAttribute('href')), destinations, title);
+    assert.equal(links.some((link) => link.relList.contains('sponsored')), false, title);
+    dialog.querySelector('.signal-brief-close').click();
+  });
 });
