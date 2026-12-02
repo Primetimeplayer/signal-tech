@@ -210,7 +210,7 @@
     },
     {
       "title": "Train Once, Transfer Where? Better Alignment Does Not Mean Better Probe Transfer",
-      "summary": "Linear probes on large language model activations are cheap monitors for safety, truthfulness, and prompt injection, but normally require retraining when models change. We ask whether a read-only probe trained on one model can transfer to another from unlabeled text. Across six models from four families (Qwen, Gemma, Llama 3.1, OLMo 3; 30 directed pairs), probes mapped via a 600-sentence SQuAD…",
+      "summary": "The study explores if linear probes trained on one language model can be transferred to others without retraining, using unlabeled text and SQuAD sentences.",
       "link": "http://arxiv.org/abs/2611.41870v1",
       "published": "2026-11-30T18:48:34Z",
       "authors": [
@@ -221,11 +221,12 @@
         "cs.LG",
         "cs.CL",
         "cs.CR"
-      ]
+      ],
+      "whyItMatters": "It could reduce monitoring costs and improve safety checks across evolving AI models."
     },
     {
       "title": "MExAS: Measuring Exhaustive Agentic Search",
-      "summary": "Language model-powered agents have become a popular approach to querying document corpora, providing users with easy access to vast amounts of data. However, prior work on agentic search has largely overlooked the problem of exhaustive search: identifying every relevant answer within a large-scale corpus. This setting is particularly important in high-stakes domains such as law and medicine…",
+      "summary": "The paper introduces MExAS, a framework for ensuring language‑model agents perform exhaustive search to retrieve all relevant answers from large corpora.",
       "link": "http://arxiv.org/abs/2611.41869v1",
       "published": "2026-11-30T18:48:23Z",
       "authors": [
@@ -236,11 +237,12 @@
       "categories": [
         "cs.AI",
         "cs.IR"
-      ]
+      ],
+      "whyItMatters": "Tech‑savvy readers care because exhaustive retrieval improves reliability in critical fields like law and medicine."
     },
     {
       "title": "Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards",
-      "summary": "Train-inference mismatch is a well-known problem that degrades reinforcement learning with verifiable rewards (RLVR) performance. This problem is currently framed as training the trainer with samples coming from an imperfect version of itself: a sampler optimized to meet some efficiency criteria. Therefore, current RLVR algorithms are designed to account for the discrepancy in the trainer's…",
+      "summary": "The article discusses addressing train‑inference mismatch in RL with verifiable rewards by training the sampler instead of the trainer to improve performance.",
       "link": "http://arxiv.org/abs/2611.41862v1",
       "published": "2026-11-30T18:45:22Z",
       "authors": [
@@ -255,11 +257,12 @@
         "cs.LG",
         "cs.AI",
         "cs.CL"
-      ]
+      ],
+      "whyItMatters": "Tech‑savvy readers care because it offers a new strategy to reduce sample inefficiency in RL systems."
     },
     {
       "title": "Security Fix Dynamics: the Case of the Linux Kernel",
-      "summary": "If AI destabilises cybersecurity, it is important to understand the dynamics of the processes by which vulnerabilities are detected and fixed. Using the history of the Linux kernel, this paper measures the size of fixes, the rate at which code of a given age is found to need fixing, and how that rate changed in 2026 as AI tools came into wide use. From 2018 to 2025 the process was stable. Fixes…",
+      "summary": "The paper analyzes Linux kernel vulnerability fixes, measuring fix sizes, detection rates, and changes after AI tools became widespread in 2026.",
       "link": "http://arxiv.org/abs/2611.41856v1",
       "published": "2026-11-30T18:42:30Z",
       "authors": [
@@ -270,11 +273,12 @@
         "cs.CR",
         "cs.LG",
         "cs.SE"
-      ]
+      ],
+      "whyItMatters": "Tech readers should know how AI impacts patching speed and security stability in major open-source projects."
     },
     {
       "title": "Intrinsic timescale placement shapes temporal computation and learning in recurrent networks",
-      "summary": "Neural systems comprise units with varying intrinsic timescales, but how this heterogeneity contributes to temporal computation and interacts with recurrent dynamics is not fully resolved. We show that intrinsic heterogeneity provides a richer temporal basis for a readout; however, in our temporal tasks, recurrence can largely reduce this advantage as diverse effective dynamics emerge. By fixing…",
+      "summary": "The study shows that varying intrinsic timescales in recurrent networks give a richer temporal basis, but recurrence often diminishes this benefit.",
       "link": "http://arxiv.org/abs/2611.41851v1",
       "published": "2026-11-30T18:41:06Z",
       "authors": [
@@ -285,11 +289,12 @@
       "categories": [
         "q-bio.NC",
         "cs.LG"
-      ]
+      ],
+      "whyItMatters": "Understanding this trade‑off can guide design of more efficient temporal neural architectures."
     },
     {
       "title": "ABD-TDA:Attention-Based Deep and Topological Feature Fusion for Histopathological Cancer Classification",
-      "summary": "Accurate histopathological image classification remains challenging due to substantial morphological and structural variability across cancer types. While Vision Transformers (ViTs) capture global visual information through self-attention, they do not explicitly represent the topological organization of tissue structures. We propose ABD-TDA, a deep and topological feature fusion framework that…",
+      "summary": "ABD‑TDA fuses Vision Transformer features with topological tissue structure analysis to improve histopathological cancer classification accuracy.",
       "link": "http://arxiv.org/abs/2611.41840v1",
       "published": "2026-11-30T18:36:36Z",
       "authors": [
@@ -298,11 +303,12 @@
       "categories": [
         "cs.CV",
         "cs.LG"
-      ]
+      ],
+      "whyItMatters": "It offers a more comprehensive model that could boost diagnostic precision for diverse cancer types."
     },
     {
       "title": "In Search of Machine Normativity: Towards an Approach to Study Normativity in Large Language Models",
-      "summary": "As large language models (LLMs) and other AI systems are integrated into institutions, their individual behaviour no longer explains what they do collectively, whether political bots influence elections or pricing algorithms tacitly collude. Norms are a key ingredient for understanding and steering the emergent behaviour of AI and human-AI collectives, but existing definitions are poorly suited…",
+      "summary": "The article proposes a framework to study how norms emerge and shape the collective behavior of large language models in institutional contexts.",
       "link": "http://arxiv.org/abs/2611.41836v1",
       "published": "2026-11-30T18:34:57Z",
       "authors": [
@@ -313,11 +319,12 @@
         "cs.AI",
         "cs.CY",
         "cs.MA"
-      ]
+      ],
+      "whyItMatters": "Understanding AI norms helps tech leaders design safer, more predictable systems in politics, economics, and beyond."
     },
     {
       "title": "Reciprocal World Models: Mutual Refinement of Planning and Imagination",
-      "summary": "World models support decision-making by predicting the consequences of actions. In sequential action-then-observation generation, however, the action remains fixed as its imagined outcome unfolds, preventing emerging visual evidence from revising that decision. To address this, we introduce the Reciprocal World Model (RecWM), which enables planning and imagination to refine each other within a…",
+      "summary": "RecWM lets planning and imagination iteratively refine each other, updating actions as imagined outcomes evolve.",
       "link": "http://arxiv.org/abs/2611.41827v1",
       "published": "2026-11-30T18:30:56Z",
       "authors": [
@@ -334,7 +341,8 @@
       "categories": [
         "cs.AI",
         "cs.CV"
-      ]
+      ],
+      "whyItMatters": "It improves AI decision accuracy by allowing dynamic feedback between predicted results and action choices."
     }
   ]
 }
