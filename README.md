@@ -204,6 +204,7 @@ The repository is already configured this way.
 3. `.github/workflows/update-data.yml` refreshes `public/data/` every 3 hours. That commit triggers a new Pages deploy.
 4. `.github/workflows/generate-digest.yml` refreshes `public/digests/` on Mondays at 14:00 UTC.
 5. Either data workflow can be run from the Actions tab (`workflow_dispatch`).
+6. `.github/workflows/publish-issue-pages.yml` publishes issue pages on Fridays after the 09:00 Europe/Warsaw send, with later slots that day for retries and manual runs via `workflow_dispatch`.
 
 The project URL is `https://<owner>.github.io/<repo>/`. It is currently `https://primetimeplayer.github.io/signal-tech/`. Renaming the repository or transferring it to another owner changes that URL. A custom domain is not configured. Mapping one is in [TRANSFER.md](TRANSFER.md).
 

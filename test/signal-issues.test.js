@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -42,6 +43,36 @@ test('signal issues: a failed fetch leaves the file untouched', async (t) => {
   fs.writeFileSync(out, '{"issues":[]}');
   await assert.rejects(runSignalIssues({ request: async () => ({ ok: false, status: 503, text: async () => '' }), outputPath: out }));
   assert.equal(fs.readFileSync(out, 'utf8'), '{"issues":[]}');
+});
+
+test('signal issues: strict mode makes a failed sitemap fetch exit with an error', (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'signal-issues-cli-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+
+  const scripts = path.join(dir, 'scripts');
+  const script = path.join(scripts, 'fetch-signal-issues.js');
+  fs.mkdirSync(path.join(scripts, 'lib'), { recursive: true });
+  fs.copyFileSync(new URL('../scripts/fetch-signal-issues.js', import.meta.url), script);
+  fs.copyFileSync(new URL('../scripts/lib/decode-entities.js', import.meta.url), path.join(scripts, 'lib', 'decode-entities.js'));
+  fs.writeFileSync(path.join(dir, 'package.json'), '{"type":"module"}');
+
+  const data = path.join(dir, 'public', 'data');
+  const out = path.join(data, 'signal-issues.json');
+  const original = '{"issues":[]}';
+  fs.mkdirSync(data, { recursive: true });
+  fs.writeFileSync(out, original);
+  const modified = fs.statSync(out, { bigint: true }).mtimeNs;
+
+  const failingFetch = 'globalThis.fetch = async () => ({ ok: false, status: 503 });';
+  const preload = `data:text/javascript,${encodeURIComponent(failingFetch)}`;
+  for (const [flags, status] of [[[], 0], [['--strict'], 1]]) {
+    const result = spawnSync(process.execPath, ['--import', preload, script, ...flags], { encoding: 'utf8', timeout: 5000 });
+    assert.ifError(result.error);
+    assert.equal(result.status, status, result.stderr);
+    assert.match(result.stderr, /HTTP 503.*keeping existing data/);
+    assert.equal(fs.readFileSync(out, 'utf8'), original);
+    assert.equal(fs.statSync(out, { bigint: true }).mtimeNs, modified);
+  }
 });
 
 test('signal issues: new posts from the sitemap are added', async (t) => {

@@ -5,7 +5,8 @@
 // issue: number, title, date, link and up to three short stories.
 // Issues already in the file are never rewritten, so a hand-edited entry
 // (like issue #1) stays exactly as it is. Newest issue first.
-// Any network or parse failure leaves the file untouched and exits 0.
+// A failed run leaves the file untouched and exits 0 by default. Pass
+// --strict to exit with an error when the run fails.
 
 import fs from 'fs';
 import path from 'path';
@@ -214,7 +215,9 @@ export async function runSignalIssues({ request = fetch, outputPath = OUT_PATH, 
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const strict = process.argv.includes('--strict');
   runSignalIssues().catch((err) => {
     console.error(`[signal-issues] ${err.message}; keeping existing data.`);
+    if (strict) process.exitCode = 1;
   });
 }

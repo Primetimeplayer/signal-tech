@@ -1,0 +1,106 @@
+name: Publish newsletter issue pages
+
+# Builds /issues/YYYY-MM-DD, the /issues archive, feed.xml and sitemap.xml
+# from the public beehiiv sitemap after the Friday 09:00 Europe/Warsaw send.
+# Cloudflare Pages deploys once this job pushes to main.
+#
+# GitHub often starts scheduled jobs hours late on this repo. The Friday slots
+# below are in UTC. In Europe/Warsaw winter (CET, UTC+1) they are 09:20, 11:20,
+# 13:20, 16:20 and 19:20. In summer (CEST, UTC+2) they fall one hour later.
+# The first winter slot gives beehiiv 20 minutes to list the new /p/ URL.
+
+on:
+  schedule:
+    - cron: '20 8,10,12,15,18 * * 5'
+  workflow_dispatch:
+    inputs:
+      require_today:
+        description: Fail if today's Europe/Warsaw issue page is still missing
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: issue-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - run: npm install
+
+      - name: Pick up new Signal issues from beehiiv
+        run: node scripts/fetch-signal-issues.js --strict
+
+      - name: Build static issue pages, archive, feed and sitemap
+        run: node scripts/build-static-pages.js
+
+      - name: Fail if today's Friday issue page is still missing
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REQUIRE_TODAY: ${{ github.event.inputs.require_today }}
+        run: |
+          set -eu
+          TODAY="$(TZ=Europe/Warsaw date +%F)"
+          DOW="$(TZ=Europe/Warsaw date +%u)"   # 1=Monday … 5=Friday
+          HOUR="$(TZ=Europe/Warsaw date +%H)"
+          PAGE="public/issues/${TODAY}.html"
+          if [ -f "$PAGE" ]; then
+            echo "Found $PAGE"
+            exit 0
+          fi
+          NEED=0
+          if [ "$EVENT_NAME" = "schedule" ] && [ "$DOW" = "5" ] && [ "$HOUR" -ge 9 ]; then
+            NEED=1
+          fi
+          if [ "$REQUIRE_TODAY" = "true" ]; then
+            NEED=1
+          fi
+          if [ "$NEED" = "1" ]; then
+            echo "Expected $PAGE after today's send. The beehiiv post may be delayed or the sitemap parse may have failed."
+            exit 1
+          fi
+          echo "No $PAGE (event=$EVENT_NAME, Warsaw date=$TODAY). This run can proceed."
+
+      - name: Commit issue pages
+        run: |
+          set -eu
+          git config user.name "dashboard-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add \
+            public/data/signal-issues.json \
+            public/data/issue-archive.json \
+            public/issues/ \
+            public/issues.html \
+            public/feed.xml \
+            public/sitemap.xml \
+            public/sw.js
+          if git diff --staged --quiet; then
+            echo "No issue-page changes to commit."
+            exit 0
+          fi
+          git commit -m "Publish latest Signal Tech issue pages"
+          i=1
+          while [ "$i" -le 3 ]; do
+            # Keep unrelated generated files unstaged during the rebase.
+            if git pull --rebase --autostash origin main && git push; then
+              exit 0
+            fi
+            echo "Push attempt $i failed. Retrying."
+            i=$((i + 1))
+            sleep 10
+          done
+          echo "Could not push after retries (likely a race with update-data.yml)."
+          exit 1
