@@ -27,7 +27,7 @@
 // public/digests.html (between the <!-- shared:... --> markers), so the
 // pages always match the rest of the site.
 //
-// Usage: node scripts/build-static-pages.js [--offline]
+// Usage: node scripts/build-static-pages.js [--offline] [--now=<ISO timestamp>]
 // Run by update-data.yml (every 3 hours) and generate-digest.yml (Mondays).
 
 import fs from 'node:fs';
@@ -795,6 +795,42 @@ ${content}      </div>
 // ---------- blog (content/blog/*.md -> public/blog.html and public/blog/<slug>.html) ----------
 
 const BLOG_FILE = /^(\d{4}-\d{2}-\d{2})-([a-z0-9-]+)\.md$/i;
+export const BLOG_TIME_ZONE = 'Europe/Warsaw';
+export const BLOG_PUBLISH_HOUR = 10;
+
+const blogClock = new Intl.DateTimeFormat('en-GB', {
+  timeZone: BLOG_TIME_ZONE,
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  hourCycle: 'h23',
+});
+
+export function isBlogPublished(dateId, now = new Date()) {
+  if (!(now instanceof Date) || !Number.isFinite(now.getTime())) {
+    throw new TypeError('Expected now to be a valid Date');
+  }
+  const { year, month, day, hour } = Object.fromEntries(
+    blogClock.formatToParts(now).map(({ type, value }) => [type, value]),
+  );
+  const localDate = `${year}-${month}-${day}`;
+  return localDate > dateId || (localDate === dateId && Number(hour) >= BLOG_PUBLISH_HOUR);
+}
+
+export function blogNowFromArgs(args) {
+  const override = args.find((arg) => arg === '--now' || arg.startsWith('--now='));
+  if (override === undefined) return new Date();
+  const value = override.slice('--now='.length);
+  const dateId = /^(\d{4}-\d{2}-\d{2})T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})$/.exec(value)?.[1];
+  const calendarDate = new Date(`${dateId}T00:00:00Z`);
+  const now = new Date(value);
+  if (!Number.isFinite(now.getTime()) || !Number.isFinite(calendarDate.getTime())
+    || calendarDate.toISOString().slice(0, 10) !== dateId) {
+    throw new Error('Invalid --now value. Use an ISO timestamp with a time zone, such as 2026-12-05T10:00:00+01:00.');
+  }
+  return now;
+}
 
 function postImage(image) {
   const raw = String(image || '').trim();
@@ -806,7 +842,7 @@ function postImage(image) {
   return `${SITE}/assets/og-preview.png`;
 }
 
-export function loadBlogPosts(contentDir) {
+export function readBlogPostSources(contentDir) {
   if (!contentDir || !fs.existsSync(contentDir)) return [];
   const posts = [];
   for (const name of fs.readdirSync(contentDir)) {
@@ -814,9 +850,10 @@ export function loadBlogPosts(contentDir) {
     if (!match) continue;
     const { meta, body } = parseFrontMatter(fs.readFileSync(path.join(contentDir, name), 'utf8'));
     if (meta.draft === true) continue;
+    const date = DATE_ID.test(meta.date || '') ? meta.date : match[1];
     posts.push({
       slug: match[2],
-      date: DATE_ID.test(meta.date || '') ? meta.date : match[1],
+      date,
       title: String(meta.title || match[2]),
       description: String(meta.description || ''),
       tags: Array.isArray(meta.tags) ? meta.tags.map((tag) => String(tag)) : [],
@@ -825,7 +862,13 @@ export function loadBlogPosts(contentDir) {
       body,
     });
   }
-  return posts.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+  return posts;
+}
+
+export function loadBlogPosts(contentDir, { now = new Date() } = {}) {
+  return readBlogPostSources(contentDir)
+    .filter(({ date }) => isBlogPublished(date, now))
+    .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }
 
 export function blogIndexPage(chrome, posts) {
@@ -1171,7 +1214,7 @@ export function buildFeed(issues, digests, posts = []) {
     ...posts.map((p) => ({
       title: p.title,
       link: `${SITE}/blog/${p.slug}`,
-      date: `${p.date}T12:00:00Z`,
+      date: `${p.date}T09:00:00Z`,
       description: p.description || p.title,
       category: 'Blog',
     })),
@@ -1249,7 +1292,7 @@ function updateGuidePrecache(worker, posts, readPage) {
 
 // ---------- main ----------
 
-export async function buildStaticPages({ offline = false, request = fetch, log = console.log } = {}) {
+export async function buildStaticPages({ offline = false, request = fetch, log = console.log, now = new Date() } = {}) {
   if (!/^[\w.+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(monetization.contactEmail)) {
     throw new Error('data/monetization.json requires a valid contactEmail');
   }
@@ -1309,7 +1352,17 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
 
   put('methodology.html', methodologyPage(chrome));
 
-  const posts = loadBlogPosts(path.join(ROOT, 'content', 'blog'));
+  const contentDir = path.join(ROOT, 'content', 'blog');
+  const posts = loadBlogPosts(contentDir, { now });
+  const publishedSlugs = new Set(posts.map(({ slug }) => slug));
+  const removed = [];
+  for (const { slug } of readBlogPostSources(contentDir)) {
+    const rel = `blog/${slug}.html`;
+    const file = path.join(PUBLIC, rel);
+    if (publishedSlugs.has(slug) || !fs.existsSync(file)) continue;
+    fs.unlinkSync(file);
+    removed.push(rel);
+  }
   posts.forEach((post) => put(`blog/${post.slug}.html`, blogPostPage(chrome, post, posts)));
   put('sw.js', updateGuidePrecache(htmlFile('sw.js'), posts, htmlFile));
   put('blog.html', blogIndexPage(chrome, posts));
@@ -1339,13 +1392,18 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
   }
   put('sitemap.xml', buildSitemap(urls));
 
-  log(written.length ? `wrote ${written.length} file(s): ${written.join(', ')}` : 'static pages already up to date');
+  if (removed.length) log(`removed ${removed.length} unpublished blog page(s): ${removed.join(', ')}`);
+  if (written.length) log(`wrote ${written.length} file(s): ${written.join(', ')}`);
+  if (!written.length && !removed.length) log('static pages already up to date');
   return { issues: issues.length, digests: builtDigests.length, written };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
-  buildStaticPages({ offline: process.argv.includes('--offline') }).catch((err) => {
-    console.error(err);
+  try {
+    const args = process.argv.slice(2);
+    await buildStaticPages({ offline: args.includes('--offline'), now: blogNowFromArgs(args) });
+  } catch (err) {
+    console.error(err.message);
     process.exitCode = 1;
-  });
+  }
 }

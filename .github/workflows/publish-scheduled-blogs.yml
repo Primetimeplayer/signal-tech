@@ -1,0 +1,58 @@
+name: Publish scheduled blog posts
+
+# scripts/build-static-pages.js hides future-dated posts in content/blog/
+# until 10:00 Europe/Warsaw on their date. This job rebuilds and pushes to main
+# for Cloudflare Pages to deploy. update-data.yml (every 3 hours) is a second path.
+# Cron times are UTC. Warsaw is UTC+1 in December, so 09:10 UTC is 10:10 Warsaw.
+# Later slots retry the publish, and the 24th gives the final post another day.
+on:
+  schedule:
+    - cron: '10 9,10,12,15,18 5-24 12 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scheduled-blogs
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - run: npm install
+      - run: node scripts/build-static-pages.js --offline
+      - run: node scripts/verify-blog-schedule.js
+
+      - name: Commit and push scheduled blog pages
+        run: |
+          set -eu
+          git config user.name "dashboard-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/blog.html public/blog/ public/feed.xml public/sitemap.xml public/sw.js public/advertise.html
+          if git diff --staged --quiet; then
+            echo "No scheduled blog changes to commit."
+            exit 0
+          fi
+          git commit -m "Publish scheduled Signal Tech blog posts"
+          i=1
+          while [ "$i" -le 3 ]; do
+            if git pull --rebase --autostash origin main && git push; then
+              exit 0
+            fi
+            echo "Push attempt $i failed. Retrying."
+            i=$((i + 1))
+            sleep 10
+          done
+          echo "Could not push after three attempts."
+          exit 1

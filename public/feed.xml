@@ -5,7 +5,7 @@
     <link>https://signaltechnews.com/</link>
     <description>The Signal Tech newsletter, weekly digests and original blog guides: AI engineering, chips and dev tools in plain English.</description>
     <language>en-gb</language>
-    <lastBuildDate>Wed, 02 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 09:00:00 GMT</lastBuildDate>
     <atom:link href="https://signaltechnews.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://signaltechnews.com/assets/icon-192.png</url>
@@ -16,7 +16,7 @@
       <title>Running 8B vs. 70B Open-Weights Models in Production: Quantization, Latency, and Memory Math</title>
       <link>https://signaltechnews.com/blog/8b-vs-70b-open-weights-production</link>
       <guid isPermaLink="true">https://signaltechnews.com/blog/8b-vs-70b-open-weights-production</guid>
-      <pubDate>Wed, 02 Dec 2026 12:00:00 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 GMT</pubDate>
       <category>Blog</category>
       <description>Size an 8B or 70B model for real traffic with worked weights and KV cache calculations, then compare quantization, latency, quality, and serving cost.</description>
     </item>
@@ -24,7 +24,7 @@
       <title>Hosted LLM APIs vs. Renting Dedicated GPUs: Where the Break-Even Line Actually Sits</title>
       <link>https://signaltechnews.com/blog/hosted-llm-apis-vs-dedicated-gpus</link>
       <guid isPermaLink="true">https://signaltechnews.com/blog/hosted-llm-apis-vs-dedicated-gpus</guid>
-      <pubDate>Wed, 02 Dec 2026 12:00:00 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 GMT</pubDate>
       <category>Blog</category>
       <description>Calculate when a dedicated GPU can beat pay-per-token inference, then test how traffic bursts, spare capacity, caching and output quality move the line.</description>
     </item>
@@ -32,7 +32,7 @@
       <title>Production RAG Cost Traps: Chunking, Reranking, and Vector DB Trade-Offs for Small Teams</title>
       <link>https://signaltechnews.com/blog/production-rag-cost-traps</link>
       <guid isPermaLink="true">https://signaltechnews.com/blog/production-rag-cost-traps</guid>
-      <pubDate>Wed, 02 Dec 2026 12:00:00 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 GMT</pubDate>
       <category>Blog</category>
       <description>A practical guide to controlling production RAG costs with chunk overlap math, a reranking budget, and a Postgres versus vector database decision checklist.</description>
     </item>
@@ -40,7 +40,7 @@
       <title>Sandboxing AI Coding Agents and MCP Tools in Production Without Slowing Down Engineers</title>
       <link>https://signaltechnews.com/blog/sandboxing-ai-coding-agents-mcp</link>
       <guid isPermaLink="true">https://signaltechnews.com/blog/sandboxing-ai-coding-agents-mcp</guid>
-      <pubDate>Wed, 02 Dec 2026 12:00:00 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 GMT</pubDate>
       <category>Blog</category>
       <description>A deployment checklist for scoped agent workspaces, MCP tool permissions and approval gates, with a way to measure security costs in a real engineering queue.</description>
     </item>
@@ -64,7 +64,7 @@
       <title>How to verify an AI API rewrite</title>
       <link>https://signaltechnews.com/blog/ai-api-rewrite-parity-checklist</link>
       <guid isPermaLink="true">https://signaltechnews.com/blog/ai-api-rewrite-parity-checklist</guid>
-      <pubDate>Wed, 25 Nov 2026 12:00:00 GMT</pubDate>
+      <pubDate>Wed, 25 Nov 2026 09:00:00 GMT</pubDate>
       <category>Blog</category>
       <description>A checklist for testing an AI API rewrite with scripted model replies, shadow traffic and a canary before switching clients to the new service.</description>
     </item>
@@ -96,7 +96,7 @@
       <title>How to choose (and switch) an inference engine without locking your team in: a practical decision framework</title>
       <link>https://signaltechnews.com/blog/inference-engine-decision-framework</link>
       <guid isPermaLink="true">https://signaltechnews.com/blog/inference-engine-decision-framework</guid>
-      <pubDate>Thu, 19 Nov 2026 12:00:00 GMT</pubDate>
+      <pubDate>Thu, 19 Nov 2026 09:00:00 GMT</pubDate>
       <category>Blog</category>
       <description>A practical guide to choosing an LLM inference engine, comparing cost and latency under load, and testing a switch before you need one.</description>
     </item>
@@ -120,7 +120,7 @@
       <title>How to keep your AI stack portable across GPUs and TPUs: a practical checklist</title>
       <link>https://signaltechnews.com/blog/ai-accelerator-portability-checklist</link>
       <guid isPermaLink="true">https://signaltechnews.com/blog/ai-accelerator-portability-checklist</guid>
-      <pubDate>Wed, 11 Nov 2026 12:00:00 GMT</pubDate>
+      <pubDate>Wed, 11 Nov 2026 09:00:00 GMT</pubDate>
       <category>Blog</category>
       <description>A practical checklist for tech leads to keep AI training and serving portable across NVIDIA GPUs, AMD GPUs, Google TPUs and AWS Trainium.</description>
     </item>
@@ -144,7 +144,7 @@
       <title>How to review AI agent pull requests without becoming the bottleneck</title>
       <link>https://signaltechnews.com/blog/how-to-review-ai-agent-pull-requests</link>
       <guid isPermaLink="true">https://signaltechnews.com/blog/how-to-review-ai-agent-pull-requests</guid>
-      <pubDate>Thu, 05 Nov 2026 12:00:00 GMT</pubDate>
+      <pubDate>Thu, 05 Nov 2026 09:00:00 GMT</pubDate>
       <category>Blog</category>
       <description>Practical review for AI coding agent pull requests: a ten-minute first pass, the deeper checks worth your time, and which calls only a human should sign.</description>
     </item>
@@ -152,7 +152,7 @@
       <title>Local vs cloud AI coding assistants: when to keep code on your machine</title>
       <link>https://signaltechnews.com/blog/local-vs-cloud-ai-coding-assistants</link>
       <guid isPermaLink="true">https://signaltechnews.com/blog/local-vs-cloud-ai-coding-assistants</guid>
-      <pubDate>Thu, 05 Nov 2026 12:00:00 GMT</pubDate>
+      <pubDate>Thu, 05 Nov 2026 09:00:00 GMT</pubDate>
       <category>Blog</category>
       <description>When a local AI coding assistant should keep code on your machine, and when a cloud assistant is still the better call for solo builders and small teams.</description>
     </item>
