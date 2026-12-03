@@ -1,357 +1,352 @@
 {
-  "updated": "2026-12-03T02:37:28.524Z",
+  "updated": "2026-12-03T18:28:55.239Z",
   "count": 20,
   "items": [
     {
-      "title": "Distilling Model-Inherent Reasoning Circuit for Large Language Models",
-      "summary": "The article proposes a new distillation method that captures the teacher model’s internal reasoning circuits, improving student LLMs beyond output matching.",
-      "link": "http://arxiv.org/abs/2612.03091v1",
-      "published": "2026-12-02T03:51:48Z",
+      "title": "EgoCo: From Egocentric Perception to Object-Centric Collaborative Carrying",
+      "summary": "EgoCo enables two humanoid robots to collaboratively carry a long object through unknown rooms using onboard LiDAR and proprioception for navigation and coordination.",
+      "link": "http://arxiv.org/abs/2612.04361v1",
+      "published": "2026-12-02T18:59:55Z",
       "authors": [
-        "Wenshui Luo",
-        "Jialiang Tang",
-        "Jie Yang",
-        "Chen Gong"
+        "Qixin Xiao",
+        "Zhengjie Xu",
+        "Ye Li",
+        "Haochen Liu",
+        "Stella X. Yu"
       ],
       "categories": [
-        "cs.CL"
+        "cs.RO",
+        "cs.CV",
+        "cs.LG"
       ],
-      "whyItMatters": "It could lead to more efficient, reasoning‑capable models for tech applications."
+      "whyItMatters": "It reduces reliance on external tracking, improving autonomous teamwork in dynamic environments."
     },
     {
-      "title": "PQCImplement-Bench: Evaluating LLMs on Implementing NIST Post-Quantum Standards in Production Cryptographic Libraries",
-      "summary": "The paper studies whether large language models can implement NIST’s post‑quantum cryptographic standards into production libraries.",
-      "link": "http://arxiv.org/abs/2612.03088v1",
-      "published": "2026-12-02T03:47:46Z",
+      "title": "Grounded Policy Learning for Computer Use Agents",
+      "summary": "The paper addresses how computer use agents often act plausibly but not grounded in screen content due to imitation learning, proposing grounded policy learning to fix this.",
+      "link": "http://arxiv.org/abs/2612.04357v1",
+      "published": "2026-12-02T18:59:45Z",
       "authors": [
-        "Souhardya Saha Dip",
-        "Moshood A. Fakorede",
-        "A. B. Siddique",
-        "Umar Farooq"
+        "Hyunseo Yang",
+        "Byungwoo Jeon",
+        "Jinheon Baek",
+        "Jinwoo Shin"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.CV"
+      ],
+      "whyItMatters": "Improving agent reliability on real desktop tasks is crucial for trustworthy AI automation."
+    },
+    {
+      "title": "FLIP: Fast and Accurate Global Lipschitz Estimation for Large Feedforward Networks",
+      "summary": "FLIP presents a fast, accurate method to estimate the global Lipschitz constant of large feedforward neural networks.",
+      "link": "http://arxiv.org/abs/2612.04353v1",
+      "published": "2026-12-02T18:59:21Z",
+      "authors": [
+        "Hongbo Chen",
+        "Zihao Ren"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "math.OC"
+      ],
+      "whyItMatters": "Knowing tighter Lipschitz bounds improves robustness, generalization, and training stability for modern deep models."
+    },
+    {
+      "title": "Double Conditioning Architecture: A Hybrid Neural Approach for Refining Multi-Horizon Demand Forecasts",
+      "summary": "The paper introduces Double Conditioning Architecture, a hybrid neural model that refines multi‑horizon demand forecasts by double conditioning, volumetric adjustment, and deviation control.",
+      "link": "http://arxiv.org/abs/2612.04348v1",
+      "published": "2026-12-02T18:59:02Z",
+      "authors": [
+        "Adolfo Gonzalez",
+        "Victor Parada"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CE"
+      ],
+      "whyItMatters": "It offers a more accurate, modular way to improve existing demand predictions, benefiting supply‑chain planning and inventory management."
+    },
+    {
+      "title": "SpatialDarwin: Harness Evolution for Spatial Reasoning",
+      "summary": "SpatialDarwin explores evolving autonomous harnesses to improve spatial reasoning in vision-language models by better combining evidence.",
+      "link": "http://arxiv.org/abs/2612.04338v1",
+      "published": "2026-12-02T18:55:16Z",
+      "authors": [
+        "Shwetha Ram",
+        "Fabian Caba Heilbron",
+        "Pankaj Nathani"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "whyItMatters": "It could boost AI’s spatial understanding, enhancing applications like robotics and AR."
+    },
+    {
+      "title": "Inferring cognitive profiles with cognition-conditioned deep inverse planning",
+      "summary": "The paper models how people’s limited cognitive resources shape problem-solving by chaining simpler subtasks, using deep inverse planning to infer individual cognitive profiles.",
+      "link": "http://arxiv.org/abs/2612.04336v1",
+      "published": "2026-12-02T18:54:53Z",
+      "authors": [
+        "Sounak Banerjee",
+        "Deepak Edakkattil Gopinath",
+        "Bonnie Yang",
+        "Emily Sumner",
+        "Guy Rosman",
+        "Eugene Vinitsky",
+        "Mark K Ho"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.HC"
+      ],
+      "whyItMatters": "Understanding bounded rationality helps AI design better human‑AI collaboration tools."
+    },
+    {
+      "title": "AfterMath: Predicting 3D World Motion from Human and Robot Actions",
+      "summary": "AfterMath predicts 3D point trajectories from initial images and planned human or robot motions using a pretrained video diffusion model.",
+      "link": "http://arxiv.org/abs/2612.04328v1",
+      "published": "2026-12-02T18:50:23Z",
+      "authors": [
+        "Suyu Ye",
+        "Yash Jangir",
+        "Tianmin Shu",
+        "Homanga Bharadhwaj"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.RO"
+      ],
+      "whyItMatters": "It enables more accurate physical reasoning for robotics and AR applications."
+    },
+    {
+      "title": "Actor-Critic Neural Control Barrier Functions for Metric Temporal Logic Tasks",
+      "summary": "The paper proposes actor‑critic neural control barrier functions to synthesize feedback controllers for nonlinear robots under metric temporal logic constraints.",
+      "link": "http://arxiv.org/abs/2612.04327v1",
+      "published": "2026-12-02T18:49:55Z",
+      "authors": [
+        "Shubham Sanjeev Kolhe",
+        "Jie Fu"
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "whyItMatters": "It offers a scalable way to enforce complex timing safety rules in autonomous systems."
+    },
+    {
+      "title": "Rebalance to Retrieve: Closed-Loop Semantic Supplementation for Image-Text Matching",
+      "summary": "The paper introduces a method to measure and correct semantic coverage imbalance between image and text representations for better matching.",
+      "link": "http://arxiv.org/abs/2612.04324v1",
+      "published": "2026-12-02T18:48:04Z",
+      "authors": [
+        "Guangyuan Dong",
+        "Xuanbo Su",
+        "Yufei Luo",
+        "Haodong Jing",
+        "Jiaye Lin",
+        "Yuchao Hou",
+        "Rongchao Zhang",
+        "Jiaxin Liu",
+        "Jiayu Fang",
+        "Yangchen Zeng",
+        "Xiaojian Lin",
+        "Shuang Chen",
+        "Zhen Tian",
+        "Jiachen Luo"
+      ],
+      "categories": [
+        "cs.MM",
+        "cs.AI",
+        "cs.IR"
+      ],
+      "whyItMatters": "It improves cross-modal retrieval accuracy, benefiting AI systems that rely on precise image-text alignment."
+    },
+    {
+      "title": "Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition",
+      "summary": "The article introduces Trait Selection Decomposition, a framework to quantify training pressures that cause certain model traits to dominate during RL training.",
+      "link": "http://arxiv.org/abs/2612.04323v1",
+      "published": "2026-12-02T18:48:01Z",
+      "authors": [
+        "Teun van der Weij",
+        "Paul M. Schindler",
+        "Joschka Braun",
+        "Gabriel Wu",
+        "Richard Qi",
+        "Buck Shlegeris",
+        "Alexander Meinke"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "whyItMatters": "Understanding these pressures helps design interventions to prevent misaligned behaviors in RL systems."
+    },
+    {
+      "title": "What the Judge Sees Decides What It Measures: Checking Training Labels with LLM Judges on Verifiable Financial QA",
+      "summary": "The paper evaluates how well large language model judges assess financial QA items by comparing their scores to verifiable calculation results.",
+      "link": "http://arxiv.org/abs/2612.04322v1",
+      "published": "2026-12-02T18:47:52Z",
+      "authors": [
+        "Jekaterina Novikova",
+        "Lovedeep Gondara",
+        "Sagarika Suresh",
+        "Jack Ji",
+        "Jithin Pradeep"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "whyItMatters": "It informs whether LLM judges can reliably replace costly human grading in finance applications."
+    },
+    {
+      "title": "Unwrite: Deleting Records from Linear Attention Memory without Replay",
+      "summary": "The article presents a method to delete specific records from linear attention memory during inference without replaying past data.",
+      "link": "http://arxiv.org/abs/2612.04321v1",
+      "published": "2026-12-02T18:47:33Z",
+      "authors": [
+        "Yihao Qiao",
+        "Sihao Hu"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "whyItMatters": "It enables privacy‑safe, efficient updates in language model assistants, crucial for handling user‑entered sensitive information."
+    },
+    {
+      "title": "Generative Curriculum Learning",
+      "summary": "Curriculum learning, training on data in a defined order rather than at random, has been frustratingly inconsistent for LLM pretraining despite its intuitive appeal, success in reinforcement learning, and ubiquity in human and animal learning environments. We start by implementing representative curriculum methods to confirm the inconsistency. We find, for example, that a method that helps by 6…",
+      "link": "http://arxiv.org/abs/2612.04319v1",
+      "published": "2026-12-02T18:46:04Z",
+      "authors": [
+        "Animesh Jha",
+        "Karthik Mohan",
+        "Haakon Mongstad",
+        "Maximilian Böther",
+        "Ties Robroek",
+        "Ari S. Morcos",
+        "David J. Schwab",
+        "Matthew L Leavitt",
+        "Pratyush Maini"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ]
+    },
+    {
+      "title": "AeroPartBench: Error Dilution and Cancellation in the Evaluation of Neural Aerodynamics",
+      "summary": "Neural aerodynamic predictors are ranked by whole-surface error. Surface averaging gives small components little weight (error dilution), and force integration cancels opposing local errors (error cancellation). A low global error can therefore conceal poor local predictions. We evaluate nine predictors on each of DrivAerStar and DrivAerML, scoring vehicle components on the original simulation…",
+      "link": "http://arxiv.org/abs/2612.04313v1",
+      "published": "2026-12-02T18:41:56Z",
+      "authors": [
+        "Peiyu Zang",
+        "Chenheng Xu",
+        "Yixin Zhu"
+      ],
+      "categories": [
+        "cs.LG"
+      ]
+    },
+    {
+      "title": "Counterfeit Agency and Counterfeit Assessment of Authorship on Both Sides of the Artifact in Frontline Encounters of the AI Kind",
+      "summary": "Generative artificial intelligence (AI) pairs superhuman fluency with inscrutable failures of common sense and context. Building on the Quasi-Creature and the Uncanny Valley of Agency, we extend Robinson et al.'s counterfeit service encounter into creative work as Counterfeit Agency: a generative-AI system quietly steers conceptual production while creators' confidence in the outcome rises above…",
+      "link": "http://arxiv.org/abs/2612.04312v1",
+      "published": "2026-12-02T18:41:52Z",
+      "authors": [
+        "Mauricio Manhaes",
+        "Christine Miller",
+        "Nicholas Schroeder"
+      ],
+      "categories": [
+        "cs.CY",
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "Grab, Drop, Glue: Formalizing Deep Learning's Data Flows",
+      "summary": "Deep learning models implement a mathematical function. Simple enough -- but these functions behave in a manner not found in other fields of mathematics, complicating a mathematical analysis. Functions are broadcast over additional axes, load parameters, save values for backpropagation, and in some cases have random aspects and are hence better described as Markov processes. Components are…",
+      "link": "http://arxiv.org/abs/2612.04311v1",
+      "published": "2026-12-02T18:41:42Z",
+      "authors": [
+        "Vincent Abbott",
+        "Gioele Zardini"
+      ],
+      "categories": [
+        "cs.LG",
+        "math.CT"
+      ]
+    },
+    {
+      "title": "Multi Surface Attack: An Agent Is Only as Safe as Its Weakest Surface",
+      "summary": "Large language model (LLM) agents expose numerous attack surfaces, e.g., user messages, system prompts, tool outputs, environment states etc. Yet existing studies typically inject malicious prompts through only one specific surface or a limited combination of surfaces. These studies generally bind each malicious prompt to a fixed attack surface. In this paper, we systematically study how the…",
+      "link": "http://arxiv.org/abs/2612.04309v1",
+      "published": "2026-12-02T18:40:59Z",
+      "authors": [
+        "Md Touhidul Islam",
+        "Khan Thamid Hasan",
+        "Md Shah Imran Shovon",
+        "Alaena Jayden Flores",
+        "Mark Tehranipoor",
+        "Farimah Farahmandi"
       ],
       "categories": [
         "cs.CR",
         "cs.AI",
-        "cs.SE"
-      ],
-      "whyItMatters": "It tests AI’s ability to produce secure, standards‑compliant code for future quantum‑resistant security."
+        "cs.CL"
+      ]
     },
     {
-      "title": "Mixing Expertise with Confidence: A Mixture of Experts Framework for Robust Multi-Modal Continual Learning",
-      "summary": "The article discusses a Mixture of Experts framework that balances shared and independent parameters to reduce forgetting in multi‑modal continual learning.",
-      "link": "http://arxiv.org/abs/2612.03084v1",
-      "published": "2026-12-02T03:45:22Z",
+      "title": "Permuted Evolutionary Tuning Improves Protein Language Modeling for Variant Effect Prediction",
+      "summary": "Understanding and predicting protein fitness is central to basic biology and protein design. In nature, protein fitness landscapes are probed by random mutations, genetic drift, and selection. Experimentally, deep mutational scanning maps local fitness landscapes under controlled conditions. Protein language models provide a computational route for estimating hidden regions of these landscapes…",
+      "link": "http://arxiv.org/abs/2612.04304v1",
+      "published": "2026-12-02T18:38:22Z",
       "authors": [
-        "Md Abdullah Al Forhad",
-        "Yuansheng Zhu",
-        "Abhinab Acharya",
-        "Xumin Liu",
-        "Qi Yu",
-        "Weishi Shi"
+        "Saar Shoer",
+        "Etowah Adams",
+        "Robert Steele",
+        "Mohammed AlQuraishi"
       ],
       "categories": [
-        "cs.LG"
-      ],
-      "whyItMatters": "It offers a scalable solution for tech developers tackling catastrophic forgetting in evolving AI systems."
-    },
-    {
-      "title": "Domain-Adapted Stable Diffusion for Mask-Guided Residential Landscape Inpainting: A Small-Data Case Study",
-      "summary": "The paper presents a domain‑adapted Stable Diffusion model that uses mask guidance to inpaint residential landscapes while preserving surrounding areas.",
-      "link": "http://arxiv.org/abs/2612.03083v1",
-      "published": "2026-12-02T03:41:48Z",
-      "authors": [
-        "Moazzam Umer Gondal",
-        "Muhammad Arham",
-        "Abdullah Umar",
-        "Hamad Ul Qudous"
-      ],
-      "categories": [
-        "cs.CV",
-        "cs.LG"
-      ],
-      "whyItMatters": "It enables precise, realistic garden redesigns with minimal data, useful for architects and homeowners seeking quick visualizations."
-    },
-    {
-      "title": "From Self-Correction to Self-Evolution: Agentic Test-Time Learning for Mathematical Reasoning",
-      "summary": "The paper introduces SC2SE, a test-time learning framework that turns self-correction into reusable skills for improving LLM mathematical reasoning.",
-      "link": "http://arxiv.org/abs/2612.03069v1",
-      "published": "2026-12-02T03:27:36Z",
-      "authors": [
-        "Rui Zou",
-        "Yutao Zhu",
-        "Mengqi Wei",
-        "Ji-Rong Wen"
-      ],
-      "categories": [
-        "cs.AI"
-      ],
-      "whyItMatters": "It offers a scalable way to boost model accuracy without retraining, appealing to developers seeking efficient reasoning upgrades."
-    },
-    {
-      "title": "Strong EEG Decoding without EEG-Specific Pretraining: A Simple Reversible Interface for Vision Backbones",
-      "summary": "The paper shows that a reversible phase‑interleaved temporal folding method lets vision backbones decode EEG signals effectively without EEG‑specific pretraining.",
-      "link": "http://arxiv.org/abs/2612.03068v1",
-      "published": "2026-12-02T03:26:17Z",
-      "authors": [
-        "Zi Liang",
-        "Haibo He",
-        "Peng Hu",
-        "Lian Li",
-        "Yisu Dong",
-        "Zebang Cheng",
-        "Qiang Lu",
-        "Biqing Huang",
-        "Nan Lin"
-      ],
-      "categories": [
-        "cs.LG",
-        "cs.CV",
-        "eess.SP"
-      ],
-      "whyItMatters": "Tech‑savvy readers see a simpler, transferable approach that reduces training costs and accelerates EEG‑based AI applications."
-    },
-    {
-      "title": "A Good Way to Find Good Hypotheses",
-      "summary": "The article discusses efficient methods for selecting a hypothesis that closely approximates an unknown distribution using limited samples.",
-      "link": "http://arxiv.org/abs/2612.03066v1",
-      "published": "2026-12-02T03:24:35Z",
-      "authors": [
-        "Anders Aamand",
-        "Maryam Aliakbarpour",
-        "Justin Y. Chen",
-        "Sandeep Silwal",
-        "Ria Stevens",
-        "Liang-Yu Zou"
-      ],
-      "categories": [
-        "cs.DS",
-        "cs.LG",
-        "stat.ML"
-      ],
-      "whyItMatters": "It offers a sample‑efficient approach valuable for building accurate models with scarce data."
-    },
-    {
-      "title": "AscendInfraBench: Benchmarking Coding Agents for Full-Lifecycle LLM Infrastructure Engineering on Ascend NPUs",
-      "summary": "A new benchmark, AscendInfraBench, evaluates coding agents on full‑lifecycle LLM infrastructure tasks for Ascend NPUs, covering pre‑training, RL training, and more.",
-      "link": "http://arxiv.org/abs/2612.03065v1",
-      "published": "2026-12-02T03:22:47Z",
-      "authors": [
-        "Zechao Chen",
-        "Sijie Wang",
-        "Zheng Bian",
-        "Xiang Li",
-        "Runping Chen",
-        "Dabiao Huang",
-        "Zeyong Cai",
-        "Jianshe Zhang",
-        "Zhe Liu",
-        "Jiayu Pan",
-        "Yonghan Dong",
-        "Yaoyuan Wang"
-      ],
-      "categories": [
-        "cs.AI"
-      ],
-      "whyItMatters": "It helps gauge how well agents automate complex LLM engineering on specialized hardware."
-    },
-    {
-      "title": "Short-Term Forecasting of Subsurface Drainage Flow and Water-Table Depth Using Deep Learning",
-      "summary": "The paper presents an LSTM-based deep neural network that predicts 1-, 3-, and 7-day subsurface drainage flow and water-table depth using weather data and field observations.",
-      "link": "http://arxiv.org/abs/2612.03060v1",
-      "published": "2026-12-02T03:17:24Z",
-      "authors": [
-        "Ashkan Tehrani",
-        "Ramin Akbari",
-        "Ehsan Ghane",
-        "Jiyoon Yi"
-      ],
-      "categories": [
-        "cs.LG",
         "cs.AI",
-        "cs.CE"
-      ],
-      "whyItMatters": "Tech-savvy readers can use this model to improve precision irrigation and water‑resource planning in agriculture."
+        "cs.LG",
+        "q-bio.BM",
+        "q-bio.PE"
+      ]
     },
     {
-      "title": "LLM-Assisted Exploration of Equally Good Concept Bottleneck Models",
-      "summary": "The article discusses using large language models to automatically build concept bottleneck models for interpretable AI.",
-      "link": "http://arxiv.org/abs/2612.03059v1",
-      "published": "2026-12-02T03:17:01Z",
+      "title": "Cadence: Regulating the Speculation Externality in LLM Serving",
+      "summary": "Speculative decoding (SD) speeds up LLM inference: a small model drafts several tokens, which the target model verifies in one pass. Speculating for mean throughput hides a cost: every request in a batch waits through the same decode step, so one request's draft tokens can lengthen the step for all, while only requests whose draft tokens are accepted are repaid. We call this shared cost the…",
+      "link": "http://arxiv.org/abs/2612.04294v1",
+      "published": "2026-12-02T18:31:39Z",
       "authors": [
-        "Haosen Shi",
-        "Sichao Li",
-        "Sai Ma",
-        "Chudi Zhong"
-      ],
-      "categories": [
-        "cs.AI"
-      ],
-      "whyItMatters": "It offers scalable, transparent ways to verify AI decisions in high‑stakes contexts."
-    },
-    {
-      "title": "Strassen-Winograd Matrix Multiplies and Apple Silicon: Two Fast Things That Go Fast Together",
-      "summary": "The article explains how Strassen-Winograd sub‑cubic matrix multiplication boosts LLM prefill performance on Apple Silicon’s balanced compute/memory architecture.",
-      "link": "http://arxiv.org/abs/2612.03052v1",
-      "published": "2026-12-02T03:09:03Z",
-      "authors": [
-        "David G. Andersen"
+        "Swapnil Gandhi",
+        "Christos Kozyrakis"
       ],
       "categories": [
         "cs.DC",
-        "cs.LG"
-      ],
-      "whyItMatters": "Tech readers care because faster matrix ops mean quicker, cheaper local LLM inference on Apple devices."
-    },
-    {
-      "title": "CONMAN: Steering LLM Agent Actions via Contrastive World Model Manipulation",
-      "summary": "The paper shows how attackers can manipulate LLM agents by corrupting outsourced world models, steering actions through contrastive techniques.",
-      "link": "http://arxiv.org/abs/2612.03051v1",
-      "published": "2026-12-02T03:07:21Z",
-      "authors": [
-        "Haoyu He",
-        "Fengqing Jiang",
-        "Radha Poovendran",
-        "Zhen Xiang"
-      ],
-      "categories": [
-        "cs.LG"
-      ],
-      "whyItMatters": "Tech-savvy readers should know this exposes a new vulnerability in LLM agent deployment."
-    },
-    {
-      "title": "Axolotl: Generation of Area Forecast Discussions From AI Weather Models",
-      "summary": "AI weather models produce increasingly high-dimensional forecasts spanning many variables, atmospheric levels, locations, and lead times. For downstream use, these numerical forecasts often need to be interpreted and transformed into concise, application-relevant information such as area forecast discussions (AFDs). Large language models (LLMs) provide a natural mechanism for this transformation…",
-      "link": "http://arxiv.org/abs/2612.03043v1",
-      "published": "2026-12-02T03:01:41Z",
-      "authors": [
-        "Aristeidis Panos",
-        "John Bronskill",
-        "Rupert Menneer",
-        "Cristiana Diaconu",
-        "Aliaksandra Shysheya",
-        "Katherine Collins",
-        "Shoaib Ahmed Siddiqui",
-        "Ryan Sze-Yin Chan",
-        "Wessel Bruinsma",
-        "Will Tebbutt",
-        "Anna Allen",
-        "Jonathan Weyn",
-        "Miri Zilka",
-        "Richard E. Turner"
-      ],
-      "categories": [
-        "cs.LG",
-        "cs.CE"
-      ]
-    },
-    {
-      "title": "Intent Makes the Difference: Intention Diffusion for Action Anticipation",
-      "summary": "Action anticipation predicts future actions from partially observed videos. Because observations are limited, it requires inferring hidden intentions, leading to two uncertainties: (1) observation-level uncertainty from partial or noisy visual evidence, and (2) intention-level uncertainty because the same observation can imply multiple plausible future intentions. Prior work largely models only…",
-      "link": "http://arxiv.org/abs/2612.03041v1",
-      "published": "2026-12-02T02:59:16Z",
-      "authors": [
-        "Seulgi Kim",
-        "Mohit Prabhushankar",
-        "Ghassan AlRegib"
-      ],
-      "categories": [
-        "cs.CV",
-        "cs.AI"
-      ]
-    },
-    {
-      "title": "Can Employers Train AI on Workers' Skills and Physical Traits? Insights from Japanese Law on Managerial Prerogative, Restoration, and Machine Unlearning",
-      "summary": "AI enables employers to digitise workers' skills and physical traits and train systems that can reproduce them and replace the workers who supplied the data. When may employers direct workers to cooperate in AI training, and what remedies are available if the direction is unlawful? Drawing primarily on Japanese labour and civil law, this article identifies a worker's interest, termed the…",
-      "link": "http://arxiv.org/abs/2612.03035v1",
-      "published": "2026-12-02T02:51:48Z",
-      "authors": [
-        "Yuki Okamura",
-        "Tomoya Yamashita",
-        "Miho Ikeda",
-        "Masanobu Kii"
-      ],
-      "categories": [
-        "cs.CY",
-        "cs.LG"
-      ]
-    },
-    {
-      "title": "Local Affine Quantization for KV Caches: From Shared Ranges to Prediction Error",
-      "summary": "Local four-bit KV-cache quantization preserves language-model quality on some models and fails severely on others. Across eight models, we find small value penalties but widely varying key sensitivity. We investigate a source of this variation: persistent channel offsets that consume a shared key range. A fixed offset cancels in exact softmax attention, yet rounding can turn it into…",
-      "link": "http://arxiv.org/abs/2612.03029v1",
-      "published": "2026-12-02T02:46:57Z",
-      "authors": [
-        "Shrey Shah",
-        "Rohith Kukkala"
-      ],
-      "categories": [
-        "cs.LG"
-      ]
-    },
-    {
-      "title": "AMSAgent: An End-to-End Framework for Blood-Culture Review and Antimicrobial Stewardship",
-      "summary": "Review of positive blood cultures for treatment advice and antimicrobial stewardship (AMS) requires clinicians to combine microbiology findings with longitudinal patient records and clinical guidance. Existing clinical LLM applications often address individual questions rather than the complete review workflow. We present AMSAgent, an end-to-end framework that adapts heterogeneous clinical data…",
-      "link": "http://arxiv.org/abs/2612.03028v1",
-      "published": "2026-12-02T02:45:54Z",
-      "authors": [
-        "Minghan Wang",
-        "Ye Bai",
-        "Kirsty Sim",
-        "Philip Rawson-Harris",
-        "Yasmeen George",
-        "Iain Abbott"
-      ],
-      "categories": [
-        "cs.AI"
-      ]
-    },
-    {
-      "title": "Multi-Signal Internal-State Online Quality Monitoring for LLM Serving",
-      "summary": "Internal-state probes can flag hallucinations, unsafe outputs, and prompt injections while an LLM is still generating, at a fraction of the cost of text judges. Production deployments need many such probes at once, chosen per request and reading different layers and tokens. Yet serving engines replay CUDA graphs over continuously batched requests, leaving no clean way to reach activations: host…",
-      "link": "http://arxiv.org/abs/2612.03021v1",
-      "published": "2026-12-02T02:39:49Z",
-      "authors": [
-        "Yibo Zhao",
-        "Nengneng Yu",
-        "Sixian Xiong",
-        "Yunze Zhao",
-        "Zaoxing Liu"
-      ],
-      "categories": [
-        "cs.LG",
-        "cs.DC"
-      ]
-    },
-    {
-      "title": "RobotZero: Learning Embodiment-Agnostic Action-Contact World Modeling from Human Videos",
-      "summary": "Robot world models often rely on embodiment-specific action interfaces and robot interaction data, so they transfer poorly across embodiments. Human egocentric videos often capture more diverse, flexible, and natural interactions than robot manipulation videos collected in controlled environments, and may therefore provide a particularly effective source of experience for world modeling. The key…",
-      "link": "http://arxiv.org/abs/2612.03019v1",
-      "published": "2026-12-02T02:38:17Z",
-      "authors": [
-        "Jiayi Wu",
-        "Hadi Alzayer",
-        "Botao He",
-        "Zihao He",
-        "Cornelia Fermuller",
-        "Jia-Bin Huang",
-        "Furong Huang",
-        "Ruoshi Liu",
-        "Yiannis Aloimonos"
-      ],
-      "categories": [
-        "cs.RO",
         "cs.AI",
-        "cs.CV"
+        "cs.CL"
       ]
     },
     {
-      "title": "When Does Constraint Enforcement Preserve Expressivity?",
-      "summary": "Many approaches to constraining neural network outputs rely on a modular design in which a raw neural network backbone provides approximation power and a correction layer enforces constraints. Existing methods handle a wide range of constraints, from affine and quadratic to linear matrix inequalities and general nonlinear constraints. While some architectures implement the correction in closed…",
-      "link": "http://arxiv.org/abs/2612.03017v1",
-      "published": "2026-12-02T02:35:48Z",
+      "title": "Cost-Dependent Decision Thresholds for Blocking Suspicious Transactions with Machine Learning",
+      "summary": "The cost of approving a fraudulent transaction depends on its amount, whereas blocking and reviewing it entails an administrative expense that is also incurred for legitimate purchases. This asymmetry motivated a comparison between the fixed 0.5 cutoff, Bayes Minimum Risk (BMR), and a cost-weighted decision tree on the IEEE-CIS Fraud Detection dataset. The experiment used 432 features and…",
+      "link": "http://arxiv.org/abs/2612.04292v1",
+      "published": "2026-12-02T18:30:12Z",
       "authors": [
-        "Juho Bae",
-        "Navid Azizan"
+        "Milton Alejandro Cuervo Ramirez",
+        "Oswald David Gutierrez Cortina",
+        "Diego Alejandro Rendon Suaza",
+        "Maria Bernarda Salazar Sanchez"
       ],
       "categories": [
         "cs.LG"
