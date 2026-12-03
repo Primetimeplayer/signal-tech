@@ -3,9 +3,11 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 import {
-  SITE, blogIndexPage, blogPostPage, buildFeed, isBlogPublished, loadBlogPosts, readChrome,
+  SITE, blogIndexPage, blogPostPage, buildFeed, isBlogPublished, loadBlogPosts, readBlogPostSources, readChrome,
 } from '../scripts/build-static-pages.js';
+import { parseFrontMatter } from '../scripts/lib/blog-markdown.js';
 import { findBlogScheduleProblems } from '../scripts/verify-blog-schedule.js';
 
 const winterBefore = new Date('2026-12-05T08:59:59Z');
@@ -86,4 +88,65 @@ test('the verifier identifies a missing due page and a leaked future page or lin
     'future: visible before its publish time in public/blog/future.html',
     'future: visible before its publish time in public/sitemap.xml',
   ]);
+});
+
+const sitePages = new Set([
+  '/', '/blog', '/engine', '/toolkit', '/issues', '/digests', '/about', '/editorial', '/methodology', '/advertise',
+]);
+
+function checkArticleLink(href, date, datesBySlug, name) {
+  const context = `${name} links to ${href}`;
+  assert.match(href, /^(?:\/(?!\/)|https:\/\/)/i, context);
+  const url = new URL(href, SITE);
+  if (href.startsWith('/')) assert.equal(url.origin, SITE, context);
+  if (url.origin !== SITE) return;
+
+  assert.ok(!href.includes('#'), context);
+  if (url.pathname === '/engine' && url.search) {
+    assert.ok(['chat', 'rag', 'coding'].includes(url.searchParams.get('workload')), context);
+    return;
+  }
+  assert.equal(url.search, '', context);
+  const blog = /^\/blog\/([a-z0-9-]+)$/.exec(url.pathname);
+  if (blog) {
+    assert.ok(datesBySlug.get(blog[1]) < date, `${context} before that post is published`);
+    return;
+  }
+  assert.ok(sitePages.has(url.pathname), context);
+}
+
+test('the seven December articles meet the schedule and editorial requirements', () => {
+  const dates = ['05', '08', '11', '14', '17', '20', '23'].map((day) => `2026-12-${day}`);
+  const contentDir = fileURLToPath(new URL('../content/blog', import.meta.url));
+  const names = fs.readdirSync(contentDir).filter((name) => {
+    const date = name.slice(0, 10);
+    return name.endsWith('.md') && date >= dates[0] && date <= dates.at(-1);
+  }).sort();
+  assert.deepEqual(names.map((name) => name.slice(0, 10)), dates);
+  const datesBySlug = new Map(readBlogPostSources(contentDir).map(({ slug, date }) => [slug, date]));
+  const testingClaims = /\b(we|I) (tested|ran|benchmarked|measured)\b|in our (tests|benchmarks)/i;
+  const americanSpellings = /\b(optimiz|behavior|analyz|organiz|prioritiz|standardiz|customiz|utiliz|minimiz|maximiz|summariz|recogniz|normaliz|serializ|authoriz|initializ|synchroniz|favorit|color)\w*|\bcenter(s|ed)?\b|\bcatalog\b/i;
+
+  for (const name of names) {
+    assert.match(name, /^\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.md$/);
+    const { meta, body } = parseFrontMatter(fs.readFileSync(path.join(contentDir, name), 'utf8'));
+    assert.equal(meta.date, name.slice(0, 10), name);
+    assert.equal(meta.draft, false, name);
+    assert.equal(meta.byline, 'Innocent Ncube, based in Poland', name);
+    assert.ok(meta.description.length >= 120 && meta.description.length <= 175, `${name}: description length`);
+    assert.ok(meta.tags.length >= 3 && meta.tags.length <= 5, `${name}: tag count`);
+
+    const text = body.replace(/^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1[ \t]*$/gm, '');
+    const linkPattern = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+    const links = [...text.matchAll(linkPattern)];
+    assert.ok(links.some(([, , href]) => href === '/toolkit'), `${name}: missing toolkit link`);
+    for (const [, , href] of links) checkArticleLink(href, meta.date, datesBySlug, name);
+
+    const visible = text.replace(linkPattern, '$1').replace(/https?:\/\/[^\s<>()]+/gi, '');
+    const words = visible.match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu)?.length ?? 0;
+    assert.ok(words >= 1000 && words <= 1350, `${name}: ${words} words`);
+    const prose = `${meta.title}\n${meta.description}\n${visible}`.replace(/`[^`\n]*`/g, '');
+    assert.doesNotMatch(prose, testingClaims, name);
+    assert.doesNotMatch(prose, americanSpellings, name);
+  }
 });
