@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>
+  // Apply the saved theme before first paint (same key and default as home).
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('signal-theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<!-- Google tag (gtag.js). Loaded only after Accept All, including on later visits. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.loadSignalAnalytics = function () {
+    if (window.__signalGaLoaded) return;
+    window.__signalGaLoaded = true;
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-X1DTQNYD9T';
+    document.head.appendChild(script);
+    gtag('js', new Date());
+    gtag('config', 'G-X1DTQNYD9T');
+  };
+  try {
+    if (localStorage.getItem('signal_tech_cookie_consent') === 'all') window.loadSignalAnalytics();
+  } catch (e) {}
+</script>
+<title>Amazon opens up Ergo, a coding model — Signal Tech #8</title>
+<script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;731d92636416465190a18afdda9b0619&quot;,&quot;spa&quot;:false}"></script>
+<meta name="description" content="Signal Tech newsletter #8: Amazon opens up Ergo, a model for coding agents. Amazon released a coding AI model whose weights anyone can download.">
+<meta name="author" content="Signal Tech">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://signaltechnews.com/issues/2026-12-04">
+<link rel="alternate" type="application/rss+xml" title="Signal Tech: newsletter issues and weekly digests" href="https://signaltechnews.com/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Signal Tech">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Amazon opens up Ergo, a coding model — Signal Tech #8">
+<meta property="og:description" content="Signal Tech newsletter #8: Amazon opens up Ergo, a model for coding agents. Amazon released a coding AI model whose weights anyone can download.">
+<meta property="og:url" content="https://signaltechnews.com/issues/2026-12-04">
+<meta property="og:image" content="https://signaltechnews.com/assets/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SignalTechNews">
+<meta name="twitter:title" content="Amazon opens up Ergo, a coding model — Signal Tech #8">
+<meta name="twitter:description" content="Signal Tech newsletter #8: Amazon opens up Ergo, a model for coding agents. Amazon released a coding AI model whose weights anyone can download.">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/og-preview.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://signaltechnews.com/#organization",
+      "name": "Signal Tech",
+      "url": "https://signaltechnews.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://signaltechnews.com/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://x.com/SignalTechNews",
+        "https://www.linkedin.com/company/signaltechnews",
+        "https://dailysignaltech.beehiiv.com"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://signaltechnews.com/issues/2026-12-04#article",
+      "headline": "Amazon opens up Ergo, a coding model",
+      "description": "Signal Tech newsletter #8: Amazon opens up Ergo, a model for coding agents. Amazon released a coding AI model whose weights anyone can download.",
+      "datePublished": "2026-12-04T08:00:00+01:00",
+      "dateModified": "2026-12-04T08:00:00+01:00",
+      "inLanguage": "en-GB",
+      "url": "https://signaltechnews.com/issues/2026-12-04",
+      "mainEntityOfPage": "https://signaltechnews.com/issues/2026-12-04",
+      "image": "https://signaltechnews.com/assets/og-preview.png",
+      "author": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://signaltechnews.com/issues#page",
+        "url": "https://signaltechnews.com/issues"
+      }
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/assets/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/home.css">
+<link rel="stylesheet" href="/assets/pages.css">
+</head>
+<body class="site-page issue-page">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="mast">
+  <div class="wrap">
+    <div class="mast-row">
+      <a href="/" class="wordmark" aria-label="Signal Tech home">
+        <img class="wordmark-mark" src="/assets/wordmark-s.svg?v=2" width="30" height="30" alt="">
+        <span>Tech</span>
+      </a>
+      <div class="mast-right">
+        <a class="mast-link" href="/digests">Digests</a>
+        <a class="mast-link" href="/blog">Blog</a>
+        <a class="mast-link" href="/engine">Engine</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="mast-account" id="accountBtn" data-account-btn aria-label="Log in to sync saved stories" title="Sign in with Google">
+          <span class="account-pill">
+            <svg class="account-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+            <span class="account-label">Log in</span>
+          </span>
+        </button>
+      </div>
+    </div>
+    <p class="tagline">Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.</p>
+  </div>
+</div>
+
+<div class="wrap page-wrap">
+  <main class="page-main" id="main" tabindex="-1">
+    <article class="issue-article">
+      <header class="page-head">
+        <p class="page-kicker">Signal newsletter · Issue #8</p>
+        <h1 class="page-title">Amazon opens up Ergo, a coding model</h1>
+        <p class="page-sub"><time datetime="2026-12-04">Friday, 4 December 2026</time></p>
+        <div class="page-actions">
+          <a class="page-btn page-btn-primary" href="#newsletterCard">Subscribe free</a>
+          <a class="page-btn" href="https://dailysignaltech.beehiiv.com/p/amazon-opens-up-ergo-a-coding-model" rel="noopener">Also on beehiiv</a>
+        </div>
+      </header>
+<div class="issue-body">
+<p>Hello again, and welcome to issue #8! 👋</p><p>This week Amazon released an open coding model, Google sped up its voice models, and a quick Python type checker came of age. Five minutes, tops. Let&#x27;s go.</p><h3>This week at a glance</h3><ul><li><p><strong>AI models:</strong> Ergo — Amazon&#x27;s open-weight coding model.</p></li><li><p><strong>AI models:</strong> Gemini 4 Live — Google&#x27;s real-time voice models get much faster.</p></li><li><p><strong>AI models:</strong> Nemotron — NVIDIA&#x27;s open-model plans for 2027.</p></li><li><p><strong>Chips:</strong> Helios — HPE joins the makers shipping AMD&#x27;s AI racks.</p></li><li><p><strong>Dev tools:</strong> VS Code 1.149 — container agents can use your Git credentials.</p></li><li><p><strong>Tool of the Week:</strong> ty 1.0 — a very fast Python type checker.</p></li></ul><h2>📡 The Big Signal: Amazon opens up Ergo, a model for coding agents</h2><p><em>In short: Amazon released a coding AI model whose weights anyone can download.</em></p><p>On Tuesday (1 December) at re:Invent, Amazon unveiled Ergo, an open-weight model for software engineering and agent work. It has 1.1 trillion parameters (55 billion active per token) and a 1-million-token context window. On Amazon Bedrock it costs $1 per million input tokens and $3 per million output tokens. You can also download the weights from Hugging Face under Amazon&#x27;s own licence and host it yourself.</p><p>Amazon says it generates over 400 tokens a second on Bedrock, and up to 2,200 in a limited-preview Turbo mode. On Amazon&#x27;s own tests it ranks first among the open-weight models it tried. CNBC notes US firms fear curbs on Chinese models, so a US-made option is timely.</p><p><em>Why this matters:</em> a model you can host yourself is a cheaper alternative to closed ones, if it holds up on your code.</p><p>Sources: <a href="https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/" rel="noopener">AWS</a> · <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html" rel="noopener">Amazon Bedrock model card</a> · <a href="https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html" rel="noopener">CNBC</a></p><h2>⚡ Quick Hits</h2><p><em>In short: Google released faster AI models for live voice chat and translation.</em></p><p><strong>Google ships Gemini 4 Live and Live Translate.</strong> Google says Live cuts time to first audio by over 3x versus Gemini 3.8 Live, and adds custom voice replication. Translate covers 70+ languages and starts nearly twice as fast. Both are rolling out in Google AI Studio and the Gemini Live API. <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" rel="noopener">Google</a></p><p><em>Why this matters:</em> voice apps live or die on delay, so lower latency helps.</p><p><em>In short: NVIDIA set out its next open models.</em></p><p><strong>NVIDIA shares its Nemotron plans.</strong> Nemotron 4 Super, for coding and enterprise agents, is due in early 2027, and NVIDIA says it generates tokens 5x faster. Nemotron 3.5 Decision, an open 8-billion-parameter model that picks from a set of options, is planned for mid-December. <a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" rel="noopener">NVIDIA</a></p><p><em>Why this matters:</em> small models can handle routine agent decisions and leave the big model for hard parts.</p><p><em>In short: another big server maker is selling AMD&#x27;s rack-sized AI systems.</em></p><p><strong>HPE ships AMD&#x27;s Helios rack.</strong> AMD says HPE is the latest OEM to ship Helios for AI training and inference. They&#x27;re also working on a Helion Agentic AI Rack. <a href="https://ir.amd.com/news-events/press-releases/detail/1308/amd-and-hpe-accelerate-ai-deployment-and-enterprise-modernization-for-customers" rel="noopener">AMD</a></p><p><em>Why this matters:</em> more suppliers of complete AI racks gives buyers choice beyond NVIDIA.</p><p><em>In short: the newest VS Code makes agents that run in containers more useful.</em></p><p><strong>VS Code 1.149 reuses your Git credentials.</strong> Agent sessions in Dev Containers can now use them, and /security-review can catch unstructured secrets such as passwords. <a href="https://code.visualstudio.com/updates/v1_149" rel="noopener">VS Code</a></p><p><em>Why this matters:</em> isolated agents can do real Git work, with a secrets scan built in.</p><h2>🛠️ Tool of the Week: ty 1.0</h2><p><em>In short: a free, very fast Python type checker that its makers now call production-ready.</em></p><p>Astral, the team behind uv and Ruff, released ty 1.0 on 1 December. It&#x27;s now OpenAI&#x27;s default type checker, where Astral says migrating gave a median 24x speedup and 73% lower peak memory. Install it with uv tool install ty@latest or the VS Code extension.</p><p><em>Why this matters:</em> type checks run on every save and CI job, so a quicker one saves real waiting.</p><p>👉 <a href="https://astral.sh/blog/ty-1.0" rel="noopener">Read the announcement</a></p><h2>📣 Sponsored slot: your tool here</h2><p><em>A house ad: no sponsor has booked this slot yet.</em></p><p>Building a developer tool? Book the <strong>$99 Featured Dev Tool</strong> slot: the Friday briefing plus a 7-day sidebar. 👉 <a href="https://signaltechnews.com/advertise" rel="noopener">See the details</a></p><h2>💡 One Takeaway</h2><p><strong>Judge models by cost per finished task, not price per token.</strong> Ergo&#x27;s claims are Amazon&#x27;s own. Run your current model and a cheaper challenger on 20 real tickets from your repo, then compare what each solved and cost.</p><p>That&#x27;s issue #8! What did you make of it? <strong>Just hit reply</strong>: I read every message, and I&#x27;d love to know what you want more (or less) of.</p><p>Saved you some scrolling? <strong>Forward it to a friend</strong> who&#x27;d enjoy it. That&#x27;s how we grow.</p><p>📎 <strong>Share Signal Tech:</strong> <a href="https://signaltechnews.com/" rel="noopener">signaltechnews.com</a></p><p>Until next Friday,</p><p><strong>Innocent Ncube</strong>, curator of Signal Tech 📡</p><p><em>The tech that matters, minus the noise.</em></p>
+</div>
+      <p class="issue-source">First sent by email on Friday, 4 December 2026. <a href="https://signaltechnews.com/issues/2026-12-04">View this issue</a>. <a href="https://dailysignaltech.beehiiv.com/p/amazon-opens-up-ergo-a-coding-model" rel="noopener">Also on beehiiv</a>.</p>
+      <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
+    <h2 id="newsletterTitle">Friday Signal Briefing + free checklists</h2>
+    <p class="newsletter-note">Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.</p>
+    <div class="newsletter-embed">
+      <iframe data-newsletter-embed src="https://embeds.beehiiv.com/272d8e40-805d-4008-b4c0-75c73e67d0ef?slim=true" data-test-id="beehiiv-embed" title="Get Signal Tech in your inbox" height="70" width="100%" frameborder="0" scrolling="no" loading="lazy"></iframe>
+      <span class="newsletter-subscribe" aria-hidden="true">Subscribe</span>
+    </div>
+    <p class="newsletter-success" id="newsletterThanks" role="status" hidden></p>
+    <p class="newsletter-alt"><a href="https://dailysignaltech.beehiiv.com/?utm_source=signaltechnews&amp;utm_medium=issue_page&amp;utm_campaign=signup_box" target="_blank" rel="noopener">Or subscribe on beehiiv &rarr;</a> · <a href="/toolkit">Explore the toolkit</a></p>
+  </section>
+      <nav class="page-actions issue-nav" aria-label="More issues">
+        <a class="page-btn" rel="prev" href="/issues/2026-11-27">&larr; Issue #7</a>
+        <a class="page-btn" href="/issues">All issues</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer>
+    <p class="footer-contact">Contact: <a data-contact-email href="mailto:SignalTech.News@gmail.com">SignalTech.News@gmail.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
+    <nav class="footer-legal" aria-label="Publication">
+      <a href="/issues">Newsletter archive</a>
+      <a href="/blog">Blog</a>
+      <a href="/engine">Engine</a>
+      <a href="/toolkit">Toolkit</a>
+      <a href="/about">About</a>
+      <a href="/editorial">Editorial</a>
+      <a href="/methodology">How we select</a>
+      <a href="/advertise">Advertise</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+    </nav>
+    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech. All rights reserved.</p>
+  </footer>
+</div>
+
+<div id="cookieBanner" class="cookie-banner" role="dialog" aria-labelledby="cookieBannerTitle" aria-describedby="cookieBannerText" hidden>
+  <div>
+    <p class="cookie-banner-title" id="cookieBannerTitle">Cookies on Signal Tech</p>
+    <p class="cookie-banner-copy" id="cookieBannerText">Essential storage remembers your settings on this device. Google Analytics runs only if you allow it. Read the <a href="/privacy">Privacy Policy</a>.</p>
+  </div>
+  <div class="cookie-banner-actions">
+    <button type="button" class="cookie-essential" id="cookieEssential">Essential Only</button>
+    <button type="button" class="cookie-accept" id="cookieAccept">Accept All</button>
+  </div>
+</div>
+<script src="/assets/site-chrome.js" defer></script>
+
+</body>
+</html>
