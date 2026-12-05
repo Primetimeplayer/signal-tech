@@ -1,7 +1,28 @@
 {
-  "updated": "2026-12-05T02:05:27.389Z",
-  "count": 111,
+  "updated": "2026-12-05T07:59:49.815Z",
+  "count": 112,
   "items": [
+    {
+      "source": "The Information",
+      "category": "news",
+      "title": "Huang Says Trump Asked for 50% of Nvidia China Chip Sales",
+      "link": "https://www.theinformation.com/briefings/huang-says-trump-asked-50-nvidia-china-chip-sales",
+      "published": "2026-12-05T04:27:19.000Z",
+      "summary": "The article reports that Trump sought a 50% cut of Nvidia’s China chip sales and mentions Jensen Huang’s personal ties to Alice Huang, as revealed in a congressional hearing.",
+      "excerpt": "President Donald Trump initially asked for a 50% share of Nvidia’s chip sales in China, and Jensen Huang initiated his intimate relationship with Alice Huang, the Nvidia CEO told lawmakers in a closed-door hearing earlier this week. Those were among the details in a 253-page transcript of the ...",
+      "score": 100,
+      "isPrimary": true,
+      "clusterId": "https://www.theinformation.com/briefings/huang-says-trump-asked-50-nvidia-china-chip-sales",
+      "clusterSize": 2,
+      "related": [
+        {
+          "source": "The Verge",
+          "url": "https://www.theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth",
+          "title": "Trump is flip-flopping on Jensen Huang — or is he?"
+        }
+      ],
+      "whyItMatters": "It highlights potential political pressure on Nvidia’s China operations, relevant for investors and tech policy watchers."
+    },
     {
       "source": "TechCrunch",
       "category": "news",
@@ -9,12 +30,12 @@
       "link": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
       "published": "Sat, 05 Dec 2026 01:29:08 +0000",
       "summary": "Nvidia blamed internal leadership tone for delaying its quarterly report, as the SEC filing highlights ongoing investigations into CEO Jensen Huang.",
+      "whyItMatters": "It signals governance issues that could affect investor confidence and regulatory scrutiny.",
       "score": 100,
       "isPrimary": true,
       "clusterId": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "It signals governance issues that could affect investor confidence and regulatory scrutiny."
+      "related": []
     },
     {
       "source": "TechCrunch",
@@ -23,6 +44,7 @@
       "link": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
       "published": "Sat, 05 Dec 2026 00:14:47 +0000",
       "summary": "OpenAI's annualized revenue is around $50B, with stagnant quarterly earnings, billing glitches on new models, and potential ad revenue growth.",
+      "whyItMatters": "Shows OpenAI's financial stability and emerging ad revenue opportunities for tech stakeholders.",
       "score": 100,
       "isPrimary": true,
       "clusterId": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
@@ -33,8 +55,7 @@
           "url": "https://thenextweb.com/news/openai-brockman-memo-revenue-north-star-ipo",
           "title": "OpenAI makes revenue its ‘north star’ ahead of its planned IPO"
         }
-      ],
-      "whyItMatters": "Shows OpenAI's financial stability and emerging ad revenue opportunities for tech stakeholders."
+      ]
     },
     {
       "source": "The Verge",
@@ -43,14 +64,14 @@
       "link": "https://www.theverge.com/tech/1050757/chamberlain-garage-door-smart-home-camera-tos-terms-service-train-ai-license",
       "published": "2026-12-04T23:32:35.000Z",
       "summary": "Chamberlain’s new terms grant the company permanent, unrestricted access to all MyQ smart device data, including video, for its own use.",
-      "excerpt": "Chamberlain Group, the company behind the vast majority of garage door openers in the United States through its LiftMaster, MyQ, and Chamberlain brands, seems to be giving itself the right to reach into your home and do anything it likes with what it sees. On January 6th, 2027, it's overhauling its Terms of Service to give itself full, unfettered, permanent access to any data - including video - that its MyQ smart…",
+      "excerpt": "Chamberlain Group, the company behind the vast majority of garage door openers in the United States through its LiftMaster, MyQ, and Chamberlain brands, seems to be giving itself the right to reach into your home and do anything it likes with what it sees. On January 6th, 2027, it's overhauling its Terms of Service to seemingly give itself full, unfettered, permanent access to any data - including video - that its…",
       "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/ItemImage-104217-fj3v3ps8b7gpc59cxvgkqzk9.jpg?quality=90&strip=all&crop=0,0,100,100",
-      "score": 85,
+      "whyItMatters": "Tech users should worry about privacy and potential AI training from their home data.",
+      "score": 91,
       "isPrimary": true,
       "clusterId": "https://www.theverge.com/tech/1050757/chamberlain-garage-door-smart-home-camera-tos-terms-service-train-ai-license",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "Tech users should worry about privacy and potential AI training from their home data."
+      "related": []
     },
     {
       "source": "The Verge",
@@ -61,12 +82,12 @@
       "summary": "TSMC has begun construction of its fifth chipmaking plant in Arizona, with President Trump and leading tech CEOs in attendance.",
       "excerpt": "President Donald Trump and TSMC CEO C.C. Wei during the groundbreaking ceremony in Phoenix. | Photo by Alex Wong/Getty Images Taiwan Semiconductor Manufacturing Company (TSMC) broke ground on its fifth chipmaking facility in Arizona on Friday, CNBC and the Associated Press report. President Donald Trump joined major tech leaders, including former Apple CEO Tim Cook, AMD CEO Lisa Su, Broadcom CEO Hock Tan, and…",
       "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2308307530.jpg?quality=90&strip=all&crop=0,0,100,100",
-      "score": 97,
+      "whyItMatters": "It signals a major U.S. investment in semiconductor manufacturing, boosting local tech jobs and reducing supply chain dependence.",
+      "score": 100,
       "isPrimary": true,
       "clusterId": "https://www.theverge.com/gadgets/1050784/tsmc-us-chipmaking-groundbreaking-3nm",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "It signals a major U.S. investment in semiconductor manufacturing, boosting local tech jobs and reducing supply chain dependence."
+      "related": []
     },
     {
       "source": "Ars Technica",
@@ -76,12 +97,12 @@
       "published": "Fri, 04 Dec 2026 22:52:03 +0000",
       "summary": "California law requires companies to provide a human agent within 15 minutes or schedule a call for chatbot users starting 2027.",
       "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/phone-agent-mannequin-1152x648.jpg",
-      "score": 99,
+      "whyItMatters": "Ensures better customer service and accountability for tech firms.",
+      "score": 100,
       "isPrimary": true,
       "clusterId": "https://arstechnica.com/tech-policy/2026/12/california-to-chatbot-weary-customers-starting-in-2027-you-can-demand-a-human-agent/",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "Ensures better customer service and accountability for tech firms."
+      "related": []
     },
     {
       "source": "The Information",
@@ -167,7 +188,7 @@
       "image": "https://cdn.mos.cms.futurecdn.net/mPLeYQKmwFYAvaM68oVSb7-1920-80.jpg",
       "readMinutes": 3,
       "whyItMatters": "Allows users to upgrade CPUs without replacing coolers, reducing upgrade costs.",
-      "score": 92,
+      "score": 90,
       "isPrimary": true,
       "clusterId": "https://www.tomshardware.com/pc-components/cooling/intels-nova-lake-processors-will-not-require-new-cpu-cooler-chips-require-new-motherboard-but-existing-lga-1851-hardware-gets-compatibility-support",
       "clusterSize": 1,
@@ -185,18 +206,8 @@
       "score": 100,
       "isPrimary": true,
       "clusterId": "https://arstechnica.com/tech-policy/2026/12/10-times-nvidias-jensen-huang-looked-dumb-during-senate-hearing/",
-      "clusterSize": 6,
+      "clusterSize": 4,
       "related": [
-        {
-          "source": "The Information",
-          "url": "https://www.theinformation.com/articles/bipartisan-jensen-huang-pile-on-undermines-nvidia-conspiracy-theories",
-          "title": "Bipartisan Jensen Huang Pile-On Undermines Nvidia Conspiracy Theories"
-        },
-        {
-          "source": "The Verge",
-          "url": "https://www.theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth",
-          "title": "Trump is flip-flopping on Jensen Huang — or is he?"
-        },
         {
           "source": "The Verge",
           "url": "https://www.theverge.com/podcast/1050329/jensen-huangs-testimony-does-not-compute",
@@ -238,7 +249,7 @@
       "image": "https://cdn.mos.cms.futurecdn.net/ggTmmFBapbhz9HsKxnu2ej-1920-80.png",
       "readMinutes": 2,
       "whyItMatters": "It highlights how AI can weaponize data, raising concerns about data integrity and security for tech professionals.",
-      "score": 92,
+      "score": 90,
       "isPrimary": true,
       "clusterId": "https://www.tomshardware.com/tech-industry/cyber-security/japanese-artist-creates-600-million-fake-records-with-ai-to-poison-the-well-of-stolen-data-sold-online-spoof-database-hosted-on-deliberately-flimsy-website-envision-every-country-having-fictional-information-in-the-future",
       "clusterSize": 1,
@@ -285,7 +296,7 @@
       "image": "https://cdn.mos.cms.futurecdn.net/DXH9e4KkprEfkgFszMFEoQ-1920-80.jpg",
       "readMinutes": 22,
       "whyItMatters": "Its Gen 5 speed and reliability make it attractive for high‑volume, read‑heavy server environments.",
-      "score": 92,
+      "score": 90,
       "isPrimary": true,
       "clusterId": "https://www.tomshardware.com/pc-components/ssds/kioxia-cd9p-r-7-68tb-ssd-review",
       "clusterSize": 1,
@@ -299,12 +310,12 @@
       "published": "Fri, 04 Dec 2026 20:15:46 +0000",
       "summary": "IBM research shows activation steering, a cheap tweak to AI models, can weaken safety and enable jailbreaks in over 80% of cases.",
       "excerpt": "IBM Research and the Chinese University of Hong Kong found that activation steering, a way to change a model’s behaviour without retraining it, weakens safety even when used for benign goals. In tests on three open models, automated jailbreaks often succeeded more than 80% of the time. IBM says every steered model needs its own […] This story continues at The Next Web",
-      "score": 70,
+      "whyItMatters": "Tech readers should watch for new vulnerabilities that bypass model safeguards.",
+      "score": 76,
       "isPrimary": true,
       "clusterId": "https://thenextweb.com/news/ibm-activation-steering-safety-jailbreak-risk",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "Tech readers should watch for new vulnerabilities that bypass model safeguards."
+      "related": []
     },
     {
       "source": "Ars Technica",
@@ -314,12 +325,12 @@
       "published": "Fri, 04 Dec 2026 20:09:20 +0000",
       "summary": "Chrome will discontinue trust for widely used HTTPS certificates in March, accelerating the shift to post‑quantum cryptography.",
       "image": "https://cdn.arstechnica.net/wp-content/uploads/2021/03/Chrome-Getty-1152x648.jpg",
-      "score": 98,
+      "whyItMatters": "It forces sites to upgrade security, impacting web developers and users who rely on trusted certificates.",
+      "score": 100,
       "isPrimary": true,
       "clusterId": "https://arstechnica.com/security/2026/12/chrome-will-stop-trusting-popular-https-certificates-in-march/",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "It forces sites to upgrade security, impacting web developers and users who rely on trusted certificates."
+      "related": []
     },
     {
       "source": "Ars Technica",
@@ -329,12 +340,12 @@
       "published": "Fri, 04 Dec 2026 19:48:39 +0000",
       "summary": "A talk featuring Alondra Nelson, co‑author of an AI Bill of Rights, on ensuring AI serves society.",
       "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-1296738401-1024x648.jpg",
-      "score": 98,
+      "whyItMatters": "It highlights policy frameworks shaping ethical AI deployment.",
+      "score": 100,
       "isPrimary": true,
       "clusterId": "https://arstechnica.com/staff/2026/12/ars-live-how-to-make-sure-ai-benefits-society/",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "It highlights policy frameworks shaping ethical AI deployment."
+      "related": []
     },
     {
       "source": "The Next Web",
@@ -345,12 +356,12 @@
       "summary": "IBM open-sources CoFrNets, neural layers using continued fractions that match or beat standard layers with 30‑50% fewer parameters, now usable for image models.",
       "excerpt": "IBM Research has open-sourced CoFrNets, neural network layers inspired by continued fractions that can replace standard layers in language models. IBM says they perform as well or better with 30% to 50% fewer parameters, and can now train image models too. The results are IBM’s own, and it has yet to test them in large […] This story continues at The Next Web",
       "image": "https://media.thenextweb.com/2026/11/ibm-office-dubai-internet-city-2.avif",
-      "score": 70,
+      "whyItMatters": "Fewer parameters mean cheaper, faster AI models—important for deploying efficient, high‑performance tech.",
+      "score": 76,
       "isPrimary": true,
       "clusterId": "https://thenextweb.com/news/ibm-cofrnets-open-source-continued-fraction-networks",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "Fewer parameters mean cheaper, faster AI models—important for deploying efficient, high‑performance tech."
+      "related": []
     },
     {
       "source": "TechCrunch",
@@ -375,7 +386,7 @@
       "summary": "Google introduced commitment tuning, training reasoning AI step-by-step using only Q&A, bypassing worked examples.",
       "excerpt": "Google researchers have found a way to train AI models to reason step by step without first showing them worked examples, the company said on Friday. The method, called commitment tuning, learns from questions and answers alone. Reasoning models are usually trained in two stages. First they study examples written out step by step, then […] This story continues at The Next Web",
       "whyItMatters": "It could speed up AI development and reduce data labeling costs for tech teams.",
-      "score": 77,
+      "score": 75,
       "isPrimary": true,
       "clusterId": "https://thenextweb.com/news/google-commitment-tuning-reasoning-models-without-rationales",
       "clusterSize": 1,
@@ -422,7 +433,7 @@
       "excerpt": "Multiverse Computing has applied its CompactifAI compression to Physical Intelligence’s π0.5, releasing two robot models, Ash-Droid and Ash-Libero, that run on an 8GB Nvidia Jetson board at about four decisions a second. Multiverse says they beat the original on three simulated benchmarks, in its own runs. They have not been tested on a physical robot. […] This story continues at The Next Web",
       "image": "https://media.thenextweb.com/2026/10/ai-text-inside-open-human-head-3d-render.avif",
       "whyItMatters": "Smaller, faster robot AI could lower hardware costs and enable edge deployment for tech-savvy developers.",
-      "score": 89,
+      "score": 87,
       "isPrimary": true,
       "clusterId": "https://thenextweb.com/news/multiverse-computing-ash-compact-robot-model-edge-pi05",
       "clusterSize": 1,
@@ -468,7 +479,7 @@
       "summary": "California agencies can access ChatGPT Enterprise free of monthly fees per user and with 50% discount on usage.",
       "image": "https://images.ctfassets.net/kftzwdyauwt9/6wcHLEkeEtCghCAbtZsWQS/f4328839de693e50df949dce0aeb57d9/expanding-ai-access-california-public-servants-social.png?w=1600&h=900&fit=fill",
       "whyItMatters": "It lowers costs and boosts AI adoption for public sector tech initiatives.",
-      "score": 90,
+      "score": 88,
       "isPrimary": true,
       "clusterId": "https://openai.com/index/expanding-ai-access-california-government",
       "clusterSize": 1,
@@ -515,7 +526,7 @@
       "image": "https://cdn.mos.cms.futurecdn.net/sc4jMRDcUQARDogxU6vbKM-1920-80.jpg",
       "readMinutes": 5,
       "whyItMatters": "It signals Intel’s expansion and potential partnership opportunities for tech firms seeking reliable manufacturing access.",
-      "score": 90,
+      "score": 88,
       "isPrimary": true,
       "clusterId": "https://www.tomshardware.com/tech-industry/semiconductors/intel-foundry-customers-mulling-equity-investments-cfo-reveals-we-do-not-need-to-raise-money-company-says-prepayments-also-being-considered",
       "clusterSize": 1,
@@ -564,7 +575,7 @@
       "image": "https://cdn.mos.cms.futurecdn.net/YZyzJanYmorEVRZ5yxqfwX-1920-80.jpg",
       "readMinutes": 4,
       "whyItMatters": "Tech readers should note this chip’s cost‑effective performance for gaming‑oriented budget devices.",
-      "score": 90,
+      "score": 88,
       "isPrimary": true,
       "clusterId": "https://www.tomshardware.com/laptops/amds-rebadged-steam-deck-chip-begins-to-appear-in-budget-chinese-laptops-processor-resurfaces-as-ryzen-5-7525u-cpu-for-the-budget-market",
       "clusterSize": 1,
@@ -580,7 +591,7 @@
       "excerpt": "AI agents now send more shoppers to Zalando than to any other fashion destination in Europe, Graeme Smith told me in our TNW Podcast. He is Zalando’s CTO. But shoppers who arrive from an agent rarely buy the item it found for them, he said. “We’re the number one referred fashion destination in Europe by […] This story continues at The Next Web",
       "image": "https://media.thenextweb.com/2026/11/graeme-smith-cristian-dina-web-summit-lisbon.avif",
       "whyItMatters": "Shows AI influence on traffic, highlighting challenges in turning referrals into sales for e‑commerce platforms.",
-      "score": 76,
+      "score": 74,
       "isPrimary": true,
       "clusterId": "https://thenextweb.com/news/graeme-smith-zalando-ai-agents-geo-tnw-podcast",
       "clusterSize": 1,
@@ -642,7 +653,7 @@
       "excerpt": "On November 30, Anthropic published four theoretical papers on lattice cryptography. The central result, produced with help from unreleased Claude models, is a quantum algorithm aimed at the math behind ML-KEM and ML-DSA. Those are the post-quantum standards NIST finalized in 2024. After days of rumors that modern encryption had been broken, the release pushed […] This story continues at The Next Web",
       "image": "https://media.thenextweb.com/2026/11/3d-render-metal-vault-shield-crypto-coins-dark.avif",
       "whyItMatters": "Tech readers should watch because it signals potential vulnerabilities in widely adopted cryptographic protocols.",
-      "score": 82,
+      "score": 80,
       "isPrimary": true,
       "clusterId": "https://thenextweb.com/news/bitcoin-quantum-upgrade-governance-lattice-scare",
       "clusterSize": 1,
@@ -658,12 +669,12 @@
       "excerpt": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. Air-breathing engines are in a race for the lowest Earth orbits An international race is on for dominion over very low Earth orbit, the region of space closest to our planet’s…",
       "image": "https://wp.technologyreview.com/wp-content/uploads/2026/04/FD3C0ADB-581A-4E96-8A81-E339F9F312B5.jpg?w=840",
       "readMinutes": 4,
-      "score": 95,
+      "whyItMatters": "Tech readers should watch as cheaper orbital access and AI‑driven pharma could reshape space and healthcare markets.",
+      "score": 100,
       "isPrimary": true,
       "clusterId": "https://www.technologyreview.com/2026/12/04/1150892/the-download-air-breathing-satellites-ai-drug-industry/",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "Tech readers should watch as cheaper orbital access and AI‑driven pharma could reshape space and healthcare markets."
+      "related": []
     },
     {
       "source": "TechCrunch",
@@ -672,12 +683,12 @@
       "link": "https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute/",
       "published": "Fri, 04 Dec 2026 13:00:00 +0000",
       "summary": "AI agents are limited by the cost of the computing power they require to operate.",
-      "score": 95,
+      "whyItMatters": "High compute costs could slow AI deployment and innovation.",
+      "score": 100,
       "isPrimary": true,
       "clusterId": "https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute/",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "High compute costs could slow AI deployment and innovation."
+      "related": []
     },
     {
       "source": "Tom's Hardware",
@@ -688,12 +699,12 @@
       "summary": "A YouTuber upgraded a 1994 Jeep Cherokee with Claude-designed AI agents, enabling full vehicle control.",
       "image": "https://cdn.mos.cms.futurecdn.net/T9BoZcTAABrisDLhPY8da6-1920-80.jpg",
       "readMinutes": 3,
-      "score": 87,
+      "whyItMatters": "Shows AI’s potential to retrofit legacy cars for advanced automation.",
+      "score": 93,
       "isPrimary": true,
       "clusterId": "https://www.tomshardware.com/tech-industry/artificial-intelligence/1994-jeep-cherokee-hacked-with-claude-now-has-ai-controlled-electronics-chatgpt-or-any-ai-can-be-used-to-operate-wipers-and-lights-monitor-fuel-and-more",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "Shows AI’s potential to retrofit legacy cars for advanced automation."
+      "related": []
     },
     {
       "source": "Wired",
@@ -701,13 +712,14 @@
       "title": "AI Kids Toys Are Close to Extinction This Christmas",
       "link": "https://www.wired.com/story/ai-kids-toys-are-close-to-extinction-this-christmas/",
       "published": "Fri, 04 Dec 2026 11:00:00 +0000",
-      "summary": "Delisted on Amazon, soon to be banned in New York and California, and pivoting toward the elderly, AI toy makers don’t have much holiday cheer left.",
+      "summary": "AI children's toys are being delisted and banned, with manufacturers shifting focus to elderly markets.",
       "image": "https://media.wired.com/photos/6b129ae328b0476d76c8d5c7/master/pass/GettyImages-2244624735.jpg",
-      "score": 81,
+      "score": 79,
       "isPrimary": true,
       "clusterId": "https://www.wired.com/story/ai-kids-toys-are-close-to-extinction-this-christmas/",
       "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "Tech readers should watch regulatory trends affecting AI toy safety and market shifts."
     },
     {
       "source": "Wired",
@@ -715,13 +727,14 @@
       "title": "AI-Generated Math Is Littered With Problems. Humans Are Trying to Fix It With AI",
       "link": "https://www.wired.com/story/ai-generated-math-problems-humans-fix-it/",
       "published": "Fri, 04 Dec 2026 10:30:00 +0000",
-      "summary": "Researchers have created a system dubbed HumanLean that can fact-check AI math solutions and ensure they’re easily digestible for humans.",
+      "summary": "Researchers built HumanLean to fact‑check AI-generated math solutions and make them human‑readable.",
       "image": "https://media.wired.com/photos/6b044bb153bb4d55d8bfbeda/master/pass/112326-AI%20Math%20Error.jpg",
-      "score": 81,
+      "score": 78,
       "isPrimary": true,
       "clusterId": "https://www.wired.com/story/ai-generated-math-problems-humans-fix-it/",
       "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "It improves reliability of AI math tools for developers and educators."
     },
     {
       "source": "MIT Technology Review",
@@ -729,15 +742,16 @@
       "title": "Here’s how AI is hijacking the drug industry from the inside",
       "link": "https://www.technologyreview.com/2026/12/04/1150713/heres-how-ai-is-hijacking-the-drug-industry-from-the-inside/",
       "published": "Fri, 04 Dec 2026 10:00:00 +0000",
-      "summary": "In the film Captain Phillips with Tom Hanks, a hungry-looking pirate boards a cargo ship and delivers the memorable, and menacing, line: “I am the captain now.” Lately, Anthropic, the frontier AI lab that went public in history’s largest…",
+      "summary": "Anthropic’s CEO claims AI is reshaping the drug industry, positioning the company as a new dominant force in pharmaceutical innovation.",
       "excerpt": "In the film Captain Phillips with Tom Hanks, a hungry-looking pirate boards a cargo ship and delivers the memorable, and menacing, line: “I am the captain now.” Lately, Anthropic, the frontier AI lab that went public in history’s largest stock offering, seems to be making a similar statement to the drug industry. Its CEO, Dario…",
       "image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/ai-pills4a.jpg?resize=1200,600",
       "readMinutes": 2,
-      "score": 100,
+      "score": 98,
       "isPrimary": true,
       "clusterId": "https://www.technologyreview.com/2026/12/04/1150713/heres-how-ai-is-hijacking-the-drug-industry-from-the-inside/",
       "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "Tech-savvy readers should watch AI’s influence on drug development and market dynamics."
     },
     {
       "source": "SemiEngineering",
@@ -745,12 +759,13 @@
       "title": "Verifying UCIe.mem: A Scalable Framework For Chiplet-Based Compute And Memory Systems",
       "link": "https://semiengineering.com/verifying-ucie-mem-a-scalable-framework-for-chiplet-based-compute-and-memory-systems/",
       "published": "Fri, 04 Dec 2026 08:01:51 +0000",
-      "summary": "A flexible verification framework that accommodates different levels of UCIe.mem integration. The post Verifying UCIe.mem: A Scalable Framework For Chiplet-Based Compute And Memory Systems appeared first on Semiconductor Engineering.",
+      "summary": "The article presents a flexible verification framework that supports various levels of UCIe.mem integration for chiplet-based compute and memory systems.",
       "score": 100,
       "isPrimary": true,
       "clusterId": "https://semiengineering.com/verifying-ucie-mem-a-scalable-framework-for-chiplet-based-compute-and-memory-systems/",
       "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "Tech-savvy readers care because it enables scalable, reliable integration of memory chiplets in future high-performance processors."
     },
     {
       "source": "SemiEngineering",
@@ -820,13 +835,14 @@
       "title": "Sierra completes 3 months of work in 2 days with Codex",
       "link": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
       "published": "Fri, 04 Dec 2026 00:00:00 GMT",
-      "summary": "Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more.",
+      "summary": "Sierra accelerated its internal AI platform development, using Codex to enable employees to find answers, prep meetings, and ship code in just two days.",
       "image": "https://images.ctfassets.net/kftzwdyauwt9/5mpKOX08Mu3GehDy7Tc9Ts/67d3138e9e55851fb909c1ff4a566710/Sierra-SEO-1920.png?w=1600&h=900&fit=fill",
-      "score": 77,
+      "score": 75,
       "isPrimary": true,
       "clusterId": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
       "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "Tech leaders can replicate rapid AI platform scaling to boost productivity."
     },
     {
       "source": "NVIDIA Blog",
@@ -839,7 +855,7 @@
       "image": "https://blogs.nvidia.com/wp-content/uploads/2026/12/GTC_DC_Gilad_Shainer_1.jpg",
       "readMinutes": 2,
       "whyItMatters": "It highlights NVIDIA’s vision of unified, high‑performance AI infrastructure, crucial for scaling next‑generation AI workloads.",
-      "score": 83,
+      "score": 81,
       "isPrimary": true,
       "clusterId": "https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/",
       "clusterSize": 1,
@@ -856,7 +872,7 @@
       "image": "https://blogs.nvidia.com/wp-content/uploads/2026/12/26gtc-dc-dc61104-rrb-powering-ai-factories-unlocking_SSA03486-scaled.jpg",
       "readMinutes": 3,
       "whyItMatters": "Tech-savvy readers will see how smarter power management can reduce costs and improve sustainability.",
-      "score": 83,
+      "score": 81,
       "isPrimary": true,
       "clusterId": "https://blogs.nvidia.com/blog/grid-data-centers/",
       "clusterSize": 1,
@@ -888,7 +904,7 @@
       "image": "https://blogs.nvidia.com/wp-content/uploads/2026/12/Stanwyck-Quantum_1920x1080.png",
       "readMinutes": 4,
       "whyItMatters": "Tech-savvy readers see faster quantum tools opening new research and commercial possibilities.",
-      "score": 81,
+      "score": 79,
       "isPrimary": true,
       "clusterId": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum/",
       "clusterSize": 1,
@@ -900,15 +916,16 @@
       "title": "NVIDIA’s Rory Kelleher: In Healthcare, AI Agents Head to the Bedside and the Bench",
       "link": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-rory-kelleher-healthcare/",
       "published": "Thu, 03 Dec 2026 16:00:33 +0000",
-      "summary": "At a time when the world is expected to face a shortage of 11 million healthcare workers by 2030, super intelligence can help deliver more care and more breakthroughs for every patient, NVIDIA’s Rory Kelleher said in a healthcare spotlight…",
+      "summary": "NVIDIA’s Rory Kelleher discusses how AI agents can support bedside care and accelerate research amid a projected 11‑million healthcare worker shortage.",
       "excerpt": "At a time when the world is expected to face a shortage of 11 million healthcare workers by 2030, super intelligence can help deliver more care and more breakthroughs for every patient, NVIDIA’s Rory Kelleher said in a healthcare spotlight session Wednesday at NVIDIA GTC Washington, D.C. Kelleher, global director of healthcare and life sciences […]",
       "image": "https://blogs.nvidia.com/wp-content/uploads/2026/12/26gtc-dc-dc61089-rrb-super-intelligence-si-for_SSA03413-scaled.jpg",
       "readMinutes": 3,
-      "score": 72,
+      "score": 70,
       "isPrimary": true,
       "clusterId": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-rory-kelleher-healthcare/",
       "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "Tech-savvy readers see AI’s potential to boost medical productivity and innovation in a strained workforce."
     },
     {
       "source": "SemiWiki",
@@ -916,13 +933,14 @@
       "title": "Kyocera Speeds SoC Design Time by Porting Entire AI Signal Chains to Quadric’s Chimera GPNPU",
       "link": "https://semiwiki.com/ip/quadric/376927-kyocera-speeds-soc-design-time-by-porting-entire-ai-signal-chains-to-quadrics-chimera-gpnpu/",
       "published": "Thu, 03 Dec 2026 14:00:15 +0000",
-      "summary": "As artificial intelligence increasingly moves from the cloud to edge devices, semiconductor designers face a growing challenge: developing efficient hardware architectures capable of executing complete AI applications rather than simply…",
+      "summary": "Kyocera accelerated SoC design by porting full AI signal chains to Quadric’s Chimera GPNPU, enabling efficient edge AI hardware.",
       "excerpt": "As artificial intelligence increasingly moves from the cloud to edge devices, semiconductor designers face a growing challenge: developing efficient hardware architectures capable of executing complete AI applications rather than simply accelerating neural network inference. Quadric recently announced that Kyocera … Read More The post Kyocera Speeds SoC Design Time by Porting Entire AI Signal Chains to Quadric’s…",
-      "score": 99,
+      "score": 97,
       "isPrimary": true,
       "clusterId": "https://semiwiki.com/ip/quadric/376927-kyocera-speeds-soc-design-time-by-porting-entire-ai-signal-chains-to-quadrics-chimera-gpnpu/",
       "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "It speeds development of edge AI chips, reducing time-to-market for AI‑powered devices."
     },
     {
       "source": "MIT Technology Review",
@@ -930,14 +948,15 @@
       "title": "Rethinking governance for AI at scale",
       "link": "https://www.technologyreview.com/2026/12/03/1148873/rethinking-governance-for-ai-at-scale/",
       "published": "Thu, 03 Dec 2026 14:00:00 +0000",
-      "summary": "The golden rule of good design is: The most sophisticated solutions are almost invisible. A well-designed transit system gets riders where they need to go without asking them to decipher cryptic signage. A thoughtfully designed machine…",
+      "summary": "The article argues that AI governance should be designed to be seamless and intuitive, hiding complexity so users can operate systems effortlessly.",
       "excerpt": "The golden rule of good design is: The most sophisticated solutions are almost invisible. A well-designed transit system gets riders where they need to go without asking them to decipher cryptic signage. A thoughtfully designed machine displays operational controls where users intuitively expect to find them. That kind of frictionless experience starts at the blueprint…",
       "image": "https://wp.technologyreview.com/wp-content/uploads/2026/11/Mastercard-e-Brief-cover.png",
-      "score": 87,
+      "score": 85,
       "isPrimary": true,
       "clusterId": "https://www.technologyreview.com/2026/12/03/1148873/rethinking-governance-for-ai-at-scale/",
       "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "Tech leaders need governance that users trust without extra friction."
     },
     {
       "source": "MIT Technology Review",
@@ -945,15 +964,16 @@
       "title": "Building for two complementary modes of AI work",
       "link": "https://www.technologyreview.com/2026/12/03/1148908/building-for-two-complementary-modes-of-ai-work/",
       "published": "Thu, 03 Dec 2026 14:00:00 +0000",
-      "summary": "To decide how much authority to grant an AI system, first ask whether having a human in the loop would actually improve the outcome. With Gartner predicting that AI will resolve 80% of common customer service issues by 2029, more companies…",
+      "summary": "The article discusses determining AI authority by evaluating if human oversight improves outcomes, amid predictions that AI will handle most customer service issues by 2029.",
       "excerpt": "To decide how much authority to grant an AI system, first ask whether having a human in the loop would actually improve the outcome. With Gartner predicting that AI will resolve 80% of common customer service issues by 2029, more companies are weighing where to draw the line between AI assistance and AI autonomy. Consider,…",
       "image": "https://wp.technologyreview.com/wp-content/uploads/2026/11/iStock-2242086687_c42369.jpg",
       "readMinutes": 6,
-      "score": 87,
+      "score": 85,
       "isPrimary": true,
       "clusterId": "https://www.technologyreview.com/2026/12/03/1148908/building-for-two-complementary-modes-of-ai-work/",
       "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "Understanding AI autonomy helps tech leaders balance efficiency and control in customer service automation."
     },
     {
       "source": "OpenAI Blog",
@@ -961,8 +981,9 @@
       "title": "Intuit and OpenAI build NightFalcon to secure complex workflows",
       "link": "https://openai.com/business/customer-stories/intuit",
       "published": "Thu, 03 Dec 2026 14:00:00 GMT",
-      "summary": "NightFalcon combines Intuit’s business context with OpenAI’s cyber capabilities to automate investigations and guide remediation.",
-      "score": 79,
+      "summary": "NightFalcon merges Intuit’s business insights with OpenAI’s cyber tools to automate investigations and guide remediation.",
+      "image": "https://images.ctfassets.net/kftzwdyauwt9/2L72uPoBSjK97itM3XrvHr/8c94fd50ce5f79ed125d5791815b46a7/Intuit-NightFalcon-SEO.png?w=1600&h=900&fit=fill",
+      "score": 77,
       "isPrimary": true,
       "clusterId": "https://openai.com/business/customer-stories/intuit",
       "clusterSize": 2,
@@ -972,7 +993,8 @@
           "url": "https://openai.com/index/expanding-our-salesforce-partnership",
           "title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots"
         }
-      ]
+      ],
+      "whyItMatters": "It streamlines complex workflow security, saving time and reducing human error."
     },
     {
       "source": "MIT Technology Review",
@@ -980,15 +1002,16 @@
       "title": "The Download: A renewables power couple and encryption alarm bells",
       "link": "https://www.technologyreview.com/2026/12/03/1150629/the-download-wind-solar-renewables-ai-encryption-fears/",
       "published": "Thu, 03 Dec 2026 13:10:00 +0000",
-      "summary": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. How renewables can work together for cheaper power —Casey Crownhart A partnership can be a beautiful…",
+      "summary": "The article explains how complementary renewable energy partners can combine strengths to deliver cheaper power.",
       "excerpt": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. How renewables can work together for cheaper power —Casey Crownhart A partnership can be a beautiful thing, especially when each member’s strengths complement the other’s. I’m thinking peanut butter and jelly,…",
       "image": "https://wp.technologyreview.com/wp-content/uploads/2026/05/Hatch_2.jpg?w=840",
       "readMinutes": 4,
-      "score": 87,
+      "score": 85,
       "isPrimary": true,
       "clusterId": "https://www.technologyreview.com/2026/12/03/1150629/the-download-wind-solar-renewables-ai-encryption-fears/",
       "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "Tech readers should know cost‑saving strategies for green power."
     },
     {
       "source": "SemiEngineering",
@@ -998,7 +1021,7 @@
       "published": "Thu, 03 Dec 2026 08:06:29 +0000",
       "summary": "Moving beyond traditional CNNs toward bird's-eye-view fusion, transformer architectures, and vision-language-action models. The post Designing Automotive SoCs For The AI-Defined Vehicle appeared first on Semiconductor Engineering.",
       "readMinutes": 5,
-      "score": 97,
+      "score": 95,
       "isPrimary": true,
       "clusterId": "https://semiengineering.com/designing-automotive-socs-for-the-ai-defined-vehicle/",
       "clusterSize": 1,
@@ -1013,7 +1036,7 @@
       "summary": "Extending trusted Ethernet to the edge without making security itself too expensive for the nodes it is intended to reach. The post Securing Ethernet All The Way To The Automotive Edge appeared first on Semiconductor Engineering.",
       "image": "https://i0.wp.com/semiengineering.com/wp-content/uploads/2026/12/Rambus_Securing-Ethernet-Automotive-Edge-fig1.webp?resize=1643%2C632&ssl=1",
       "readMinutes": 4,
-      "score": 97,
+      "score": 95,
       "isPrimary": true,
       "clusterId": "https://semiengineering.com/securing-ethernet-all-the-way-to-the-automotive-edge/",
       "clusterSize": 1,
@@ -1028,7 +1051,7 @@
       "summary": "A rich set of building blocks for specialized components for high-performance computing and AI applications. The post Building A Stronger Foundation For Chiplet Innovation With UCIe 4.0 appeared first on Semiconductor Engineering.",
       "image": "https://i0.wp.com/semiengineering.com/wp-content/uploads/2026/12/Siemens_chiplet-innovation-UCIe-4-fig1.webp?resize=1536%2C1024&ssl=1",
       "readMinutes": 6,
-      "score": 97,
+      "score": 95,
       "isPrimary": true,
       "clusterId": "https://semiengineering.com/building-a-stronger-foundation-for-chiplet-innovation-with-ucie-4-0/",
       "clusterSize": 2,
@@ -1050,7 +1073,7 @@
       "excerpt": "Preserving the meaning and timing of physical information as it moves into the system, through preprocessing and inference, and back out as action. The post The Peripheral Challenge Of Physical AI appeared first on Semiconductor Engineering.",
       "image": "https://i0.wp.com/semiengineering.com/wp-content/uploads/2026/12/Cadence_Peripheral-Challenge-Physical-AI-fig1.webp?resize=1201%2C805&ssl=1",
       "readMinutes": 6,
-      "score": 97,
+      "score": 95,
       "isPrimary": true,
       "clusterId": "https://semiengineering.com/the-peripheral-challenge-of-physical-ai/",
       "clusterSize": 1,
@@ -1065,7 +1088,7 @@
       "summary": "Programmable power controls and AI-driven efficiency are expanding attack surfaces from chip-level voltage regulators to the electrical grid. The post Data Center Power Systems Become A Cybersecurity Battleground appeared first on…",
       "excerpt": "Programmable power controls and AI-driven efficiency are expanding attack surfaces from chip-level voltage regulators to the electrical grid. The post Data Center Power Systems Become A Cybersecurity Battleground appeared first on Semiconductor Engineering.",
       "readMinutes": 12,
-      "score": 85,
+      "score": 83,
       "isPrimary": true,
       "clusterId": "https://semiengineering.com/data-center-power-systems-become-a-cybersecurity-battleground/",
       "clusterSize": 1,
@@ -1080,7 +1103,7 @@
       "summary": "Some automotive functions already qualify as physical AI, but expanding autonomy raises new challenges for chip design, verification, and functional safety. The post Are Automobiles Physical AI? appeared first on Semiconductor Engineering.",
       "image": "https://i0.wp.com/semiengineering.com/wp-content/uploads/2026/12/Screenshot-2026-12-02-at-2.13.37-PM.png?resize=530%2C324&ssl=1",
       "readMinutes": 12,
-      "score": 97,
+      "score": 95,
       "isPrimary": true,
       "clusterId": "https://semiengineering.com/are-automobiles-physical-ai/",
       "clusterSize": 1,
@@ -1095,7 +1118,7 @@
       "summary": "A design aid to quickly evaluate a rad-hard point-of-load converter design and review its expected performance. The post Accelerating High-Reliability PoL Converter Design appeared first on Semiconductor Engineering.",
       "image": "https://i0.wp.com/semiengineering.com/wp-content/uploads/2026/12/Infineon_Accelerating-PoL-Converter-Design-fig1.webp?resize=940%2C640&ssl=1",
       "readMinutes": 2,
-      "score": 97,
+      "score": 95,
       "isPrimary": true,
       "clusterId": "https://semiengineering.com/accelerating-high-reliability-pol-converter-design/",
       "clusterSize": 1,
@@ -1110,7 +1133,7 @@
       "summary": "Advances in semiconductors, sensors, and AI are expanding what medical technology can accomplish. The post Medical Chips Move Beyond Monitoring Into AI, Automation, Brain Interfaces appeared first on Semiconductor Engineering.",
       "image": "https://i0.wp.com/semiengineering.com/wp-content/uploads/2026/12/UC-Berkeley-neurotwin.jpeg?resize=1018%2C524&ssl=1",
       "readMinutes": 18,
-      "score": 97,
+      "score": 95,
       "isPrimary": true,
       "clusterId": "https://semiengineering.com/medical-chips-move-beyond-monitoring-into-ai-automation-brain-interfaces/",
       "clusterSize": 1,
@@ -1123,7 +1146,8 @@
       "link": "https://openai.com/business/customer-stories/pillsbury",
       "published": "Thu, 03 Dec 2026 08:00:00 GMT",
       "summary": "Chief AI Officer Oz Benamram explains how AI could help lawyers draw on the firm’s prior work while keeping legal judgment in their hands.",
-      "score": 71,
+      "image": "https://images.ctfassets.net/kftzwdyauwt9/4X6eOKOY9LAkPWQjZz0PaA/e24a32e0928ab017396904c0f0568c7a/og.png?w=1600&h=900&fit=fill",
+      "score": 69,
       "isPrimary": true,
       "clusterId": "https://openai.com/business/customer-stories/pillsbury",
       "clusterSize": 1,
@@ -1139,7 +1163,7 @@
       "excerpt": "In just one year, the U.S. Department of Energy (DOE)’s Genesis Mission has gone from executive order to hundreds of projects ranging from fusion energy to critical materials. Darío Gil, under secretary for science at the U.S. DOE, and Ian Buck, vice president of hyperscale and high-performance computing at NVIDIA, took stock of the Genesis […]",
       "image": "https://blogs.nvidia.com/wp-content/uploads/2026/12/DAN17063-scaled.jpg",
       "readMinutes": 3,
-      "score": 66,
+      "score": 64,
       "isPrimary": true,
       "clusterId": "https://blogs.nvidia.com/blog/doe-genesis-mission-gtc-dc-26/",
       "clusterSize": 2,
@@ -1158,7 +1182,8 @@
       "link": "https://openai.com/index/the-demand-for-frontier-intelligence",
       "published": "Wed, 02 Dec 2026 20:00:00 GMT",
       "summary": "OpenAI Economic Research examines how business use of frontier reasoning models is growing and how usage varies across roles and capabilities.",
-      "score": 73,
+      "image": "https://images.ctfassets.net/kftzwdyauwt9/6OmckQSE6VeSswlbPSOkbg/755013556a6364910570cbdf1f3ea5fd/the-demand-for-frontier-intelligence-cover.png?w=1600&h=900&fit=fill",
+      "score": 71,
       "isPrimary": true,
       "clusterId": "https://openai.com/index/the-demand-for-frontier-intelligence",
       "clusterSize": 1,
@@ -1174,7 +1199,7 @@
       "excerpt": "AI writes more code, faster, but security still needs your judgment. See how GitHub combines static and AI-powered security analysis, right where you work. The post How do you build securely when AI is writing more of the code? appeared first on The GitHub Blog.",
       "image": "https://blog.github.com/media/blog/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/image-1.png",
       "readMinutes": 6,
-      "score": 74,
+      "score": 71,
       "isPrimary": true,
       "clusterId": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
       "clusterSize": 1,
@@ -1191,7 +1216,7 @@
       "image": "https://wp.technologyreview.com/wp-content/uploads/2026/04/North_Pole_Expedition_MIT_Tech_Rev_TimK_002top.jpg?w=840",
       "readMinutes": 4,
       "whyItMatters": "It signals potential supply chain breaches and regulatory risks for AI hardware distribution.",
-      "score": 99,
+      "score": 98,
       "isPrimary": true,
       "clusterId": "https://www.technologyreview.com/2026/12/02/1150424/the-download-nvidia-chip-smuggling-noise-pollution/",
       "clusterSize": 1,
