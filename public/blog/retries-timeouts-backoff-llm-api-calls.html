@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>
+  // Apply the saved theme before first paint (same key and default as home).
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('signal-theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<!-- Google tag (gtag.js). Loaded only after Accept All, including on later visits. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.loadSignalAnalytics = function () {
+    if (window.__signalGaLoaded) return;
+    window.__signalGaLoaded = true;
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-X1DTQNYD9T';
+    document.head.appendChild(script);
+    gtag('js', new Date());
+    gtag('config', 'G-X1DTQNYD9T');
+  };
+  try {
+    if (localStorage.getItem('signal_tech_cookie_consent') === 'all') window.loadSignalAnalytics();
+  } catch (e) {}
+</script>
+<title>Retries, Timeouts and Backoff for LLM API Calls: How to Fail Without Making Things Worse — Signal Tech</title>
+<script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;731d92636416465190a18afdda9b0619&quot;,&quot;spa&quot;:false}"></script>
+<meta name="description" content="Set separate deadlines for LLM calls, classify rate limits and failures, and use jitter, idempotency and retry budgets to keep a brief outage from spreading.">
+<meta name="author" content="Signal Tech">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://signaltechnews.com/blog/retries-timeouts-backoff-llm-api-calls">
+<link rel="alternate" type="application/rss+xml" title="Signal Tech: newsletter issues and weekly digests" href="https://signaltechnews.com/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Signal Tech">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Retries, Timeouts and Backoff for LLM API Calls: How to Fail Without Making Things Worse — Signal Tech">
+<meta property="og:description" content="Set separate deadlines for LLM calls, classify rate limits and failures, and use jitter, idempotency and retry budgets to keep a brief outage from spreading.">
+<meta property="og:url" content="https://signaltechnews.com/blog/retries-timeouts-backoff-llm-api-calls">
+<meta property="og:image" content="https://signaltechnews.com/assets/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SignalTechNews">
+<meta name="twitter:title" content="Retries, Timeouts and Backoff for LLM API Calls: How to Fail Without Making Things Worse — Signal Tech">
+<meta name="twitter:description" content="Set separate deadlines for LLM calls, classify rate limits and failures, and use jitter, idempotency and retry budgets to keep a brief outage from spreading.">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/og-preview.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://signaltechnews.com/#organization",
+      "name": "Signal Tech",
+      "url": "https://signaltechnews.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://signaltechnews.com/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://x.com/SignalTechNews",
+        "https://www.linkedin.com/company/signaltechnews",
+        "https://dailysignaltech.beehiiv.com"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://signaltechnews.com/blog/retries-timeouts-backoff-llm-api-calls#post",
+      "headline": "Retries, Timeouts and Backoff for LLM API Calls: How to Fail Without Making Things Worse",
+      "description": "Set separate deadlines for LLM calls, classify rate limits and failures, and use jitter, idempotency and retry budgets to keep a brief outage from spreading.",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "inLanguage": "en-GB",
+      "url": "https://signaltechnews.com/blog/retries-timeouts-backoff-llm-api-calls",
+      "image": "https://signaltechnews.com/assets/og-preview.png",
+      "author": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://signaltechnews.com/blog#page",
+        "url": "https://signaltechnews.com/blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://signaltechnews.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://signaltechnews.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Retries, Timeouts and Backoff for LLM API Calls: How to Fail Without Making Things Worse",
+          "item": "https://signaltechnews.com/blog/retries-timeouts-backoff-llm-api-calls"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/assets/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/home.css">
+<link rel="stylesheet" href="/assets/pages.css">
+</head>
+<body class="site-page blog-post">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="mast">
+  <div class="wrap">
+    <div class="mast-row">
+      <a href="/" class="wordmark" aria-label="Signal Tech home">
+        <img class="wordmark-mark" src="/assets/wordmark-s.svg?v=2" width="30" height="30" alt="">
+        <span>Tech</span>
+      </a>
+      <div class="mast-right">
+        <a class="mast-link" href="/digests">Digests</a>
+        <a class="mast-link" href="/blog">Blog</a>
+        <a class="mast-link" href="/engine">Engine</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="mast-account" id="accountBtn" data-account-btn aria-label="Log in to sync saved stories" title="Sign in with Google">
+          <span class="account-pill">
+            <svg class="account-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+            <span class="account-label">Log in</span>
+          </span>
+        </button>
+      </div>
+    </div>
+    <p class="tagline">Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.</p>
+  </div>
+</div>
+
+<div class="wrap page-wrap">
+  <main class="page-main" id="main" tabindex="-1">
+    <article class="issue-article">
+      <header class="page-head">
+        <p class="page-kicker">Guide</p>
+        <h1 class="page-title">Retries, Timeouts and Backoff for LLM API Calls: How to Fail Without Making Things Worse</h1>
+        <p class="page-sub">Innocent Ncube, based in Poland · <time datetime="2026-12-05">Saturday, 5 December 2026</time></p>
+      </header>
+      <div class="issue-body blog-body">
+<p>Your support chat starts returning blank replies. Some requests are waiting for the first token. Others have started streaming and then gone quiet. The SDK retries, your application retries, and customers press Send again. Requests keep piling up while the service is already struggling.</p>
+<p>Start with a deadline for the customer’s request and give one layer ownership of retries. Then decide which failures that layer may retry, how much time and traffic it can spend, and what the customer will see when it stops.</p>
+<h2>1. Put a timer on each phase</h2>
+<p>Give connection establishment, time to first token and the whole response separate limits. The connection timer bounds the wait to open a connection. Check whether your client includes DNS and TLS in that timer, and measure new connections separately from reused ones. AWS describes both connection and request timeouts and explains how missing pieces of connection setup can skew them. <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" rel="noopener">AWS Builders’ Library</a></p>
+<p>The first-token timer covers the wait for useful output. For a streaming reply, start tracking that wait once you send the request and stop it at the first event that carries what the user needs. A connection opening or a stream sending metadata is a different milestone. Log those events separately so you can see which phase used the time.</p>
+<p>Keep a deadline for finishing the whole stream. Pass the caller’s remaining time down to each attempt and leave room for whatever the application does after generation, such as validating a reply or handing it to a browser. Cancel outstanding work when the caller leaves or the deadline expires. Pick the limits from your latency target and timing data from the actual route. Record where a timeout fired so the next person can tell a slow connection from a slow generation.</p>
+<h2>2. Classify the failure before you retry</h2>
+<p>Try again on selected transient server errors, such as overload, or on a temporary network failure if a repeat is safe. Return validation errors to the application so it can correct the request. Handle a user cancellation as the end of the request. Classify errors by status and provider error details, and keep the provider request ID where your client exposes it.</p>
+<p>OpenAI documents a temporary rate-limit response as HTTP 429. If it carries a valid <code>Retry-After</code> value, wait at least that long and add a small random delay. If the waiting time exceeds the remaining deadline, defer the request or stop. On eligible failures without a usable hint, use capped exponential backoff with jitter. OpenAI also documents retryable overload responses and notes that unsuccessful requests can count towards per-minute limits. <a href="https://developers.openai.com/api/docs/guides/rate-limits" rel="noopener">OpenAI rate limits</a></p>
+<p>Anthropic documents a different 429 for reaching the spend cap. The Messages API gives it type <code>rate_limit_error</code> and sets <code>error.details.error_code</code> to <code>enforced_spend_limit_reached</code>. It carries no <code>retry-after</code> header, and retries, including automatic SDK retries, fail until access resumes. Route that case to the owner of the spend limit. Use the documented error details to distinguish it from temporary throttling. <a href="https://platform.claude.com/docs/en/api/rate-limits" rel="noopener">Claude API rate and spend limits</a></p>
+<h2>3. Give retries a budget and side effects an identity</h2>
+<p>Backoff increases the delay between attempts. Jitter spreads those attempts out so clients that failed together have a better chance of coming back at different times. Set both an attempt limit and an elapsed-time limit. Give the service a shared retry budget as well, so a surge of failures across many requests cannot consume all available capacity. Watch how often retries succeed and cut back when the dependency is struggling. <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" rel="noopener">AWS Builders’ Library</a> · <a href="https://developers.openai.com/api/docs/guides/rate-limits" rel="noopener">OpenAI rate limits</a></p>
+<p><strong>Illustrative example.</strong> Assume 120 clients each need one reply during the same outage, every attempt fails, and each client makes one original attempt plus up to three retries. With no retries you send 120 × 1 = 120 requests. If every client uses all its retries you send 120 × (1 + 3) = 480 requests, four times the original volume. Backoff spreads those attempts over time. An attempt budget cuts the number that can be sent.</p>
+<p>Count attempts at the provider boundary. Check whether your SDK already retries and choose where the policy lives. Give any operation with side effects, such as opening a support ticket, an idempotency key tied to the intended action. Reuse that key for a retry and look up the original result when completion is uncertain. A timeout tells you the caller stopped waiting. The side effect may already have happened. <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" rel="noopener">AWS Builders’ Library</a></p>
+<h2>4. Decide how the request ends</h2>
+<p>If no reply has started and you still have time, a cheaper route can be a reasonable fallback. Decide which requests it can handle and apply the same permission and quality rules there. Search results may be enough for a documentation question. For work the user can receive later, place it in a bounded queue with an expiry and a way to check progress.</p>
+<p>If the stream already delivered part of an answer, make the interruption visible. An automatic restart can append a different answer to the same conversation. Let a user request a fresh reply explicitly and keep any pending external action tied to its original key. When there is no suitable fallback, explain whether the user can try again or needs to contact support. Record that outcome separately from a completed answer.</p>
+<h2>Retry checklist</h2>
+<ul>
+<li><strong>Timers.</strong> Record connection time, time to first useful output and time to completion. Use a single end-to-end deadline across all attempts.</li>
+<li><strong>Error policy.</strong> Map provider errors to retry, defer, correct or stop. Honour server wait hints within the caller’s remaining time.</li>
+<li><strong>Budget.</strong> Track provider attempts per user request and share a retry budget across callers. Check the SDK’s retry settings.</li>
+<li><strong>Side effects.</strong> Record the operation key and result so a retry can recover a known outcome. Keep partial replies visibly incomplete.</li>
+<li><strong>Fallback.</strong> Decide which queue, simpler route or error fits each request. Include an exhausted budget and a broken stream in your release checks.</li>
+</ul>
+<p>Take one streaming route and write down what happens when the connection fails, the first token stalls or the stream ends early. Use the <a href="/toolkit">AI Engineering Toolkit</a> to record the rollout checks, the <a href="/blog/ai-api-rewrite-parity-checklist">API rewrite parity checklist</a> to compare error behaviour, and the <a href="/engine?workload=chat">chat workload in Signal Engine</a> to compare the cost of the available paths.</p>
+      </div>
+
+      <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
+    <h2 id="newsletterTitle">Friday Signal Briefing + free checklists</h2>
+    <p class="newsletter-note">Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.</p>
+    <div class="newsletter-embed">
+      <iframe data-newsletter-embed src="https://embeds.beehiiv.com/272d8e40-805d-4008-b4c0-75c73e67d0ef?slim=true" data-test-id="beehiiv-embed" title="Get Signal Tech in your inbox" height="70" width="100%" frameborder="0" scrolling="no" loading="lazy"></iframe>
+      <span class="newsletter-subscribe" aria-hidden="true">Subscribe</span>
+    </div>
+    <p class="newsletter-success" id="newsletterThanks" role="status" hidden></p>
+    <p class="newsletter-alt"><a href="https://dailysignaltech.beehiiv.com/?utm_source=signaltechnews&amp;utm_medium=blog&amp;utm_campaign=retries-timeouts-backoff-llm-api-calls" target="_blank" rel="noopener">Or subscribe on beehiiv &rarr;</a> · <a href="/toolkit">Explore the toolkit</a></p>
+  </section>
+      <nav class="page-actions issue-nav" aria-label="More posts">
+        <a class="page-btn" rel="prev" href="/blog/8b-vs-70b-open-weights-production">&larr; Previous</a>
+        <a class="page-btn" href="/blog">All posts</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer>
+    <p class="footer-contact">Contact: <a data-contact-email href="mailto:SignalTech.News@gmail.com">SignalTech.News@gmail.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
+    <nav class="footer-legal" aria-label="Publication">
+      <a href="/issues">Newsletter archive</a>
+      <a href="/blog">Blog</a>
+      <a href="/engine">Engine</a>
+      <a href="/toolkit">Toolkit</a>
+      <a href="/about">About</a>
+      <a href="/editorial">Editorial</a>
+      <a href="/methodology">How we select</a>
+      <a href="/advertise">Advertise</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+    </nav>
+    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech. All rights reserved.</p>
+  </footer>
+</div>
+
+<div id="cookieBanner" class="cookie-banner" role="dialog" aria-labelledby="cookieBannerTitle" aria-describedby="cookieBannerText" hidden>
+  <div>
+    <p class="cookie-banner-title" id="cookieBannerTitle">Cookies on Signal Tech</p>
+    <p class="cookie-banner-copy" id="cookieBannerText">Essential storage remembers your settings on this device. Google Analytics runs only if you allow it. Read the <a href="/privacy">Privacy Policy</a>.</p>
+  </div>
+  <div class="cookie-banner-actions">
+    <button type="button" class="cookie-essential" id="cookieEssential">Essential Only</button>
+    <button type="button" class="cookie-accept" id="cookieAccept">Accept All</button>
+  </div>
+</div>
+<script src="/assets/site-chrome.js" defer></script>
+
+</body>
+</html>
