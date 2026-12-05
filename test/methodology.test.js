@@ -14,8 +14,7 @@ test('methodology page lists configured sources and the real score', () => {
   assert.match(html, /simple score that favours recent stories/);
   assert.doesNotMatch(html, /scripts\/fetch-news\.js|score\.js|\+28/);
   assert.match(html, /Why it matters/);
-  assert.equal(NEWS_FEEDS.length, 22);
-  assert.match(html, /News feeds \(22\)/);
+  assert.ok(html.includes(`News feeds (${NEWS_FEEDS.length})`));
   assert.equal(html.includes('nasa.gov'), false);
   assert.equal(html.includes('spacenews.com'), false);
   for (const feed of NEWS_FEEDS) assert.ok(html.includes(feed.url), feed.name);
@@ -24,4 +23,10 @@ test('methodology page lists configured sources and the real score', () => {
   for (const sub of SUBREDDITS) assert.ok(html.includes(`r/${sub}`), sub);
   assert.equal(html.includes('Hacker News'), false);
   assert.match(html, /embeds\.beehiiv\.com\/272d8e40-805d-4008-b4c0-75c73e67d0ef/);
+});
+
+test('advertise page counts the configured feeds, paper categories and communities', () => {
+  const html = fs.readFileSync(new URL('../public/advertise.html', import.meta.url), 'utf8');
+  const count = NEWS_FEEDS.length + REVIEW_FEEDS.length + CATEGORIES.length + SUBREDDITS.length;
+  assert.ok(html.includes(`Configured sources</a></dt><dd>${count}</dd>`));
 });

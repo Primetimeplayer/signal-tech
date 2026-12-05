@@ -175,6 +175,52 @@ test('hung locale fetch falls back to static JSON without leaving the skeleton u
   assert.equal(errors.some((message) => /malformed|JSON/.test(message)), false);
 });
 
+test('the unfiltered homepage shows three stories per source across pages', async (t) => {
+  const server = await startServer();
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+
+  const joho = Array.from({ length: 5 }, (_, i) => ({
+    ...staticStory,
+    source: 'Joho no Todai',
+    title: `Joho developer tools ${i + 1}`,
+    link: `https://joho-todai.com/en/developer-tools-${i + 1}/`,
+    score: 90 - i,
+  }));
+  const others = Array.from({ length: 18 }, (_, i) => ({
+    ...staticStory,
+    source: `Publisher ${i + 1}`,
+    title: `Software update ${i + 1}`,
+    link: `https://example.test/software-update-${i + 1}`,
+    score: 50,
+  }));
+  const { dom } = await openDashboard(server.address().port, async (url) => {
+    if (String(url).includes('data/news.json')) return jsonResponse({ items: [...joho, ...others] });
+    return jsonResponse({ items: [] });
+  });
+  t.after(() => dom.window.close());
+
+  const doc = dom.window.document;
+  const johoLinks = (selector) => [...doc.querySelectorAll(selector)]
+    .map((link) => link.href)
+    .filter((href) => joho.some((item) => item.link === href))
+    .sort();
+  const grid = '#feed a[data-recent-title]';
+  const expected = joho.slice(0, 3).map((item) => item.link).sort();
+  await waitFor(() => johoLinks(grid).length, 2000);
+  assert.deepEqual(johoLinks(grid), expected);
+  assert.deepEqual(johoLinks('#river a'), expected);
+
+  assert.notEqual(doc.getElementById('loadMoreWrap').style.display, 'none');
+  doc.getElementById('loadMoreBtn').click();
+  assert.deepEqual(johoLinks(grid), expected);
+  assert.equal(doc.getElementById('loadMoreWrap').style.display, 'none');
+
+  const source = doc.getElementById('sourceFilter');
+  source.value = 'Joho no Todai';
+  source.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  assert.deepEqual(johoLinks(grid), joho.map((item) => item.link).sort());
+});
+
 test('a failed feed hides the skeleton and loading line and offers Retry Connection', async (t) => {
   const server = await startServer();
   const { port } = server.address();
@@ -312,7 +358,7 @@ test('missing and broken card images use a branded tile', async (t) => {
 
   const published = '2026-10-09T17:25:39.000Z';
   const item = (title, category, image) => ({
-    source: category === 'reviews' ? 'The Verge Reviews' : 'The Verge',
+    source: category === 'reviews' ? 'The Verge Reviews' : `Layout publisher ${title}`,
     category,
     title,
     link: `https://example.test/${title.toLowerCase()}`,
@@ -654,6 +700,7 @@ test('Signal Brief matches all nine guides and favors concrete headline subjects
   ];
   const items = cases.map(({ title, summary, excerpt }, index) => ({
     ...staticStory,
+    source: `Guide fixture publisher ${index + 1}`,
     title,
     summary,
     excerpt,

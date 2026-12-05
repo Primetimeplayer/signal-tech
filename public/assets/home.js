@@ -59,6 +59,7 @@
 
   const AUTO_REFRESH_MS = 300000;
   const PAGE_SIZE = 18;
+  const HOME_SOURCE_LIMIT = 3;
   const SEARCH_DEBOUNCE_MS = 150;
 
   const SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
@@ -1147,6 +1148,18 @@ initAuth();
     }
   }
 
+  function limitHomeSources(items) {
+    const counts = new Map();
+    return items.filter((item) => {
+      const source = decodeEntities(item.source || '').trim().toLowerCase();
+      if (!source) return true;
+      const count = counts.get(source) || 0;
+      if (count >= HOME_SOURCE_LIMIT) return false;
+      counts.set(source, count + 1);
+      return true;
+    });
+  }
+
   // opts.ignoreSource / opts.ignoreDate leave that one control out, so the
   // source and date menus can show how many stories each choice would give.
   function getFilteredItems(opts = {}) {
@@ -1171,7 +1184,7 @@ initAuth();
         })
       : allItems;
 
-    return baseItems.filter((i) => {
+    const items = baseItems.filter((i) => {
       if (isPromoItem(i)) return false;
       const matchesCat = matchesVertical(i, activeFilter);
       const matchesSource = opts.ignoreSource || activeSource === 'all' || i.source === activeSource;
@@ -1184,6 +1197,8 @@ initAuth();
 
       return matchesCat && matchesSource && matchesDate && matchesTerm && matchesHw && matchesSaved;
     });
+    if (hasActiveFilters() || opts.ignoreSource || opts.ignoreDate) return items;
+    return limitHomeSources(items);
   }
 
   // True when anything narrows the feed away from its default, unfiltered view.
@@ -1931,7 +1946,7 @@ initAuth();
       else document.body.appendChild(riverEl);
     }
     riverEl.removeAttribute('style');
-    const riverItems = allItems
+    const riverItems = limitHomeSources(allItems)
       .filter(i => (i.score || 0) < 92)
       .sort((a, b) => new Date(b.published || 0) - new Date(a.published || 0))
       .slice(0, 20);

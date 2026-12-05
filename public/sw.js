@@ -19,7 +19,7 @@ const GUIDE_PAGES = [
   "./blog/sandboxing-ai-coding-agents-mcp.html"
 ];
 // END GENERATED GUIDE PRECACHE
-const VERSION = 'signal-tech-v53-' + GUIDE_REVISION;
+const VERSION = 'signal-tech-v54-' + GUIDE_REVISION;
 const CACHE = VERSION;
 const IMAGE_CACHE = VERSION + '-images';
 const IMAGE_LIMIT = 60;

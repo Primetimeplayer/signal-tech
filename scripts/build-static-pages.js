@@ -54,6 +54,7 @@ export const SITE = 'https://signaltechnews.com';
 const NEWSLETTER = 'https://dailysignaltech.beehiiv.com';
 const USER_AGENT = 'signal-personal-dashboard/1.0 (+https://github.com/Primetimeplayer/signal-tech)';
 const DATE_ID = /^\d{4}-\d{2}-\d{2}$/;
+const METHODOLOGY_UPDATED = '2026-12-05';
 
 export const ORGANIZATION = {
   '@type': 'NewsMediaOrganization',
@@ -998,7 +999,7 @@ export function methodologyPage(chrome) {
       <header class="page-head">
         <p class="page-kicker">Desk</p>
         <h1 class="page-title">How we select stories</h1>
-        <p class="page-sub">Last updated <time datetime="2026-11-28">28 November 2026</time></p>
+        <p class="page-sub">Last updated <time datetime="${METHODOLOGY_UPDATED}">${longDate(METHODOLOGY_UPDATED)}</time></p>
       </header>
       <div class="issue-body blog-body">
         <h2>Who picks</h2>
@@ -1033,7 +1034,7 @@ export function methodologyPage(chrome) {
         <h2>Source list</h2>
         <p>These are the sources configured today. This list is rebuilt from that configuration, so it stays in step with the desk. Nothing is added by hand on this page.</p>
         <h3>News feeds (${news.length})</h3>
-        <p>Each feed contributes a short recent list. A story is then kept only if it matches the topics above, and sale headlines are dropped.</p>
+        <p>Each feed contributes a short recent list of stories that match the topics above. Consumer gaming, AI toys and sale headlines are filtered out. The unfiltered homepage shows up to three stories per source. Use the source filter to see more from a publisher.</p>
         ${sourceLinks(news)}
         <h3>Review feeds (${reviews.length})</h3>
         <p>Each review feed contributes a short recent list.</p>
@@ -1061,7 +1062,7 @@ export function methodologyPage(chrome) {
       description: 'How Signal Tech chooses stories: the human check, a simple score, and the sources we read.',
       url,
       inLanguage: 'en-GB',
-      dateModified: '2026-11-28',
+      dateModified: METHODOLOGY_UPDATED,
       publisher: { '@id': ORGANIZATION['@id'] },
     },
     {
@@ -1378,7 +1379,15 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
   const newestIssue = issues[0] ? issues[0].date : '';
   const newestDigest = builtDigests[0] ? day(builtDigests[0].generatedAt) : '';
   const newestPost = posts[0] ? posts[0].date : '';
-  const extra = { '/': dataDay, '/digests': newestDigest, '/issues': newestIssue, '/blog': newestPost, '/engine': pricing.lastUpdated, '/advertise': maxDay(newestIssue, newestPost) };
+  const extra = {
+    '/': dataDay,
+    '/digests': newestDigest,
+    '/issues': newestIssue,
+    '/blog': newestPost,
+    '/engine': pricing.lastUpdated,
+    '/advertise': maxDay(newestIssue, newestPost),
+    '/methodology': METHODOLOGY_UPDATED,
+  };
   const urls = STATIC_PAGES.map(([loc, file]) => {
     const full = `${SITE}${loc}`;
     const fromGit = file ? gitDay(`public/${file}`) : '';
@@ -1387,9 +1396,6 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
   issues.forEach((i) => urls.push({ loc: `${SITE}/issues/${i.date}`, lastmod: maxDay(i.date, day(i.fetchedAt)) }));
   builtDigests.forEach((d) => urls.push({ loc: `${SITE}/digests/${d.id}`, lastmod: day(d.generatedAt) }));
   posts.forEach((p) => urls.push({ loc: `${SITE}/blog/${p.slug}`, lastmod: p.date }));
-  for (const u of urls) {
-    if (u.loc === `${SITE}/methodology` && !u.lastmod) u.lastmod = '2026-11-28';
-  }
   put('sitemap.xml', buildSitemap(urls));
 
   if (removed.length) log(`removed ${removed.length} unpublished blog page(s): ${removed.join(', ')}`);

@@ -64,6 +64,7 @@ export const FEEDS = [
   { name: 'VentureBeat', category: 'news', url: 'https://venturebeat.com/feed/' },
   { name: 'The Next Web', category: 'news', url: 'https://thenextweb.com/feed' },
   { name: 'Reuters Tech', category: 'news', url: 'https://www.reuters.com/technology/rss' },
+  { name: 'Joho no Todai', category: 'news', url: 'https://joho-todai.com/en/rss/' },
 ];
 
 export function buildNewsFeeds(region, language, baseFeeds = FEEDS) {
@@ -81,14 +82,14 @@ export function buildNewsFeeds(region, language, baseFeeds = FEEDS) {
 // off the list so politics, crime, and lifestyle do not slip through.
 const TOPIC_TERMS = [
   'software', 'developer', 'programmer', 'programming', 'open source', 'github',
-  'devops', 'sdk', 'compiler', 'kubernetes', 'linux', 'api',
+  'devops', 'sdk', 'compiler', 'development branch', 'kubernetes', 'linux', 'api',
   'ai', 'artificial intelligence', 'machine learning', 'llm', 'gpt', 'claude',
   'grok', 'openai', 'chatbot', 'generative', 'neural network', 'language model',
   'chip', 'semiconductor', 'silicon', 'gpu', 'cpu', 'tpu', 'nvidia', 'amd', 'intel',
   'arm', 'foundry', 'wafer', 'process node',
   'cybersecurity', 'cyber security', 'malware', 'ransomware', 'vulnerability',
   'encryption', 'encrypted', 'infosec', 'zero-day', 'zero day',
-  'software supply chain',
+  'software supply chain', 'data breach',
   'hardware', 'data center',
   'quantum',
 ];
@@ -119,10 +120,15 @@ function termMatcher(term) {
 }
 
 const TOPIC_MATCHERS = TOPIC_TERMS.map(termMatcher);
+const CONSUMER_GAMING_HEADLINE = /\b(?:steam[\s-]+(?:deck|machine|controller|next[\s-]+fest|sale)|loot box(?:es)?|gaming[\s-]+(?:handhelds?|consoles?|laptops?|deals?))\b/i;
+const GAMING_ENGINEERING_HEADLINE = /\b(?:game engine|sdk|kernel|drivers?|source code|zero[- ]day|vulnerabilit(?:y|ies))\b/i;
+const CONSUMER_AI_HEADLINE = /\b(?:ai(?:-powered)? (?:chatbot |companion |kids['’]? )?toys?|chatbot toys?|promotes?\s+ai\b.*\bfor pay)\b/i;
 
 export function storyMatchesTopics(item) {
   const title = item?.title || '';
   const summary = item?.summary || '';
+  const consumerGaming = CONSUMER_GAMING_HEADLINE.test(title) && !GAMING_ENGINEERING_HEADLINE.test(title);
+  if (consumerGaming || CONSUMER_AI_HEADLINE.test(title)) return false;
   return TOPIC_MATCHERS.some((matcher) => matcher.test(title) || matcher.test(summary));
 }
 
@@ -136,22 +142,28 @@ async function fetchFeed(feed, parseFeed) {
   try {
     const parsed = await parseFeed(feed);
     const google = feed.url.includes('news.google.com');
-    return Promise.all(parsed.items.slice(0, ITEMS_PER_FEED).map(async (item) => {
-      const image = await enrichStoryImage(item, item.link);
+    const candidates = parsed.items.map((item) => {
       const rawTitle = item.title?.trim() || '(untitled)';
       const headline = google ? splitGoogleTitle(rawTitle) : { title: rawTitle, source: feed.name };
       const rawSummary = item.contentSnippet ?? item.content ?? '';
-      const summary = google ? '' : cleanSummary(rawSummary);
-      const longExcerpt = google ? '' : excerpt(rawSummary, 420);
-      const minutes = google ? 0 : readMinutes(item);
-      return {
+      const story = {
         source: headline.source,
         category: feed.category,
         title: cleanTitle(headline.title) || '(untitled)',
         link: item.link,
         published: item.pubDate ?? item.isoDate ?? null,
-        summary,
-        ...(longExcerpt && longExcerpt !== summary ? { excerpt: longExcerpt } : {}),
+        summary: google ? '' : cleanSummary(rawSummary),
+      };
+      return { item, story, rawSummary };
+    }).filter(({ story }) => storyMatchesTopics(story)).slice(0, ITEMS_PER_FEED);
+
+    return Promise.all(candidates.map(async ({ item, story, rawSummary }) => {
+      const image = await enrichStoryImage(item, story.link);
+      const longExcerpt = google ? '' : excerpt(rawSummary, 420);
+      const minutes = google ? 0 : readMinutes(item);
+      return {
+        ...story,
+        ...(longExcerpt && longExcerpt !== story.summary ? { excerpt: longExcerpt } : {}),
         ...(image ? { image } : {}),
         ...(minutes ? { readMinutes: minutes } : {}),
       };
@@ -205,9 +217,7 @@ export async function runNewsFetcher({
   }
 
   const results = successfulFeeds.flat();
-  const topicItems = dedupe(results)
-    .filter(storyMatchesTopics)
-    .sort((a, b) => new Date(b.published ?? 0) - new Date(a.published ?? 0));
+  const topicItems = dedupe(results).sort((a, b) => new Date(b.published ?? 0) - new Date(a.published ?? 0));
   const kept = topicItems.filter((item) => !isPromo(item.title));
   const promoDropped = topicItems.length - kept.length;
   let items = carryOverNotes(kept, outputPath);

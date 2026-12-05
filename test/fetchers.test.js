@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import Parser from 'rss-parser';
 
-import { runNewsFetcher, storyMatchesTopics } from '../scripts/fetch-news.js';
+import { FEEDS, runNewsFetcher, storyMatchesTopics } from '../scripts/fetch-news.js';
 import { runReviewsFetcher } from '../scripts/fetch-reviews.js';
 import { runRedditFetcher } from '../scripts/fetch-reddit.js';
 import { runPapersFetcher } from '../scripts/fetch-papers.js';
@@ -148,7 +148,14 @@ test('topic allow-list matches words, not substrings inside unrelated words', ()
   assert.equal(matches('Weekly roundup', 'A ransomware breach'), true);
   assert.equal(matches('SpaceX launches a rocket to orbit'), false);
   assert.equal(matches('Steam sale boosts PC gaming'), false);
+  assert.equal(matches('Steam Deck gaming handheld gets an AMD GPU', 'The console runs Linux.'), false);
+  assert.equal(matches('Steam Next Fest is cancelled', 'An independent developer proposed an alternative.'), false);
+  assert.equal(matches('An online marketplace bans AI chatbot toys'), false);
+  assert.equal(matches('AI kids’ toys are going out of fashion'), false);
+  assert.equal(matches('A social media account promotes AI launches for pay'), false);
   assert.equal(matches('E-sports league sells tickets'), false);
+  assert.equal(matches('Godot makes console porting tools available to developers'), true);
+  assert.equal(matches('Linux kernel patches a vulnerability on Steam Deck'), true);
   assert.equal(matches('Developers ship new software for Linux'), true);
 
   assert.equal(matches('Senate passes the budget after a late vote'), false);
@@ -161,6 +168,39 @@ test('topic allow-list matches words, not substrings inside unrelated words', ()
   assert.equal(matches('Campaign funding sets a new record'), false);
   assert.equal(matches('Local school board meets tonight'), false);
   assert.equal(matches(''), false);
+});
+
+test('Joho no Todai RSS keeps qualifying stories beyond the first twelve entries', async (t) => {
+  const outputPath = await createOutput(t, 'news.json');
+  const feed = FEEDS.find(({ name }) => name === 'Joho no Todai');
+  assert.ok(feed);
+
+  const entry = (title, slug, description) => `<item>
+    <title>${title}</title>
+    <link>https://joho-todai.com/en/${slug}/</link>
+    <guid>https://joho-todai.com/en/${slug}/</guid>
+    <pubDate>Sat, 05 Dec 2026 15:16:00 GMT</pubDate>
+    <description>${description}</description>
+  </item>`;
+  const gaming = Array.from({ length: 12 }, (_, i) => entry(
+    `Steam Deck performance test ${i + 1}`, `steam-deck-test-${i + 1}`, 'The gaming handheld runs Linux on an AMD GPU.'
+  ));
+  const xml = `<rss version="2.0"><channel><title>Joho no Todai (English)</title>
+    <link>https://joho-todai.com/</link><language>en</language>
+    ${gaming.join('\n')}
+    ${entry('Godot adds console porting tools', 'godot-console-tools', 'The open-source engine adds a kit for developers.')}
+    ${entry('A brokerage issues its findings', 'brokerage-breach', 'The report explains the cause of the data breach.')}
+  </channel></rss>`;
+
+  await runNewsFetcher({ ...TEST_OPTIONS, outputPath, feeds: [feed], parseFeed: async () => rssParser.parseString(xml) });
+
+  const { count, items } = await readJson(outputPath);
+  assert.equal(count, 2);
+  assert.deepEqual(items.map((item) => item.link), [
+    'https://joho-todai.com/en/godot-console-tools/',
+    'https://joho-todai.com/en/brokerage-breach/',
+  ]);
+  assert.ok(items.every((item) => item.source === feed.name && item.category === 'news'));
 });
 
 test('reviews preserves existing output when every feed request fails', async (t) => {

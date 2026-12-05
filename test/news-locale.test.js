@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import Parser from 'rss-parser';
 
-import { runNewsFetcher, buildNewsFeeds } from '../scripts/fetch-news.js';
+import { FEEDS, runNewsFetcher, buildNewsFeeds } from '../scripts/fetch-news.js';
 import {
   applyLocaleParams,
   googleNewsUrl,
@@ -56,11 +56,13 @@ test('locale query is applied to publisher feeds and skipped for The Verge', () 
   assert.equal(wired.searchParams.get('gl'), 'GB');
   assert.equal(wired.searchParams.get('hl'), 'en-US');
 
+  const joho = new URL(byName['Joho no Todai']);
+  assert.equal(`${joho.origin}${joho.pathname}`, 'https://joho-todai.com/en/rss/');
   assert.equal(byName['Google News'], undefined);
   assert.equal(feeds.some((feed) => feed.url.includes('news.google.com')), false);
   assert.equal(feeds.some((feed) => feed.name === 'NASA'), false);
   assert.equal(feeds.some((feed) => feed.name === 'SpaceNews'), false);
-  assert.equal(feeds.length, 22);
+  assert.equal(feeds.length, FEEDS.length);
   assert.equal(feeds.some((feed) => feed.name === 'GitHub Blog'), true);
   assert.equal(feeds.some((feed) => feed.name === 'PC Gamer'), false);
 });
