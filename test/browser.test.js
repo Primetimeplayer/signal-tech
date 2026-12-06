@@ -2106,4 +2106,147 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
     assert.equal(resourceErrors.length, 0, `Local dashboard resources failed to load: ${JSON.stringify(resourceErrors)}`);
   });
 
+  await t.test('renders styled blog controls and guides at 390px and on desktop in both themes', async () => {
+    await driver.setWindowRect(1280, 950);
+    // A same-origin frame sets the actual content viewport. Firefox enforces
+    // a minimum outer-window width that is wider than a phone.
+    const inspect = (route, width, height, theme) => driver.executeScript(`
+      const [route, width, height, theme] = arguments;
+      localStorage.setItem('signal-theme', theme);
+      const frame = document.createElement('iframe');
+      Object.assign(frame.style, {
+        position: 'absolute', top: '0', left: '0',
+        width: width + 'px', height: height + 'px', border: '0'
+      });
+      return new Promise((resolve, reject) => {
+        frame.addEventListener('load', () => {
+          try {
+            const view = frame.contentWindow;
+            const doc = view.document;
+            const root = doc.documentElement;
+            const select = (selector) => doc.querySelector(selector);
+            const style = (selector) => view.getComputedStyle(select(selector));
+            const size = (selector) => select(selector).getBoundingClientRect();
+            const surface = (selector) => ({
+              border: style(selector).borderTopWidth,
+              borderStyle: style(selector).borderTopStyle,
+              radius: style(selector).borderTopLeftRadius,
+              padding: parseFloat(style(selector).paddingTop),
+              background: style(selector).backgroundColor
+            });
+            const result = {
+              viewport: [view.innerWidth, view.innerHeight],
+              theme: root.dataset.theme,
+              overflow: root.scrollWidth > root.clientWidth,
+              css: select('link[href*="/assets/publication.css?v="]').getAttribute('href')
+            };
+            if (doc.body.classList.contains('blog-page')) {
+              const input = select('[data-guide-query]');
+              const clear = select('[data-guide-clear]');
+              Object.assign(result, {
+                fieldset: !!select('.guide-filters fieldset'),
+                pill: surface('[data-topic-filter="compute"]'),
+                active: surface('[data-topic-filter="all"]'),
+                pillGap: style('.guide-topics').columnGap,
+                search: surface('[data-guide-query]'),
+                searchHeight: size('[data-guide-query]').height,
+                searchWidth: size('[data-guide-query]').width,
+                filterWidth: size('.guide-filters').width,
+                searchIcon: size('.guide-search-icon').width,
+                surfaces: ['.guide-card', '.guide-feature', '.guide-feature-tool'].map(surface),
+                gridColumns: style('.guide-grid').gridTemplateColumns.split(' ').length,
+                gridGap: parseFloat(style('.guide-grid').gap),
+                titleDecoration: style('.guide-card h2 a').textDecorationLine,
+                actionDecoration: style('.guide-read').textDecorationLine,
+                titleSize: parseFloat(style('.guide-card h2').fontSize),
+                featureSize: parseFloat(style('.guide-feature h2').fontSize),
+                summarySize: parseFloat(style('.guide-card p').fontSize),
+                metadata: [style('.guide-meta').textTransform, style('.guide-meta').fontFamily]
+              });
+              input.focus();
+              result.searchFocus = style('[data-guide-query]').outlineStyle;
+              input.value = 'unlisted workload to exercise the search clear button';
+              input.dispatchEvent(new view.Event('input'));
+              result.clearRevealed = !clear.hidden && size('[data-guide-clear]').width > 0;
+              clear.click();
+              result.clearReset = clear.hidden && input.value === '' && doc.activeElement === input;
+            } else {
+              const measure = doc.createElement('span');
+              measure.style.cssText = 'position:absolute; width:68ch; height:0';
+              select('.guide-reading-layout').append(measure);
+              Object.assign(result, {
+                reading: size('.guide-reading').width,
+                readingLimit: measure.getBoundingClientRect().width,
+                tocMobile: style('.guide-toc-mobile').display,
+                tocDesktop: style('.guide-toc-desktop').position,
+                table: style('.blog-table').overflowX,
+                builderStack: surface('.builder-stack'),
+                toolkit: surface('.guide-resources a[href="/toolkit"]')
+              });
+            }
+            resolve(result);
+          } catch (error) {
+            reject(error);
+          } finally {
+            frame.remove();
+          }
+        }, { once: true });
+        frame.src = route;
+        document.body.append(frame);
+      });
+    `, [route, width, height, theme]);
+
+    for (const [width, height] of [[390, 844], [1200, 900]]) {
+      for (const theme of ['dark', 'light']) {
+        const label = `${width}×${height} ${theme}`;
+        const blog = await inspect('/blog.html', width, height, theme);
+        assert.deepEqual(blog.viewport, [width, height], label);
+        assert.equal(blog.theme, theme, label);
+        assert.equal(blog.overflow, false, label);
+        assert.equal(blog.fieldset, false, label);
+        assert.equal(blog.pillGap, '8px', label);
+        assert.equal(blog.pill.border, '1px', label);
+        assert.ok(parseFloat(blog.pill.radius) >= 18, label);
+        assert.notEqual(blog.active.background, blog.pill.background, label);
+        assert.equal(blog.search.border, '1px', label);
+        assert.equal(blog.search.radius, '12px', label);
+        if (theme === 'dark') assert.doesNotMatch(blog.search.background, /255,\s*255,\s*255|transparent/, label);
+        assert.ok(blog.searchHeight >= 44 && blog.searchIcon > 0, label);
+        assert.equal(blog.searchFocus, 'solid', label);
+        assert.ok(blog.clearRevealed && blog.clearReset, label);
+        for (const card of blog.surfaces) {
+          assert.equal(card.border, '1px', label);
+          assert.equal(card.borderStyle, 'solid', label);
+          assert.equal(card.radius, '12px', label);
+          assert.ok(card.padding >= 18, label);
+          assert.notEqual(card.background, 'rgba(0, 0, 0, 0)', label);
+        }
+        assert.equal(blog.gridColumns, width === 390 ? 1 : 2, label);
+        assert.ok(blog.gridGap >= 16, label);
+        assert.equal(blog.titleDecoration, 'none', label);
+        assert.equal(blog.actionDecoration, 'none', label);
+        assert.equal(blog.metadata[0], 'uppercase', label);
+        assert.match(blog.metadata[1], /monospace/, label);
+        assert.ok(blog.summarySize >= 14 && blog.summarySize <= 15, label);
+        if (width === 390) {
+          assert.ok(Math.abs(blog.searchWidth - blog.filterWidth) < 1, label);
+          assert.ok(blog.titleSize >= 18 && blog.titleSize <= 20, label);
+          assert.ok(blog.featureSize >= 21 && blog.featureSize <= 22, label);
+        }
+
+        const article = await inspect('/blog/hosted-llm-apis-vs-dedicated-gpus.html', width, height, theme);
+        assert.deepEqual(article.viewport, [width, height], label);
+        assert.equal(article.css, blog.css, label);
+        assert.equal(article.theme, theme, label);
+        assert.equal(article.overflow, false, label);
+        assert.ok(article.reading <= article.readingLimit + 1, label);
+        assert.equal(article.table, 'auto', label);
+        assert.equal(article.builderStack.border, '1px', label);
+        assert.equal(article.toolkit.border, '1px', label);
+        if (width === 390) assert.equal(article.tocMobile, 'block', label);
+        else assert.equal(article.tocDesktop, 'sticky', label);
+      }
+    }
+  });
+
 });

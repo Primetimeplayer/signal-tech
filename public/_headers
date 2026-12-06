@@ -23,8 +23,8 @@ https://:version.signal-tech.pages.dev/*
 /data/*
   Cache-Control: public, max-age=0, must-revalidate
 
-# CSS and JS are not fingerprinted, so revalidate every time (the service
-# worker already serves them stale-while-revalidate).
+# Revalidate CSS and JS. Publication pages use versioned URLs for their
+# stylesheet and guide controls.
 /assets/*.js
   Cache-Control: public, max-age=0, must-revalidate
 

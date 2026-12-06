@@ -5,7 +5,7 @@
    with a 308 to /page, so redirects are passed through to the browser and
    cached copies are stored without the redirected flag. */
 // BEGIN GENERATED GUIDE PRECACHE
-const GUIDE_REVISION = '9521843b9f45';
+const GUIDE_REVISION = 'a7a6eba2c6c3';
 const GUIDE_PAGES = [
   "./blog/8b-vs-70b-open-weights-production.html",
   "./blog/ai-accelerator-portability-checklist.html",
@@ -31,8 +31,12 @@ const DIGEST_PAGES = [
   "./digests/2026-11-24.html",
   "./digests/2026-12-01.html"
 ];
+const PUBLICATION_ASSETS = [
+  "./assets/publication.css?v=1dc2fbf6dfdb",
+  "./assets/blog.js?v=cd4c8e5539e5"
+];
 // END GENERATED GUIDE PRECACHE
-const VERSION = 'signal-tech-v55-' + GUIDE_REVISION;
+const VERSION = 'signal-tech-v56-' + GUIDE_REVISION;
 const CACHE = VERSION;
 const IMAGE_CACHE = VERSION + '-images';
 const IMAGE_LIMIT = 60;
@@ -61,9 +65,9 @@ const SHELL = [
   './assets/home.css',
   './assets/home.js',
   './assets/pages.css',
+  ...PUBLICATION_ASSETS,
   './assets/site-chrome.js',
   './assets/digests.js',
-  './assets/blog.js',
   ...ENGINE_ASSETS,
   './ui-i18n.js',
   './recent-items.js',
@@ -104,7 +108,10 @@ function scopeUrl(path) {
 
 const PRECACHED_PAGE_KEYS = new Map([ENGINE_PAGE, './blog.html', './digests.html', ...GUIDE_PAGES, ...DIGEST_PAGES].flatMap((page) => {
   const { pathname, href } = scopeUrl(page);
-  return [[pathname, href], [pathname.slice(0, -5), href]];
+  const cleanPath = pathname.slice(0, -5);
+  const keys = [[pathname, href], [cleanPath, href]];
+  if (page === './blog.html' || page.startsWith('./blog/')) keys.push([cleanPath + '/index.html', href]);
+  return keys;
 }));
 
 function precachedPageKey(url) {

@@ -51,6 +51,13 @@ import {
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = path.join(ROOT, 'public');
+function versionedAsset(filename) {
+  const revision = createHash('sha256').update(fs.readFileSync(path.join(PUBLIC, 'assets', filename))).digest('hex').slice(0, 12);
+  return `/assets/${filename}?v=${revision}`;
+}
+
+const PUBLICATION_STYLE = versionedAsset('publication.css');
+const GUIDE_FILTER_SCRIPT = versionedAsset('blog.js');
 const monetization = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'monetization.json'), 'utf8'));
 export const SITE = 'https://signaltechnews.com';
 const NEWSLETTER = 'https://dailysignaltech.beehiiv.com';
@@ -348,7 +355,10 @@ export function readChrome(digestsHtml) {
   if (!head || !assets || !newsletter) throw new Error('public/digests.html does not have the expected head or newsletter template');
   return {
     preamble: head[1].trimEnd(),
-    assets: assets[1].replace(/<link rel="preload"[^>]*>\s*/g, '').trimEnd(),
+    assets: assets[1]
+      .replace(/<link rel="preload"[^>]*>\s*/g, '')
+      .replace(/<!-- publication:styles -->[\s\S]*?<!-- \/publication:styles -->/, '')
+      .trimEnd(),
     mast: block('mast').replace(/\s+aria-current="page"/, ''),
     footer: block('footer'),
     cookie: block('cookie'),
@@ -823,7 +833,7 @@ export function digestPage(chrome, entry, data, entries, sponsor = '') {
   ];
   return page(chrome, {
     title: `${title} — Signal Tech`, description, url, graph,
-    bodyClass: 'digests-page publication-page', main, scripts: ['/assets/digests.js'],
+    bodyClass: 'digests-page publication-page', main, styles: [PUBLICATION_STYLE], scripts: ['/assets/digests.js'],
   });
 }
 
@@ -930,7 +940,7 @@ function guideMeta(post, topic) {
   return `<div class="guide-meta">
     <span class="guide-topic">${esc(topic.label)}</span>
     ${guideDate(post)}
-    <span>${estimatedMinutes(post.body)} min read</span>
+    <span class="guide-read-time">${estimatedMinutes(post.body)} min read</span>
   </div>`;
 }
 
@@ -952,21 +962,21 @@ export function blogIndexPage(chrome, posts) {
     </article>`;
   }).join('\n');
   const featureTopic = featured && guideTopic(featured);
-  const feature = featured ? `<article class="guide-feature" ${guideAttributes(featured, featureTopic)}>
-    <div class="guide-feature-copy">
+  const feature = featured ? `<div class="guide-feature-layout" ${guideAttributes(featured, featureTopic)}>
+    <article class="guide-feature">
       <p class="publication-kicker">Featured guide</p>
       ${guideMeta(featured, featureTopic)}
       <h2><a href="/blog/${esc(featured.slug)}">${esc(featured.title)}</a></h2>
       <p>${esc(featured.description)}</p>
-      <a class="publication-link" href="/blog/${esc(featured.slug)}">Read the guide <span aria-hidden="true">&rarr;</span></a>
-    </div>
-    <div class="guide-feature-tool">
+      <a class="publication-link guide-read" href="/blog/${esc(featured.slug)}">Read the guide <span aria-hidden="true">&rarr;</span></a>
+    </article>
+    <aside class="guide-feature-tool">
       <p class="publication-kicker">Signal Engine</p>
       <h3>Find your inference break-even point</h3>
       <p>Compare token pricing with GPU rental for your own workload.</p>
       <a class="publication-button" href="/engine">Open the calculator &rarr;</a>
-    </div>
-  </article>` : '';
+    </aside>
+  </div>` : '';
   const main = `<header class="publication-mast guide-index-mast">
     <div>
       <p class="publication-kicker">Signal Tech · Blog</p>
@@ -976,14 +986,18 @@ export function blogIndexPage(chrome, posts) {
     <p class="guide-library-count"><strong>${posts.length}</strong> published ${posts.length === 1 ? 'guide' : 'guides'}</p>
   </header>
   ${posts.length ? `<div class="guide-filters" data-guide-filters>
-    <fieldset disabled class="guide-topics publication-pills" aria-label="Guide topics">
-      <button type="button" aria-pressed="true" data-topic-filter="all">All Guides</button>
-      ${GUIDE_TOPICS.map(({ id, label }) => `<button type="button" aria-pressed="false" data-topic-filter="${id}">${esc(label)}</button>`).join('\n')}
-    </fieldset>
-    <label class="guide-search">
-      <span class="visually-hidden">Search guides</span>
-      <input type="search" placeholder="Search guides" disabled autocomplete="off" data-guide-query>
-    </label>
+    <div class="guide-topics publication-pills" role="group" aria-label="Guide topics">
+      <button type="button" aria-pressed="true" data-topic-filter="all" disabled>All Guides</button>
+      ${GUIDE_TOPICS.map(({ id, label }) => `<button type="button" aria-pressed="false" data-topic-filter="${id}" disabled>${esc(label)}</button>`).join('\n')}
+    </div>
+    <div class="guide-search">
+      <label class="visually-hidden" for="guideSearch">Search guides</label>
+      <svg class="guide-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4" stroke-linecap="round"/></svg>
+      <input type="search" id="guideSearch" placeholder="Search guides" disabled autocomplete="off" data-guide-query>
+      <button class="guide-search-clear" type="button" aria-label="Clear guide search" data-guide-clear hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
     <p class="visually-hidden" role="status" data-guide-status></p>
   </div>` : ''}
   ${feature}
@@ -1012,7 +1026,7 @@ export function blogIndexPage(chrome, posts) {
   return page(chrome, {
     title: 'Signal Tech blog — Signal Tech',
     description: 'Worked examples and decision checklists for engineers running AI systems, infrastructure and developer tools.',
-    url, ogType: 'website', graph, bodyClass: 'blog-page publication-page', main, scripts: ['/assets/blog.js'],
+    url, ogType: 'website', graph, bodyClass: 'blog-page publication-page', main, styles: [PUBLICATION_STYLE], scripts: [GUIDE_FILTER_SCRIPT],
   });
 }
 
@@ -1095,7 +1109,7 @@ ${builderStack(post.slug)}
   return page(chrome, {
     title: `${post.title} — Signal Tech`,
     description: post.description,
-    url, graph, bodyClass: 'blog-post publication-page', main, image,
+    url, graph, bodyClass: 'blog-post publication-page', main, image, styles: [PUBLICATION_STYLE],
   });
 }
 
@@ -1405,6 +1419,7 @@ function updatePublicationPrecache(worker, posts, digests, readPage) {
   const guides = posts.map((post) => `./blog/${post.slug}.html`).sort();
   const editions = digests.map((entry) => `./digests/${entry.id}.html`).sort();
   const pages = ['./blog.html', './digests.html', ...guides, ...editions];
+  const assets = ['.' + PUBLICATION_STYLE, '.' + GUIDE_FILTER_SCRIPT];
   const revision = createHash('sha256');
   for (const page of pages) revision.update(page).update('\0').update(readPage(page)).update('\0');
   const markup = /^\/\/ BEGIN GENERATED GUIDE PRECACHE\n[\s\S]*?^\/\/ END GENERATED GUIDE PRECACHE$/m;
@@ -1415,6 +1430,7 @@ function updatePublicationPrecache(worker, posts, digests, readPage) {
     `const GUIDE_REVISION = '${digest}';`,
     `const GUIDE_PAGES = ${JSON.stringify(guides, null, 2)};`,
     `const DIGEST_PAGES = ${JSON.stringify(editions, null, 2)};`,
+    `const PUBLICATION_ASSETS = ${JSON.stringify(assets, null, 2)};`,
     '// END GENERATED GUIDE PRECACHE',
   ].join('\n'));
 }
@@ -1466,7 +1482,8 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
   const digestIndexContent = latest
     ? digestView(latest.entry, latest.data, builtDigests, digestSponsor, 'digest_index').main
     : '<header class="publication-mast"><h1>Signal Weekly</h1><p>Weekly editions appear here after publication.</p></header>';
-  put('digests.html', replaceBlock(digestIndexHtml, 'weekly', digestIndexContent, 'publication'));
+  const digestIndex = replaceBlock(digestIndexHtml, 'weekly', digestIndexContent, 'publication');
+  put('digests.html', replaceBlock(digestIndex, 'styles', `<link rel="stylesheet" href="${PUBLICATION_STYLE}">`, 'publication'));
 
   const homeTemplates = ['sidebar', 'in-feed'].map((placement) => {
     const sponsor = activeSponsorSlot(placement);

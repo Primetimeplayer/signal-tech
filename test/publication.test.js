@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
@@ -94,7 +95,9 @@ test('guide filters preserve source links and expose working article anchors', (
   const visible = () => [...document.querySelectorAll('[data-guide-topic]:not([hidden])')];
   const cards = visible();
   assert.ok(cards.length >= 10);
-  assert.ok(document.querySelector('.guide-feature a[href="/engine"]'));
+  assert.ok(document.querySelector('.guide-feature-layout .guide-feature-tool a[href="/engine"]'));
+  assert.equal(document.querySelector('.guide-topics').getAttribute('role'), 'group');
+  assert.equal(document.querySelector('.guide-filters fieldset'), null);
   for (const card of cards) {
     const href = card.querySelector('h2 a').getAttribute('href');
     const article = new JSDOM(read('public' + href + '.html')).window.document;
@@ -115,6 +118,13 @@ test('guide filters preserve source links and expose working article anchors', (
   search.dispatchEvent(new window.Event('input'));
   assert.equal(visible().length, 0);
   assert.equal(document.querySelector('[data-guide-empty]').hidden, false);
+  const clear = document.querySelector('[data-guide-clear]');
+  assert.equal(clear.hidden, false);
+  clear.click();
+  assert.equal(search.value, '');
+  assert.equal(document.activeElement, search);
+  assert.equal(clear.hidden, true);
+  assert.equal(visible().length, cards.length);
   window.close();
 });
 
@@ -133,5 +143,19 @@ test('service worker precaches edition and guide URLs with clean and trailing-sl
     assert.equal(context.precachedPageKey(new URL(page + '/', 'https://signaltechnews.com')), 'https://signaltechnews.com' + page + '.html');
     assert.ok(read('public/sitemap.xml').includes('<loc>https://signaltechnews.com' + page + '</loc>'));
   }
-  assert.equal(vm.runInContext('SHELL.includes("./assets/blog.js")', context), true);
+  assert.equal(context.precachedPageKey(new URL('/blog/index.html', 'https://signaltechnews.com')), 'https://signaltechnews.com/blog.html');
+  assert.equal(
+    context.precachedPageKey(new URL('/blog/hosted-llm-apis-vs-dedicated-gpus/index.html', 'https://signaltechnews.com')),
+    'https://signaltechnews.com/blog/hosted-llm-apis-vs-dedicated-gpus.html',
+  );
+  const revision = (file) => createHash('sha256').update(read('public/assets/' + file)).digest('hex').slice(0, 12);
+  const css = '/assets/publication.css?v=' + revision('publication.css');
+  const script = '/assets/blog.js?v=' + revision('blog.js');
+  const shell = vm.runInContext('SHELL', context);
+  assert.ok(shell.includes('.' + css));
+  assert.ok(shell.includes('.' + script));
+  assert.ok(read('public/blog.html').includes(`src="${script}"`));
+  for (const file of ['digests.html', 'digests/' + entry.id + '.html', 'blog.html', 'blog/hosted-llm-apis-vs-dedicated-gpus.html']) {
+    assert.ok(read('public/' + file).includes(`rel="stylesheet" href="${css}"`), file);
+  }
 });
