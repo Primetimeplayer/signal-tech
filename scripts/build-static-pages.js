@@ -37,7 +37,9 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { mdToHtml, parseFrontMatter } from './lib/blog-markdown.js';
 import { decodeEntities } from './lib/decode-entities.js';
+import { curateDigest, digestOverview, digestSummary, parseDigest } from './lib/digest-editorial.js';
 import { enginePageOptions } from './lib/engine-page.js';
+import { countWords, WORDS_PER_MINUTE } from './lib/read-time.js';
 import { validatePricingConfig } from '../public/assets/engine-math.js';
 import { FEEDS as NEWS_FEEDS } from './fetch-news.js';
 import { FEEDS as REVIEW_FEEDS } from './fetch-reviews.js';
@@ -185,9 +187,9 @@ function applyMonetization(html, beacon) {
     .replace(/(<\/title>\n)(?:<script id="cloudflare-web-analytics" [^\n]*\n)?/, (_, title) => title + (beacon ? beacon + '\n' : ''));
 }
 
-function replaceBlock(html, name, content) {
-  const start = '<!-- monetization:' + name + ' -->';
-  const end = '<!-- /monetization:' + name + ' -->';
+function replaceBlock(html, name, content, namespace = 'monetization') {
+  const start = '<!-- ' + namespace + ':' + name + ' -->';
+  const end = '<!-- /' + namespace + ':' + name + ' -->';
   const block = new RegExp(start + '[\\s\\S]*?' + end);
   if (!block.test(html)) throw new Error('Missing ' + start);
   return html.replace(block, () => [start, content, end].filter(Boolean).join('\n'));
@@ -208,9 +210,10 @@ export function sponsorSlot(sponsor, placement) {
   );
 }
 
-function activeSponsorSlot(placement) {
+export function activeSponsorSlot(placement, sponsors = monetization.activeSponsors) {
   const configPlacement = placement === 'in-feed' ? 'inFeed' : placement;
-  for (const sponsor of monetization.activeSponsors) {
+  if (!Array.isArray(sponsors)) return sponsorSlot(sponsors?.[configPlacement], placement);
+  for (const sponsor of sponsors) {
     if (sponsor.placements && !sponsor.placements.includes(configPlacement) && !sponsor.placements.includes(placement)) continue;
     const slot = sponsorSlot(sponsor, placement);
     if (slot) return slot;
@@ -329,41 +332,7 @@ async function fillIssueText(archive, { request = fetch, offline = false, log = 
 
 // ---------- weekly digest markdown (same format as assets/digests.js) ----------
 
-const ITEM = /^- \*\*\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)\*\*(?: \(([^)]*)\))?(?: — (.*))?$/;
-
-function sourceLabel(source, url) {
-  try { if (/(^|\.)arxiv\.org$/i.test(new URL(url).hostname)) return 'arXiv'; } catch {}
-  return source || 'Source';
-}
-
-export function parseDigest(md = '') {
-  const out = { title: '', range: '', intro: [], sections: [], outro: [] };
-  let section = null;
-  let after = false;
-  for (const raw of String(md).split('\n')) {
-    const line = raw.trim();
-    if (!line) continue;
-    if (/^---+$/.test(line)) { after = true; section = null; continue; }
-    if (/^# /.test(line)) { out.title = line.slice(2).trim(); continue; }
-    if (/^## /.test(line)) { section = { name: line.slice(3).trim(), items: [] }; out.sections.push(section); after = false; continue; }
-    const m = ITEM.exec(line);
-    if (m && section) {
-      section.items.push({ title: m[1], url: m[2], source: sourceLabel((m[3] || '').trim(), m[2]), summary: (m[4] || '').trim() });
-      continue;
-    }
-    if (!out.range && !section && /^\*[^*].*\*$/.test(line)) { out.range = line.slice(1, -1); continue; }
-    if (after) out.outro.push(line);
-    else if (!section) out.intro.push(line);
-  }
-  return out;
-}
-
-function inline(text) {
-  return esc(text)
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*(.+?)\*/g, '<em>$1</em>')
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
-}
+export { parseDigest };
 
 // ---------- shared page chrome ----------
 
@@ -424,6 +393,12 @@ function page(chrome, { title, description, url, ogType = 'article', graph, body
   const t = esc(title);
   const d = esc(description);
   const imageUrl = esc(image || `${SITE}/assets/og-preview.png`);
+  const pathname = new URL(url).pathname;
+  const mast = chrome.mast.replace(/(<a class="mast-link" href="(\/[^"]+)")/g, (tag, _, href) => {
+    if (pathname === href) return tag + ' aria-current="page"';
+    if (pathname.startsWith(href + '/')) return tag + ' aria-current="location"';
+    return tag;
+  });
   return `${chrome.preamble}
 <title>${t}</title>
 <meta name="description" content="${d}">
@@ -451,7 +426,7 @@ ${styles.map((href) => `<link rel="stylesheet" href="${href}">\n`).join('')}</he
 <body class="site-page ${bodyClass}">
 <a class="skip-link" href="#main">Skip to main content</a>
 
-${chrome.mast}
+${mast}
 
 <div class="wrap page-wrap">
   <main class="page-main" id="main" tabindex="-1">
@@ -725,50 +700,109 @@ ${cards || '          <p class="digest-empty">The first issue is on its way.</p>
   });
 }
 
+function publicationSubscribe(medium, campaign) {
+  return `<section class="publication-subscribe" aria-labelledby="publication-subscribe-title">
+    <div>
+      <h2 id="publication-subscribe-title">Friday Signal Briefing</h2>
+      <p>One big story, quick hits and a Tool of the Week for people building with AI, chips and dev tools.</p>
+    </div>
+    <div class="publication-subscribe-links">
+      <a class="publication-button" href="${esc(subscribeUrl(medium, campaign))}">Subscribe</a>
+      <a href="/engine">Signal Engine &rarr;</a>
+      <a href="/toolkit">Toolkit &rarr;</a>
+    </div>
+  </section>`;
+}
+
+function estimatedMinutes(text) {
+  return Math.max(1, Math.ceil(countWords(text) / WORDS_PER_MINUTE));
+}
+
+function digestView(entry, data, entries, sponsor, medium) {
+  const d = parseDigest(data.markdown);
+  const sections = curateDigest(d.sections.flatMap(({ items }) => items));
+  const title = d.title || entry.title || 'Signal Weekly';
+  const range = d.range || entry.dateRange || entry.id;
+  const overview = digestSummary(d.intro.join(' ')) || digestOverview(sections);
+  const stories = sections.flatMap(({ items }) => items);
+  const minutes = estimatedMinutes([overview, ...stories.map(({ title, summary }) => title + ' ' + summary)].join(' '));
+  const position = entries.findIndex(({ id }) => id === entry.id);
+  const issueNumber = entries.length - position;
+  const older = entries[position + 1];
+  const newer = entries[position - 1];
+  const archive = entries.map(({ id, dateRange }) =>
+    `<a href="/digests/${esc(id)}" data-edition-id="${esc(id)}"${id === entry.id ? ' aria-current="page"' : ''}>${esc(dateRange || id)}</a>`
+  ).join('\n');
+  const breakdown = sections.map(({ id, label, items }) =>
+    `<li><a href="#edition-${id}">${esc(label)} <span>${items.length}</span></a></li>`
+  ).join('\n');
+  const sectionsHtml = sections.map(({ id, label, items }, index) => `<section class="edition-track" aria-labelledby="edition-${id}">
+    <header class="edition-track-head">
+      <span class="publication-kicker" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
+      <h2 id="edition-${id}">${esc(label)}</h2>
+    </header>
+    <div class="edition-stories">
+      ${items.map(({ title, url, source, summary }) => `<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>${esc(source)} · ${esc(label)}</p>
+        <h3 data-brief-title>${esc(title)}</h3>
+        ${summary ? `<p class="edition-summary" data-brief-summary>${esc(summary)}</p>` : ''}
+        <div class="edition-actions">
+          ${summary ? '<button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>' : ''}
+          <a data-brief-link href="${esc(url)}" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>`).join('\n')}
+    </div>
+  </section>`);
+  const main = `<div id="digestContent" data-digest-id="${esc(entry.id)}">
+    <header class="publication-mast edition-mast">
+      <div>
+        <p class="publication-kicker">Weekly digest · Issue ${String(issueNumber).padStart(2, '0')}</p>
+      <h1 class="page-title">Signal Weekly</h1>
+        ${overview ? `<p class="publication-dek">${esc(overview)}</p>` : ''}
+      </div>
+      <dl class="edition-facts">
+        <div><dt>Edition</dt><dd><time datetime="${esc(entry.id)}">${esc(range)}</time></dd></div>
+        <div><dt>Curated stories</dt><dd>${stories.length}</dd></div>
+        <div><dt>Reading time</dt><dd>${minutes} min</dd></div>
+      </dl>
+    </header>
+    <nav class="edition-switcher" aria-label="Weekly digest archive">
+      <details class="edition-archive">
+        <summary>Browse editions</summary>
+        <div id="digestList" class="edition-archive-links">${archive}</div>
+      </details>
+      <div class="edition-switch-actions">
+        ${older ? `<a class="publication-link" rel="prev" href="/digests/${esc(older.id)}">&larr; Previous</a>` : ''}
+        ${newer ? `<a class="publication-link" rel="next" href="/digests/${esc(newer.id)}">Next &rarr;</a>` : ''}
+        <button class="publication-link" type="button" id="digestShare" hidden>Share</button>
+      </div>
+      <span class="page-status" id="digestShareStatus" role="status"></span>
+    </nav>
+    ${breakdown ? `<section class="edition-glance" aria-labelledby="edition-glance-title">
+      <h2 id="edition-glance-title">At a glance</h2>
+      <ul class="publication-pills">${breakdown}</ul>
+    </section>` : ''}
+    ${sponsor}
+    ${sectionsHtml.join('\n')}
+    ${publicationSubscribe(medium, entry.id)}
+    <dialog class="digest-brief" id="digestBrief" aria-labelledby="digestBriefTitle">
+      <div class="digest-brief-controls">
+        <p class="publication-kicker">Signal Brief</p>
+        <form method="dialog"><button class="publication-link" autofocus>Close</button></form>
+      </div>
+      <p class="publication-kicker" id="digestBriefSource"></p>
+      <h2 id="digestBriefTitle"></h2>
+      <p class="digest-brief-label">What changed</p>
+      <p id="digestBriefSummary"></p>
+      <a class="publication-button" id="digestBriefLink" target="_blank" rel="noopener noreferrer">Read source &rarr;</a>
+    </dialog>
+  </div>`;
+  return { title, description: overview || `${stories.length} engineering stories from ${range}.`, main: main.replace(/^[ \t]+$/gm, '') };
+}
+
 export function digestPage(chrome, entry, data, entries, sponsor = '') {
   const url = `${SITE}/digests/${entry.id}`;
-  const d = parseDigest(data.markdown);
-  const title = d.title || entry.title || 'Signal Weekly';
-  const range = d.range || entry.dateRange || '';
-  const count = d.sections.reduce((n, s) => n + s.items.length, 0) || entry.itemCount || 0;
-  const i = entries.findIndex((e) => e.id === entry.id);
-  const older = entries[i + 1];
-  const newer = i > 0 ? entries[i - 1] : null;
-  let content = '';
-  if (d.intro.length) content += `<div class="digest-intro">${d.intro.map((p) => `<p>${inline(p)}</p>`).join('')}</div>\n`;
-  d.sections.forEach((s, n) => {
-    content += `<section class="digest-section" aria-labelledby="digest-s${n}">
-<h2 class="digest-section-title" id="digest-s${n}">${esc(s.name)}</h2>
-<div class="digest-grid">
-${s.items.map((it) => `<a class="latest-card digest-card" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer"><div class="cat">${esc(it.source)} · ${esc(s.name)}</div><h3>${esc(it.title)}</h3>${it.summary ? `<p class="digest-card-summary">${esc(it.summary)}</p>` : ''}</a>`).join('\n')}
-</div>
-</section>\n`;
-    if (n === 0) content += `${sponsor}${newsletterBox(chrome, 'digest_page')}\n`;
-  });
-  if (!d.sections.length) content += `${sponsor}${newsletterBox(chrome, 'digest_page')}\n`;
-  if (d.outro.length) content += `<div class="digest-outro">${d.outro.map((p) => `<p>${inline(p)}</p>`).join('')}</div>\n`;
-  const chips = entries.map((e) => `<a class="digest-chip${e.id === entry.id ? ' is-active" aria-current="page' : ''}" href="/digests/${e.id}">${esc(e.dateRange || e.id)}</a>`).join('');
-  const main = `    <header class="page-head">
-      <p class="page-kicker">Signal Weekly</p>
-      <h1 class="page-title">${esc(title)}</h1>
-      <p class="page-sub page-sub-fixed">${esc(range)}${count ? ` · ${count} stories` : ''}</p>
-      <div class="page-actions">
-        ${older ? `<a class="page-btn" id="digestPrev" rel="prev" href="/digests/${older.id}">&larr; Previous week</a>` : '<a class="page-btn" id="digestPrev" rel="prev" hidden>&larr; Previous week</a>'}
-        ${newer ? `<a class="page-btn" id="digestNext" rel="next" href="/digests/${newer.id}">Next week &rarr;</a>` : '<a class="page-btn" id="digestNext" rel="next" hidden>Next week &rarr;</a>'}
-        <button type="button" class="page-btn page-btn-primary" id="digestShare">Share</button>
-        <span class="page-status" id="digestShareStatus" role="status" aria-live="polite"></span>
-      </div>
-    </header>
-
-    <div class="digest-layout">
-      <nav class="digest-dates" aria-label="Digest archive">
-        <h2 class="digest-dates-title">Archive</h2>
-        <div class="digest-chips" id="digestList">${chips}</div>
-      </nav>
-      <div class="digest-content digest-content-static" id="digestContent" data-digest-id="${entry.id}">
-${content}      </div>
-    </div>`;
-  const description = `${title}: ${count} of the week's most useful tech stories from the Signal Tech dashboard, grouped by section with the source for each.`;
+  const { title, description, main } = digestView(entry, data, entries, sponsor, 'digest_page');
   const graph = [
     ORGANIZATION,
     {
@@ -777,7 +811,7 @@ ${content}      </div>
       headline: title.slice(0, 110),
       description,
       datePublished: entry.generatedAt,
-      dateModified: entry.generatedAt,
+      dateModified: entry.updatedAt || entry.generatedAt,
       inLanguage: 'en-GB',
       url,
       mainEntityOfPage: url,
@@ -789,7 +823,7 @@ ${content}      </div>
   ];
   return page(chrome, {
     title: `${title} — Signal Tech`, description, url, graph,
-    bodyClass: 'digests-page', main, scripts: ['/assets/digests.js'],
+    bodyClass: 'digests-page publication-page', main, scripts: ['/assets/digests.js'],
   });
 }
 
@@ -860,6 +894,8 @@ export function readBlogPostSources(contentDir) {
       tags: Array.isArray(meta.tags) ? meta.tags.map((tag) => String(tag)) : [],
       image: String(meta.image || ''),
       byline: String(meta.byline || ''),
+      updated: DATE_ID.test(meta.updated || '') && meta.updated > date ? meta.updated : '',
+      takeaway: String(meta.takeaway || ''),
       body,
     });
   }
@@ -872,25 +908,90 @@ export function loadBlogPosts(contentDir, { now = new Date() } = {}) {
     .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }
 
+const GUIDE_TOPICS = [
+  { id: 'compute', label: 'Inference & GPUs' },
+  { id: 'agents', label: 'AI Agents & APIs' },
+  { id: 'data', label: 'RAG & Data' },
+];
+
+function guideTopic(post) {
+  const subjects = [post.slug.replace(/-/g, ' '), ...(post.tags || [])].join(' ');
+  if (/\b(?:rag|retrieval|vector databases?|data pipelines?)\b/i.test(subjects)) return GUIDE_TOPICS[2];
+  if (/\b(?:inference|accelerators?|gpus?|tpus?|chips?|quantisation|quantization|open weights)\b/i.test(subjects)) return GUIDE_TOPICS[0];
+  return GUIDE_TOPICS[1];
+}
+
+function guideDate(post) {
+  const date = post.updated || post.date;
+  return `<time datetime="${esc(date)}">${post.updated ? 'Updated ' : ''}${esc(shortDate(date))}</time>`;
+}
+
+function guideMeta(post, topic) {
+  return `<div class="guide-meta">
+    <span class="guide-topic">${esc(topic.label)}</span>
+    ${guideDate(post)}
+    <span>${estimatedMinutes(post.body)} min read</span>
+  </div>`;
+}
+
+function guideAttributes(post, topic) {
+  const keywords = [post.title, post.description, topic.label, ...(post.tags || [])].join(' ');
+  return `data-guide-topic="${topic.id}" data-guide-search="${esc(keywords)}"`;
+}
+
 export function blogIndexPage(chrome, posts) {
   const url = `${SITE}/blog`;
-  const cards = posts.map((post) => `          <a class="latest-card digest-card" href="/blog/${esc(post.slug)}">
-            <div class="cat">${esc(shortDate(post.date))}</div>
-            <h3>${esc(post.title)}</h3>
-            <p class="digest-card-summary">${esc(post.description)}</p>
-          </a>`).join('\n');
-  const main = `    <header class="page-head">
-      <p class="page-kicker">Original guides</p>
-      <h1 class="page-title">Signal Tech blog</h1>
-      <p class="page-sub">Practical guides for builders — separate from the Friday briefing and the weekly digests.</p>
-    </header>
-    <section class="digest-section" aria-labelledby="blog-all">
-      <h2 class="digest-section-title" id="blog-all">All posts</h2>
-      <div class="digest-grid">
-${cards || '          <p class="digest-empty">The first guide is on its way.</p>'}
-      </div>
-    </section>
-    ${newsletterBox(chrome, 'blog')}`;
+  const featured = posts.find(({ slug }) => slug === 'hosted-llm-apis-vs-dedicated-gpus');
+  const cards = posts.filter((post) => post !== featured).map((post) => {
+    const topic = guideTopic(post);
+    return `<article class="guide-card" ${guideAttributes(post, topic)}>
+      ${guideMeta(post, topic)}
+      <h2><a href="/blog/${esc(post.slug)}">${esc(post.title)}</a></h2>
+      <p>${esc(post.description)}</p>
+      <a class="publication-link guide-read" aria-label="Read ${esc(post.title)}" href="/blog/${esc(post.slug)}">Read guide <span aria-hidden="true">&rarr;</span></a>
+    </article>`;
+  }).join('\n');
+  const featureTopic = featured && guideTopic(featured);
+  const feature = featured ? `<article class="guide-feature" ${guideAttributes(featured, featureTopic)}>
+    <div class="guide-feature-copy">
+      <p class="publication-kicker">Featured guide</p>
+      ${guideMeta(featured, featureTopic)}
+      <h2><a href="/blog/${esc(featured.slug)}">${esc(featured.title)}</a></h2>
+      <p>${esc(featured.description)}</p>
+      <a class="publication-link" href="/blog/${esc(featured.slug)}">Read the guide <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="guide-feature-tool">
+      <p class="publication-kicker">Signal Engine</p>
+      <h3>Find your inference break-even point</h3>
+      <p>Compare token pricing with GPU rental for your own workload.</p>
+      <a class="publication-button" href="/engine">Open the calculator &rarr;</a>
+    </div>
+  </article>` : '';
+  const main = `<header class="publication-mast guide-index-mast">
+    <div>
+      <p class="publication-kicker">Signal Tech · Blog</p>
+      <h1 class="page-title">Engineering guides</h1>
+      <p class="publication-dek">Worked examples and decision checklists for engineers running AI systems, infrastructure and developer tools.</p>
+    </div>
+    <p class="guide-library-count"><strong>${posts.length}</strong> published ${posts.length === 1 ? 'guide' : 'guides'}</p>
+  </header>
+  ${posts.length ? `<div class="guide-filters" data-guide-filters>
+    <fieldset disabled class="guide-topics publication-pills" aria-label="Guide topics">
+      <button type="button" aria-pressed="true" data-topic-filter="all">All Guides</button>
+      ${GUIDE_TOPICS.map(({ id, label }) => `<button type="button" aria-pressed="false" data-topic-filter="${id}">${esc(label)}</button>`).join('\n')}
+    </fieldset>
+    <label class="guide-search">
+      <span class="visually-hidden">Search guides</span>
+      <input type="search" placeholder="Search guides" disabled autocomplete="off" data-guide-query>
+    </label>
+    <p class="visually-hidden" role="status" data-guide-status></p>
+  </div>` : ''}
+  ${feature}
+  <section class="guide-grid" aria-label="Guide library">
+    ${cards}
+  </section>
+  <p class="guide-empty" data-guide-empty${posts.length ? ' hidden' : ''}>${posts.length ? 'No guides match your search.' : 'Guides appear here after publication.'}</p>
+  ${newsletterBox(chrome, 'blog')}`;
   const graph = [
     ORGANIZATION,
     {
@@ -910,8 +1011,8 @@ ${cards || '          <p class="digest-empty">The first guide is on its way.</p>
   ];
   return page(chrome, {
     title: 'Signal Tech blog — Signal Tech',
-    description: 'Practical guides for builders from Signal Tech, separate from the Friday briefing and the weekly digests.',
-    url, ogType: 'website', graph, bodyClass: 'blog-page', main,
+    description: 'Worked examples and decision checklists for engineers running AI systems, infrastructure and developer tools.',
+    url, ogType: 'website', graph, bodyClass: 'blog-page publication-page', main, scripts: ['/assets/blog.js'],
   });
 }
 
@@ -921,26 +1022,51 @@ export function blogPostPage(chrome, post, posts) {
   const newer = index > 0 ? posts[index - 1] : null;
   const older = posts[index + 1];
   const image = postImage(post.image);
+  const topic = guideTopic(post);
+  const headings = [];
+  const body = mdToHtml(post.body, { headings });
+  const links = headings.map(({ id, label, level }) =>
+    `<li class="guide-toc-level-${level}"><a href="#${id}">${esc(label)}</a></li>`
+  ).join('\n');
+  const toc = `<ul>${links}</ul>`;
+  const takeaway = post.takeaway || post.description;
   const nav = [
-    older ? `<a class="page-btn" rel="prev" href="/blog/${esc(older.slug)}">&larr; Previous</a>` : '',
-    `<a class="page-btn" href="/blog">All posts</a>`,
-    newer ? `<a class="page-btn" rel="next" href="/blog/${esc(newer.slug)}">Next &rarr;</a>` : '',
+    older ? `<a class="publication-link" rel="prev" href="/blog/${esc(older.slug)}">&larr; Previous</a>` : '',
+    '<a class="publication-link" href="/blog">All guides</a>',
+    newer ? `<a class="publication-link" rel="next" href="/blog/${esc(newer.slug)}">Next &rarr;</a>` : '',
   ].filter(Boolean).join('\n        ');
-  const main = `    <article class="issue-article">
-      <header class="page-head">
-        <p class="page-kicker">Guide</p>
-        <h1 class="page-title">${esc(post.title)}</h1>
-        <p class="page-sub">${esc(post.byline || 'Innocent Ncube')} · <time datetime="${esc(post.date)}">${esc(longDate(post.date))}</time></p>
-      </header>
-      <div class="issue-body blog-body">
-${mdToHtml(post.body)}
+  const main = `<article class="guide-article">
+    <header class="publication-mast guide-article-mast">
+      <a class="publication-link" href="/blog">&larr; Engineering guides</a>
+      <h1 class="page-title">${esc(post.title)}</h1>
+      <div class="guide-byline">
+        <span>${esc(post.byline || 'Innocent Ncube')}</span>
+        ${guideMeta(post, topic)}
       </div>
+    </header>
+    <div class="guide-reading-layout">
+      <div class="guide-reading">
+        ${links ? `<details class="guide-toc guide-toc-mobile"><summary>On this page</summary><nav aria-label="On this page">${toc}</nav></details>` : ''}
+        ${takeaway ? `<aside class="guide-takeaway" aria-labelledby="guide-takeaway-title">
+          <h2 id="guide-takeaway-title">Key takeaway</h2>
+          <p>${esc(takeaway)}</p>
+        </aside>` : ''}
+        <div class="issue-body blog-body">
+${body}
+        </div>
 ${builderStack(post.slug)}
-      ${newsletterBox(chrome, 'blog', { campaign: post.slug, checklists: true })}
-      <nav class="page-actions issue-nav" aria-label="More posts">
-        ${nav}
-      </nav>
-    </article>`;
+        <section class="guide-resources" aria-label="Engineering resources">
+          <a href="/engine"><strong>Signal Engine</strong><span>Model the cost of your workload &rarr;</span></a>
+          <a href="/toolkit"><strong>Engineering Toolkit</strong><span>Download the decision checklists &rarr;</span></a>
+        </section>
+        ${newsletterBox(chrome, 'blog', { campaign: post.slug, checklists: true })}
+        <nav class="page-actions issue-nav" aria-label="More guides">
+          ${nav}
+        </nav>
+      </div>
+      ${links ? `<nav class="guide-toc guide-toc-desktop" aria-label="On this page"><p class="publication-kicker">On this page</p>${toc}</nav>` : ''}
+    </div>
+  </article>`;
   const graph = [
     ORGANIZATION,
     {
@@ -949,7 +1075,7 @@ ${builderStack(post.slug)}
       headline: post.title,
       description: post.description,
       datePublished: post.date,
-      dateModified: post.date,
+      dateModified: post.updated || post.date,
       inLanguage: 'en-GB',
       url,
       image,
@@ -969,7 +1095,7 @@ ${builderStack(post.slug)}
   return page(chrome, {
     title: `${post.title} — Signal Tech`,
     description: post.description,
-    url, graph, bodyClass: 'blog-post', main, image,
+    url, graph, bodyClass: 'blog-post publication-page', main, image,
   });
 }
 
@@ -1186,8 +1312,7 @@ function enginePage(chrome, pricing) {
     operatingSystem: 'Web',
     isAccessibleForFree: true,
   }];
-  const mast = chrome.mast.replace('href="/engine">', 'href="/engine" aria-current="page">');
-  return page({ ...chrome, mast }, { ...options, graph });
+  return page(chrome, { ...options, graph });
 }
 
 // ---------- feed and sitemap ----------
@@ -1276,8 +1401,10 @@ function previousLastmods() {
   return map;
 }
 
-function updateGuidePrecache(worker, posts, readPage) {
-  const pages = posts.map((post) => `./blog/${post.slug}.html`).sort();
+function updatePublicationPrecache(worker, posts, digests, readPage) {
+  const guides = posts.map((post) => `./blog/${post.slug}.html`).sort();
+  const editions = digests.map((entry) => `./digests/${entry.id}.html`).sort();
+  const pages = ['./blog.html', './digests.html', ...guides, ...editions];
   const revision = createHash('sha256');
   for (const page of pages) revision.update(page).update('\0').update(readPage(page)).update('\0');
   const markup = /^\/\/ BEGIN GENERATED GUIDE PRECACHE\n[\s\S]*?^\/\/ END GENERATED GUIDE PRECACHE$/m;
@@ -1286,7 +1413,8 @@ function updateGuidePrecache(worker, posts, readPage) {
   return worker.replace(markup, () => [
     '// BEGIN GENERATED GUIDE PRECACHE',
     `const GUIDE_REVISION = '${digest}';`,
-    `const GUIDE_PAGES = ${JSON.stringify(pages, null, 2)};`,
+    `const GUIDE_PAGES = ${JSON.stringify(guides, null, 2)};`,
+    `const DIGEST_PAGES = ${JSON.stringify(editions, null, 2)};`,
     '// END GENERATED GUIDE PRECACHE',
   ].join('\n'));
 }
@@ -1324,18 +1452,21 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
 
   const digests = (readJson(path.join(PUBLIC, 'digests', 'index.json'), []) || []).filter((e) => e && DATE_ID.test(e.id || ''));
   const digestSponsor = activeSponsorSlot('digest');
-  const builtDigests = [];
-  for (const entry of digests) {
+  const editions = digests.flatMap((entry) => {
     const data = readJson(path.join(PUBLIC, 'digests', `${entry.id}.json`), null);
-    if (!data || !data.markdown) { log(`digest ${entry.id}: no markdown, skipped`); continue; }
-    const sponsor = builtDigests.length === 0 ? digestSponsor : '';
-    put(`digests/${entry.id}.html`, digestPage(chrome, entry, data, digests, sponsor));
-    builtDigests.push(entry);
-  }
-  const digestTemplate = digestSponsor && builtDigests.length
-    ? '<template id="digestSponsorTemplate" data-digest-id="' + builtDigests[0].id + '">' + digestSponsor + '</template>'
-    : '';
-  put('digests.html', replaceBlock(digestIndexHtml, 'digest-sponsor', digestTemplate));
+    if (data?.markdown) return [{ entry, data }];
+    log(`digest ${entry.id}: no markdown, skipped`);
+    return [];
+  });
+  const builtDigests = editions.map(({ entry }) => entry);
+  editions.forEach(({ entry, data }, index) => {
+    put(`digests/${entry.id}.html`, digestPage(chrome, entry, data, builtDigests, index === 0 ? digestSponsor : ''));
+  });
+  const latest = editions[0];
+  const digestIndexContent = latest
+    ? digestView(latest.entry, latest.data, builtDigests, digestSponsor, 'digest_index').main
+    : '<header class="publication-mast"><h1>Signal Weekly</h1><p>Weekly editions appear here after publication.</p></header>';
+  put('digests.html', replaceBlock(digestIndexHtml, 'weekly', digestIndexContent, 'publication'));
 
   const homeTemplates = ['sidebar', 'in-feed'].map((placement) => {
     const sponsor = activeSponsorSlot(placement);
@@ -1365,8 +1496,8 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
     removed.push(rel);
   }
   posts.forEach((post) => put(`blog/${post.slug}.html`, blogPostPage(chrome, post, posts)));
-  put('sw.js', updateGuidePrecache(htmlFile('sw.js'), posts, htmlFile));
   put('blog.html', blogIndexPage(chrome, posts));
+  put('sw.js', updatePublicationPrecache(htmlFile('sw.js'), posts, builtDigests, htmlFile));
   put('advertise.html', advertisePage(chrome, issues, posts));
   put('toolkit.html', toolkitPage(chrome));
   put('engine.html', enginePage(chrome, pricing));
@@ -1377,13 +1508,13 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
   const prev = previousLastmods();
   const dataDay = maxDay(...['news', 'papers', 'reviews', 'signal-issues'].map((n) => day(readJson(path.join(PUBLIC, 'data', `${n}.json`), {}).updated)));
   const newestIssue = issues[0] ? issues[0].date : '';
-  const newestDigest = builtDigests[0] ? day(builtDigests[0].generatedAt) : '';
+  const newestDigest = maxDay(...builtDigests.map(({ generatedAt, updatedAt }) => day(updatedAt || generatedAt)));
   const newestPost = posts[0] ? posts[0].date : '';
   const extra = {
     '/': dataDay,
     '/digests': newestDigest,
     '/issues': newestIssue,
-    '/blog': newestPost,
+    '/blog': maxDay(newestPost, ...posts.map(({ updated }) => updated)),
     '/engine': pricing.lastUpdated,
     '/advertise': maxDay(newestIssue, newestPost),
     '/methodology': METHODOLOGY_UPDATED,
@@ -1394,8 +1525,8 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
     return { loc: full, lastmod: maxDay(fromGit || prev.get(full), extra[loc]) || prev.get(full) || '' };
   });
   issues.forEach((i) => urls.push({ loc: `${SITE}/issues/${i.date}`, lastmod: maxDay(i.date, day(i.fetchedAt)) }));
-  builtDigests.forEach((d) => urls.push({ loc: `${SITE}/digests/${d.id}`, lastmod: day(d.generatedAt) }));
-  posts.forEach((p) => urls.push({ loc: `${SITE}/blog/${p.slug}`, lastmod: p.date }));
+  builtDigests.forEach((d) => urls.push({ loc: `${SITE}/digests/${d.id}`, lastmod: day(d.updatedAt || d.generatedAt) }));
+  posts.forEach((p) => urls.push({ loc: `${SITE}/blog/${p.slug}`, lastmod: p.updated || p.date }));
   put('sitemap.xml', buildSitemap(urls));
 
   if (removed.length) log(`removed ${removed.length} unpublished blog page(s): ${removed.join(', ')}`);

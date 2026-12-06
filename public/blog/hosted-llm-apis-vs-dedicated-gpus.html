@@ -134,7 +134,7 @@
 <link rel="stylesheet" href="/assets/home.css">
 <link rel="stylesheet" href="/assets/pages.css">
 </head>
-<body class="site-page blog-post">
+<body class="site-page blog-post publication-page">
 <a class="skip-link" href="#main">Skip to main content</a>
 
 <div class="mast">
@@ -146,7 +146,7 @@
       </a>
       <div class="mast-right">
         <a class="mast-link" href="/digests">Digests</a>
-        <a class="mast-link" href="/blog">Blog</a>
+        <a class="mast-link" href="/blog" aria-current="location">Blog</a>
         <a class="mast-link" href="/engine">Engine</a>
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -165,20 +165,37 @@
 
 <div class="wrap page-wrap">
   <main class="page-main" id="main" tabindex="-1">
-    <article class="issue-article">
-      <header class="page-head">
-        <p class="page-kicker">Guide</p>
-        <h1 class="page-title">Hosted LLM APIs vs. Renting Dedicated GPUs: Where the Break-Even Line Actually Sits</h1>
-        <p class="page-sub">Innocent Ncube, based in Poland · <time datetime="2026-12-02">Wednesday, 2 December 2026</time></p>
-      </header>
-      <div class="issue-body blog-body">
+<article class="guide-article">
+    <header class="publication-mast guide-article-mast">
+      <a class="publication-link" href="/blog">&larr; Engineering guides</a>
+      <h1 class="page-title">Hosted LLM APIs vs. Renting Dedicated GPUs: Where the Break-Even Line Actually Sits</h1>
+      <div class="guide-byline">
+        <span>Innocent Ncube, based in Poland</span>
+        <div class="guide-meta">
+    <span class="guide-topic">Inference &amp; GPUs</span>
+    <time datetime="2026-12-02">2 Dec 2026</time>
+    <span>4 min read</span>
+  </div>
+      </div>
+    </header>
+    <div class="guide-reading-layout">
+      <div class="guide-reading">
+        <details class="guide-toc guide-toc-mobile"><summary>On this page</summary><nav aria-label="On this page"><ul><li class="guide-toc-level-2"><a href="#guide-1-work-out-the-cost-of-a-request-and-a-replica">1. Work out the cost of a request and a replica</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-run-the-numbers-for-a-support-assistant">2. Run the numbers for a support assistant</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-price-the-levers-on-both-sides">3. Price the levers on both sides</a></li>
+<li class="guide-toc-level-2"><a href="#guide-decision-checklist">Decision checklist</a></li></ul></nav></details>
+        <aside class="guide-takeaway" aria-labelledby="guide-takeaway-title">
+          <h2 id="guide-takeaway-title">Key takeaway</h2>
+          <p>Calculate when a dedicated GPU can beat pay-per-token inference, then test how traffic bursts, spare capacity, caching and output quality move the line.</p>
+        </aside>
+        <div class="issue-body blog-body">
 <p>A support assistant that sends 1,000 input tokens and generates 300 output tokens per request can cross from pay-per-token pricing to a cheaper dedicated GPU at <strong>134,154 requests per day</strong>. At 190,000 requests per day, the same GPU configuration needs a second replica and the hosted API becomes cheaper again. Both estimates depend on how much useful work one replica can handle.</p>
 <p>Start with one route and a representative day of traffic. Enter its request count and token mix in <a href="/engine">Signal Engine</a>, then use the estimates to choose which deployments to benchmark.</p>
-<h2>1. Work out the cost of a request and a replica</h2>
+<h2 id="guide-1-work-out-the-cost-of-a-request-and-a-replica">1. Work out the cost of a request and a replica <a class="guide-anchor" href="#guide-1-work-out-the-cost-of-a-request-and-a-replica" aria-label="Link to 1. Work out the cost of a request and a replica">#</a></h2>
 <p>For the API, multiply input and output tokens separately by their respective rates per million. Sum those amounts to get the cost per request. Use a standard uncached price for the first pass, then rerun the model with the cache hits, retries and routing mix you actually observe. Include billed reasoning tokens where the provider reports them.</p>
 <p>For a dedicated replica, multiply the hourly GPU rate by the GPUs in each replica and the hours you keep it running. A 30-day month has 720 hours. If two GPUs are needed to fit the model and its working memory, both are on the bill whenever the replica runs. Add a second replica when the first can no longer serve the workload within its latency and error targets.</p>
 <p>With that setup, the first whole daily request count at which the rented GPU is cheaper is <code>floor(monthly replica cost / (30 × API cost per request)) + 1</code>. Use the result only if a replica can sustain that many requests a day. Repeat the check with the capacity and cost of any spare replicas you plan to carry.</p>
-<h2>2. Run the numbers for a support assistant</h2>
+<h2 id="guide-2-run-the-numbers-for-a-support-assistant">2. Run the numbers for a support assistant <a class="guide-anchor" href="#guide-2-run-the-numbers-for-a-support-assistant" aria-label="Link to 2. Run the numbers for a support assistant">#</a></h2>
 <p>This example uses 2 December 2026 reference prices in USD. Mistral lists Ministral 3 8B at $0.15 per million input tokens and $0.15 per million output tokens. Runpod lists an L40S Secure Cloud Pod at $1.09 per GPU-hour. That puts the API at <strong>$0.000195 per request</strong> and the always-on GPU at <strong>$784.80 per month</strong>. The rental estimate assumes a representative small open-weight model. Use the same weights and revision where possible when you measure both deployments. <a href="https://docs.mistral.ai/inference/pricing" rel="noopener">Mistral API pricing</a> · <a href="https://www.runpod.io/pricing" rel="noopener">Runpod GPU pricing</a></p>
 <p>The Engine planning assumption for this GPU is 9,000 input tokens per second for prompt processing and 1,600 output tokens per second for generation. At 65% effective utilisation, the capacity estimate is about 188,070 requests per day. Those are aggregate planning rates for a warm serving replica with continuous batching. Actual capacity depends on the runtime, precision, context lengths and arrival pattern.</p>
 <div class="blog-table">
@@ -195,7 +212,7 @@
 </table>
 </div>
 <p>Extra digits show which bill is lower at the first whole request count. At 150,000 requests per day, the gross saving is $92.70 per month before storage, egress, additional headroom or operations. A single always-on spare would erase it. <a href="/engine?workload=chat&amp;reqs=150000&amp;in=1000&amp;out=300&amp;tier=small&amp;privacy=cloud">Open this workload in Signal Engine</a></p>
-<h2>3. Price the levers on both sides</h2>
+<h2 id="guide-3-price-the-levers-on-both-sides">3. Price the levers on both sides <a class="guide-anchor" href="#guide-3-price-the-levers-on-both-sides" aria-label="Link to 3. Price the levers on both sides">#</a></h2>
 <div class="blog-table">
 <table>
 <thead>
@@ -210,7 +227,7 @@
 </table>
 </div>
 <p>Set gates for output quality, time to first token, end-to-end latency and stream errors. Replay the same sanitised requests and arrival pattern on both candidates, then divide the full bill by the requests that met those gates. Use your peak window and a restart under load to set the required capacity. A tokens-per-second reading from one stream gives you limited evidence about a busy replica. <a href="https://docs.vllm.ai/en/latest/benchmarking/cli/" rel="noopener">vLLM benchmark documentation</a> · <a href="/blog/inference-engine-decision-framework">Inference engine decision framework</a></p>
-<h2>Decision checklist</h2>
+<h2 id="guide-decision-checklist">Decision checklist <a class="guide-anchor" href="#guide-decision-checklist" aria-label="Link to Decision checklist">#</a></h2>
 <ul>
 <li>Record average and long-tail token counts, peak concurrency and the required region for one workload.</li>
 <li>Price the observed API bill, the GPUs per replica, idle time, spare capacity and the work of running the service.</li>
@@ -219,7 +236,7 @@
 <li>Rehearse switching backends before depending on an alternate provider or accelerator. <a href="/blog/ai-accelerator-portability-checklist">GPU and TPU portability checklist</a> · <a href="/blog/ai-api-rewrite-parity-checklist">AI API rewrite verification</a></li>
 </ul>
 <p>Keep the assumptions, measured rates and rollback conditions together in the decision record. The benchmark worksheets and architecture templates are available in the <a href="/toolkit">AI Engineering Decision Toolkit</a>.</p>
-      </div>
+        </div>
       <aside class="builder-stack" aria-labelledby="builderStackTitle">
         <h2 id="builderStackTitle">Tools &amp; Infrastructure Compared</h2>
         <p class="stack-disclosure">Signal Tech may earn a commission if you buy through an affiliate link. Our editorial comparisons are independent.</p>
@@ -228,7 +245,11 @@
         <li><div><span class="stack-category">GPU cloud</span> <a href="https://www.runpod.io/" target="_blank" rel="noopener noreferrer">Runpod</a></div><p>Rent GPU capacity to test performance on another instance type and measure cold starts and idle costs.</p></li>
         </ul>
       </aside>
-      <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
+        <section class="guide-resources" aria-label="Engineering resources">
+          <a href="/engine"><strong>Signal Engine</strong><span>Model the cost of your workload &rarr;</span></a>
+          <a href="/toolkit"><strong>Engineering Toolkit</strong><span>Download the decision checklists &rarr;</span></a>
+        </section>
+        <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
     <h2 id="newsletterTitle">Friday Signal Briefing + free checklists</h2>
     <p class="newsletter-note">Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.</p>
     <div class="newsletter-embed">
@@ -238,12 +259,18 @@
     <p class="newsletter-success" id="newsletterThanks" role="status" hidden></p>
     <p class="newsletter-alt"><a href="https://dailysignaltech.beehiiv.com/?utm_source=signaltechnews&amp;utm_medium=blog&amp;utm_campaign=hosted-llm-apis-vs-dedicated-gpus" target="_blank" rel="noopener">Or subscribe on beehiiv &rarr;</a> · <a href="/toolkit">Explore the toolkit</a></p>
   </section>
-      <nav class="page-actions issue-nav" aria-label="More posts">
-        <a class="page-btn" rel="prev" href="/blog/production-rag-cost-traps">&larr; Previous</a>
-        <a class="page-btn" href="/blog">All posts</a>
-        <a class="page-btn" rel="next" href="/blog/8b-vs-70b-open-weights-production">Next &rarr;</a>
-      </nav>
-    </article>
+        <nav class="page-actions issue-nav" aria-label="More guides">
+          <a class="publication-link" rel="prev" href="/blog/production-rag-cost-traps">&larr; Previous</a>
+        <a class="publication-link" href="/blog">All guides</a>
+        <a class="publication-link" rel="next" href="/blog/8b-vs-70b-open-weights-production">Next &rarr;</a>
+        </nav>
+      </div>
+      <nav class="guide-toc guide-toc-desktop" aria-label="On this page"><p class="publication-kicker">On this page</p><ul><li class="guide-toc-level-2"><a href="#guide-1-work-out-the-cost-of-a-request-and-a-replica">1. Work out the cost of a request and a replica</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-run-the-numbers-for-a-support-assistant">2. Run the numbers for a support assistant</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-price-the-levers-on-both-sides">3. Price the levers on both sides</a></li>
+<li class="guide-toc-level-2"><a href="#guide-decision-checklist">Decision checklist</a></li></ul></nav>
+    </div>
+  </article>
   </main>
 
   <footer>

@@ -134,7 +134,7 @@
 <link rel="stylesheet" href="/assets/home.css">
 <link rel="stylesheet" href="/assets/pages.css">
 </head>
-<body class="site-page blog-post">
+<body class="site-page blog-post publication-page">
 <a class="skip-link" href="#main">Skip to main content</a>
 
 <div class="mast">
@@ -146,7 +146,7 @@
       </a>
       <div class="mast-right">
         <a class="mast-link" href="/digests">Digests</a>
-        <a class="mast-link" href="/blog">Blog</a>
+        <a class="mast-link" href="/blog" aria-current="location">Blog</a>
         <a class="mast-link" href="/engine">Engine</a>
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -165,16 +165,33 @@
 
 <div class="wrap page-wrap">
   <main class="page-main" id="main" tabindex="-1">
-    <article class="issue-article">
-      <header class="page-head">
-        <p class="page-kicker">Guide</p>
-        <h1 class="page-title">Production RAG Cost Traps: Chunking, Reranking, and Vector DB Trade-Offs for Small Teams</h1>
-        <p class="page-sub">Innocent Ncube, based in Poland · <time datetime="2026-12-02">Wednesday, 2 December 2026</time></p>
-      </header>
-      <div class="issue-body blog-body">
+<article class="guide-article">
+    <header class="publication-mast guide-article-mast">
+      <a class="publication-link" href="/blog">&larr; Engineering guides</a>
+      <h1 class="page-title">Production RAG Cost Traps: Chunking, Reranking, and Vector DB Trade-Offs for Small Teams</h1>
+      <div class="guide-byline">
+        <span>Innocent Ncube, based in Poland</span>
+        <div class="guide-meta">
+    <span class="guide-topic">RAG &amp; Data</span>
+    <time datetime="2026-12-02">2 Dec 2026</time>
+    <span>5 min read</span>
+  </div>
+      </div>
+    </header>
+    <div class="guide-reading-layout">
+      <div class="guide-reading">
+        <details class="guide-toc guide-toc-mobile"><summary>On this page</summary><nav aria-label="On this page"><ul><li class="guide-toc-level-2"><a href="#guide-1-count-what-chunk-overlap-creates">1. Count what chunk overlap creates</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-give-the-reranker-a-job-and-a-budget">2. Give the reranker a job and a budget</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-compare-databases-with-real-filters-and-writes">3. Compare databases with real filters and writes</a></li>
+<li class="guide-toc-level-2"><a href="#guide-production-checklist">Production checklist</a></li></ul></nav></details>
+        <aside class="guide-takeaway" aria-labelledby="guide-takeaway-title">
+          <h2 id="guide-takeaway-title">Key takeaway</h2>
+          <p>A practical guide to controlling production RAG costs with chunk overlap math, a reranking budget, and a Postgres versus vector database decision checklist.</p>
+        </aside>
+        <div class="issue-body blog-body">
 <p>A support assistant answers the right question in staging. In production, the same page shows up in six near-identical passages, the reranker runs on every search, and the next documentation import forces a database upgrade. Each stage looked cheap on its own. The request taken end to end is where the bill appears.</p>
 <p>Pick one route and measure it from document import to final answer. Separate ingestion and re-embedding from recurring storage, query embedding, retrieval, reranking, and generation. Divide recurring spend by the number of answers that pass your quality and latency checks. A low cost per request can hide retries and answers the support team has to correct.</p>
-<h2>1. Count what chunk overlap creates</h2>
+<h2 id="guide-1-count-what-chunk-overlap-creates">1. Count what chunk overlap creates <a class="guide-anchor" href="#guide-1-count-what-chunk-overlap-creates" aria-label="Link to 1. Count what chunk overlap creates">#</a></h2>
 <p>With 500-token windows and 100 tokens of overlap, the next window starts 400 tokens later. Over a long corpus, that produces about 25% more chunks than a 500-token stride. A library setting expressed in tokens becomes a line item in the embedding, storage, and index budgets. Managed retrieval services can expose both window size and overlap as ingestion settings. <a href="https://developers.openai.com/api/docs/guides/retrieval#chunking" rel="noopener">OpenAI retrieval documentation</a></p>
 <p>Say you have 40 million source tokens across long documents. Ignore document ends and metadata for this estimate.</p>
 <div class="blog-table">
@@ -190,7 +207,7 @@
 </div>
 <p>Storage here is vector count × 1,536 × 4 bytes, rounded to decimal MB. Add stored text, metadata, indexes, replicas and backups when you size the database. Use the actual provider&#39;s tokenizer and a representative import to count chunk ends, heading text and repeated boilerplate.</p>
 <p>For manuals and runbooks, split on headings first and keep the path to the heading on each chunk. Test cases where a prerequisite and its procedure fall on opposite sides of a boundary. Add overlap or fetch a neighbouring passage where it rescues those cases. Keep a document content hash plus the chunker and embedding-model versions so a routine import can update changed chunks and remove stale ones. Budget for both indexes during a full re-embed if you need to keep serving and retain a rollback path.</p>
-<h2>2. Give the reranker a job and a budget</h2>
+<h2 id="guide-2-give-the-reranker-a-job-and-a-budget">2. Give the reranker a job and a budget <a class="guide-anchor" href="#guide-2-give-the-reranker-a-job-and-a-budget" aria-label="Link to 2. Give the reranker a job and a budget">#</a></h2>
 <p>A reranker orders an existing candidate set. Log whether the right passage reached that set before you tune the ranking stage. If retrieval missed it, try a better chunk boundary, lexical matching for exact terms, or a wider authorised candidate set. Apply tenant and document permissions before passing text to the reranker. For requests that reach it, record candidates sent, rerank latency, and passages retained. <a href="https://docs.cohere.com/docs/rerank-overview" rel="noopener">Cohere rerank documentation</a></p>
 <p>Start the replay with up to 20 unique candidates and four passages in the final prompt. Compare it with the same four-passage budget without reranking. Include codes and product names that need exact matches, questions that need two sections, and questions with no authorised answer. Count evidence found in the candidate set, evidence retained in the prompt, correct citations, correct refusals, and p95 end-to-end latency. Evaluate long prompts on your own model because evidence position changed answer accuracy in published long-context experiments. <a href="https://arxiv.org/abs/2307.03172" rel="noopener">Lost in the Middle</a></p>
 <p>Here is how the price test could look at 4,000 answer requests per day. Assume 30 days, 600 input tokens for the question and instructions, 400 tokens per passage and 300 output tokens per answer. Use illustrative rates of $1 per million input tokens, $4 per million output tokens and $1 per 1,000 reranker calls.</p>
@@ -208,11 +225,11 @@
 </div>
 <p>Dropping four passages saves 192 million input tokens, or $192 per month at the illustrative rate. Reranking every request leaves a $72 monthly saving compared with eight passages. Against four passages without reranking, it has to earn its $120 through better answers or fewer retries. If the gain is concentrated in hard queries, test a gate for those queries and decide whether a timeout should fall back to the original ranking or return search results. Check how your reranker counts billable work and add database and ingestion costs separately.</p>
 <p>Use the <a href="/engine?workload=rag&amp;reqs=4000&amp;in=2200&amp;out=300">RAG workload in Signal Engine</a> to compare your generation spend at those traffic and token volumes. Add the separate stages from your own measurements.</p>
-<h2>3. Compare databases with real filters and writes</h2>
+<h2 id="guide-3-compare-databases-with-real-filters-and-writes">3. Compare databases with real filters and writes <a class="guide-anchor" href="#guide-3-compare-databases-with-real-filters-and-writes" aria-label="Link to 3. Compare databases with real filters and writes">#</a></h2>
 <p>If the source documents and permissions already live in Postgres, start with a tenant-filtered exact vector search on a realistic slice. Keep PostgreSQL full-text search as another candidate source for keywords and names. Measure recall and query p95 under normal writes and a backfill. This can establish a useful baseline before you add a new index or another service. <a href="https://www.postgresql.org/docs/current/textsearch.html" rel="noopener">PostgreSQL full-text search</a> · <a href="https://github.com/pgvector/pgvector#indexing" rel="noopener">pgvector documentation</a></p>
 <p>If exact search misses the latency target, test an approximate index against the exact results using the same tenant and metadata filters. HNSW generally buys a better speed–recall trade-off than IVFFlat in pgvector at the cost of more memory and slower builds. Selective filters can yield too few neighbours after an approximate index scan. Measure the effect of iterative scans or a different index layout on both recall and p95. <a href="https://github.com/pgvector/pgvector#filtering" rel="noopener">pgvector index trade-offs and filtering</a></p>
 <p>Compare a dedicated vector store when retrieval competes with application transactions, or when filtered search needs a different scaling plan. Give it the same access filters, ingest rate, delete requests and replay questions. A store such as Qdrant uses payload indexes for filtered search, and those indexes also take memory and disk. Put primary and replica resources, backups, network charges, index rebuild headroom, and time to restore in the same comparison. A second store also needs a way to replay missed updates and verify that deleted documents stop appearing. <a href="https://qdrant.tech/documentation/manage-data/indexing/" rel="noopener">Qdrant indexing documentation</a></p>
-<h2>Production checklist</h2>
+<h2 id="guide-production-checklist">Production checklist <a class="guide-anchor" href="#guide-production-checklist" aria-label="Link to Production checklist">#</a></h2>
 <ul>
 <li><strong>Ingestion.</strong> Run a representative import with two chunk settings. Record chunk count, embedded tokens, index size, build time and the evidence recovered by overlap.</li>
 <li><strong>Retrieval and ranking.</strong> Replay exact terms, multi-section questions and no-answer cases. Check permission filtering before reranking and record candidate recall and citation accuracy.</li>
@@ -221,7 +238,7 @@
 <li><strong>Rollout.</strong> Set an answer-quality floor and a latency ceiling before changing traffic. Put the candidate limit, context budget and reranker switch in configuration so the on-call owner can roll back.</li>
 </ul>
 <p>Take one support route this week and compare the two prompt budgets on the same questions. Save the input lengths, quality scores, spend and rollback trigger in a short decision record. The <a href="/toolkit">AI Engineering Toolkit</a> has checklists and worksheets for the inference and rollout decisions that follow.</p>
-      </div>
+        </div>
       <aside class="builder-stack" aria-labelledby="builderStackTitle">
         <h2 id="builderStackTitle">Tools &amp; Infrastructure Compared</h2>
         <p class="stack-disclosure">Signal Tech may earn a commission if you buy through an affiliate link. Our editorial comparisons are independent.</p>
@@ -229,7 +246,11 @@
         <li><div><span class="stack-category">AI inference</span> <a href="https://fireworks.ai/" target="_blank" rel="noopener noreferrer">Fireworks AI</a></div><p>A hosted inference option for comparing streaming behavior, tail latency and cost per workload.</p></li>
         </ul>
       </aside>
-      <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
+        <section class="guide-resources" aria-label="Engineering resources">
+          <a href="/engine"><strong>Signal Engine</strong><span>Model the cost of your workload &rarr;</span></a>
+          <a href="/toolkit"><strong>Engineering Toolkit</strong><span>Download the decision checklists &rarr;</span></a>
+        </section>
+        <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
     <h2 id="newsletterTitle">Friday Signal Briefing + free checklists</h2>
     <p class="newsletter-note">Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.</p>
     <div class="newsletter-embed">
@@ -239,12 +260,18 @@
     <p class="newsletter-success" id="newsletterThanks" role="status" hidden></p>
     <p class="newsletter-alt"><a href="https://dailysignaltech.beehiiv.com/?utm_source=signaltechnews&amp;utm_medium=blog&amp;utm_campaign=production-rag-cost-traps" target="_blank" rel="noopener">Or subscribe on beehiiv &rarr;</a> · <a href="/toolkit">Explore the toolkit</a></p>
   </section>
-      <nav class="page-actions issue-nav" aria-label="More posts">
-        <a class="page-btn" rel="prev" href="/blog/sandboxing-ai-coding-agents-mcp">&larr; Previous</a>
-        <a class="page-btn" href="/blog">All posts</a>
-        <a class="page-btn" rel="next" href="/blog/hosted-llm-apis-vs-dedicated-gpus">Next &rarr;</a>
-      </nav>
-    </article>
+        <nav class="page-actions issue-nav" aria-label="More guides">
+          <a class="publication-link" rel="prev" href="/blog/sandboxing-ai-coding-agents-mcp">&larr; Previous</a>
+        <a class="publication-link" href="/blog">All guides</a>
+        <a class="publication-link" rel="next" href="/blog/hosted-llm-apis-vs-dedicated-gpus">Next &rarr;</a>
+        </nav>
+      </div>
+      <nav class="guide-toc guide-toc-desktop" aria-label="On this page"><p class="publication-kicker">On this page</p><ul><li class="guide-toc-level-2"><a href="#guide-1-count-what-chunk-overlap-creates">1. Count what chunk overlap creates</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-give-the-reranker-a-job-and-a-budget">2. Give the reranker a job and a budget</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-compare-databases-with-real-filters-and-writes">3. Compare databases with real filters and writes</a></li>
+<li class="guide-toc-level-2"><a href="#guide-production-checklist">Production checklist</a></li></ul></nav>
+    </div>
+  </article>
   </main>
 
   <footer>

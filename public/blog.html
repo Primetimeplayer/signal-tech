@@ -33,7 +33,7 @@
 </script>
 <title>Signal Tech blog — Signal Tech</title>
 <script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;731d92636416465190a18afdda9b0619&quot;,&quot;spa&quot;:false}"></script>
-<meta name="description" content="Practical guides for builders from Signal Tech, separate from the Friday briefing and the weekly digests.">
+<meta name="description" content="Worked examples and decision checklists for engineers running AI systems, infrastructure and developer tools.">
 <meta name="author" content="Signal Tech">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://signaltechnews.com/blog">
@@ -42,7 +42,7 @@
 <meta property="og:site_name" content="Signal Tech">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="Signal Tech blog — Signal Tech">
-<meta property="og:description" content="Practical guides for builders from Signal Tech, separate from the Friday briefing and the weekly digests.">
+<meta property="og:description" content="Worked examples and decision checklists for engineers running AI systems, infrastructure and developer tools.">
 <meta property="og:url" content="https://signaltechnews.com/blog">
 <meta property="og:image" content="https://signaltechnews.com/assets/og-preview.png">
 <meta property="og:image:width" content="1200">
@@ -50,7 +50,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@SignalTechNews">
 <meta name="twitter:title" content="Signal Tech blog — Signal Tech">
-<meta name="twitter:description" content="Practical guides for builders from Signal Tech, separate from the Friday briefing and the weekly digests.">
+<meta name="twitter:description" content="Worked examples and decision checklists for engineers running AI systems, infrastructure and developer tools.">
 <meta name="twitter:image" content="https://signaltechnews.com/assets/og-preview.png">
 <script type="application/ld+json">
 {
@@ -161,7 +161,7 @@
 <link rel="stylesheet" href="/assets/home.css">
 <link rel="stylesheet" href="/assets/pages.css">
 </head>
-<body class="site-page blog-page">
+<body class="site-page blog-page publication-page">
 <a class="skip-link" href="#main">Skip to main content</a>
 
 <div class="mast">
@@ -173,7 +173,7 @@
       </a>
       <div class="mast-right">
         <a class="mast-link" href="/digests">Digests</a>
-        <a class="mast-link" href="/blog">Blog</a>
+        <a class="mast-link" href="/blog" aria-current="page">Blog</a>
         <a class="mast-link" href="/engine">Engine</a>
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -192,67 +192,140 @@
 
 <div class="wrap page-wrap">
   <main class="page-main" id="main" tabindex="-1">
-    <header class="page-head">
-      <p class="page-kicker">Original guides</p>
-      <h1 class="page-title">Signal Tech blog</h1>
-      <p class="page-sub">Practical guides for builders — separate from the Friday briefing and the weekly digests.</p>
-    </header>
-    <section class="digest-section" aria-labelledby="blog-all">
-      <h2 class="digest-section-title" id="blog-all">All posts</h2>
-      <div class="digest-grid">
-          <a class="latest-card digest-card" href="/blog/retries-timeouts-backoff-llm-api-calls">
-            <div class="cat">5 Dec 2026</div>
-            <h3>Retries, Timeouts and Backoff for LLM API Calls: How to Fail Without Making Things Worse</h3>
-            <p class="digest-card-summary">Set separate deadlines for LLM calls, classify rate limits and failures, and use jitter, idempotency and retry budgets to keep a brief outage from spreading.</p>
-          </a>
-          <a class="latest-card digest-card" href="/blog/8b-vs-70b-open-weights-production">
-            <div class="cat">2 Dec 2026</div>
-            <h3>Running 8B vs. 70B Open-Weights Models in Production: Quantization, Latency, and Memory Math</h3>
-            <p class="digest-card-summary">Size an 8B or 70B model for real traffic with worked weights and KV cache calculations, then compare quantization, latency, quality, and serving cost.</p>
-          </a>
-          <a class="latest-card digest-card" href="/blog/hosted-llm-apis-vs-dedicated-gpus">
-            <div class="cat">2 Dec 2026</div>
-            <h3>Hosted LLM APIs vs. Renting Dedicated GPUs: Where the Break-Even Line Actually Sits</h3>
-            <p class="digest-card-summary">Calculate when a dedicated GPU can beat pay-per-token inference, then test how traffic bursts, spare capacity, caching and output quality move the line.</p>
-          </a>
-          <a class="latest-card digest-card" href="/blog/production-rag-cost-traps">
-            <div class="cat">2 Dec 2026</div>
-            <h3>Production RAG Cost Traps: Chunking, Reranking, and Vector DB Trade-Offs for Small Teams</h3>
-            <p class="digest-card-summary">A practical guide to controlling production RAG costs with chunk overlap math, a reranking budget, and a Postgres versus vector database decision checklist.</p>
-          </a>
-          <a class="latest-card digest-card" href="/blog/sandboxing-ai-coding-agents-mcp">
-            <div class="cat">2 Dec 2026</div>
-            <h3>Sandboxing AI Coding Agents and MCP Tools in Production Without Slowing Down Engineers</h3>
-            <p class="digest-card-summary">A deployment checklist for scoped agent workspaces, MCP tool permissions and approval gates, with a way to measure security costs in a real engineering queue.</p>
-          </a>
-          <a class="latest-card digest-card" href="/blog/ai-api-rewrite-parity-checklist">
-            <div class="cat">25 Nov 2026</div>
-            <h3>How to verify an AI API rewrite</h3>
-            <p class="digest-card-summary">A checklist for testing an AI API rewrite with scripted model replies, shadow traffic and a canary before switching clients to the new service.</p>
-          </a>
-          <a class="latest-card digest-card" href="/blog/inference-engine-decision-framework">
-            <div class="cat">19 Nov 2026</div>
-            <h3>How to choose (and switch) an inference engine without locking your team in: a practical decision framework</h3>
-            <p class="digest-card-summary">A practical guide to choosing an LLM inference engine, comparing cost and latency under load, and testing a switch before you need one.</p>
-          </a>
-          <a class="latest-card digest-card" href="/blog/ai-accelerator-portability-checklist">
-            <div class="cat">11 Nov 2026</div>
-            <h3>How to keep your AI stack portable across GPUs and TPUs: a practical checklist</h3>
-            <p class="digest-card-summary">A practical checklist for tech leads to keep AI training and serving portable across NVIDIA GPUs, AMD GPUs, Google TPUs and AWS Trainium.</p>
-          </a>
-          <a class="latest-card digest-card" href="/blog/how-to-review-ai-agent-pull-requests">
-            <div class="cat">5 Nov 2026</div>
-            <h3>How to review AI agent pull requests without becoming the bottleneck</h3>
-            <p class="digest-card-summary">Practical review for AI coding agent pull requests: a ten-minute first pass, the deeper checks worth your time, and which calls only a human should sign.</p>
-          </a>
-          <a class="latest-card digest-card" href="/blog/local-vs-cloud-ai-coding-assistants">
-            <div class="cat">5 Nov 2026</div>
-            <h3>Local vs cloud AI coding assistants: when to keep code on your machine</h3>
-            <p class="digest-card-summary">When a local AI coding assistant should keep code on your machine, and when a cloud assistant is still the better call for solo builders and small teams.</p>
-          </a>
-      </div>
-    </section>
-    <section class="newsletter-card page-newsletter" id="newsletterCard" aria-labelledby="newsletterTitle">
+<header class="publication-mast guide-index-mast">
+    <div>
+      <p class="publication-kicker">Signal Tech · Blog</p>
+      <h1 class="page-title">Engineering guides</h1>
+      <p class="publication-dek">Worked examples and decision checklists for engineers running AI systems, infrastructure and developer tools.</p>
+    </div>
+    <p class="guide-library-count"><strong>10</strong> published guides</p>
+  </header>
+  <div class="guide-filters" data-guide-filters>
+    <fieldset disabled class="guide-topics publication-pills" aria-label="Guide topics">
+      <button type="button" aria-pressed="true" data-topic-filter="all">All Guides</button>
+      <button type="button" aria-pressed="false" data-topic-filter="compute">Inference &amp; GPUs</button>
+<button type="button" aria-pressed="false" data-topic-filter="agents">AI Agents &amp; APIs</button>
+<button type="button" aria-pressed="false" data-topic-filter="data">RAG &amp; Data</button>
+    </fieldset>
+    <label class="guide-search">
+      <span class="visually-hidden">Search guides</span>
+      <input type="search" placeholder="Search guides" disabled autocomplete="off" data-guide-query>
+    </label>
+    <p class="visually-hidden" role="status" data-guide-status></p>
+  </div>
+  <article class="guide-feature" data-guide-topic="compute" data-guide-search="Hosted LLM APIs vs. Renting Dedicated GPUs: Where the Break-Even Line Actually Sits Calculate when a dedicated GPU can beat pay-per-token inference, then test how traffic bursts, spare capacity, caching and output quality move the line. Inference &amp; GPUs ai chips developers">
+    <div class="guide-feature-copy">
+      <p class="publication-kicker">Featured guide</p>
+      <div class="guide-meta">
+    <span class="guide-topic">Inference &amp; GPUs</span>
+    <time datetime="2026-12-02">2 Dec 2026</time>
+    <span>4 min read</span>
+  </div>
+      <h2><a href="/blog/hosted-llm-apis-vs-dedicated-gpus">Hosted LLM APIs vs. Renting Dedicated GPUs: Where the Break-Even Line Actually Sits</a></h2>
+      <p>Calculate when a dedicated GPU can beat pay-per-token inference, then test how traffic bursts, spare capacity, caching and output quality move the line.</p>
+      <a class="publication-link" href="/blog/hosted-llm-apis-vs-dedicated-gpus">Read the guide <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="guide-feature-tool">
+      <p class="publication-kicker">Signal Engine</p>
+      <h3>Find your inference break-even point</h3>
+      <p>Compare token pricing with GPU rental for your own workload.</p>
+      <a class="publication-button" href="/engine">Open the calculator &rarr;</a>
+    </div>
+  </article>
+  <section class="guide-grid" aria-label="Guide library">
+    <article class="guide-card" data-guide-topic="agents" data-guide-search="Retries, Timeouts and Backoff for LLM API Calls: How to Fail Without Making Things Worse Set separate deadlines for LLM calls, classify rate limits and failures, and use jitter, idempotency and retry budgets to keep a brief outage from spreading. AI Agents &amp; APIs ai reliability apis developers">
+      <div class="guide-meta">
+    <span class="guide-topic">AI Agents &amp; APIs</span>
+    <time datetime="2026-12-05">5 Dec 2026</time>
+    <span>5 min read</span>
+  </div>
+      <h2><a href="/blog/retries-timeouts-backoff-llm-api-calls">Retries, Timeouts and Backoff for LLM API Calls: How to Fail Without Making Things Worse</a></h2>
+      <p>Set separate deadlines for LLM calls, classify rate limits and failures, and use jitter, idempotency and retry budgets to keep a brief outage from spreading.</p>
+      <a class="publication-link guide-read" aria-label="Read Retries, Timeouts and Backoff for LLM API Calls: How to Fail Without Making Things Worse" href="/blog/retries-timeouts-backoff-llm-api-calls">Read guide <span aria-hidden="true">&rarr;</span></a>
+    </article>
+<article class="guide-card" data-guide-topic="compute" data-guide-search="Running 8B vs. 70B Open-Weights Models in Production: Quantization, Latency, and Memory Math Size an 8B or 70B model for real traffic with worked weights and KV cache calculations, then compare quantization, latency, quality, and serving cost. Inference &amp; GPUs ai inference gpus quantization">
+      <div class="guide-meta">
+    <span class="guide-topic">Inference &amp; GPUs</span>
+    <time datetime="2026-12-02">2 Dec 2026</time>
+    <span>5 min read</span>
+  </div>
+      <h2><a href="/blog/8b-vs-70b-open-weights-production">Running 8B vs. 70B Open-Weights Models in Production: Quantization, Latency, and Memory Math</a></h2>
+      <p>Size an 8B or 70B model for real traffic with worked weights and KV cache calculations, then compare quantization, latency, quality, and serving cost.</p>
+      <a class="publication-link guide-read" aria-label="Read Running 8B vs. 70B Open-Weights Models in Production: Quantization, Latency, and Memory Math" href="/blog/8b-vs-70b-open-weights-production">Read guide <span aria-hidden="true">&rarr;</span></a>
+    </article>
+<article class="guide-card" data-guide-topic="data" data-guide-search="Production RAG Cost Traps: Chunking, Reranking, and Vector DB Trade-Offs for Small Teams A practical guide to controlling production RAG costs with chunk overlap math, a reranking budget, and a Postgres versus vector database decision checklist. RAG &amp; Data ai rag retrieval developers">
+      <div class="guide-meta">
+    <span class="guide-topic">RAG &amp; Data</span>
+    <time datetime="2026-12-02">2 Dec 2026</time>
+    <span>5 min read</span>
+  </div>
+      <h2><a href="/blog/production-rag-cost-traps">Production RAG Cost Traps: Chunking, Reranking, and Vector DB Trade-Offs for Small Teams</a></h2>
+      <p>A practical guide to controlling production RAG costs with chunk overlap math, a reranking budget, and a Postgres versus vector database decision checklist.</p>
+      <a class="publication-link guide-read" aria-label="Read Production RAG Cost Traps: Chunking, Reranking, and Vector DB Trade-Offs for Small Teams" href="/blog/production-rag-cost-traps">Read guide <span aria-hidden="true">&rarr;</span></a>
+    </article>
+<article class="guide-card" data-guide-topic="agents" data-guide-search="Sandboxing AI Coding Agents and MCP Tools in Production Without Slowing Down Engineers A deployment checklist for scoped agent workspaces, MCP tool permissions and approval gates, with a way to measure security costs in a real engineering queue. AI Agents &amp; APIs ai agents mcp security developers">
+      <div class="guide-meta">
+    <span class="guide-topic">AI Agents &amp; APIs</span>
+    <time datetime="2026-12-02">2 Dec 2026</time>
+    <span>5 min read</span>
+  </div>
+      <h2><a href="/blog/sandboxing-ai-coding-agents-mcp">Sandboxing AI Coding Agents and MCP Tools in Production Without Slowing Down Engineers</a></h2>
+      <p>A deployment checklist for scoped agent workspaces, MCP tool permissions and approval gates, with a way to measure security costs in a real engineering queue.</p>
+      <a class="publication-link guide-read" aria-label="Read Sandboxing AI Coding Agents and MCP Tools in Production Without Slowing Down Engineers" href="/blog/sandboxing-ai-coding-agents-mcp">Read guide <span aria-hidden="true">&rarr;</span></a>
+    </article>
+<article class="guide-card" data-guide-topic="agents" data-guide-search="How to verify an AI API rewrite A checklist for testing an AI API rewrite with scripted model replies, shadow traffic and a canary before switching clients to the new service. AI Agents &amp; APIs ai developers">
+      <div class="guide-meta">
+    <span class="guide-topic">AI Agents &amp; APIs</span>
+    <time datetime="2026-11-25">25 Nov 2026</time>
+    <span>5 min read</span>
+  </div>
+      <h2><a href="/blog/ai-api-rewrite-parity-checklist">How to verify an AI API rewrite</a></h2>
+      <p>A checklist for testing an AI API rewrite with scripted model replies, shadow traffic and a canary before switching clients to the new service.</p>
+      <a class="publication-link guide-read" aria-label="Read How to verify an AI API rewrite" href="/blog/ai-api-rewrite-parity-checklist">Read guide <span aria-hidden="true">&rarr;</span></a>
+    </article>
+<article class="guide-card" data-guide-topic="compute" data-guide-search="How to choose (and switch) an inference engine without locking your team in: a practical decision framework A practical guide to choosing an LLM inference engine, comparing cost and latency under load, and testing a switch before you need one. Inference &amp; GPUs">
+      <div class="guide-meta">
+    <span class="guide-topic">Inference &amp; GPUs</span>
+    <time datetime="2026-11-19">19 Nov 2026</time>
+    <span>5 min read</span>
+  </div>
+      <h2><a href="/blog/inference-engine-decision-framework">How to choose (and switch) an inference engine without locking your team in: a practical decision framework</a></h2>
+      <p>A practical guide to choosing an LLM inference engine, comparing cost and latency under load, and testing a switch before you need one.</p>
+      <a class="publication-link guide-read" aria-label="Read How to choose (and switch) an inference engine without locking your team in: a practical decision framework" href="/blog/inference-engine-decision-framework">Read guide <span aria-hidden="true">&rarr;</span></a>
+    </article>
+<article class="guide-card" data-guide-topic="compute" data-guide-search="How to keep your AI stack portable across GPUs and TPUs: a practical checklist A practical checklist for tech leads to keep AI training and serving portable across NVIDIA GPUs, AMD GPUs, Google TPUs and AWS Trainium. Inference &amp; GPUs">
+      <div class="guide-meta">
+    <span class="guide-topic">Inference &amp; GPUs</span>
+    <time datetime="2026-11-11">11 Nov 2026</time>
+    <span>6 min read</span>
+  </div>
+      <h2><a href="/blog/ai-accelerator-portability-checklist">How to keep your AI stack portable across GPUs and TPUs: a practical checklist</a></h2>
+      <p>A practical checklist for tech leads to keep AI training and serving portable across NVIDIA GPUs, AMD GPUs, Google TPUs and AWS Trainium.</p>
+      <a class="publication-link guide-read" aria-label="Read How to keep your AI stack portable across GPUs and TPUs: a practical checklist" href="/blog/ai-accelerator-portability-checklist">Read guide <span aria-hidden="true">&rarr;</span></a>
+    </article>
+<article class="guide-card" data-guide-topic="agents" data-guide-search="How to review AI agent pull requests without becoming the bottleneck Practical review for AI coding agent pull requests: a ten-minute first pass, the deeper checks worth your time, and which calls only a human should sign. AI Agents &amp; APIs ai agents code-review pull-requests developers">
+      <div class="guide-meta">
+    <span class="guide-topic">AI Agents &amp; APIs</span>
+    <time datetime="2026-11-05">5 Nov 2026</time>
+    <span>8 min read</span>
+  </div>
+      <h2><a href="/blog/how-to-review-ai-agent-pull-requests">How to review AI agent pull requests without becoming the bottleneck</a></h2>
+      <p>Practical review for AI coding agent pull requests: a ten-minute first pass, the deeper checks worth your time, and which calls only a human should sign.</p>
+      <a class="publication-link guide-read" aria-label="Read How to review AI agent pull requests without becoming the bottleneck" href="/blog/how-to-review-ai-agent-pull-requests">Read guide <span aria-hidden="true">&rarr;</span></a>
+    </article>
+<article class="guide-card" data-guide-topic="agents" data-guide-search="Local vs cloud AI coding assistants: when to keep code on your machine When a local AI coding assistant should keep code on your machine, and when a cloud assistant is still the better call for solo builders and small teams. AI Agents &amp; APIs ai coding-assistants local-llm privacy developers">
+      <div class="guide-meta">
+    <span class="guide-topic">AI Agents &amp; APIs</span>
+    <time datetime="2026-11-05">5 Nov 2026</time>
+    <span>8 min read</span>
+  </div>
+      <h2><a href="/blog/local-vs-cloud-ai-coding-assistants">Local vs cloud AI coding assistants: when to keep code on your machine</a></h2>
+      <p>When a local AI coding assistant should keep code on your machine, and when a cloud assistant is still the better call for solo builders and small teams.</p>
+      <a class="publication-link guide-read" aria-label="Read Local vs cloud AI coding assistants: when to keep code on your machine" href="/blog/local-vs-cloud-ai-coding-assistants">Read guide <span aria-hidden="true">&rarr;</span></a>
+    </article>
+  </section>
+  <p class="guide-empty" data-guide-empty hidden>No guides match your search.</p>
+  <section class="newsletter-card page-newsletter" id="newsletterCard" aria-labelledby="newsletterTitle">
     <h2 id="newsletterTitle">Get Signal Tech every Friday</h2>
     <p class="newsletter-note">One big story, quick hits and a Tool of the Week. Free, 5-minute read.</p>
     <div class="newsletter-embed">
@@ -294,6 +367,6 @@
   </div>
 </div>
 <script src="/assets/site-chrome.js" defer></script>
-
+<script src="/assets/blog.js" defer></script>
 </body>
 </html>

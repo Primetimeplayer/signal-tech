@@ -33,7 +33,7 @@
 </script>
 <title>Weekly digests — Signal Tech</title>
 <script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;731d92636416465190a18afdda9b0619&quot;,&quot;spa&quot;:false}"></script>
-<meta name="description" content="Signal Weekly: every Monday, the week's most useful tech stories from the Signal Tech dashboard, grouped by section with the source for each.">
+<meta name="description" content="Signal Weekly covers the engineering decisions behind chips, AI systems, security and developer tools.">
 <meta name="author" content="Signal Tech">
 <meta name="copyright" content="Signal Tech">
 <meta name="robots" content="index, follow">
@@ -43,7 +43,7 @@
 <meta property="og:site_name" content="Signal Tech">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="Weekly digests — Signal Tech">
-<meta property="og:description" content="Every Monday, the week's most useful tech stories, grouped by section with the source for each.">
+<meta property="og:description" content="A weekly engineering digest covering chips, AI systems, security and developer tools.">
 <meta property="og:url" content="https://signaltechnews.com/digests">
 <meta property="og:image" content="https://signaltechnews.com/assets/og-preview.png">
 <meta property="og:image:width" content="1200">
@@ -51,7 +51,7 @@
 <meta property="og:image:alt" content="Signal Tech">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Weekly digests — Signal Tech">
-<meta name="twitter:description" content="Every Monday, the week's most useful tech stories, grouped by section with the source for each.">
+<meta name="twitter:description" content="A weekly engineering digest covering chips, AI systems, security and developer tools.">
 <meta name="twitter:url" content="https://signaltechnews.com/digests">
 <meta name="twitter:image" content="https://signaltechnews.com/assets/og-preview.png">
 <meta name="twitter:image:alt" content="Signal Tech">
@@ -97,11 +97,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
-<link rel="preload" href="/digests/index.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="/assets/home.css">
 <link rel="stylesheet" href="/assets/pages.css">
 </head>
-<body class="site-page digests-page">
+<body class="site-page digests-page publication-page">
 <a class="skip-link" href="#main">Skip to main content</a>
 
 <!-- shared:mast (scripts/build-static-pages.js copies this block) -->
@@ -134,30 +133,124 @@
 
 <div class="wrap page-wrap">
   <main class="page-main" id="main" tabindex="-1">
-    <header class="page-head">
-      <p class="page-kicker">Every Monday</p>
-      <h1 class="page-title">Signal Weekly digests</h1>
-      <p class="page-sub page-sub-fixed" id="digestRange">Loading the latest week…</p>
-      <div class="page-actions">
-        <a class="page-btn" id="digestPrev" rel="prev" hidden>&larr; Previous week</a>
-        <a class="page-btn" id="digestNext" rel="next" hidden>Next week &rarr;</a>
-        <button type="button" class="page-btn page-btn-primary" id="digestShare" aria-label="Share this digest">Share</button>
-        <span class="page-status" id="digestShareStatus" role="status" aria-live="polite"></span>
+<!-- publication:weekly -->
+<div id="digestContent" data-digest-id="2026-12-01">
+    <header class="publication-mast edition-mast">
+      <div>
+        <p class="publication-kicker">Weekly digest · Issue 11</p>
+      <h1 class="page-title">Signal Weekly</h1>
+        <p class="publication-dek">Nuvacore is prioritising CPU design ahead of a decision on its instruction set. MultiVerse tests reliable tool use in delegated tasks that span services.</p>
       </div>
+      <dl class="edition-facts">
+        <div><dt>Edition</dt><dd><time datetime="2026-12-01">24 Nov–1 Dec 2026</time></dd></div>
+        <div><dt>Curated stories</dt><dd>3</dd></div>
+        <div><dt>Reading time</dt><dd>1 min</dd></div>
+      </dl>
     </header>
+    <nav class="edition-switcher" aria-label="Weekly digest archive">
+      <details class="edition-archive">
+        <summary>Browse editions</summary>
+        <div id="digestList" class="edition-archive-links"><a href="/digests/2026-12-01" data-edition-id="2026-12-01" aria-current="page">24 Nov–1 Dec 2026</a>
+<a href="/digests/2026-11-24" data-edition-id="2026-11-24">17 Nov–24 Nov 2026</a>
+<a href="/digests/2026-11-23" data-edition-id="2026-11-23">16 Nov–23 Nov 2026</a>
+<a href="/digests/2026-11-16" data-edition-id="2026-11-16">9 Nov–16 Nov 2026</a>
+<a href="/digests/2026-11-09" data-edition-id="2026-11-09">2 Nov–9 Nov 2026</a>
+<a href="/digests/2026-11-02" data-edition-id="2026-11-02">26 Oct–2 Nov 2026</a>
+<a href="/digests/2026-10-26" data-edition-id="2026-10-26">19 Oct–26 Oct 2026</a>
+<a href="/digests/2026-10-19" data-edition-id="2026-10-19">12 Oct–19 Oct 2026</a>
+<a href="/digests/2026-10-12" data-edition-id="2026-10-12">5 Oct–12 Oct 2026</a>
+<a href="/digests/2026-10-05" data-edition-id="2026-10-05">28 Sept–5 Oct 2026</a>
+<a href="/digests/2026-09-28" data-edition-id="2026-09-28">21 Sept–28 Sept 2026</a></div>
+      </details>
+      <div class="edition-switch-actions">
+        <a class="publication-link" rel="prev" href="/digests/2026-11-24">&larr; Previous</a>
 
-    <div class="digest-layout">
-      <nav class="digest-dates" aria-label="Digest archive">
-        <h2 class="digest-dates-title">Archive</h2>
-        <div class="digest-chips" id="digestList"><span class="digest-chip is-placeholder">Loading…</span></div>
-      </nav>
-      <div class="digest-content" id="digestContent" aria-live="polite" aria-busy="true">
-        <div class="digest-skeleton" role="status">
-          <p class="visually-hidden">Loading digests</p>
-          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
-        </div>
+        <button class="publication-link" type="button" id="digestShare" hidden>Share</button>
       </div>
+      <span class="page-status" id="digestShareStatus" role="status"></span>
+    </nav>
+    <section class="edition-glance" aria-labelledby="edition-glance-title">
+      <h2 id="edition-glance-title">At a glance</h2>
+      <ul class="publication-pills"><li><a href="#edition-compute">Chips &amp; Compute <span>1</span></a></li>
+<li><a href="#edition-ai-security">AI &amp; Security <span>1</span></a></li>
+<li><a href="#edition-research">Research <span>1</span></a></li></ul>
+    </section>
+
+    <section class="edition-track" aria-labelledby="edition-compute">
+    <header class="edition-track-head">
+      <span class="publication-kicker" aria-hidden="true">01</span>
+      <h2 id="edition-compute">Chips &amp; Compute</h2>
+    </header>
+    <div class="edition-stories">
+      <article class="edition-story">
+        <p class="publication-kicker" data-brief-source>The Register · Chips &amp; Compute</p>
+        <h3 data-brief-title>For their next big CPU, Nuvacore&#39;s founders are putting the ISA on back burner</h3>
+        <p class="edition-summary" data-brief-summary>Nuvacore’s founders are deferring the instruction-set decision for their next CPU. The ISA remains an open dependency for toolchain and software planning.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://www.theregister.com/systems/2026/11/30/nuvacore-200m-funding-round-putting-isa-on-the-back-burner/5313515" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
     </div>
+  </section>
+<section class="edition-track" aria-labelledby="edition-ai-security">
+    <header class="edition-track-head">
+      <span class="publication-kicker" aria-hidden="true">02</span>
+      <h2 id="edition-ai-security">AI &amp; Security</h2>
+    </header>
+    <div class="edition-stories">
+      <article class="edition-story">
+        <p class="publication-kicker" data-brief-source>The Verge · AI &amp; Security</p>
+        <h3 data-brief-title>A mystery cybersecurity paper is sowing panic in the AI world</h3>
+        <p class="edition-summary" data-brief-summary>A cybersecurity paper circulated in the AI community with unclear provenance. Its claims need a reproducible method and evidence before they can inform a threat model.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+<section class="edition-track" aria-labelledby="edition-research">
+    <header class="edition-track-head">
+      <span class="publication-kicker" aria-hidden="true">03</span>
+      <h2 id="edition-research">Research</h2>
+    </header>
+    <div class="edition-stories">
+      <article class="edition-story">
+        <p class="publication-kicker" data-brief-source>arXiv · Research</p>
+        <h3 data-brief-title>MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses</h3>
+        <p class="edition-summary" data-brief-summary>MultiVerse evaluates tool use in delegated tasks that span services. Its harnesses help teams compare agent reliability under more than one test setup.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="http://arxiv.org/abs/2611.37957v1" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+    <section class="publication-subscribe" aria-labelledby="publication-subscribe-title">
+    <div>
+      <h2 id="publication-subscribe-title">Friday Signal Briefing</h2>
+      <p>One big story, quick hits and a Tool of the Week for people building with AI, chips and dev tools.</p>
+    </div>
+    <div class="publication-subscribe-links">
+      <a class="publication-button" href="https://dailysignaltech.beehiiv.com/?utm_source=signaltechnews&amp;utm_medium=digest_index&amp;utm_campaign=2026-12-01">Subscribe</a>
+      <a href="/engine">Signal Engine &rarr;</a>
+      <a href="/toolkit">Toolkit &rarr;</a>
+    </div>
+  </section>
+    <dialog class="digest-brief" id="digestBrief" aria-labelledby="digestBriefTitle">
+      <div class="digest-brief-controls">
+        <p class="publication-kicker">Signal Brief</p>
+        <form method="dialog"><button class="publication-link" autofocus>Close</button></form>
+      </div>
+      <p class="publication-kicker" id="digestBriefSource"></p>
+      <h2 id="digestBriefTitle"></h2>
+      <p class="digest-brief-label">What changed</p>
+      <p id="digestBriefSummary"></p>
+      <a class="publication-button" id="digestBriefLink" target="_blank" rel="noopener noreferrer">Read source &rarr;</a>
+    </dialog>
+  </div>
+<!-- /publication:weekly -->
   </main>
 
   <!-- shared:footer -->
@@ -181,8 +274,6 @@
   <!-- /shared:footer -->
 </div>
 
-<!-- monetization:digest-sponsor -->
-<!-- /monetization:digest-sponsor -->
 <template id="newsletterTemplate">
   <section class="newsletter-card page-newsletter" id="newsletterCard" aria-labelledby="newsletterTitle">
     <h2 id="newsletterTitle">Friday Signal Briefing</h2>

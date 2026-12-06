@@ -126,7 +126,7 @@ test('blog pages have one h1, canonical URLs, JSON-LD and the beehiiv box', () =
   assert.match(page, /Tools &amp; Infrastructure Compared/);
   assert.match(page, /AI Engineering Decision Checklists/);
   assert.doesNotMatch(index, /<aside class="builder-stack"/);
-  assert.match(page, /href="\/blog">All posts/);
+  assert.match(page, /href="\/blog">All guides/);
 
   const same = newsletterBox(chrome, 'issue_page');
   assert.match(same, /utm_medium=issue_page&amp;utm_campaign=signup_box/);

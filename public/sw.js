@@ -5,7 +5,7 @@
    with a 308 to /page, so redirects are passed through to the browser and
    cached copies are stored without the redirected flag. */
 // BEGIN GENERATED GUIDE PRECACHE
-const GUIDE_REVISION = '5294f0601c33';
+const GUIDE_REVISION = '9521843b9f45';
 const GUIDE_PAGES = [
   "./blog/8b-vs-70b-open-weights-production.html",
   "./blog/ai-accelerator-portability-checklist.html",
@@ -18,8 +18,21 @@ const GUIDE_PAGES = [
   "./blog/retries-timeouts-backoff-llm-api-calls.html",
   "./blog/sandboxing-ai-coding-agents-mcp.html"
 ];
+const DIGEST_PAGES = [
+  "./digests/2026-09-28.html",
+  "./digests/2026-10-05.html",
+  "./digests/2026-10-12.html",
+  "./digests/2026-10-19.html",
+  "./digests/2026-10-26.html",
+  "./digests/2026-11-02.html",
+  "./digests/2026-11-09.html",
+  "./digests/2026-11-16.html",
+  "./digests/2026-11-23.html",
+  "./digests/2026-11-24.html",
+  "./digests/2026-12-01.html"
+];
 // END GENERATED GUIDE PRECACHE
-const VERSION = 'signal-tech-v54-' + GUIDE_REVISION;
+const VERSION = 'signal-tech-v55-' + GUIDE_REVISION;
 const CACHE = VERSION;
 const IMAGE_CACHE = VERSION + '-images';
 const IMAGE_LIMIT = 60;
@@ -39,15 +52,18 @@ const SHELL = [
   './digests.html',
   './blog.html',
   ...GUIDE_PAGES,
+  ...DIGEST_PAGES,
   './editorial.html',
   './offline.html',
   './privacy.html',
   './terms.html',
   './assets/home.css?v=3',
+  './assets/home.css',
   './assets/home.js',
   './assets/pages.css',
   './assets/site-chrome.js',
   './assets/digests.js',
+  './assets/blog.js',
   ...ENGINE_ASSETS,
   './ui-i18n.js',
   './recent-items.js',
@@ -86,7 +102,7 @@ function scopeUrl(path) {
   return new URL(path, self.registration.scope);
 }
 
-const PRECACHED_PAGE_KEYS = new Map([ENGINE_PAGE, ...GUIDE_PAGES].flatMap((page) => {
+const PRECACHED_PAGE_KEYS = new Map([ENGINE_PAGE, './blog.html', './digests.html', ...GUIDE_PAGES, ...DIGEST_PAGES].flatMap((page) => {
   const { pathname, href } = scopeUrl(page);
   return [[pathname, href], [pathname.slice(0, -5), href]];
 }));
@@ -228,7 +244,7 @@ function remember(event, request, response) {
 }
 
 async function networkFirstHtml(event, request) {
-  // Keep one cached response per guide or Engine page across URL variants.
+  // Keep one cached response per publication page across URL variants.
   const key = precachedPageKey(new URL(request.url)) || request;
   const networked = fetch(request).then((response) => {
     remember(event, key, response);

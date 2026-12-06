@@ -134,7 +134,7 @@
 <link rel="stylesheet" href="/assets/home.css">
 <link rel="stylesheet" href="/assets/pages.css">
 </head>
-<body class="site-page blog-post">
+<body class="site-page blog-post publication-page">
 <a class="skip-link" href="#main">Skip to main content</a>
 
 <div class="mast">
@@ -146,7 +146,7 @@
       </a>
       <div class="mast-right">
         <a class="mast-link" href="/digests">Digests</a>
-        <a class="mast-link" href="/blog">Blog</a>
+        <a class="mast-link" href="/blog" aria-current="location">Blog</a>
         <a class="mast-link" href="/engine">Engine</a>
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -165,15 +165,34 @@
 
 <div class="wrap page-wrap">
   <main class="page-main" id="main" tabindex="-1">
-    <article class="issue-article">
-      <header class="page-head">
-        <p class="page-kicker">Guide</p>
-        <h1 class="page-title">How to choose (and switch) an inference engine without locking your team in: a practical decision framework</h1>
-        <p class="page-sub">Innocent Ncube, based in Poland · <time datetime="2026-11-19">Thursday, 19 November 2026</time></p>
-      </header>
-      <div class="issue-body blog-body">
+<article class="guide-article">
+    <header class="publication-mast guide-article-mast">
+      <a class="publication-link" href="/blog">&larr; Engineering guides</a>
+      <h1 class="page-title">How to choose (and switch) an inference engine without locking your team in: a practical decision framework</h1>
+      <div class="guide-byline">
+        <span>Innocent Ncube, based in Poland</span>
+        <div class="guide-meta">
+    <span class="guide-topic">Inference &amp; GPUs</span>
+    <time datetime="2026-11-19">19 Nov 2026</time>
+    <span>5 min read</span>
+  </div>
+      </div>
+    </header>
+    <div class="guide-reading-layout">
+      <div class="guide-reading">
+        <details class="guide-toc guide-toc-mobile"><summary>On this page</summary><nav aria-label="On this page"><ul><li class="guide-toc-level-2"><a href="#guide-1-write-down-what-the-workload-needs">1. Write down what the workload needs</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-shortlist-two-engines">2. Shortlist two engines</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-compare-work-that-meets-your-targets">3. Compare work that meets your targets</a></li>
+<li class="guide-toc-level-2"><a href="#guide-4-keep-the-parts-you-ll-need-to-switch">4. Keep the parts you’ll need to switch</a></li>
+<li class="guide-toc-level-2"><a href="#guide-decision-checklist-for-this-week">Decision checklist for this week</a></li>
+<li class="guide-toc-level-2"><a href="#guide-what-to-do-next">What to do next</a></li></ul></nav></details>
+        <aside class="guide-takeaway" aria-labelledby="guide-takeaway-title">
+          <h2 id="guide-takeaway-title">Key takeaway</h2>
+          <p>A practical guide to choosing an LLM inference engine, comparing cost and latency under load, and testing a switch before you need one.</p>
+        </aside>
+        <div class="issue-body blog-body">
 <p>An inference engine can look like an infrastructure choice until its chat templates, streaming events, and GPU assumptions make their way into your application. If you lead a team shipping an LLM feature, choose the engine that meets your workload today and prove that you can route the same requests to a second one. That second deployment will tell you where the lock-in actually lives.</p>
-<h2>1. Write down what the workload needs</h2>
+<h2 id="guide-1-write-down-what-the-workload-needs">1. Write down what the workload needs <a class="guide-anchor" href="#guide-1-write-down-what-the-workload-needs" aria-label="Link to 1. Write down what the workload needs">#</a></h2>
 <p>Start with one production route. A chat assistant with long prompts and short answers has different needs from a batch extraction job that can run overnight. Give each workload its own targets.</p>
 <ul>
 <li><strong>Traffic.</strong> Record typical and long-tail input and output lengths, peak concurrency, burst patterns, and how often requests share a prefix.</li>
@@ -182,7 +201,7 @@
 <li><strong>Constraints.</strong> Record the hardware you can provision, where data can be processed, and who will own upgrades, capacity, and incidents.</li>
 </ul>
 <p>Treat these as gates. If a candidate can’t reliably return valid tool arguments or fit your longest supported request at target concurrency, a higher tokens-per-second result won’t get it into production.</p>
-<h2>2. Shortlist two engines</h2>
+<h2 id="guide-2-shortlist-two-engines">2. Shortlist two engines <a class="guide-anchor" href="#guide-2-shortlist-two-engines" aria-label="Link to 2. Shortlist two engines">#</a></h2>
 <p>Pick a baseline and one credible alternative. Put the rest aside until you have a reason to test them.</p>
 <div class="blog-table">
 <table>
@@ -199,7 +218,7 @@
 </tbody>
 </table>
 </div>
-<h2>3. Compare work that meets your targets</h2>
+<h2 id="guide-3-compare-work-that-meets-your-targets">3. Compare work that meets your targets <a class="guide-anchor" href="#guide-3-compare-work-that-meets-your-targets" aria-label="Link to 3. Compare work that meets your targets">#</a></h2>
 <p>Use <a href="/engine">Signal Engine</a> to estimate API and GPU costs at your request volume before running the load test.</p>
 <p>Replay the same sanitised requests, arrival pattern, and output limits. Keep the model revision, tokenizer, and precision fixed for the first comparison where possible. If a candidate needs different weights or quantisation, record that difference and rerun the quality checks before comparing cost.</p>
 <ol>
@@ -208,7 +227,7 @@
 <li><strong>Price the whole run.</strong> Divide total serving cost by the number of requests that met your targets. Include idle replicas, spare capacity, managed fees, and relevant network charges. Keep operations effort visible alongside that figure. Someone still has to patch, monitor, and roll back the service.</li>
 <li><strong>Test one failure.</strong> Restart a replica under load or hit a known quota in staging. Check how quickly capacity returns and whether clients cancel, time out, or pile on retries.</li>
 </ol>
-<h2>4. Keep the parts you’ll need to switch</h2>
+<h2 id="guide-4-keep-the-parts-you-ll-need-to-switch">4. Keep the parts you’ll need to switch <a class="guide-anchor" href="#guide-4-keep-the-parts-you-ll-need-to-switch" aria-label="Link to 4. Keep the parts you’ll need to switch">#</a></h2>
 <p>Use an OpenAI-compatible API as a starting point, then put a small adapter between it and your application. Keep the model alias, endpoint, credentials, and engine-specific settings behind that boundary. Write contract tests for the few behaviours you depend on, including streamed tool arguments, finish reasons, stop sequences, and errors. Matching route names makes the first call easier. Your tests establish whether the response is safe to consume.</p>
 <p>Keep three things under your control.</p>
 <ul>
@@ -216,7 +235,7 @@
 <li><strong>Deployment artefacts.</strong> Pin the engine image by digest and record the host driver and accelerator requirements. Use separate images where the hardware stack requires them. Keep custom CUDA kernels and vendor-specific optimisations in the serving layer, with a tested fallback for the features you need.</li>
 <li><strong>Traffic controls.</strong> Put the backend choice in configuration. Replay requests in staging, then send a small share of live traffic to the candidate. Agree on rollback thresholds before the canary. Keep in-flight streams on their original backend, and keep the old deployment warm until you’ve tested switching traffic back.</li>
 </ul>
-<h2>Decision checklist for this week</h2>
+<h2 id="guide-decision-checklist-for-this-week">Decision checklist for this week <a class="guide-anchor" href="#guide-decision-checklist-for-this-week" aria-label="Link to Decision checklist for this week">#</a></h2>
 <div class="blog-table">
 <table>
 <thead>
@@ -231,14 +250,14 @@
 </tbody>
 </table>
 </div>
-<h2>What to do next</h2>
+<h2 id="guide-what-to-do-next">What to do next <a class="guide-anchor" href="#guide-what-to-do-next" aria-label="Link to What to do next">#</a></h2>
 <ol>
 <li>Pick one production route and build a small, sanitised replay set.</li>
 <li>Run your current backend and one alternative through the same load and contract tests.</li>
 <li>Write a one-page decision record with the winning configuration, its dependencies, and the conditions that would trigger a switch.</li>
 <li>Assign an owner to rehearse the switch and rollback in staging before the next major model or hardware change.</li>
 </ol>
-      </div>
+        </div>
       <aside class="builder-stack" aria-labelledby="builderStackTitle">
         <h2 id="builderStackTitle">Tools &amp; Infrastructure Compared</h2>
         <p class="stack-disclosure">Signal Tech may earn a commission if you buy through an affiliate link. Our editorial comparisons are independent.</p>
@@ -247,7 +266,11 @@
         <li><div><span class="stack-category">GPU cloud</span> <a href="https://www.runpod.io/" target="_blank" rel="noopener noreferrer">Runpod</a></div><p>Rent GPU capacity to test performance on another instance type and measure cold starts and idle costs.</p></li>
         </ul>
       </aside>
-      <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
+        <section class="guide-resources" aria-label="Engineering resources">
+          <a href="/engine"><strong>Signal Engine</strong><span>Model the cost of your workload &rarr;</span></a>
+          <a href="/toolkit"><strong>Engineering Toolkit</strong><span>Download the decision checklists &rarr;</span></a>
+        </section>
+        <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
     <h2 id="newsletterTitle">Friday Signal Briefing + free checklists</h2>
     <p class="newsletter-note">Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.</p>
     <div class="newsletter-embed">
@@ -257,12 +280,20 @@
     <p class="newsletter-success" id="newsletterThanks" role="status" hidden></p>
     <p class="newsletter-alt"><a href="https://dailysignaltech.beehiiv.com/?utm_source=signaltechnews&amp;utm_medium=blog&amp;utm_campaign=inference-engine-decision-framework" target="_blank" rel="noopener">Or subscribe on beehiiv &rarr;</a> · <a href="/toolkit">Explore the toolkit</a></p>
   </section>
-      <nav class="page-actions issue-nav" aria-label="More posts">
-        <a class="page-btn" rel="prev" href="/blog/ai-accelerator-portability-checklist">&larr; Previous</a>
-        <a class="page-btn" href="/blog">All posts</a>
-        <a class="page-btn" rel="next" href="/blog/ai-api-rewrite-parity-checklist">Next &rarr;</a>
-      </nav>
-    </article>
+        <nav class="page-actions issue-nav" aria-label="More guides">
+          <a class="publication-link" rel="prev" href="/blog/ai-accelerator-portability-checklist">&larr; Previous</a>
+        <a class="publication-link" href="/blog">All guides</a>
+        <a class="publication-link" rel="next" href="/blog/ai-api-rewrite-parity-checklist">Next &rarr;</a>
+        </nav>
+      </div>
+      <nav class="guide-toc guide-toc-desktop" aria-label="On this page"><p class="publication-kicker">On this page</p><ul><li class="guide-toc-level-2"><a href="#guide-1-write-down-what-the-workload-needs">1. Write down what the workload needs</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-shortlist-two-engines">2. Shortlist two engines</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-compare-work-that-meets-your-targets">3. Compare work that meets your targets</a></li>
+<li class="guide-toc-level-2"><a href="#guide-4-keep-the-parts-you-ll-need-to-switch">4. Keep the parts you’ll need to switch</a></li>
+<li class="guide-toc-level-2"><a href="#guide-decision-checklist-for-this-week">Decision checklist for this week</a></li>
+<li class="guide-toc-level-2"><a href="#guide-what-to-do-next">What to do next</a></li></ul></nav>
+    </div>
+  </article>
   </main>
 
   <footer>

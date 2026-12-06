@@ -134,7 +134,7 @@
 <link rel="stylesheet" href="/assets/home.css">
 <link rel="stylesheet" href="/assets/pages.css">
 </head>
-<body class="site-page blog-post">
+<body class="site-page blog-post publication-page">
 <a class="skip-link" href="#main">Skip to main content</a>
 
 <div class="mast">
@@ -146,7 +146,7 @@
       </a>
       <div class="mast-right">
         <a class="mast-link" href="/digests">Digests</a>
-        <a class="mast-link" href="/blog">Blog</a>
+        <a class="mast-link" href="/blog" aria-current="location">Blog</a>
         <a class="mast-link" href="/engine">Engine</a>
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -165,15 +165,32 @@
 
 <div class="wrap page-wrap">
   <main class="page-main" id="main" tabindex="-1">
-    <article class="issue-article">
-      <header class="page-head">
-        <p class="page-kicker">Guide</p>
-        <h1 class="page-title">Running 8B vs. 70B Open-Weights Models in Production: Quantization, Latency, and Memory Math</h1>
-        <p class="page-sub">Innocent Ncube, based in Poland · <time datetime="2026-12-02">Wednesday, 2 December 2026</time></p>
-      </header>
-      <div class="issue-body blog-body">
+<article class="guide-article">
+    <header class="publication-mast guide-article-mast">
+      <a class="publication-link" href="/blog">&larr; Engineering guides</a>
+      <h1 class="page-title">Running 8B vs. 70B Open-Weights Models in Production: Quantization, Latency, and Memory Math</h1>
+      <div class="guide-byline">
+        <span>Innocent Ncube, based in Poland</span>
+        <div class="guide-meta">
+    <span class="guide-topic">Inference &amp; GPUs</span>
+    <time datetime="2026-12-02">2 Dec 2026</time>
+    <span>5 min read</span>
+  </div>
+      </div>
+    </header>
+    <div class="guide-reading-layout">
+      <div class="guide-reading">
+        <details class="guide-toc guide-toc-mobile"><summary>On this page</summary><nav aria-label="On this page"><ul><li class="guide-toc-level-2"><a href="#guide-1-budget-weights-cache-and-runtime-memory">1. Budget weights, cache, and runtime memory</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-change-one-precision-setting-at-a-time">2. Change one precision setting at a time</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-measure-capacity-at-the-latency-users-need">3. Measure capacity at the latency users need</a></li>
+<li class="guide-toc-level-2"><a href="#guide-production-decision-checklist">Production decision checklist</a></li></ul></nav></details>
+        <aside class="guide-takeaway" aria-labelledby="guide-takeaway-title">
+          <h2 id="guide-takeaway-title">Key takeaway</h2>
+          <p>Size an 8B or 70B model for real traffic with worked weights and KV cache calculations, then compare quantization, latency, quality, and serving cost.</p>
+        </aside>
+        <div class="issue-body blog-body">
 <p>An 8B model can be a good fit for a support route that answers from short, retrieved passages and has a clear way to check the response. A 70B model may earn its place when the same route needs better answers on ambiguous cases. Make that case with examples where the smaller model fails, then price the larger deployment at the latency and concurrency your users need.</p>
-<h2>1. Budget weights, cache, and runtime memory</h2>
+<h2 id="guide-1-budget-weights-cache-and-runtime-memory">1. Budget weights, cache, and runtime memory <a class="guide-anchor" href="#guide-1-budget-weights-cache-and-runtime-memory" aria-label="Link to 1. Budget weights, cache, and runtime memory">#</a></h2>
 <p>Start with the model&#39;s parameter count and its weight precision. Eight billion parameters at two bytes each give 16 GB, or about 14.9 GiB. Keep the rest of the estimate in GiB so you can compare it against the memory actually available on the GPU. These figures use rounded parameter counts and show the theoretical weight payload.</p>
 <div class="blog-table">
 <table>
@@ -207,13 +224,13 @@
 <li><strong>8B BF16 on a 24 GiB GPU budget.</strong> At eight active 4,096-token requests the subtotal is about 18.9 GiB. That leaves about 5.1 GiB for runtime memory and headroom. At sixteen active 8,192-token requests the subtotal rises to 30.9 GiB, above that budget.</li>
 <li><strong>70B 4-bit on a 48 GiB GPU budget.</strong> The same eight-request subtotal is about 42.6 GiB before real checkpoint overhead and workspace. Sixteen 8,192-token requests lift it to 72.6 GiB. On a larger GPU, measure the actual room left at that load. If you shard across cards, verify the allocation on each rank and benchmark the interconnect on the instance you plan to use. <a href="https://docs.vllm.ai/en/stable/serving/parallelism_scaling/" rel="noopener">vLLM parallelism and scaling</a></li>
 </ul>
-<h2>2. Change one precision setting at a time</h2>
+<h2 id="guide-2-change-one-precision-setting-at-a-time">2. Change one precision setting at a time <a class="guide-anchor" href="#guide-2-change-one-precision-setting-at-a-time" aria-label="Link to 2. Change one precision setting at a time">#</a></h2>
 <p>Start with a higher-precision quality baseline for each checkpoint where hardware allows. Try an INT8 or FP8 candidate and a compatible 4-bit weight format, such as AWQ or GPTQ, if memory or cost is tight. Keep the weight format, activation precision, and KV cache precision in your benchmark record. A 4-bit weight file can still use a BF16 cache. An FP8 KV cache roughly halves the raw cache payload in the examples above, and deserves its own quality and performance run. Verify kernel and cache support for the exact engine release and accelerator. <a href="https://docs.vllm.ai/en/stable/features/quantization/" rel="noopener">vLLM quantization support</a> · <a href="https://docs.vllm.ai/en/stable/features/quantization/quantized_kvcache/" rel="noopener">vLLM quantized KV cache</a></p>
 <p>Replay the same cases across candidates and score the outputs your application can actually use. For extraction, check the correctness of fields as well as schema validity. For retrieval, check whether the answer is supported by its sources and whether the model abstains when evidence is missing. Keep a separate score for long prompts and rare cases where errors are costly. Those are useful cases to test when deciding whether to pay for 70B or keep it as a fallback.</p>
-<h2>3. Measure capacity at the latency users need</h2>
+<h2 id="guide-3-measure-capacity-at-the-latency-users-need">3. Measure capacity at the latency users need <a class="guide-anchor" href="#guide-3-measure-capacity-at-the-latency-users-need" aria-label="Link to 3. Measure capacity at the latency users need">#</a></h2>
 <p>For streaming, track p95 time to first token and the gap between output tokens. Also track the end-to-end deadline, timeouts, and queue depth. Long prompts consume prefill capacity. Long answers keep requests in decode and grow their caches. Replay the real mix of both with bursts, then raise arrival rate until a target fails. Report how many requests per second completed within the targets, along with cache utilisation and preemptions. For batch jobs, use the number of valid results delivered by the deadline. <a href="https://docs.nvidia.com/aiperf/reference/ai-perf-metrics-reference" rel="noopener">NVIDIA inference metrics</a> · <a href="https://docs.vllm.ai/en/stable/configuration/optimization/" rel="noopener">vLLM scheduling and preemption</a></p>
 <p>Suppose an 8B replica costs $1.20 an hour and sustains 15 qualifying requests per second, while a 70B replica costs $3.60 and sustains eight. At those steady loads the GPU costs are about $0.02 and $0.13 per 1,000 qualifying requests. These are illustrative figures. For your budget, include idle capacity, retries, and any fallback calls in the numerator, then divide by the number of requests that actually met the target. Compare monthly API and GPU estimates at your traffic level in <a href="/engine">Signal Engine</a>.</p>
-<h2>Production decision checklist</h2>
+<h2 id="guide-production-decision-checklist">Production decision checklist <a class="guide-anchor" href="#guide-production-decision-checklist" aria-label="Link to Production decision checklist">#</a></h2>
 <div class="blog-table">
 <table>
 <thead>
@@ -230,7 +247,7 @@
 </table>
 </div>
 <p>Once you have a model and a capacity envelope, use the <a href="/blog/inference-engine-decision-framework">inference engine decision framework</a> to compare runtimes and rehearse a switch. For a printable copy of the inference selection checklist and related deployment checks, get the free <a href="/toolkit">AI Engineering Decision Checklists</a>.</p>
-      </div>
+        </div>
       <aside class="builder-stack" aria-labelledby="builderStackTitle">
         <h2 id="builderStackTitle">Tools &amp; Infrastructure Compared</h2>
         <p class="stack-disclosure">Signal Tech may earn a commission if you buy through an affiliate link. Our editorial comparisons are independent.</p>
@@ -239,7 +256,11 @@
         <li><div><span class="stack-category">GPU cloud</span> <a href="https://www.runpod.io/" target="_blank" rel="noopener noreferrer">Runpod</a></div><p>Rent GPU capacity to test performance on another instance type and measure cold starts and idle costs.</p></li>
         </ul>
       </aside>
-      <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
+        <section class="guide-resources" aria-label="Engineering resources">
+          <a href="/engine"><strong>Signal Engine</strong><span>Model the cost of your workload &rarr;</span></a>
+          <a href="/toolkit"><strong>Engineering Toolkit</strong><span>Download the decision checklists &rarr;</span></a>
+        </section>
+        <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
     <h2 id="newsletterTitle">Friday Signal Briefing + free checklists</h2>
     <p class="newsletter-note">Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.</p>
     <div class="newsletter-embed">
@@ -249,12 +270,18 @@
     <p class="newsletter-success" id="newsletterThanks" role="status" hidden></p>
     <p class="newsletter-alt"><a href="https://dailysignaltech.beehiiv.com/?utm_source=signaltechnews&amp;utm_medium=blog&amp;utm_campaign=8b-vs-70b-open-weights-production" target="_blank" rel="noopener">Or subscribe on beehiiv &rarr;</a> · <a href="/toolkit">Explore the toolkit</a></p>
   </section>
-      <nav class="page-actions issue-nav" aria-label="More posts">
-        <a class="page-btn" rel="prev" href="/blog/hosted-llm-apis-vs-dedicated-gpus">&larr; Previous</a>
-        <a class="page-btn" href="/blog">All posts</a>
-        <a class="page-btn" rel="next" href="/blog/retries-timeouts-backoff-llm-api-calls">Next &rarr;</a>
-      </nav>
-    </article>
+        <nav class="page-actions issue-nav" aria-label="More guides">
+          <a class="publication-link" rel="prev" href="/blog/hosted-llm-apis-vs-dedicated-gpus">&larr; Previous</a>
+        <a class="publication-link" href="/blog">All guides</a>
+        <a class="publication-link" rel="next" href="/blog/retries-timeouts-backoff-llm-api-calls">Next &rarr;</a>
+        </nav>
+      </div>
+      <nav class="guide-toc guide-toc-desktop" aria-label="On this page"><p class="publication-kicker">On this page</p><ul><li class="guide-toc-level-2"><a href="#guide-1-budget-weights-cache-and-runtime-memory">1. Budget weights, cache, and runtime memory</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-change-one-precision-setting-at-a-time">2. Change one precision setting at a time</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-measure-capacity-at-the-latency-users-need">3. Measure capacity at the latency users need</a></li>
+<li class="guide-toc-level-2"><a href="#guide-production-decision-checklist">Production decision checklist</a></li></ul></nav>
+    </div>
+  </article>
   </main>
 
   <footer>

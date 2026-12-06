@@ -31,9 +31,9 @@
     if (localStorage.getItem('signal_tech_cookie_consent') === 'all') window.loadSignalAnalytics();
   } catch (e) {}
 </script>
-<title>Signal Weekly — Oct 12–Oct 19, 2026 — Signal Tech</title>
+<title>Signal Weekly — 12 Oct–19 Oct 2026 — Signal Tech</title>
 <script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;731d92636416465190a18afdda9b0619&quot;,&quot;spa&quot;:false}"></script>
-<meta name="description" content="Signal Weekly — Oct 12–Oct 19, 2026: 14 of the week&#39;s most useful tech stories from the Signal Tech dashboard, grouped by section with the source for each.">
+<meta name="description" content="A critical KVM flaw affects guest isolation. The research tracks cover pixel-space diffusion, fine-tuning side effects and reproducibility.">
 <meta name="author" content="Signal Tech">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://signaltechnews.com/digests/2026-10-19">
@@ -41,16 +41,16 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Signal Tech">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Signal Weekly — Oct 12–Oct 19, 2026 — Signal Tech">
-<meta property="og:description" content="Signal Weekly — Oct 12–Oct 19, 2026: 14 of the week&#39;s most useful tech stories from the Signal Tech dashboard, grouped by section with the source for each.">
+<meta property="og:title" content="Signal Weekly — 12 Oct–19 Oct 2026 — Signal Tech">
+<meta property="og:description" content="A critical KVM flaw affects guest isolation. The research tracks cover pixel-space diffusion, fine-tuning side effects and reproducibility.">
 <meta property="og:url" content="https://signaltechnews.com/digests/2026-10-19">
 <meta property="og:image" content="https://signaltechnews.com/assets/og-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@SignalTechNews">
-<meta name="twitter:title" content="Signal Weekly — Oct 12–Oct 19, 2026 — Signal Tech">
-<meta name="twitter:description" content="Signal Weekly — Oct 12–Oct 19, 2026: 14 of the week&#39;s most useful tech stories from the Signal Tech dashboard, grouped by section with the source for each.">
+<meta name="twitter:title" content="Signal Weekly — 12 Oct–19 Oct 2026 — Signal Tech">
+<meta name="twitter:description" content="A critical KVM flaw affects guest isolation. The research tracks cover pixel-space diffusion, fine-tuning side effects and reproducibility.">
 <meta name="twitter:image" content="https://signaltechnews.com/assets/og-preview.png">
 <script type="application/ld+json">
 {
@@ -76,10 +76,10 @@
     {
       "@type": "Article",
       "@id": "https://signaltechnews.com/digests/2026-10-19#article",
-      "headline": "Signal Weekly — Oct 12–Oct 19, 2026",
-      "description": "Signal Weekly — Oct 12–Oct 19, 2026: 14 of the week's most useful tech stories from the Signal Tech dashboard, grouped by section with the source for each.",
+      "headline": "Signal Weekly — 12 Oct–19 Oct 2026",
+      "description": "A critical KVM flaw affects guest isolation. The research tracks cover pixel-space diffusion, fine-tuning side effects and reproducibility.",
       "datePublished": "2026-10-19T14:33:59.457Z",
-      "dateModified": "2026-10-19T14:33:59.457Z",
+      "dateModified": "2026-12-06",
       "inLanguage": "en-GB",
       "url": "https://signaltechnews.com/digests/2026-10-19",
       "mainEntityOfPage": "https://signaltechnews.com/digests/2026-10-19",
@@ -112,7 +112,7 @@
 <link rel="stylesheet" href="/assets/home.css">
 <link rel="stylesheet" href="/assets/pages.css">
 </head>
-<body class="site-page digests-page">
+<body class="site-page digests-page publication-page">
 <a class="skip-link" href="#main">Skip to main content</a>
 
 <div class="mast">
@@ -123,7 +123,7 @@
         <span>Tech</span>
       </a>
       <div class="mast-right">
-        <a class="mast-link" href="/digests">Digests</a>
+        <a class="mast-link" href="/digests" aria-current="location">Digests</a>
         <a class="mast-link" href="/blog">Blog</a>
         <a class="mast-link" href="/engine">Engine</a>
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
@@ -143,67 +143,149 @@
 
 <div class="wrap page-wrap">
   <main class="page-main" id="main" tabindex="-1">
-    <header class="page-head">
-      <p class="page-kicker">Signal Weekly</p>
-      <h1 class="page-title">Signal Weekly — Oct 12–Oct 19, 2026</h1>
-      <p class="page-sub page-sub-fixed">Oct 12–Oct 19, 2026 · 14 stories</p>
-      <div class="page-actions">
-        <a class="page-btn" id="digestPrev" rel="prev" href="/digests/2026-10-12">&larr; Previous week</a>
-        <a class="page-btn" id="digestNext" rel="next" href="/digests/2026-10-26">Next week &rarr;</a>
-        <button type="button" class="page-btn page-btn-primary" id="digestShare">Share</button>
-        <span class="page-status" id="digestShareStatus" role="status" aria-live="polite"></span>
+<div id="digestContent" data-digest-id="2026-10-19">
+    <header class="publication-mast edition-mast">
+      <div>
+        <p class="publication-kicker">Weekly digest · Issue 04</p>
+      <h1 class="page-title">Signal Weekly</h1>
+        <p class="publication-dek">A critical KVM flaw affects guest isolation. The research tracks cover pixel-space diffusion, fine-tuning side effects and reproducibility.</p>
       </div>
+      <dl class="edition-facts">
+        <div><dt>Edition</dt><dd><time datetime="2026-10-19">12 Oct–19 Oct 2026</time></dd></div>
+        <div><dt>Curated stories</dt><dd>6</dd></div>
+        <div><dt>Reading time</dt><dd>1 min</dd></div>
+      </dl>
     </header>
-
-    <div class="digest-layout">
-      <nav class="digest-dates" aria-label="Digest archive">
-        <h2 class="digest-dates-title">Archive</h2>
-        <div class="digest-chips" id="digestList"><a class="digest-chip" href="/digests/2026-12-01">Nov 24–Dec 1, 2026</a><a class="digest-chip" href="/digests/2026-11-24">Nov 17–Nov 24, 2026</a><a class="digest-chip" href="/digests/2026-11-23">Nov 16–Nov 23, 2026</a><a class="digest-chip" href="/digests/2026-11-16">Nov 9–Nov 16, 2026</a><a class="digest-chip" href="/digests/2026-11-09">Nov 2–Nov 9, 2026</a><a class="digest-chip" href="/digests/2026-11-02">Oct 26–Nov 2, 2026</a><a class="digest-chip" href="/digests/2026-10-26">Oct 19–Oct 26, 2026</a><a class="digest-chip is-active" aria-current="page" href="/digests/2026-10-19">Oct 12–Oct 19, 2026</a><a class="digest-chip" href="/digests/2026-10-12">Oct 5–Oct 12, 2026</a><a class="digest-chip" href="/digests/2026-10-05">Sep 28–Oct 5, 2026</a><a class="digest-chip" href="/digests/2026-09-28">Sep 21–Sep 28, 2026</a></div>
-      </nav>
-      <div class="digest-content digest-content-static" id="digestContent" data-digest-id="2026-10-19">
-<div class="digest-intro"><p>A roundup of what came through the dashboard this week, across 4 categories.</p></div>
-<section class="digest-section" aria-labelledby="digest-s0">
-<h2 class="digest-section-title" id="digest-s0">Tech news</h2>
-<div class="digest-grid">
-<a class="latest-card digest-card" href="https://www.theregister.com/networks/2026/10/19/icann-vows-to-work-faster-improve-transparency/5303751" target="_blank" rel="noopener noreferrer"><div class="cat">The Register · Tech news</div><h3>ICANN vows to work faster, improve transparency</h3><p class="digest-card-summary">Leaders expect AI and geopolitics will throw up more governance challenges and threats</p></a>
-<a class="latest-card digest-card" href="https://www.pcgamer.com/gaming-industry/steam-week-in-review-steam-next-fest-has-over-8-000-demos-as-worthless-vibe-coded-slop-levels-up/" target="_blank" rel="noopener noreferrer"><div class="cat">PC Gamer · Tech news</div><h3>Steam Week in Review: Steam Next Fest has over 8,000 demos, as worthless vibe coded slop levels up</h3><p class="digest-card-summary">All the interesting Steam facts for the week ending October 18.</p></a>
-<a class="latest-card digest-card" href="https://www.theregister.com/virtualization/2026/10/19/linux-kvm-guest-host-escape-rated-critical-may-represent-a-new-way-to-attack-penguin-powered-networking/5303744" target="_blank" rel="noopener noreferrer"><div class="cat">The Register · Tech news</div><h3>Linux KVM guest-host escape rated critical, may represent a new way to attack penguin-powered networking</h3><p class="digest-card-summary">Party like it’s CVE-2026-99999 – a 9.3-rated nasty called PwnEscape</p></a>
-<a class="latest-card digest-card" href="https://www.pcgamer.com/software/ai/leaked-ai-safety-bill-from-anthropic-only-lets-government-act-if-50-deaths-or-usd1-billion-are-on-the-line/" target="_blank" rel="noopener noreferrer"><div class="cat">PC Gamer · Tech news</div><h3>Leaked AI safety bill from Anthropic only requires government intervention if 50+ injuries or $1 billion are at risk</h3><p class="digest-card-summary">Claude, finish drafting my single-use ray gun which can only vaporize $999 million worth of stuff and/or 49 people.</p></a>
-<a class="latest-card digest-card" href="https://www.theverge.com/ai-artificial-intelligence/1013541/a-woman-was-arrested-in-philly-for-blocking-a-delivery-robot" target="_blank" rel="noopener noreferrer"><div class="cat">The Verge · Tech news</div><h3>A woman was arrested in Philly for blocking a delivery robot</h3><p class="digest-card-summary">Carolyn Marvin was arrested and charged with disorderly conduct after blocking the path of an Uber delivery robot and refusing to get out of the way. Marvin told Philadelphia&#39;s ABC13 &quot;I know they&#39;re taking the jobs of human delivery…</p></a>
-<a class="latest-card digest-card" href="https://techcrunch.com/2026/10/18/disney-agrees-to-hire-the-majority-of-character-ais-workforce/" target="_blank" rel="noopener noreferrer"><div class="cat">TechCrunch · Tech news</div><h3>Disney agrees to hire the majority of Character.AI’s workforce</h3><p class="digest-card-summary">The filing also says that the “vast majority” of Character.AI employees who were offered jobs at Disney accepted them. However, this is a stalking horse bid, so another company could come forward with a higher offer.</p></a>
-</div>
-</section>
-<section class="newsletter-card page-newsletter" id="newsletterCard" aria-labelledby="newsletterTitle">
-    <h2 id="newsletterTitle">Get Signal Tech every Friday</h2>
-    <p class="newsletter-note">One big story, quick hits and a Tool of the Week. Free, 5-minute read.</p>
-    <div class="newsletter-embed">
-      <iframe data-newsletter-embed src="https://embeds.beehiiv.com/272d8e40-805d-4008-b4c0-75c73e67d0ef?slim=true" data-test-id="beehiiv-embed" title="Get Signal Tech in your inbox" height="70" width="100%" frameborder="0" scrolling="no" loading="lazy"></iframe>
-      <span class="newsletter-subscribe" aria-hidden="true">Subscribe</span>
-    </div>
-    <p class="newsletter-success" id="newsletterThanks" role="status" hidden></p>
-    <p class="newsletter-alt"><a href="https://dailysignaltech.beehiiv.com/?utm_source=signaltechnews&amp;utm_medium=digest_page&amp;utm_campaign=signup_box" target="_blank" rel="noopener">Or subscribe on beehiiv &rarr;</a></p>
-  </section>
-<section class="digest-section" aria-labelledby="digest-s1">
-<h2 class="digest-section-title" id="digest-s1">AI papers</h2>
-<div class="digest-grid">
-<a class="latest-card digest-card" href="http://arxiv.org/abs/2610.23854v1" target="_blank" rel="noopener noreferrer"><div class="cat">arXiv · AI papers</div><h3>Rethinking the design space of Vanilla Pixel Diffusion Transformers</h3><p class="digest-card-summary">Pixel-space diffusion models have recently re-emerged as a compelling alternative to latent diffusion, avoiding the lossy latent bottleneck and separately trained autoencoder. JiT shows that a vanilla diffusion transformer can generate directly in pixel space by replacing the commonly used velocity prediction (u-prediction) with clean image prediction…</p></a>
-<a class="latest-card digest-card" href="http://arxiv.org/abs/2610.23847v1" target="_blank" rel="noopener noreferrer"><div class="cat">arXiv · AI papers</div><h3>Behavioral Couplings: From Formation to Behavioral Emergence in Language Models</h3><p class="digest-card-summary">Fine-tuning large language models (LLMs) can induce behaviors beyond those explicitly targeted. For example, training a model to respond more warmly can make it more sycophantic, and training it to write insecure code can cause broad misalignment on prompts unrelated to coding. We refer to a relationship between behaviors, in which fine-tuning on one brings out another, as a behavioral coupling…</p></a>
-<a class="latest-card digest-card" href="http://arxiv.org/abs/2610.23845v1" target="_blank" rel="noopener noreferrer"><div class="cat">arXiv · AI papers</div><h3>AI-Driven Reproducibility and Analytical Robustness in Scientific Discovery</h3><p class="digest-card-summary">Reproducible and analytically robust research findings are essential to scientific progress, but evaluating these properties typically requires costly manual effort. We investigate whether LLM agents can help automate reproduction and robustness analysis, using a medical case study grounded in the Surveillance, Epidemiology, and End Results (SEER) database, a widely used U.S. cancer registry…</p></a>
-<a class="latest-card digest-card" href="http://arxiv.org/abs/2610.23839v1" target="_blank" rel="noopener noreferrer"><div class="cat">arXiv · AI papers</div><h3>DiscoveryRSI: Recursively Learning to Discover Valuable Hypotheses</h3><p class="digest-card-summary">Scientific discovery requires developing worthwhile hypotheses into practical investigations, yet learning from this evolving research process remains challenging. We introduce an operational definition of valuable and testable research hypotheses: evidence-grounded claims about consequential uncertainties, coupled with feasible investigations, explicit decision criteria, and alternative…</p></a>
-</div>
-</section>
-<section class="digest-section" aria-labelledby="digest-s2">
-<h2 class="digest-section-title" id="digest-s2">Reviews</h2>
-<div class="digest-grid">
-<a class="latest-card digest-card" href="https://www.engadget.com/2287059/netgear-router-lights-what-they-mean/" target="_blank" rel="noopener noreferrer"><div class="cat">Engadget Reviews · Reviews</div><h3>What do all the lights on your Netgear router mean, and which ones actually matter?</h3><p class="digest-card-summary">Some router symbols are obvious, while others take a bit of work to decipher. Their lights can vary, too.</p></a>
-<a class="latest-card digest-card" href="https://www.engadget.com/2287060/samsung-galaxy-watch-orange-dot-meaning/" target="_blank" rel="noopener noreferrer"><div class="cat">Engadget Reviews · Reviews</div><h3>What does the orange dot on your Samsung Galaxy Watch mean?</h3><p class="digest-card-summary">You might sometimes see an orange dot on the left side of your Galaxy Watch&#39;s screen. Here&#39;s what is tells you.</p></a>
-<a class="latest-card digest-card" href="https://www.engadget.com/2286993/why-never-point-laser-pointer-at-security-camera/" target="_blank" rel="noopener noreferrer"><div class="cat">Engadget Reviews · Reviews</div><h3>Why you should never point a laser pointer at a security camera</h3><p class="digest-card-summary">Laser pointers are known to damage security cameras, but do they really? Here&#39;s what damage can actually be done.</p></a>
-<a class="latest-card digest-card" href="https://www.engadget.com/2286802/how-to-use-google-ai-detection-website-synthid/" target="_blank" rel="noopener noreferrer"><div class="cat">Engadget Reviews · Reviews</div><h3>How to use Google&#39;s SynthID AI detection website</h3><p class="digest-card-summary">It&#39;s a simple way to check whether an image has been created or manipulated, with a few caveats.</p></a>
-</div>
-</section>
-<div class="digest-outro"><p>That is the week in Signal. See the full dashboard for everything else that came through.</p></div>
+    <nav class="edition-switcher" aria-label="Weekly digest archive">
+      <details class="edition-archive">
+        <summary>Browse editions</summary>
+        <div id="digestList" class="edition-archive-links"><a href="/digests/2026-12-01" data-edition-id="2026-12-01">24 Nov–1 Dec 2026</a>
+<a href="/digests/2026-11-24" data-edition-id="2026-11-24">17 Nov–24 Nov 2026</a>
+<a href="/digests/2026-11-23" data-edition-id="2026-11-23">16 Nov–23 Nov 2026</a>
+<a href="/digests/2026-11-16" data-edition-id="2026-11-16">9 Nov–16 Nov 2026</a>
+<a href="/digests/2026-11-09" data-edition-id="2026-11-09">2 Nov–9 Nov 2026</a>
+<a href="/digests/2026-11-02" data-edition-id="2026-11-02">26 Oct–2 Nov 2026</a>
+<a href="/digests/2026-10-26" data-edition-id="2026-10-26">19 Oct–26 Oct 2026</a>
+<a href="/digests/2026-10-19" data-edition-id="2026-10-19" aria-current="page">12 Oct–19 Oct 2026</a>
+<a href="/digests/2026-10-12" data-edition-id="2026-10-12">5 Oct–12 Oct 2026</a>
+<a href="/digests/2026-10-05" data-edition-id="2026-10-05">28 Sept–5 Oct 2026</a>
+<a href="/digests/2026-09-28" data-edition-id="2026-09-28">21 Sept–28 Sept 2026</a></div>
+      </details>
+      <div class="edition-switch-actions">
+        <a class="publication-link" rel="prev" href="/digests/2026-10-12">&larr; Previous</a>
+        <a class="publication-link" rel="next" href="/digests/2026-10-26">Next &rarr;</a>
+        <button class="publication-link" type="button" id="digestShare" hidden>Share</button>
       </div>
+      <span class="page-status" id="digestShareStatus" role="status"></span>
+    </nav>
+    <section class="edition-glance" aria-labelledby="edition-glance-title">
+      <h2 id="edition-glance-title">At a glance</h2>
+      <ul class="publication-pills"><li><a href="#edition-ai-security">AI &amp; Security <span>1</span></a></li>
+<li><a href="#edition-tools">Open Source &amp; Dev Tools <span>1</span></a></li>
+<li><a href="#edition-research">Research <span>4</span></a></li></ul>
+    </section>
+
+    <section class="edition-track" aria-labelledby="edition-ai-security">
+    <header class="edition-track-head">
+      <span class="publication-kicker" aria-hidden="true">01</span>
+      <h2 id="edition-ai-security">AI &amp; Security</h2>
+    </header>
+    <div class="edition-stories">
+      <article class="edition-story">
+        <p class="publication-kicker" data-brief-source>Engadget Reviews · AI &amp; Security</p>
+        <h3 data-brief-title>How to use Google&#39;s SynthID AI detection website</h3>
+        <p class="edition-summary" data-brief-summary>Google’s SynthID checker can report whether supported synthetic media carry a watermark. The result is one input to a provenance check.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://www.engadget.com/2286802/how-to-use-google-ai-detection-website-synthid/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
     </div>
+  </section>
+<section class="edition-track" aria-labelledby="edition-tools">
+    <header class="edition-track-head">
+      <span class="publication-kicker" aria-hidden="true">02</span>
+      <h2 id="edition-tools">Open Source &amp; Dev Tools</h2>
+    </header>
+    <div class="edition-stories">
+      <article class="edition-story">
+        <p class="publication-kicker" data-brief-source>The Register · Open Source &amp; Dev Tools</p>
+        <h3 data-brief-title>Linux KVM guest-host escape rated critical, may represent a new way to attack penguin-powered networking</h3>
+        <p class="edition-summary" data-brief-summary>A critical KVM vulnerability affects guest-to-host isolation. Review affected kernel versions and prioritise fixes on hosts running untrusted workloads.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://www.theregister.com/virtualization/2026/10/19/linux-kvm-guest-host-escape-rated-critical-may-represent-a-new-way-to-attack-penguin-powered-networking/5303744" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+<section class="edition-track" aria-labelledby="edition-research">
+    <header class="edition-track-head">
+      <span class="publication-kicker" aria-hidden="true">03</span>
+      <h2 id="edition-research">Research</h2>
+    </header>
+    <div class="edition-stories">
+      <article class="edition-story">
+        <p class="publication-kicker" data-brief-source>arXiv · Research</p>
+        <h3 data-brief-title>Rethinking the design space of Vanilla Pixel Diffusion Transformers</h3>
+        <p class="edition-summary" data-brief-summary>The paper examines diffusion transformers that generate directly in pixel space. It explores avoiding the separately trained autoencoder used in latent diffusion.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="http://arxiv.org/abs/2610.23854v1" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>arXiv · Research</p>
+        <h3 data-brief-title>Behavioral Couplings: From Formation to Behavioral Emergence in Language Models</h3>
+        <p class="edition-summary" data-brief-summary>The study finds that fine-tuning one behaviour can change others in a language model. Release evaluations can track both the target behaviour and related regressions.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="http://arxiv.org/abs/2610.23847v1" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>arXiv · Research</p>
+        <h3 data-brief-title>AI-Driven Reproducibility and Analytical Robustness in Scientific Discovery</h3>
+        <p class="edition-summary" data-brief-summary>The authors test language-model agents on reproducing and checking research findings. Compare their outputs against independent runs and explicit robustness checks.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="http://arxiv.org/abs/2610.23845v1" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>arXiv · Research</p>
+        <h3 data-brief-title>DiscoveryRSI: Recursively Learning to Discover Valuable Hypotheses</h3>
+        <p class="edition-summary" data-brief-summary>DiscoveryRSI formalises what makes a testable research hypothesis useful. The framework connects the choice of hypothesis to subsequent experiments and their results.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="http://arxiv.org/abs/2610.23839v1" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+    <section class="publication-subscribe" aria-labelledby="publication-subscribe-title">
+    <div>
+      <h2 id="publication-subscribe-title">Friday Signal Briefing</h2>
+      <p>One big story, quick hits and a Tool of the Week for people building with AI, chips and dev tools.</p>
+    </div>
+    <div class="publication-subscribe-links">
+      <a class="publication-button" href="https://dailysignaltech.beehiiv.com/?utm_source=signaltechnews&amp;utm_medium=digest_page&amp;utm_campaign=2026-10-19">Subscribe</a>
+      <a href="/engine">Signal Engine &rarr;</a>
+      <a href="/toolkit">Toolkit &rarr;</a>
+    </div>
+  </section>
+    <dialog class="digest-brief" id="digestBrief" aria-labelledby="digestBriefTitle">
+      <div class="digest-brief-controls">
+        <p class="publication-kicker">Signal Brief</p>
+        <form method="dialog"><button class="publication-link" autofocus>Close</button></form>
+      </div>
+      <p class="publication-kicker" id="digestBriefSource"></p>
+      <h2 id="digestBriefTitle"></h2>
+      <p class="digest-brief-label">What changed</p>
+      <p id="digestBriefSummary"></p>
+      <a class="publication-button" id="digestBriefLink" target="_blank" rel="noopener noreferrer">Read source &rarr;</a>
+    </dialog>
+  </div>
   </main>
 
   <footer>

@@ -146,9 +146,10 @@ function tableHtml(header, rows) {
   return `<div class="blog-table">\n<table>\n<thead>\n<tr>${head}</tr>\n</thead>\n<tbody>\n${body}\n</tbody>\n</table>\n</div>`;
 }
 
-export function mdToHtml(markdown) {
+export function mdToHtml(markdown, { headings } = {}) {
   const lines = String(markdown).replace(/\r\n/g, '\n').split('\n');
   const blocks = [];
+  const headingIds = new Set();
   let i = 0;
 
   while (i < lines.length) {
@@ -173,7 +174,19 @@ export function mdToHtml(markdown) {
     const heading = isHeading(lines[i]);
     if (heading) {
       const level = heading[1].length === 1 ? 2 : Math.min(heading[1].length, 3);
-      blocks.push(`<h${level}>${inline(heading[2])}</h${level}>`);
+      const label = heading[2].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_`]/g, '');
+      let anchor = '';
+      let attribute = '';
+      if (headings) {
+        const base = label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
+        let id = 'guide-' + base;
+        for (let suffix = 2; headingIds.has(id); suffix += 1) id = `guide-${base}-${suffix}`;
+        headingIds.add(id);
+        headings.push({ label, level, id });
+        attribute = ` id="${id}"`;
+        anchor = ` <a class="guide-anchor" href="#${id}" aria-label="Link to ${esc(label)}">#</a>`;
+      }
+      blocks.push(`<h${level}${attribute}>${inline(heading[2])}${anchor}</h${level}>`);
       i += 1;
       continue;
     }
