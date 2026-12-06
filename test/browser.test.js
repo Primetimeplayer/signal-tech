@@ -2106,7 +2106,7 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
     assert.equal(resourceErrors.length, 0, `Local dashboard resources failed to load: ${JSON.stringify(resourceErrors)}`);
   });
 
-  await t.test('renders styled blog controls and guides at 390px and on desktop in both themes', async () => {
+  await t.test('matches homepage card surfaces and spacing on the blog in both themes', async () => {
     await driver.setWindowRect(1280, 950);
     // A same-origin frame sets the actual content viewport. Firefox enforces
     // a minimum outer-window width that is wider than a phone.
@@ -2119,7 +2119,7 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
         width: width + 'px', height: height + 'px', border: '0'
       });
       return new Promise((resolve, reject) => {
-        frame.addEventListener('load', () => {
+        frame.addEventListener('load', async () => {
           try {
             const view = frame.contentWindow;
             const doc = view.document;
@@ -2127,35 +2127,88 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
             const select = (selector) => doc.querySelector(selector);
             const style = (selector) => view.getComputedStyle(select(selector));
             const size = (selector) => select(selector).getBoundingClientRect();
-            const surface = (selector) => ({
+            const control = (selector) => ({
               border: style(selector).borderTopWidth,
-              borderStyle: style(selector).borderTopStyle,
               radius: style(selector).borderTopLeftRadius,
-              padding: parseFloat(style(selector).paddingTop),
               background: style(selector).backgroundColor
             });
+            const cardSurface = (card) => {
+              const css = view.getComputedStyle(card);
+              // The homepage paints its desktop gradient behind the card content.
+              const fill = css.backgroundImage === 'none' ? view.getComputedStyle(card, '::after') : css;
+              return {
+                gradient: fill.backgroundImage.replace(/, none$/, ''),
+                background: css.backgroundColor,
+                border: ['Top', 'Right', 'Bottom', 'Left'].map(side => {
+                  const width = css['border' + side + 'Width'];
+                  return width === '0px' ? [width] : [width, css['border' + side + 'Style'], css['border' + side + 'Color']];
+                }),
+                radius: css.borderRadius,
+                shadow: css.boxShadow
+              };
+            };
+            const edges = (selector) => {
+              const rect = size(selector);
+              return [rect.left, root.clientWidth - rect.right, rect.width];
+            };
+            // Rects are reported in floating point even for whole-pixel gaps.
+            const pixels = (value) => Math.round(value * 100) / 100;
+            const gap = ([first, second]) => {
+              const a = first.getBoundingClientRect();
+              const b = second.getBoundingClientRect();
+              return pixels(width <= 800 ? b.top - a.bottom : b.left - a.right);
+            };
             const result = {
               viewport: [view.innerWidth, view.innerHeight],
               theme: root.dataset.theme,
               overflow: root.scrollWidth > root.clientWidth,
-              css: select('link[href*="/assets/publication.css?v="]').getAttribute('href')
+              css: select('link[href*="/assets/publication.css?v="]')?.getAttribute('href'),
+              storyCss: select('link[href*="assets/story-cards.css?v="]')?.href
             };
-            if (doc.body.classList.contains('blog-page')) {
+            if (doc.body.classList.contains('home-page')) {
+              const pair = '#feed .lower-grid.pair-row';
+              if (!select(pair)) await new Promise((ready, fail) => {
+                const observer = new view.MutationObserver(() => {
+                  if (!select(pair)) return;
+                  view.clearTimeout(timeout);
+                  observer.disconnect();
+                  ready();
+                });
+                const timeout = view.setTimeout(() => {
+                  observer.disconnect();
+                  fail(new Error('Homepage stories did not load'));
+                }, 5000);
+                observer.observe(select('#feed'), { childList: true, subtree: true });
+              });
+              const stories = select(pair).querySelectorAll('.card.story-row');
+              Object.assign(result, {
+                card: cardSurface(stories[0]),
+                lead: cardSurface(select('#feed .hero-story')),
+                edges: edges('#feed'),
+                gap: gap(stories)
+              });
+            } else if (doc.body.classList.contains('blog-page')) {
               const input = select('[data-guide-query]');
               const clear = select('[data-guide-clear]');
+              const cards = ['.guide-card', '.guide-feature', '.guide-feature-tool'];
               Object.assign(result, {
                 fieldset: !!select('.guide-filters fieldset'),
-                pill: surface('[data-topic-filter="compute"]'),
-                active: surface('[data-topic-filter="all"]'),
+                pill: control('[data-topic-filter="compute"]'),
+                active: control('[data-topic-filter="all"]'),
                 pillGap: style('.guide-topics').columnGap,
-                search: surface('[data-guide-query]'),
+                search: control('[data-guide-query]'),
                 searchHeight: size('[data-guide-query]').height,
                 searchWidth: size('[data-guide-query]').width,
                 filterWidth: size('.guide-filters').width,
                 searchIcon: size('.guide-search-icon').width,
-                surfaces: ['.guide-card', '.guide-feature', '.guide-feature-tool'].map(surface),
+                surfaces: cards.map(selector => cardSurface(select(selector))),
+                cardEdges: cards.map(edges),
+                cardPadding: cards.map(selector => parseFloat(style(selector).paddingTop)),
+                gridEdges: edges('.guide-grid'),
                 gridColumns: style('.guide-grid').gridTemplateColumns.split(' ').length,
-                gridGap: parseFloat(style('.guide-grid').gap),
+                gridGap: gap(doc.querySelectorAll('.guide-card')),
+                featureGap: gap(select('.guide-feature-layout').children),
+                sectionGap: pixels(size('.guide-grid').top - size('.guide-feature-layout').bottom),
                 titleDecoration: style('.guide-card h2 a').textDecorationLine,
                 actionDecoration: style('.guide-read').textDecorationLine,
                 titleSize: parseFloat(style('.guide-card h2').fontSize),
@@ -2174,14 +2227,18 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
               const measure = doc.createElement('span');
               measure.style.cssText = 'position:absolute; width:68ch; height:0';
               select('.guide-reading-layout').append(measure);
+              const cards = ['.guide-takeaway', '.builder-stack', '.guide-resources a[href="/engine"]',
+                '.guide-resources a[href="/toolkit"]', '.page-newsletter'];
+              if (style('.guide-toc-mobile').display !== 'none') cards.push('.guide-toc-mobile');
               Object.assign(result, {
                 reading: size('.guide-reading').width,
                 readingLimit: measure.getBoundingClientRect().width,
                 tocMobile: style('.guide-toc-mobile').display,
                 tocDesktop: style('.guide-toc-desktop').position,
                 table: style('.blog-table').overflowX,
-                builderStack: surface('.builder-stack'),
-                toolkit: surface('.guide-resources a[href="/toolkit"]')
+                surfaces: Object.fromEntries(cards.map(selector => [selector, cardSurface(select(selector))])),
+                cardEdges: cards.map(edges),
+                resourceGap: parseFloat(style('.guide-resources').gap)
               });
             }
             resolve(result);
@@ -2199,8 +2256,11 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
     for (const [width, height] of [[390, 844], [1200, 900]]) {
       for (const theme of ['dark', 'light']) {
         const label = `${width}×${height} ${theme}`;
+        const home = await inspect('/index.html', width, height, theme);
         const blog = await inspect('/blog.html', width, height, theme);
+        assert.deepEqual(home.viewport, [width, height], label);
         assert.deepEqual(blog.viewport, [width, height], label);
+        assert.equal(home.theme, theme, label);
         assert.equal(blog.theme, theme, label);
         assert.equal(blog.overflow, false, label);
         assert.equal(blog.fieldset, false, label);
@@ -2214,21 +2274,31 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
         assert.ok(blog.searchHeight >= 44 && blog.searchIcon > 0, label);
         assert.equal(blog.searchFocus, 'solid', label);
         assert.ok(blog.clearRevealed && blog.clearReset, label);
-        for (const card of blog.surfaces) {
-          assert.equal(card.border, '1px', label);
-          assert.equal(card.borderStyle, 'solid', label);
-          assert.equal(card.radius, '12px', label);
-          assert.ok(card.padding >= 18, label);
-          assert.notEqual(card.background, 'rgba(0, 0, 0, 0)', label);
-        }
+        assert.match(blog.storyCss, /\/assets\/story-cards\.css\?v=/, label);
+        assert.equal(blog.storyCss, home.storyCss, label);
+        assert.match(home.card.gradient, /^linear-gradient\(/, label);
+        const [card, featured, engine] = blog.surfaces;
+        assert.deepEqual(card, home.card, 'Guide story surface: ' + label);
+        assert.deepEqual(featured, home.lead, 'Featured story surface: ' + label);
+        const { gradient: engineGradient, ...engineFrame } = engine;
+        const { gradient: storyGradient, ...storyFrame } = home.card;
+        assert.deepEqual(engineFrame, storyFrame, 'Signal Engine card frame: ' + label);
+        assert.ok(engineGradient.endsWith(', ' + storyGradient), 'Signal Engine accent over the story gradient: ' + label);
+        assert.ok(blog.cardPadding.every(padding => padding >= 18), label);
         assert.equal(blog.gridColumns, width === 390 ? 1 : 2, label);
-        assert.ok(blog.gridGap >= 16, label);
+        assert.equal(home.gap, width === 390 ? 24 : 20, label);
+        assert.equal(blog.gridGap, home.gap, label);
+        assert.equal(blog.featureGap, home.gap, label);
+        assert.equal(blog.sectionGap, home.gap, label);
         assert.equal(blog.titleDecoration, 'none', label);
         assert.equal(blog.actionDecoration, 'none', label);
         assert.equal(blog.metadata[0], 'uppercase', label);
         assert.match(blog.metadata[1], /monospace/, label);
         assert.ok(blog.summarySize >= 14 && blog.summarySize <= 15, label);
         if (width === 390) {
+          assert.deepEqual(home.edges.slice(0, 2), [8, 8], label);
+          assert.deepEqual(blog.gridEdges, home.edges, label);
+          for (const edge of blog.cardEdges) assert.deepEqual(edge, home.edges, label);
           assert.ok(Math.abs(blog.searchWidth - blog.filterWidth) < 1, label);
           assert.ok(blog.titleSize >= 18 && blog.titleSize <= 20, label);
           assert.ok(blog.featureSize >= 21 && blog.featureSize <= 22, label);
@@ -2237,14 +2307,21 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
         const article = await inspect('/blog/hosted-llm-apis-vs-dedicated-gpus.html', width, height, theme);
         assert.deepEqual(article.viewport, [width, height], label);
         assert.equal(article.css, blog.css, label);
+        assert.equal(article.storyCss, blog.storyCss, label);
         assert.equal(article.theme, theme, label);
         assert.equal(article.overflow, false, label);
         assert.ok(article.reading <= article.readingLimit + 1, label);
         assert.equal(article.table, 'auto', label);
-        assert.equal(article.builderStack.border, '1px', label);
-        assert.equal(article.toolkit.border, '1px', label);
-        if (width === 390) assert.equal(article.tocMobile, 'block', label);
-        else assert.equal(article.tocDesktop, 'sticky', label);
+        assert.equal(article.resourceGap, home.gap, label);
+        for (const [selector, surface] of Object.entries(article.surfaces)) {
+          assert.deepEqual(surface, home.card, selector + ': ' + label);
+        }
+        if (width === 390) {
+          assert.equal(article.tocMobile, 'block', label);
+          for (const edge of article.cardEdges) assert.deepEqual(edge, home.edges, label);
+        } else {
+          assert.equal(article.tocDesktop, 'sticky', label);
+        }
       }
     }
   });

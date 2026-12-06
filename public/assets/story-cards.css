@@ -1,0 +1,43 @@
+/* Shared surfaces and spacing for homepage stories and engineering guides. */
+:root {
+  --story-surface: #fff;
+  --story-gradient-mid: #fafbfe;
+  --story-gradient-end: #f1f4fb;
+  --phone-story-gradient-end: #f2f6fc;
+  --phone-story-gradient-stop: 8%;
+  --story-card-base: var(--story-surface);
+  --story-card-gradient: linear-gradient(180deg,
+    var(--story-surface) 0%, var(--story-surface) 45%,
+    var(--story-gradient-mid) 72%, var(--story-gradient-end) 100%);
+  --story-card-background: var(--story-card-gradient) padding-box, var(--story-card-base) border-box;
+  --story-card-border-color: transparent;
+  --story-card-border: 1px solid var(--story-card-border-color);
+  --story-lead-border-top-width: 6px;
+  --story-card-radius: 16px;
+  --story-card-shadow: none;
+  --story-card-gap: 1.25rem;
+}
+
+:root[data-theme="dark"] {
+  --story-surface: #303134;
+  --story-gradient-mid: #343941;
+  --story-gradient-end: #383f4e;
+  --phone-story-gradient-end: var(--story-gradient-end);
+  --phone-story-gradient-stop: 12%;
+}
+
+@media (min-width: 801px) {
+  :root[data-theme="dark"] { --story-card-base: var(--panel-raised); }
+}
+
+@media (max-width: 800px) {
+  :root {
+    --story-card-gradient: linear-gradient(0deg,
+      var(--phone-story-gradient-end) 0%, var(--story-surface) var(--phone-story-gradient-stop));
+    --story-card-border: 0;
+    --story-lead-border-top-width: 0;
+    --story-card-radius: 4px;
+    --story-card-gap: 24px;
+    --story-mobile-gutter: 8px;
+  }
+}

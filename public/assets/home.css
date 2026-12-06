@@ -5888,7 +5888,7 @@ main .grid,
 #feed .lower-grid.cols-3 {
   display: grid !important;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)) !important;
-  gap: 1.25rem !important;
+  gap: var(--story-card-gap, 1.25rem) !important;
   align-items: stretch !important;
   width: 100% !important;
   max-width: 100% !important;
@@ -6036,7 +6036,7 @@ main .grid .card:hover,
   grid-column: span 2 !important;
   min-height: 420px !important;
   padding: 2rem 2.2rem !important;
-  border-top: 6px solid var(--accent) !important;
+  border-top: var(--story-lead-border-top-width, 6px) solid var(--accent) !important;
   box-shadow: 0 18px 40px rgba(23, 33, 43, 0.14) !important;
 }
 
@@ -6079,7 +6079,7 @@ main .grid .card:hover,
   #feed .lower-grid.cols-3 {
     display: grid !important;
     grid-template-columns: repeat(3, 1fr) !important;
-    gap: 1.25rem !important;
+    gap: var(--story-card-gap, 1.25rem) !important;
   }
 
   #feed .lower-grid .card:first-child {
@@ -6466,7 +6466,7 @@ main .grid .card:first-child,
   #feed .lower-grid.pair-row {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 1.25rem !important;
+    gap: var(--story-card-gap, 1.25rem) !important;
     align-items: stretch !important;
     width: 100% !important;
   }
@@ -9144,14 +9144,13 @@ html:has(.signal-brief[open]) { overflow: hidden; }
   #main #feed .gn-col > .card.story-row,
   #main #feed .briefing-fill > .card.story-row {
     padding: 0 0 16px !important;
-    margin: 0 0 24px !important;
-    border: 0 !important;
-    border-radius: 4px !important;
-    box-shadow: none !important;
+    margin: 0 0 var(--story-card-gap, 24px) !important;
+    border: var(--story-card-border, 0) !important;
+    border-radius: var(--story-card-radius, 4px) !important;
+    box-shadow: var(--story-card-shadow, none) !important;
     background-color: var(--story-surface) !important;
-    background-image: linear-gradient(0deg,
-      var(--phone-story-gradient-end) 0%,
-      var(--story-surface) var(--phone-story-gradient-stop)) !important;
+    background-image: var(--story-card-gradient, linear-gradient(0deg,
+      var(--phone-story-gradient-end) 0%, var(--story-surface) var(--phone-story-gradient-stop))) !important;
     box-sizing: border-box !important;
   }
 
@@ -9163,9 +9162,8 @@ html:has(.signal-brief[open]) { overflow: hidden; }
   :root[data-theme="dark"] #main #feed .gn-col > .card.story-row,
   :root[data-theme="dark"] #main #feed .briefing-fill > .card.story-row {
     background-color: var(--story-surface) !important;
-    background-image: linear-gradient(0deg,
-      var(--phone-story-gradient-end) 0%,
-      var(--story-surface) var(--phone-story-gradient-stop)) !important;
+    background-image: var(--story-card-gradient, linear-gradient(0deg,
+      var(--phone-story-gradient-end) 0%, var(--story-surface) var(--phone-story-gradient-stop))) !important;
   }
 
   #main #feed .card > .hero-media,
@@ -9497,8 +9495,7 @@ html:has(.signal-brief[open]) { overflow: hidden; }
   body.home-page .mast > .wrap,
   body.home-page .wrap:not(.latest-wrap),
   body.home-page #heroSignup .hero-signup-inner {
-    padding-left: 8px !important;
-    padding-right: 8px !important;
+    padding-inline: var(--story-mobile-gutter, 8px) !important;
   }
   body.home-page .wrap.latest-wrap {
     margin-inline: 0 !important;

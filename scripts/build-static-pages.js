@@ -57,6 +57,7 @@ function versionedAsset(filename) {
 }
 
 const PUBLICATION_STYLE = versionedAsset('publication.css');
+const STORY_CARD_STYLE = versionedAsset('story-cards.css');
 const GUIDE_FILTER_SCRIPT = versionedAsset('blog.js');
 const monetization = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'monetization.json'), 'utf8'));
 export const SITE = 'https://signaltechnews.com';
@@ -1026,7 +1027,7 @@ export function blogIndexPage(chrome, posts) {
   return page(chrome, {
     title: 'Signal Tech blog — Signal Tech',
     description: 'Worked examples and decision checklists for engineers running AI systems, infrastructure and developer tools.',
-    url, ogType: 'website', graph, bodyClass: 'blog-page publication-page', main, styles: [PUBLICATION_STYLE], scripts: [GUIDE_FILTER_SCRIPT],
+    url, ogType: 'website', graph, bodyClass: 'blog-page publication-page', main, styles: [STORY_CARD_STYLE, PUBLICATION_STYLE], scripts: [GUIDE_FILTER_SCRIPT],
   });
 }
 
@@ -1109,7 +1110,7 @@ ${builderStack(post.slug)}
   return page(chrome, {
     title: `${post.title} — Signal Tech`,
     description: post.description,
-    url, graph, bodyClass: 'blog-post publication-page', main, image, styles: [PUBLICATION_STYLE],
+    url, graph, bodyClass: 'blog-post publication-page', main, image, styles: [STORY_CARD_STYLE, PUBLICATION_STYLE],
   });
 }
 
@@ -1419,7 +1420,7 @@ function updatePublicationPrecache(worker, posts, digests, readPage) {
   const guides = posts.map((post) => `./blog/${post.slug}.html`).sort();
   const editions = digests.map((entry) => `./digests/${entry.id}.html`).sort();
   const pages = ['./blog.html', './digests.html', ...guides, ...editions];
-  const assets = ['.' + PUBLICATION_STYLE, '.' + GUIDE_FILTER_SCRIPT];
+  const assets = [PUBLICATION_STYLE, STORY_CARD_STYLE, GUIDE_FILTER_SCRIPT].map((asset) => '.' + asset);
   const revision = createHash('sha256');
   for (const page of pages) revision.update(page).update('\0').update(readPage(page)).update('\0');
   const markup = /^\/\/ BEGIN GENERATED GUIDE PRECACHE\n[\s\S]*?^\/\/ END GENERATED GUIDE PRECACHE$/m;
@@ -1490,8 +1491,9 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
     return sponsor ? '<template id="sponsor-' + placement + '-template">' + sponsor + '</template>' : '';
   }).filter(Boolean).join('\n');
   const home = replaceBlock(htmlFile('index.html'), 'home-sponsors', homeTemplates);
+  const homeStyles = replaceBlock(home, 'story-cards', `<link rel="stylesheet" href="${STORY_CARD_STYLE.slice(1)}">`, 'publication');
   const briefOffers = `<template id="signalBriefOffers" data-subscribe-url="${esc(subscribeUrl('signal_brief'))}" data-toolkit-url="/toolkit" data-toolkit-price="${esc(monetization.toolkit.price)}"></template>`;
-  put('index.html', replaceBlock(home, 'signal-brief', briefOffers));
+  put('index.html', replaceBlock(homeStyles, 'signal-brief', briefOffers));
 
   const cloudflareStatus = beacon
     ? '<p>Cloudflare Web Analytics is currently enabled on this site.</p>'

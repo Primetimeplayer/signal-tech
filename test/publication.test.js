@@ -150,12 +150,18 @@ test('service worker precaches edition and guide URLs with clean and trailing-sl
   );
   const revision = (file) => createHash('sha256').update(read('public/assets/' + file)).digest('hex').slice(0, 12);
   const css = '/assets/publication.css?v=' + revision('publication.css');
+  const storyCss = '/assets/story-cards.css?v=' + revision('story-cards.css');
   const script = '/assets/blog.js?v=' + revision('blog.js');
   const shell = vm.runInContext('SHELL', context);
   assert.ok(shell.includes('.' + css));
+  assert.ok(shell.includes('.' + storyCss));
   assert.ok(shell.includes('.' + script));
   assert.ok(read('public/blog.html').includes(`src="${script}"`));
   for (const file of ['digests.html', 'digests/' + entry.id + '.html', 'blog.html', 'blog/hosted-llm-apis-vs-dedicated-gpus.html']) {
     assert.ok(read('public/' + file).includes(`rel="stylesheet" href="${css}"`), file);
+  }
+  assert.ok(read('public/index.html').includes(`rel="stylesheet" href="${storyCss.slice(1)}"`));
+  for (const file of ['blog.html', 'blog/hosted-llm-apis-vs-dedicated-gpus.html']) {
+    assert.ok(read('public/' + file).includes(`rel="stylesheet" href="${storyCss}"`), file);
   }
 });
