@@ -2132,6 +2132,10 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
               radius: style(selector).borderTopLeftRadius,
               background: style(selector).backgroundColor
             });
+            const computedSurface = (card) => {
+              const { background, backgroundImage, backgroundColor, borderColor, boxShadow } = view.getComputedStyle(card);
+              return { background, backgroundImage, backgroundColor, borderColor, boxShadow };
+            };
             const cardSurface = (card) => {
               const css = view.getComputedStyle(card);
               // The homepage paints its desktop gradient behind the card content.
@@ -2181,9 +2185,16 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
                 observer.observe(select('#feed'), { childList: true, subtree: true });
               });
               const stories = select(pair).querySelectorAll('.card.story-row');
+              // The unpainted phone border inherits the page's transitioning text color.
+              style('body').color;
+              const themeTransitions = [root, doc.body].flatMap(element => element.getAnimations())
+                .filter(animation => animation.transitionProperty === 'color');
+              await Promise.allSettled(themeTransitions.map(animation => animation.finished));
               Object.assign(result, {
                 card: cardSurface(stories[0]),
                 lead: cardSurface(select('#feed .hero-story')),
+                computedCard: computedSurface(stories[0]),
+                computedLead: computedSurface(select('#feed .hero-story')),
                 edges: edges('#feed'),
                 gap: gap(stories)
               });
@@ -2202,6 +2213,7 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
                 filterWidth: size('.guide-filters').width,
                 searchIcon: size('.guide-search-icon').width,
                 surfaces: cards.map(selector => cardSurface(select(selector))),
+                computedCards: cards.map(selector => computedSurface(select(selector))),
                 cardEdges: cards.map(edges),
                 cardPadding: cards.map(selector => parseFloat(style(selector).paddingTop)),
                 gridEdges: edges('.guide-grid'),
@@ -2280,10 +2292,17 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
         const [card, featured, engine] = blog.surfaces;
         assert.deepEqual(card, home.card, 'Guide story surface: ' + label);
         assert.deepEqual(featured, home.lead, 'Featured story surface: ' + label);
-        const { gradient: engineGradient, ...engineFrame } = engine;
-        const { gradient: storyGradient, ...storyFrame } = home.card;
-        assert.deepEqual(engineFrame, storyFrame, 'Signal Engine card frame: ' + label);
-        assert.ok(engineGradient.endsWith(', ' + storyGradient), 'Signal Engine accent over the story gradient: ' + label);
+        if (theme === 'light') {
+          assert.deepEqual(engine, home.card, 'Signal Engine card surface: ' + label);
+          if (width === 390) {
+            assert.deepEqual(blog.computedCards, [home.computedCard, home.computedLead, home.computedCard], label);
+          }
+        } else {
+          const { gradient: engineGradient, ...engineFrame } = engine;
+          const { gradient: storyGradient, ...storyFrame } = home.card;
+          assert.deepEqual(engineFrame, storyFrame, 'Signal Engine card frame: ' + label);
+          assert.ok(engineGradient.endsWith(', ' + storyGradient), 'Signal Engine accent over the story gradient: ' + label);
+        }
         assert.ok(blog.cardPadding.every(padding => padding >= 18), label);
         assert.equal(blog.gridColumns, width === 390 ? 1 : 2, label);
         assert.equal(home.gap, width === 390 ? 24 : 20, label);
