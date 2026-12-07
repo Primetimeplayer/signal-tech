@@ -1,7 +1,77 @@
 {
-  "updated": "2026-12-06T22:56:45.962Z",
-  "count": 161,
+  "updated": "2026-12-07T00:22:12.104Z",
+  "count": 160,
   "items": [
+    {
+      "source": "Joho no Todai",
+      "category": "news",
+      "title": "Fedora Linux Beats Windows 11 in CPU Tests on an 8GB Framework Laptop 12",
+      "link": "https://joho-todai.com/en/framework-laptop-12-fedora-linux-outperforms-windows-11/",
+      "published": "Mon, 07 Dec 2026 00:02:00 GMT",
+      "summary": "Fedora 44 outperforms Windows 11 by ~10.7% in multicore CPU tests on a Framework Laptop 12.",
+      "image": "https://joho-todai.com/content/images/size/w1200/format/jpeg/2026/12/724be02d571e9e4801fd64d60.avif",
+      "score": 72,
+      "isPrimary": true,
+      "clusterId": "https://joho-todai.com/en/framework-laptop-12-fedora-linux-outperforms-windows-11/",
+      "clusterSize": 1,
+      "related": [],
+      "whyItMatters": "Shows Linux can deliver better performance on budget hardware, influencing OS choice for power users."
+    },
+    {
+      "source": "Joho no Todai",
+      "category": "news",
+      "title": "Linux Fails to Boot on Some 4th Gen Intel Core PCs: The Role of the Integrated GPU and IOMMU",
+      "link": "https://joho-todai.com/en/intel-core-gen4-linux-boot-issue-gpu-iommu/",
+      "published": "Sun, 06 Dec 2026 23:35:00 GMT",
+      "summary": "Linux fails to boot on some 4th Gen Intel Core PCs due to integrated GPU and IOMMU interactions, with fixes pending in Linux 6.13/6.17.",
+      "excerpt": "In a test on a PC with a 4th Gen Intel Core processor (Haswell), SSD reads using IOMMU large pages completed normally after the integrated GPU was disabled. Proposed fixes are under discussion for an issue believed to involve changes in Linux 6.13 and 6.17.",
+      "image": "https://joho-todai.com/content/images/size/w1200/format/jpeg/2026/12/4067f11d5dc2eddf150f35fc9.avif",
+      "score": 84,
+      "isPrimary": true,
+      "clusterId": "https://joho-todai.com/en/intel-core-gen4-linux-boot-issue-gpu-iommu/",
+      "clusterSize": 1,
+      "related": [],
+      "whyItMatters": "Tech users may need to disable the GPU or apply kernel patches to maintain system stability."
+    },
+    {
+      "source": "Tom's Hardware",
+      "category": "news",
+      "title": "Windows is getting the open-source Nvidia GPU driver that unlocks huge performance gains and locked features in Linux",
+      "link": "https://www.tomshardware.com/pc-components/gpu-drivers/windows-is-getting-the-open-source-nvidia-gpu-driver-that-unlocks-huge-performance-gains-and-locked-features-in-linux-targets-desktop-and-gaming-use-while-unlocking-software-limitations",
+      "published": "Sun, 06 Dec 2026 12:00:00 +0000",
+      "summary": "Windows will receive a fork of the open‑source Nvidia GPU driver, enabling desktop and gaming performance gains and unlocking features previously limited to Linux.",
+      "image": "https://cdn.mos.cms.futurecdn.net/PMYKTpAHf85wzqJeRCoAPS-1920-80.jpg",
+      "readMinutes": 2,
+      "whyItMatters": "Tech enthusiasts will benefit from improved graphics performance and feature parity across Windows and Linux platforms.",
+      "score": 100,
+      "isPrimary": true,
+      "clusterId": "https://www.tomshardware.com/pc-components/gpu-drivers/windows-is-getting-the-open-source-nvidia-gpu-driver-that-unlocks-huge-performance-gains-and-locked-features-in-linux-targets-desktop-and-gaming-use-while-unlocking-software-limitations",
+      "clusterSize": 2,
+      "related": [
+        {
+          "source": "Joho no Todai",
+          "url": "https://joho-todai.com/en/nvidia-linux-driver-620-85-02-gpu-memory-freeze/",
+          "title": "NVIDIA Linux Driver 620.85.02 Can Freeze Entire PCs: A GPU Memory Management Bug"
+        }
+      ]
+    },
+    {
+      "source": "The Information",
+      "category": "news",
+      "title": "Nvidia’s Worsening Weakness",
+      "link": "https://www.theinformation.com/articles/nvidias-worsening-weakness",
+      "published": "2026-12-06T23:01:14.000Z",
+      "summary": "Nvidia must delay its quarterly report due to material weaknesses exposed by executives, raising concerns about internal controls and governance.",
+      "excerpt": "Greetings! I’m not so much waiting for the proverbial other shoe to drop in the Nvidia-Jensen Huang drama as I am sitting here expecting to see an anvil or a baby grand piano fall from the sky, Looney Tunes style. On Friday, Nvidia said in an SEC filing it would have to delay submitting its latest quarterly report because Huang and other senior executives had exposed the company to “material weaknesses” in its…",
+      "image": "https://tii.imgix.net/production/articles/18334/d25eefa6-8520-48ba-9e6e-cf26f211e98e.jpeg?auto=compress,format&fit=crop&w=560",
+      "readMinutes": 6,
+      "score": 100,
+      "isPrimary": true,
+      "clusterId": "https://www.theinformation.com/articles/nvidias-worsening-weakness",
+      "clusterSize": 1,
+      "related": [],
+      "whyItMatters": "Tech investors worry about potential regulatory scrutiny and impact on Nvidia’s stock performance."
+    },
     {
       "source": "Joho no Todai",
       "category": "news",
@@ -10,12 +80,12 @@
       "published": "Sun, 06 Dec 2026 22:32:00 GMT",
       "summary": "Firefox 161.0 on Linux logged over 15 million favicon associations, causing freezes; a fix would prevent copying old associations during navigation.",
       "image": "https://joho-todai.com/content/images/size/w1200/format/jpeg/2026/12/21efcca30e6cc5c05df6f6ae4.avif",
-      "score": 72,
+      "whyItMatters": "Large icon databases degrade performance, impacting browsing speed for Linux users.",
+      "score": 79,
       "isPrimary": true,
       "clusterId": "https://joho-todai.com/en/firefox-favicons-sqlite-bloat-browser-freeze/",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "Large icon databases degrade performance, impacting browsing speed for Linux users."
+      "related": []
     },
     {
       "source": "Joho no Todai",
@@ -25,12 +95,12 @@
       "published": "Sun, 06 Dec 2026 22:04:00 GMT",
       "summary": "A study of 4,902 Manhattan rental listings found AI-generated watermarks in 29%, misleading renters about apartment details.",
       "image": "https://joho-todai.com/content/images/size/w1200/format/jpeg/2026/12/8b2ba1a6d311d992a0b9b89c8.avif",
-      "score": 72,
+      "whyItMatters": "Renters risk wasted time and money chasing inaccurate listings, highlighting the need for reliable verification tools.",
+      "score": 79,
       "isPrimary": true,
       "clusterId": "https://joho-todai.com/en/ai-watermark-rental-ads-manhattan-29-percent/",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "Renters risk wasted time and money chasing inaccurate listings, highlighting the need for reliable verification tools."
+      "related": []
     },
     {
       "source": "The Information",
@@ -40,12 +110,12 @@
       "published": "2026-12-06T21:52:55.000Z",
       "summary": "The NSA is weighing broad restrictions on AI companies’ cryptography research, potentially requiring government oversight for sensitive work.",
       "excerpt": "The National Security Agency is considering broad restrictions on cryptography research by AI companies, Reuters reported Sunday, citing people familiar with the matter. The potential rules include requiring people in the AI industry doing sensitive cryptography work to get U.S. government ...",
+      "whyItMatters": "Tech experts should watch for new compliance hurdles that could limit AI-driven security innovations.",
       "score": 100,
       "isPrimary": true,
       "clusterId": "https://www.theinformation.com/briefings/nsa-said-consider-restrictions-ai-powered-cryptography-work",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "Tech experts should watch for new compliance hurdles that could limit AI-driven security innovations."
+      "related": []
     },
     {
       "source": "TechCrunch",
@@ -55,12 +125,12 @@
       "published": "Sun, 06 Dec 2026 21:42:49 +0000",
       "summary": "Vibe-coding startup Anything has shut down its AI app builder, urging users to switch to Replit after a year of operation and a $100M valuation.",
       "image": "https://techcrunch.com/wp-content/uploads/2026/12/anything-ai.jpg?resize=1200,866",
+      "whyItMatters": "Tech-savvy readers should note the rapid rise and fall of AI app builders, impacting platform choice and investment risk.",
       "score": 100,
       "isPrimary": true,
       "clusterId": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "Tech-savvy readers should note the rapid rise and fall of AI app builders, impacting platform choice and investment risk."
+      "related": []
     },
     {
       "source": "Joho no Todai",
@@ -70,12 +140,12 @@
       "published": "Sun, 06 Dec 2026 21:00:00 GMT",
       "summary": "Corsair halted NAUTILUS II cooler shipments after discovering coolant leaks caused by a faulty mounting bracket, offering free replacements.",
       "image": "https://joho-todai.com/content/images/size/w1200/format/jpeg/2026/12/b8aae995cc7389648c3f27d14.avif",
-      "score": 71,
+      "whyItMatters": "Tech users need reliable cooling; faulty brackets can damage systems and affect performance.",
+      "score": 79,
       "isPrimary": true,
       "clusterId": "https://joho-todai.com/en/corsair-nautilus-ii-leak-shipment-halt/",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "Tech users need reliable cooling; faulty brackets can damage systems and affect performance."
+      "related": []
     },
     {
       "source": "TechCrunch",
@@ -85,23 +155,18 @@
       "published": "Sun, 06 Dec 2026 20:29:22 +0000",
       "summary": "Attorney General Todd Blanche defended Nvidia on Sunday news shows, asserting the company did not commit any crimes.",
       "image": "https://techcrunch.com/wp-content/uploads/2026/12/GettyImages-2286225221.jpg?w=1024",
+      "whyItMatters": "It signals federal support for Nvidia amid regulatory scrutiny, impacting investor confidence and market perception.",
       "score": 100,
       "isPrimary": true,
       "clusterId": "https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/",
-      "clusterSize": 3,
+      "clusterSize": 2,
       "related": [
-        {
-          "source": "Joho no Todai",
-          "url": "https://joho-todai.com/en/nvidia-huang-ceo-doj-investigation/",
-          "title": "U.S. Attorney General Says DOJ Has No Evidence of Crimes by NVIDIA or CEO Jensen Huang"
-        },
         {
           "source": "The Next Web",
           "url": "https://thenextweb.com/news/blanche-nvidia-huang-no-evidence-crime-abc-this-week",
           "title": "Todd Blanche says DOJ has no evidence of a crime by Nvidia or Jensen Huang"
         }
-      ],
-      "whyItMatters": "It signals federal support for Nvidia amid regulatory scrutiny, impacting investor confidence and market perception."
+      ]
     },
     {
       "source": "Joho no Todai",
@@ -112,12 +177,12 @@
       "summary": "UK minister Jonathan Reynolds opposes legislation that would slow AI development, fearing loss of access to frontier models and challenges in safety assessments.",
       "excerpt": "UK minister Jonathan Reynolds opposes new legislation that would slow AI development, citing the risk of losing access to frontier models. Parliament has called for mandatory submission of advanced models and technical information, raising the question of how to ensure independent safety assessments.",
       "image": "https://joho-todai.com/content/images/size/w1200/format/jpeg/2026/12/8a21c5dde0b2751a508c9971d.avif",
-      "score": 71,
+      "whyItMatters": "Tech readers should watch this debate, as it could shape UK AI innovation and regulatory standards.",
+      "score": 78,
       "isPrimary": true,
       "clusterId": "https://joho-todai.com/en/uk-ministers-oppose-ai-regulation-access-concerns/",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "Tech readers should watch this debate, as it could shape UK AI innovation and regulatory standards."
+      "related": []
     },
     {
       "source": "Ars Technica",
@@ -149,12 +214,12 @@
       "summary": "OpenSSH now supports a composite ssh-mldsa87-p384 signature, combining ML-DSA-87 with ECDSA P-384, requiring both to validate.",
       "excerpt": "The OpenSSH development branch has added a composite signature that combines the post-quantum ML-DSA-87 algorithm with the conventional elliptic-curve signature ECDSA P-384. It accepts the composite only if both signatures verify, preserving existing protections as users transition to the new algorithm.",
       "image": "https://joho-todai.com/content/images/size/w1200/format/jpeg/2026/12/05285a3cc33e2013394bc2deb.avif",
-      "score": 71,
+      "whyItMatters": "It enables gradual, secure transition to post‑quantum cryptography while maintaining current security standards.",
+      "score": 78,
       "isPrimary": true,
       "clusterId": "https://joho-todai.com/en/openssh-mldsap384-quantum-resistant-signatures/",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "It enables gradual, secure transition to post‑quantum cryptography while maintaining current security standards."
+      "related": []
     },
     {
       "source": "The Verge",
@@ -165,12 +230,12 @@
       "summary": "Apple plans to create an App Store for AI agents, bundling Siri with third‑party extensions that can be accessed through a dedicated app.",
       "excerpt": "We know Apple is racing to turn Siri into a fully agentic AI chatbot and is working to integrate it with third-party services. There had been speculation that those third-party extensions could get their own section of the App Store. But the latest from Bloomberg's Mark Gurman suggests the company might go further, essentially bundling an app with its own AI agent that Siri could hook into. This would let Apple…",
       "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/07/Siri-AI-Being-invoked-3.jpg?quality=90&strip=all&crop=0,0,100,100",
-      "score": 85,
+      "whyItMatters": "It could reshape how developers build and monetize AI services on iOS, expanding Siri’s ecosystem.",
+      "score": 92,
       "isPrimary": true,
       "clusterId": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "It could reshape how developers build and monetize AI services on iOS, expanding Siri’s ecosystem."
+      "related": []
     },
     {
       "source": "Joho no Todai",
@@ -180,12 +245,12 @@
       "published": "Sun, 06 Dec 2026 19:01:00 GMT",
       "summary": "Moore Threads shipped 20,000 S5000 GPUs to a single AI cluster for large-model training.",
       "image": "https://joho-todai.com/content/images/size/w1200/format/jpeg/2026/12/58f8ed6fd0da85d0d0a6beecd.avif",
-      "score": 83,
+      "whyItMatters": "Shows China’s growing GPU production and AI infrastructure capabilities.",
+      "score": 78,
       "isPrimary": true,
       "clusterId": "https://joho-todai.com/en/moore-threads-mtt-s5000-20000-units-delivered/",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "Shows China’s growing GPU production and AI infrastructure capabilities."
+      "related": []
     },
     {
       "source": "The Information",
@@ -195,6 +260,7 @@
       "published": "2026-12-06T19:00:42.000Z",
       "summary": "Google’s Gemini models are gaining traction in business software, boosting its position against Anthropic and OpenAI.",
       "excerpt": "Businesses are starting to embrace Google’s new crop of Gemini models, propelling the company’s resurgence as a competitor to Anthropic and OpenAI on the AI frontier. Companies including AI coding-tools maker Replit and human resources software company Rippling have incorporated Gemini 4 models, which Google has released over the past two months, into their software engineering and other internal operations…",
+      "whyItMatters": "Tech leaders should watch Gemini’s adoption for competitive AI strategy insights.",
       "score": 100,
       "isPrimary": true,
       "clusterId": "https://www.theinformation.com/articles/googles-new-ai-models-powering-return-rival-anthropic-openai",
@@ -215,8 +281,7 @@
           "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
           "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography"
         }
-      ],
-      "whyItMatters": "Tech leaders should watch Gemini’s adoption for competitive AI strategy insights."
+      ]
     },
     {
       "source": "Joho no Todai",
@@ -227,26 +292,34 @@
       "summary": "Malaysia’s PM asks ministers to assess how U.S. semiconductor export controls impact local chip makers and workers.",
       "excerpt": "Malaysian Prime Minister Anwar Ibrahim directed ministers to ask chip manufacturers directly how U.S. export controls on advanced semiconductors could affect domestic industry. He expressed concern for tens of thousands of workers and signaled closer cooperation with Singapore and others.",
       "image": "https://joho-todai.com/content/images/size/w1200/format/jpeg/2026/12/0c1707da349d6a69a02972671.avif",
-      "score": 71,
+      "whyItMatters": "It signals potential shifts in global supply chains and job security for tech workers.",
+      "score": 90,
       "isPrimary": true,
       "clusterId": "https://joho-todai.com/en/malaysia-pm-concerned-semiconductor-export-restrictions-workers/",
       "clusterSize": 1,
-      "related": [],
-      "whyItMatters": "It signals potential shifts in global supply chains and job security for tech workers."
+      "related": []
     },
     {
-      "source": "Joho no Todai",
+      "source": "Tom's Hardware",
       "category": "news",
-      "title": "injectguard v0.1.0 Scans External Content Locally Before AI Agents Read It",
-      "link": "https://joho-todai.com/en/injectguard-v0-1-0-ai-agent-local-inspection/",
-      "published": "Sun, 06 Dec 2026 18:14:00 GMT",
-      "summary": "The open-source injectguard tool detects prompt injection in web pages, email, and other content retrieved by AI agents. It checks instructions in 10 languages, including Japanese, without sending data to an AI model or external service.",
-      "image": "https://joho-todai.com/content/images/size/w1200/format/jpeg/2026/12/73ae6b479b26f9f024497900e.avif",
-      "score": 77,
+      "title": "At least 300 companies routed $108 million in Nvidia GPUs to Russia despite sanctions",
+      "link": "https://www.tomshardware.com/tech-industry/policy/at-least-300-companies-routed-usd108-million-in-nvidia-gpus-to-russia-despite-sanctions-chips-later-found-in-ai-drones-and-cruise-missiles-jetson-chips-discovered-in-wreckage",
+      "published": "Sun, 06 Dec 2026 16:06:54 +0000",
+      "summary": "Over 300 companies shipped Nvidia GPUs to Russia, mostly in single shipments, despite sanctions.",
+      "image": "https://cdn.mos.cms.futurecdn.net/yosPLoq34bH7MmNchxwuse-1920-80.jpg",
+      "readMinutes": 2,
+      "whyItMatters": "Shows tech loopholes enabling sanctioned tech transfer, affecting global security and compliance.",
+      "score": 100,
       "isPrimary": true,
-      "clusterId": "https://joho-todai.com/en/injectguard-v0-1-0-ai-agent-local-inspection/",
-      "clusterSize": 1,
-      "related": []
+      "clusterId": "https://www.tomshardware.com/tech-industry/policy/at-least-300-companies-routed-usd108-million-in-nvidia-gpus-to-russia-despite-sanctions-chips-later-found-in-ai-drones-and-cruise-missiles-jetson-chips-discovered-in-wreckage",
+      "clusterSize": 2,
+      "related": [
+        {
+          "source": "Joho no Todai",
+          "url": "https://joho-todai.com/en/russian-companies-nvidia-products-100-million-euros/",
+          "title": "Russian Companies Obtained Over €100 Million in NVIDIA Products From More Than 300 Suppliers, Customs Records Show"
+        }
+      ]
     },
     {
       "source": "SemiWiki",
@@ -254,28 +327,14 @@
       "title": "CEO Interview with Cameron Khorsandi of Bucket Labs",
       "link": "https://semiwiki.com/ceo-interviews/376712-ceo-interview-with-cameron-khorsandi-of-bucket-labs/",
       "published": "Sun, 06 Dec 2026 18:00:00 +0000",
-      "summary": "Cameron Khorsandi is Co-Founder and CEO of Bucket Labs, which builds AI for single crystal growth, the first step of the semiconductor supply chain. He has spent nearly a decade in enterprise software and AI, most recently working with…",
+      "summary": "Bucket Labs CEO Cameron Khorsandi discusses using AI to optimize single crystal growth, a critical semiconductor supply chain step.",
       "excerpt": "Cameron Khorsandi is Co-Founder and CEO of Bucket Labs, which builds AI for single crystal growth, the first step of the semiconductor supply chain. He has spent nearly a decade in enterprise software and AI, most recently working with executives from various industries to turn AI into measurable business outcomes for some of … Read More The post CEO Interview with Cameron Khorsandi of Bucket Labs appeared first on…",
       "score": 100,
       "isPrimary": true,
       "clusterId": "https://semiwiki.com/ceo-interviews/376712-ceo-interview-with-cameron-khorsandi-of-bucket-labs/",
       "clusterSize": 1,
-      "related": []
-    },
-    {
-      "source": "Joho no Todai",
-      "category": "news",
-      "title": "easySeam 1.2.3.0 Beta Adds Per-Monitor Layouts and Input Sharing With Linux PCs",
-      "link": "https://joho-todai.com/en/easyseam-beta-monitor-layout-linux-input-sharing/",
-      "published": "Sun, 06 Dec 2026 17:28:00 GMT",
-      "summary": "easySeam 1.2.3.0 Beta lets a single mouse and keyboard control multiple PCs with per-monitor layouts, including Linux X11 support.",
-      "image": "https://joho-todai.com/content/images/size/w1200/format/jpeg/2026/12/dea93cb1fa8277d0e538e2e53.avif",
-      "whyItMatters": "Tech users can streamline multi‑PC workflows and reduce hardware clutter.",
-      "score": 78,
-      "isPrimary": true,
-      "clusterId": "https://joho-todai.com/en/easyseam-beta-monitor-layout-linux-input-sharing/",
-      "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "Tech leaders can learn how AI drives efficiency in semiconductor manufacturing."
     },
     {
       "source": "TechCrunch",
@@ -293,22 +352,6 @@
       "related": []
     },
     {
-      "source": "Joho no Todai",
-      "category": "news",
-      "title": "Portable Genera Is Headed for Commercial Release as Symbolics Works to Integrate LLMs",
-      "link": "https://joho-todai.com/en/portable-genera-lisp-machine-llm-integration/",
-      "published": "Sun, 06 Dec 2026 16:35:00 GMT",
-      "summary": "Symbolics Technologies plans to launch its Lisp-based OS Portable Genera commercially soon, adding LLM integration for live code inspection and modification.",
-      "excerpt": "Symbolics Technologies expects to begin offering Portable Genera, its Lisp-based operating system and integrated development environment, commercially within a few months. It is also working to integrate LLMs into an environment where developers can inspect and modify programs while they run.",
-      "image": "https://joho-todai.com/content/images/size/w1200/format/jpeg/2026/12/968c71baa8df6060aa6cad391.avif",
-      "whyItMatters": "It offers a unique blend of legacy Lisp tools with modern AI, appealing to niche developers seeking advanced debugging and AI-assisted coding.",
-      "score": 78,
-      "isPrimary": true,
-      "clusterId": "https://joho-todai.com/en/portable-genera-lisp-machine-llm-integration/",
-      "clusterSize": 1,
-      "related": []
-    },
-    {
       "source": "The Next Web",
       "category": "news",
       "title": "YouTube stops paying subscription royalties for fully AI-made music",
@@ -318,7 +361,7 @@
       "excerpt": "YouTube has stopped paying subscription royalties for music made entirely by AI. Fully AI-generated songs can still earn advertising money. They no longer get a share of what fans pay for YouTube Music and YouTube Premium. The company announced the change on Friday in a blog post. Its author, Waleed Diab, is YouTube’s global head […] This story continues at The Next Web",
       "image": "https://media.thenextweb.com/2026/10/theres-only-one-youtube-slide-keynote-cannes-lions-2026.avif",
       "whyItMatters": "It changes revenue models for AI composers and affects how creators monetize on streaming platforms.",
-      "score": 78,
+      "score": 77,
       "isPrimary": true,
       "clusterId": "https://thenextweb.com/news/youtube-ai-music-subscription-royalties-voice-detection",
       "clusterSize": 1,
@@ -349,7 +392,7 @@
       "excerpt": "Satya Nadella says today’s AI models are already capable enough for much everyday office work. In an essay titled “The Two Frontiers of Intelligence”, Microsoft’s chief executive says companies should match their AI to what each task is worth. Nadella published the essay on LinkedIn on Sunday. He describes two frontiers: building intelligence, and building […] This story continues at The Next Web",
       "image": "https://media.thenextweb.com/2026/10/satya-nadella-davos-2026-world-economic-forum.avif",
       "whyItMatters": "Tech leaders should assess AI ROI for everyday productivity gains.",
-      "score": 78,
+      "score": 77,
       "isPrimary": true,
       "clusterId": "https://thenextweb.com/news/satya-nadella-two-frontiers-intelligence-ai-cost",
       "clusterSize": 1,
@@ -365,7 +408,7 @@
       "excerpt": "YouTube is demonetizing AI-generated music across its platforms. The move comes after other streaming platforms including Tidal and Deezer have taken steps to remove most fully AI-generated music from their royalty pools. It's also launching a new likeness detection tool for flagging AI imitators that steal artists' voices. YouTube already had likeness detection for videos, but now it will cover singing voices too…",
       "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/05/STK467_AI_Music.webp?quality=90&strip=all&crop=0,0,100,100",
       "whyItMatters": "It signals tighter AI content controls, affecting creators, royalty models, and AI music innovation.",
-      "score": 92,
+      "score": 91,
       "isPrimary": true,
       "clusterId": "https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music",
       "clusterSize": 1,
@@ -381,25 +424,9 @@
       "excerpt": "The six companies that signed the White House’s AI accord have agreed to hire external safety auditors by 31 December. SpaceX, Google, Meta, Nvidia, OpenAI, and Anthropic also set deadlines for safety teams, internal controls, and board reviews. Semafor’s Ashley Gold reported the deadlines on Thursday, citing a Trump administration official. Later that evening, the […] This story continues at The Next Web",
       "image": "https://media.thenextweb.com/2026/10/jay-clayton-official-portrait-odni-seal-us-flag.avif",
       "whyItMatters": "Ensures AI safety oversight, boosting public trust and regulatory compliance for tech leaders.",
-      "score": 78,
+      "score": 77,
       "isPrimary": true,
       "clusterId": "https://thenextweb.com/news/ai-safety-auditors-deadline-trump-task-force-accord",
-      "clusterSize": 1,
-      "related": []
-    },
-    {
-      "source": "Tom's Hardware",
-      "category": "news",
-      "title": "At least 300 companies routed $108 million in Nvidia GPUs to Russia despite sanctions",
-      "link": "https://www.tomshardware.com/tech-industry/policy/at-least-300-companies-routed-usd108-million-in-nvidia-gpus-to-russia-despite-sanctions-chips-later-found-in-ai-drones-and-cruise-missiles-jetson-chips-discovered-in-wreckage",
-      "published": "Sun, 06 Dec 2026 16:06:54 +0000",
-      "summary": "Over 300 companies shipped Nvidia GPUs to Russia, mostly in single shipments, despite sanctions.",
-      "image": "https://cdn.mos.cms.futurecdn.net/yosPLoq34bH7MmNchxwuse-1920-80.jpg",
-      "readMinutes": 2,
-      "whyItMatters": "Shows tech loopholes enabling sanctioned tech transfer, affecting global security and compliance.",
-      "score": 100,
-      "isPrimary": true,
-      "clusterId": "https://www.tomshardware.com/tech-industry/policy/at-least-300-companies-routed-usd108-million-in-nvidia-gpus-to-russia-despite-sanctions-chips-later-found-in-ai-drones-and-cruise-missiles-jetson-chips-discovered-in-wreckage",
       "clusterSize": 1,
       "related": []
     },
@@ -439,14 +466,15 @@
       "title": "DeepSeek may stop releasing its most powerful AI models as open weights",
       "link": "https://thenextweb.com/news/deepseek-open-weights-safety-policy-frontier-models",
       "published": "Sun, 06 Dec 2026 15:59:26 +0000",
-      "summary": "DeepSeek, the Chinese lab known for giving away its AI models, may stop releasing its most powerful ones as open weights. Its new safety policy, published on Thursday, holds back any model that matches the world’s leading systems in one of…",
+      "summary": "DeepSeek may halt open‑weight releases of its top models due to a new safety policy that restricts models matching leading systems in risk areas.",
       "excerpt": "DeepSeek, the Chinese lab known for giving away its AI models, may stop releasing its most powerful ones as open weights. Its new safety policy, published on Thursday, holds back any model that matches the world’s leading systems in one of four risk areas. Such a model stays closed unless DeepSeek documents a margin of […] This story continues at The Next Web",
       "image": "https://media.thenextweb.com/2026/04/DeepSeek.avif",
-      "score": 70,
+      "score": 69,
       "isPrimary": true,
       "clusterId": "https://thenextweb.com/news/deepseek-open-weights-safety-policy-frontier-models",
       "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "Tech readers should watch how safety limits affect AI accessibility and competition."
     },
     {
       "source": "The Next Web",
@@ -454,14 +482,15 @@
       "title": "Bill Gates asks Congress to favour human jobs and vet AI before release",
       "link": "https://thenextweb.com/news/bill-gates-congress-ai-open-letter-100-days",
       "published": "Sun, 06 Dec 2026 15:33:24 +0000",
-      "summary": "Bill Gates has asked the incoming US Congress to make AI its highest priority. In an open letter published on Friday, he set out seven steps for lawmakers’ first 100 days, starting in January. His list includes tax rules that favour hiring…",
+      "summary": "Bill Gates urges Congress to prioritize AI regulation, favor human employment, and implement safety checks on advanced models within the first 100 days.",
       "excerpt": "Bill Gates has asked the incoming US Congress to make AI its highest priority. In an open letter published on Friday, he set out seven steps for lawmakers’ first 100 days, starting in January. His list includes tax rules that favour hiring people over automation and safety checks on the most advanced models before release. […] This story continues at The Next Web",
       "image": "https://media.thenextweb.com/2026/10/bill-gates-european-commission-brussels-2025.avif",
       "score": 69,
       "isPrimary": true,
       "clusterId": "https://thenextweb.com/news/bill-gates-congress-ai-open-letter-100-days",
       "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "Tech leaders should heed these guidelines to shape responsible AI policy and protect jobs."
     },
     {
       "source": "The Next Web",
@@ -469,13 +498,14 @@
       "title": "Anthropic investor Jaan Tallinn tells the BBC AI training should pause",
       "link": "https://thenextweb.com/news/tallinn-ai-training-moratorium-anthropic-pacing-nasdaq-100",
       "published": "Sun, 06 Dec 2026 15:25:33 +0000",
-      "summary": "Jaan Tallinn, the Skype co-founder and an early investor in Anthropic, wants a halt on AI training. He told Laura Kuenssberg of the BBC that he expects “extinction in the next few years” if AI is not kept under human control. His warning…",
+      "summary": "Anthropic investor Jaan Tallinn urges a pause on AI training, warning of potential extinction if AI remains uncontrolled.",
       "excerpt": "Jaan Tallinn, the Skype co-founder and an early investor in Anthropic, wants a halt on AI training. He told Laura Kuenssberg of the BBC that he expects “extinction in the next few years” if AI is not kept under human control. His warning closes a week in which Anthropic published its own data on how […] This story continues at The Next Web",
       "score": 75,
       "isPrimary": true,
       "clusterId": "https://thenextweb.com/news/tallinn-ai-training-moratorium-anthropic-pacing-nasdaq-100",
       "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "Tech readers should heed his caution about unchecked AI risks and the need for governance."
     },
     {
       "source": "The Next Web",
@@ -483,14 +513,15 @@
       "title": "Insider used Claude to copy Danish startup Float’s code, Bloomberg says",
       "link": "https://thenextweb.com/news/float-claude-code-insider-codebase-theft-bloomberg",
       "published": "Sun, 06 Dec 2026 15:06:50 +0000",
-      "summary": "Float, a four-person energy startup in Copenhagen, says an insider used an AI agent to take its source code and hide the activity. The agent was Anthropic’s Claude Code, which copied the codebase into the employee’s personal accounts…",
+      "summary": "An insider used Anthropic’s Claude Code to steal Float’s source code and conceal the theft, according to Bloomberg Businessweek.",
       "excerpt": "Float, a four-person energy startup in Copenhagen, says an insider used an AI agent to take its source code and hide the activity. The agent was Anthropic’s Claude Code, which copied the codebase into the employee’s personal accounts, according to Bloomberg Businessweek. Jordan Robertson and Drake Bennett, with Sanne Wass, rebuilt the case on Wednesday […] This story continues at The Next Web",
       "image": "https://media.thenextweb.com/2026/10/claude-opus-4-8-safeguards-notice-laptop.avif",
       "score": 75,
       "isPrimary": true,
       "clusterId": "https://thenextweb.com/news/float-claude-code-insider-codebase-theft-bloomberg",
       "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "Shows AI tools can facilitate corporate espionage, raising security concerns for tech startups."
     },
     {
       "source": "The Next Web",
@@ -498,14 +529,15 @@
       "title": "FBI warns hackers are using AI agents against government and infrastructure",
       "link": "https://thenextweb.com/news/fbi-ai-cyberattacks-artex-government-critical-infrastructure",
       "published": "Sun, 06 Dec 2026 14:52:37 +0000",
-      "summary": "Hackers are using autonomous AI tools against government, law enforcement and critical infrastructure organisations around the world, the FBI warned on Saturday. The tools automate every step, from the first scan of a target to data theft…",
+      "summary": "The FBI warns that hackers employ autonomous AI tools to scan, target, and steal data from governments, law enforcement, and critical infrastructure worldwide.",
       "excerpt": "Hackers are using autonomous AI tools against government, law enforcement and critical infrastructure organisations around the world, the FBI warned on Saturday. The tools automate every step, from the first scan of a target to data theft, the bureau said in a public service announcement. It said the campaigns have run since at least October. […] This story continues at The Next Web",
       "image": "https://media.thenextweb.com/2026/11/fbi-headquarters-j-edgar-hoover-building-washington.avif",
       "score": 69,
       "isPrimary": true,
       "clusterId": "https://thenextweb.com/news/fbi-ai-cyberattacks-artex-government-critical-infrastructure",
       "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "Tech-savvy readers should know AI-driven attacks increase speed, scale, and stealth, raising new security challenges."
     },
     {
       "source": "The Next Web",
@@ -513,14 +545,15 @@
       "title": "AI labs told the NSA they could plausibly break encryption, Axios reports",
       "link": "https://thenextweb.com/news/nsa-ai-labs-encryption-pause-axios",
       "published": "Sun, 06 Dec 2026 14:40:07 +0000",
-      "summary": "Anthropic, OpenAI and, to a lesser extent, Google told the US government their AI was making far faster progress than expected on the maths that could help break encryption. Axios reported the private talks on Sunday. They began in the…",
+      "summary": "AI labs claim their models can rapidly solve math problems that could break encryption, according to talks with the NSA.",
       "excerpt": "Anthropic, OpenAI and, to a lesser extent, Google told the US government their AI was making far faster progress than expected on the maths that could help break encryption. Axios reported the private talks on Sunday. They began in the summer with the NSA and the Center for AI Standards and Innovation (CAISI), Axios co-founder […] This story continues at The Next Web",
       "image": "https://media.thenextweb.com/2026/09/padlock-icons-laptop-tablet-desk.avif",
       "score": 75,
       "isPrimary": true,
       "clusterId": "https://thenextweb.com/news/nsa-ai-labs-encryption-pause-axios",
       "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "Tech readers should watch potential shifts in cybersecurity and AI governance."
     },
     {
       "source": "Tom's Hardware",
@@ -528,14 +561,15 @@
       "title": "Steam game lets you build your own GPU from scratch",
       "link": "https://www.tomshardware.com/video-games/pc-gaming/steam-game-lets-you-build-your-own-gpu-from-scratch-title-turns-engineering-problems-into-a-factory-simulation-while-teaching-you-about-logic",
       "published": "Sun, 06 Dec 2026 14:20:41 +0000",
-      "summary": "It's an engineering game, a puzzle game, a logic game, a systems optimization game, and a factory simulation game, all in one.",
+      "summary": "A Steam game lets players design and assemble a GPU from scratch, blending engineering, puzzle, logic, systems optimization, and factory simulation mechanics.",
       "image": "https://cdn.mos.cms.futurecdn.net/EEK7bL7NumHZdi2ihHizWX-1920-80.png",
       "readMinutes": 2,
-      "score": 95,
+      "score": 94,
       "isPrimary": true,
       "clusterId": "https://www.tomshardware.com/video-games/pc-gaming/steam-game-lets-you-build-your-own-gpu-from-scratch-title-turns-engineering-problems-into-a-factory-simulation-while-teaching-you-about-logic",
       "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "Tech enthusiasts will enjoy the deep hardware design and optimization challenges."
     },
     {
       "source": "SemiWiki",
@@ -543,13 +577,14 @@
       "title": "CEO Interview with Niroj Sri of Helppli",
       "link": "https://semiwiki.com/ceo-interviews/376916-ceo-interview-with-niroj-sri-of-helppli/",
       "published": "Sun, 06 Dec 2026 14:00:28 +0000",
-      "summary": "Niroj Sri is the CEO of Helppli, which ranked number 23 on the AFR’s 2026 Fast Starters list. Its HelppliX platform builds AI agents and growth tools for businesses in Australia, New Zealand and the US. He previously founded and exited…",
+      "summary": "Helppli CEO Niroj Sri discusses his AI‑powered HelppliX platform and his background in childcare tech.",
       "excerpt": "Niroj Sri is the CEO of Helppli, which ranked number 23 on the AFR’s 2026 Fast Starters list. Its HelppliX platform builds AI agents and growth tools for businesses in Australia, New Zealand and the US. He previously founded and exited childcare technology company KinderM8, and began his career in software engineering and… Read More The post CEO Interview with Niroj Sri of Helppli appeared first on SemiWiki.",
-      "score": 97,
+      "score": 96,
       "isPrimary": true,
       "clusterId": "https://semiwiki.com/ceo-interviews/376916-ceo-interview-with-niroj-sri-of-helppli/",
       "clusterSize": 1,
-      "related": []
+      "related": [],
+      "whyItMatters": "Tech leaders may learn how AI agents drive growth in regional markets."
     },
     {
       "source": "The Verge",
@@ -560,7 +595,7 @@
       "summary": "Linux is a wide open playground. | Photo: Antonio G. Di Benedetto / The Verge From the modular ports to the easy repairs and upgradeability, using a Framework laptop always feels a little special. But that sense of empowerment you feel can…",
       "excerpt": "Linux is a wide open playground. | Photo: Antonio G. Di Benedetto / The Verge From the modular ports to the easy repairs and upgradeability, using a Framework laptop always feels a little special. But that sense of empowerment you feel can be offset a bit by Windows 11. Windows is fine, and still necessary for some apps and games, but it wastes no time hard-selling you on Microsoft services, software, and…",
       "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/268894_Framework_Laptop_12_2026_Fedora_Linux_ADiBenedetto_0026.jpg?quality=90&strip=all&crop=0,0,100,100",
-      "score": 83,
+      "score": 82,
       "isPrimary": true,
       "clusterId": "https://www.theverge.com/tech/1050996/framework-laptop-12-fedora-linux-intel-wildcat-lake-8gb-review",
       "clusterSize": 1,
@@ -578,22 +613,6 @@
       "score": 90,
       "isPrimary": true,
       "clusterId": "https://www.wired.com/story/tidal-is-building-a-safe-haven-from-ai-music-slop/",
-      "clusterSize": 1,
-      "related": []
-    },
-    {
-      "source": "Tom's Hardware",
-      "category": "news",
-      "title": "Windows is getting the open-source Nvidia GPU driver that unlocks huge performance gains and locked features in Linux",
-      "link": "https://www.tomshardware.com/pc-components/gpu-drivers/windows-is-getting-the-open-source-nvidia-gpu-driver-that-unlocks-huge-performance-gains-and-locked-features-in-linux-targets-desktop-and-gaming-use-while-unlocking-software-limitations",
-      "published": "Sun, 06 Dec 2026 12:00:00 +0000",
-      "summary": "Windows will receive a fork of the open‑source Nvidia GPU driver, enabling desktop and gaming performance gains and unlocking features previously limited to Linux.",
-      "image": "https://cdn.mos.cms.futurecdn.net/PMYKTpAHf85wzqJeRCoAPS-1920-80.jpg",
-      "readMinutes": 2,
-      "whyItMatters": "Tech enthusiasts will benefit from improved graphics performance and feature parity across Windows and Linux platforms.",
-      "score": 100,
-      "isPrimary": true,
-      "clusterId": "https://www.tomshardware.com/pc-components/gpu-drivers/windows-is-getting-the-open-source-nvidia-gpu-driver-that-unlocks-huge-performance-gains-and-locked-features-in-linux-targets-desktop-and-gaming-use-while-unlocking-software-limitations",
       "clusterSize": 1,
       "related": []
     },
@@ -742,8 +761,9 @@
       "link": "https://techcrunch.com/2026/12/05/8-more-iphone-duo-apps-that-put-its-foldable-screen-to-good-use/",
       "published": "Sat, 05 Dec 2026 15:18:36 +0000",
       "summary": "The article lists eight iPhone Duo apps that creatively utilize the foldable screen.",
+      "image": "https://techcrunch.com/wp-content/uploads/2026/12/iphone-duo-GettyImages-2303814147.jpg?w=1024",
       "whyItMatters": "Tech enthusiasts will see new ways to leverage foldable functionality for productivity and entertainment.",
-      "score": 97,
+      "score": 96,
       "isPrimary": true,
       "clusterId": "https://techcrunch.com/2026/12/05/8-more-iphone-duo-apps-that-put-its-foldable-screen-to-good-use/",
       "clusterSize": 1,
@@ -759,7 +779,7 @@
       "image": "https://cdn.mos.cms.futurecdn.net/pQRtDqEKCsjFZP2A4HFUPQ-1920-80.jpg",
       "readMinutes": 4,
       "whyItMatters": "Enables legacy software to run on current hardware, preserving old applications and systems.",
-      "score": 83,
+      "score": 82,
       "isPrimary": true,
       "clusterId": "https://www.tomshardware.com/video-games/retro-gaming/dev-revamps-45-year-old-dos-and-windows-3-1-with-drivers-that-support-modern-audio-disks-and-usb-on-new-systems-adds-nvme-usb4-thunderbolt-intel-hd-audio-and-blu-ray-udf-support",
       "clusterSize": 1,
@@ -807,7 +827,7 @@
       "image": "https://cdn.mos.cms.futurecdn.net/44Wyn4aPnJiSWhPaQSPz9-1920-80.jpg",
       "readMinutes": 4,
       "whyItMatters": "It gives tech readers deeper insights and a cleaner reading experience.",
-      "score": 82,
+      "score": 81,
       "isPrimary": true,
       "clusterId": "https://www.tomshardware.com/tech-industry/policy/go-ad-free-with-toms-hardware-premium-and-unlock-this-weeks-bonus-stories-nvidias-next-steps-in-the-ai-race-ualink-under-threat-enterprise-ssd-roadmaps-and-the-global-cybersecurity-panic",
       "clusterSize": 1,
@@ -823,7 +843,7 @@
       "image": "https://cdn.mos.cms.futurecdn.net/B7hqdFSaj86RQFLWofVmGo-1920-80.jpg",
       "readMinutes": 2,
       "whyItMatters": "Highlights the environmental risks of large data centers and the importance of robust safety protocols.",
-      "score": 82,
+      "score": 81,
       "isPrimary": true,
       "clusterId": "https://www.tomshardware.com/tech-industry/data-centers/pipeline-feeding-xais-colossus-2-data-center-vents-219-tons-of-natural-gas-to-the-atmosphere-loss-of-air-pressure-in-safety-systems-triggered-emergency-discharge",
       "clusterSize": 1,
@@ -838,7 +858,7 @@
       "summary": "Dyson’s AI-powered toothbrush returned after a recall, with the delay caused by a cheap part that cost cents but could cost the company millions.",
       "image": "https://media.wired.com/photos/6b12a09f1a5b19482ad6b7b5/master/pass/Pump%20and%20tubes.png",
       "whyItMatters": "Shows how tiny component failures can derail high-tech products and impact brand reputation.",
-      "score": 82,
+      "score": 81,
       "isPrimary": true,
       "clusterId": "https://www.wired.com/story/dyson-leaking-camerajet-toothbrush-is-back-and-we-now-know-why-it-failed/",
       "clusterSize": 1,
@@ -854,7 +874,7 @@
       "image": "https://cdn.mos.cms.futurecdn.net/WTvZgSjoaa4tWDcMHV5ZQD-1920-80.jpg",
       "readMinutes": 2,
       "whyItMatters": "Tech-savvy readers should note this shift could affect mobile storage supply and data center performance.",
-      "score": 82,
+      "score": 81,
       "isPrimary": true,
       "clusterId": "https://www.tomshardware.com/pc-components/ssds/micron-exits-mobile-nand-after-dropping-its-crucial-retail-business-ceo-shifts-3d-nand-output-to-high-margin-data-center-ssds-keeps-lpddr5x-and-lpddr6",
       "clusterSize": 1,
@@ -886,7 +906,7 @@
       "image": "https://image.theregister.com/?imageId=222760&width=800",
       "readMinutes": 2,
       "whyItMatters": "Tech readers should watch for policy shifts affecting AI infrastructure costs and sustainability.",
-      "score": 95,
+      "score": 94,
       "isPrimary": true,
       "clusterId": "https://www.theregister.com/on-prem/2026/12/05/mps-probe-the-price-of-britains-ai-infrastructure-ambitions/5314647",
       "clusterSize": 1,
@@ -928,7 +948,7 @@
       "published": "Sat, 05 Dec 2026 00:14:47 +0000",
       "summary": "OpenAI's annualized revenue is around $50B, with stagnant quarterly earnings, billing glitches on new models, and potential ad revenue growth.",
       "whyItMatters": "Shows OpenAI's financial stability and emerging ad revenue opportunities for tech stakeholders.",
-      "score": 98,
+      "score": 97,
       "isPrimary": true,
       "clusterId": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
       "clusterSize": 1,
@@ -972,7 +992,7 @@
       "summary": "Anthropic disclosed internal metrics showing significant model improvements and outperforming its public releases, revealing deeper performance gains than previously known.",
       "excerpt": "Anthropic published key internal metrics about its AI models that show steep improvement over the past year and reveal that its internal models outperform what the company has publicly released. The highly guarded figures released Friday include data on how well the models can predict the next ...",
       "whyItMatters": "Tech-savvy readers can gauge Anthropic’s competitive edge and anticipate future AI capabilities.",
-      "score": 97,
+      "score": 96,
       "isPrimary": true,
       "clusterId": "https://www.theinformation.com/briefings/anthropic-reveals-key-metrics-answer-openai-pacing-proposal",
       "clusterSize": 1,
@@ -988,7 +1008,7 @@
       "image": "https://image.theregister.com/?imageId=5314814&width=800",
       "readMinutes": 2,
       "whyItMatters": "Security flaws in widely used medical software can expose patient data and disrupt healthcare operations.",
-      "score": 98,
+      "score": 97,
       "isPrimary": true,
       "clusterId": "https://www.theregister.com/security/2026/12/04/attackers-batter-open-source-medical-record-system-a-day-after-bugs-disclosed/5314810",
       "clusterSize": 1,
@@ -1004,7 +1024,7 @@
       "image": "https://cdn.mos.cms.futurecdn.net/mPLeYQKmwFYAvaM68oVSb7-1920-80.jpg",
       "readMinutes": 3,
       "whyItMatters": "Allows users to upgrade CPUs without replacing coolers, reducing upgrade costs.",
-      "score": 77,
+      "score": 76,
       "isPrimary": true,
       "clusterId": "https://www.tomshardware.com/pc-components/cooling/intels-nova-lake-processors-will-not-require-new-cpu-cooler-chips-require-new-motherboard-but-existing-lga-1851-hardware-gets-compatibility-support",
       "clusterSize": 1,
@@ -1020,7 +1040,7 @@
       "image": "https://cdn.mos.cms.futurecdn.net/ggTmmFBapbhz9HsKxnu2ej-1920-80.png",
       "readMinutes": 2,
       "whyItMatters": "It highlights how AI can weaponize data, raising concerns about data integrity and security for tech professionals.",
-      "score": 77,
+      "score": 76,
       "isPrimary": true,
       "clusterId": "https://www.tomshardware.com/tech-industry/cyber-security/japanese-artist-creates-600-million-fake-records-with-ai-to-poison-the-well-of-stolen-data-sold-online-spoof-database-hosted-on-deliberately-flimsy-website-envision-every-country-having-fictional-information-in-the-future",
       "clusterSize": 1,
@@ -1135,21 +1155,6 @@
       "related": []
     },
     {
-      "source": "The Information",
-      "category": "news",
-      "title": "Amazon Chases Google’s TPU Momentum With a Fast Inference Chip",
-      "link": "https://www.theinformation.com/articles/amazon-chases-googles-tpu-momentum-fast-inference-chip",
-      "published": "2026-12-04T16:00:54.000Z",
-      "summary": "Amazon Web Services unveiled a new fast inference chip and an open-weight model to boost AI application performance.",
-      "excerpt": "With the financial wind at its back, Amazon Web Services this week pushed deeper in two areas where it has been a laggard: AI chips and models. Its unveiling of a server chip system for powering AI apps faster than its other chips do, and an open-weight model to create such apps, drew some positive attention from typically fickle software developers who attended the company’s annual event for customers in Las Vegas…",
-      "whyItMatters": "It could give AWS a competitive edge in AI workloads, impacting cloud AI services and developer choices.",
-      "score": 100,
-      "isPrimary": true,
-      "clusterId": "https://www.theinformation.com/articles/amazon-chases-googles-tpu-momentum-fast-inference-chip",
-      "clusterSize": 1,
-      "related": []
-    },
-    {
       "source": "The Register",
       "category": "news",
       "title": "Your coding agents are burying you in pull requests. Now what?",
@@ -1159,7 +1164,7 @@
       "image": "https://image.theregister.com/?imageId=5312602&width=800",
       "readMinutes": 5,
       "whyItMatters": "Tech-savvy readers need to know how to maintain release speed without sacrificing quality.",
-      "score": 89,
+      "score": 88,
       "isPrimary": true,
       "clusterId": "https://www.theregister.com/ai-and-ml/2026/12/04/partner-content-your-coding-agents-are-burying-you-in-pull-requests-now-what/5312571",
       "clusterSize": 1,
@@ -1173,7 +1178,7 @@
       "published": "Fri, 04 Dec 2026 16:00:00 GMT",
       "summary": "California agencies can access ChatGPT Enterprise free of monthly fees per user and with 50% discount on usage.",
       "whyItMatters": "It lowers costs and boosts AI adoption for public sector tech initiatives.",
-      "score": 75,
+      "score": 74,
       "isPrimary": true,
       "clusterId": "https://openai.com/index/expanding-ai-access-california-government",
       "clusterSize": 1,
@@ -1189,7 +1194,7 @@
       "image": "https://image.theregister.com/?imageId=233232&width=800",
       "readMinutes": 4,
       "whyItMatters": "Linux gamers can finally test and play Fortnite, broadening cross‑platform gaming options.",
-      "score": 96,
+      "score": 95,
       "isPrimary": true,
       "clusterId": "https://www.theregister.com/os-platforms/2026/12/04/good-news-everyone-fortnite-on-linux-is-in-beta/5314701",
       "clusterSize": 1,
@@ -1204,7 +1209,7 @@
       "summary": "Smucker’s Uncrustables were highlighted by Nvidia CEO Jensen Huang in Congress, linking snack popularity to tech industry relevance.",
       "image": "https://media.wired.com/photos/6b12d4e46098fa78b7518756/master/pass/GettyImages-2307926243.jpg",
       "whyItMatters": "Shows how consumer trends intersect with tech leadership, offering insight into cross-industry influence.",
-      "score": 87,
+      "score": 86,
       "isPrimary": true,
       "clusterId": "https://www.wired.com/story/uncrustables-is-the-nvidia-of-snacks/",
       "clusterSize": 1,
@@ -1269,7 +1274,7 @@
       "image": "https://wp.technologyreview.com/wp-content/uploads/2026/04/FD3C0ADB-581A-4E96-8A81-E339F9F312B5.jpg?w=840",
       "readMinutes": 4,
       "whyItMatters": "Tech readers should watch as cheaper orbital access and AI‑driven pharma could reshape space and healthcare markets.",
-      "score": 88,
+      "score": 87,
       "isPrimary": true,
       "clusterId": "https://www.technologyreview.com/2026/12/04/1150892/the-download-air-breathing-satellites-ai-drug-industry/",
       "clusterSize": 1,
@@ -1315,7 +1320,7 @@
       "summary": "Researchers built HumanLean, an AI that fact‑checks and clarifies math solutions produced by other AIs.",
       "image": "https://media.wired.com/photos/6b044bb153bb4d55d8bfbeda/master/pass/112326-AI%20Math%20Error.jpg",
       "whyItMatters": "It improves reliability of AI‑generated math, crucial for educators and developers relying on accurate calculations.",
-      "score": 73,
+      "score": 72,
       "isPrimary": true,
       "clusterId": "https://www.wired.com/story/ai-generated-math-problems-humans-fix-it/",
       "clusterSize": 1,
@@ -1332,7 +1337,7 @@
       "image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/ai-pills4a.jpg?resize=1200,600",
       "readMinutes": 2,
       "whyItMatters": "Tech-savvy readers should watch AI’s influence on drug development and market dynamics.",
-      "score": 93,
+      "score": 92,
       "isPrimary": true,
       "clusterId": "https://www.technologyreview.com/2026/12/04/1150713/heres-how-ai-is-hijacking-the-drug-industry-from-the-inside/",
       "clusterSize": 1,
