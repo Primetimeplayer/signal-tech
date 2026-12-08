@@ -5,13 +5,21 @@
     <link>https://signaltechnews.com/</link>
     <description>The Signal Tech newsletter, weekly digests and original blog guides: AI engineering, chips and dev tools in plain English.</description>
     <language>en-gb</language>
-    <lastBuildDate>Tue, 08 Dec 2026 03:57:05 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 09:00:00 GMT</lastBuildDate>
     <atom:link href="https://signaltechnews.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://signaltechnews.com/assets/icon-192.png</url>
       <title>Signal Tech</title>
       <link>https://signaltechnews.com/</link>
     </image>
+    <item>
+      <title>Prompt Caching in Practice: Structure Your Prompts So the Cache Actually Hits</title>
+      <link>https://signaltechnews.com/blog/prompt-caching-structure-prompts-for-cache-hits</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/prompt-caching-structure-prompts-for-cache-hits</guid>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>Put stable prompt content first, read each provider’s cache usage fields and estimate whether a higher prefix hit rate will reduce your input costs.</description>
+    </item>
     <item>
       <title>Signal Weekly — 1 Dec–8 Dec 2026</title>
       <link>https://signaltechnews.com/digests/2026-12-08</link>
