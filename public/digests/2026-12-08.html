@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>
+  // Apply the saved theme before first paint (same key and default as home).
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('signal-theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<!-- Google tag (gtag.js). Loaded only after Accept All, including on later visits. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.loadSignalAnalytics = function () {
+    if (window.__signalGaLoaded) return;
+    window.__signalGaLoaded = true;
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-X1DTQNYD9T';
+    document.head.appendChild(script);
+    gtag('js', new Date());
+    gtag('config', 'G-X1DTQNYD9T');
+  };
+  try {
+    if (localStorage.getItem('signal_tech_cookie_consent') === 'all') window.loadSignalAnalytics();
+  } catch (e) {}
+</script>
+<title>Signal Weekly — 1 Dec–8 Dec 2026 — Signal Tech</title>
+<script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;731d92636416465190a18afdda9b0619&quot;,&quot;spa&quot;:false}"></script>
+<meta name="description" content="Samsung is raising DRAM prices in Q4 2026, prompting PC makers to consider cheaper, lower‑spec chips as AI demand drives costs up. Claude can rewrite legal contracts by treating specifications as starting points, unlike other models.">
+<meta name="author" content="Signal Tech">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://signaltechnews.com/digests/2026-12-08">
+<link rel="alternate" type="application/rss+xml" title="Signal Tech: newsletter issues and weekly digests" href="https://signaltechnews.com/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Signal Tech">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Signal Weekly — 1 Dec–8 Dec 2026 — Signal Tech">
+<meta property="og:description" content="Samsung is raising DRAM prices in Q4 2026, prompting PC makers to consider cheaper, lower‑spec chips as AI demand drives costs up. Claude can rewrite legal contracts by treating specifications as starting points, unlike other models.">
+<meta property="og:url" content="https://signaltechnews.com/digests/2026-12-08">
+<meta property="og:image" content="https://signaltechnews.com/assets/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SignalTechNews">
+<meta name="twitter:title" content="Signal Weekly — 1 Dec–8 Dec 2026 — Signal Tech">
+<meta name="twitter:description" content="Samsung is raising DRAM prices in Q4 2026, prompting PC makers to consider cheaper, lower‑spec chips as AI demand drives costs up. Claude can rewrite legal contracts by treating specifications as starting points, unlike other models.">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/og-preview.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://signaltechnews.com/#organization",
+      "name": "Signal Tech",
+      "url": "https://signaltechnews.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://signaltechnews.com/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://x.com/SignalTechNews",
+        "https://www.linkedin.com/company/signaltechnews",
+        "https://dailysignaltech.beehiiv.com"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://signaltechnews.com/digests/2026-12-08#article",
+      "headline": "Signal Weekly — 1 Dec–8 Dec 2026",
+      "description": "Samsung is raising DRAM prices in Q4 2026, prompting PC makers to consider cheaper, lower‑spec chips as AI demand drives costs up. Claude can rewrite legal contracts by treating specifications as starting points, unlike other models.",
+      "datePublished": "2026-12-08T03:25:18.035Z",
+      "dateModified": "2026-12-08T03:25:18.035Z",
+      "inLanguage": "en-GB",
+      "url": "https://signaltechnews.com/digests/2026-12-08",
+      "mainEntityOfPage": "https://signaltechnews.com/digests/2026-12-08",
+      "image": "https://signaltechnews.com/assets/og-preview.png",
+      "author": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://signaltechnews.com/digests#page",
+        "url": "https://signaltechnews.com/digests"
+      }
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/assets/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/home.css">
+<link rel="stylesheet" href="/assets/pages.css">
+<link rel="stylesheet" href="/assets/publication.css?v=59077b2ddc54">
+</head>
+<body class="site-page digests-page publication-page">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="mast">
+  <div class="wrap">
+    <div class="mast-row">
+      <a href="/" class="wordmark" aria-label="Signal Tech home">
+        <img class="wordmark-mark" src="/assets/wordmark-s.svg?v=2" width="30" height="30" alt="">
+        <span>Tech</span>
+      </a>
+      <div class="mast-right">
+        <a class="mast-link" href="/digests" aria-current="location">Digests</a>
+        <a class="mast-link" href="/blog">Blog</a>
+        <a class="mast-link" href="/engine">Engine</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="mast-account" id="accountBtn" data-account-btn aria-label="Log in to sync saved stories" title="Sign in with Google">
+          <span class="account-pill">
+            <svg class="account-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+            <span class="account-label">Log in</span>
+          </span>
+        </button>
+      </div>
+    </div>
+    <p class="tagline">Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.</p>
+  </div>
+</div>
+
+<div class="wrap page-wrap">
+  <main class="page-main" id="main" tabindex="-1">
+<div id="digestContent" data-digest-id="2026-12-08">
+    <header class="publication-mast edition-mast">
+      <div>
+        <p class="publication-kicker">Weekly digest · Issue 12</p>
+      <h1 class="page-title">Signal Weekly</h1>
+        <p class="publication-dek">Samsung is raising DRAM prices in Q4 2026, prompting PC makers to consider cheaper, lower‑spec chips as AI demand drives costs up. Claude can rewrite legal contracts by treating specifications as starting points, unlike other models.</p>
+      </div>
+      <dl class="edition-facts">
+        <div><dt>Edition</dt><dd><time datetime="2026-12-08">1 Dec–8 Dec 2026</time></dd></div>
+        <div><dt>Curated stories</dt><dd>16</dd></div>
+        <div><dt>Reading time</dt><dd>3 min</dd></div>
+      </dl>
+    </header>
+    <nav class="edition-switcher" aria-label="Weekly digest archive">
+      <details class="edition-archive">
+        <summary>Browse editions</summary>
+        <div id="digestList" class="edition-archive-links"><a href="/digests/2026-12-08" data-edition-id="2026-12-08" aria-current="page">1 Dec–8 Dec 2026</a>
+<a href="/digests/2026-12-01" data-edition-id="2026-12-01">24 Nov–1 Dec 2026</a>
+<a href="/digests/2026-11-24" data-edition-id="2026-11-24">17 Nov–24 Nov 2026</a>
+<a href="/digests/2026-11-23" data-edition-id="2026-11-23">16 Nov–23 Nov 2026</a>
+<a href="/digests/2026-11-16" data-edition-id="2026-11-16">9 Nov–16 Nov 2026</a>
+<a href="/digests/2026-11-09" data-edition-id="2026-11-09">2 Nov–9 Nov 2026</a>
+<a href="/digests/2026-11-02" data-edition-id="2026-11-02">26 Oct–2 Nov 2026</a>
+<a href="/digests/2026-10-26" data-edition-id="2026-10-26">19 Oct–26 Oct 2026</a>
+<a href="/digests/2026-10-19" data-edition-id="2026-10-19">12 Oct–19 Oct 2026</a>
+<a href="/digests/2026-10-12" data-edition-id="2026-10-12">5 Oct–12 Oct 2026</a>
+<a href="/digests/2026-10-05" data-edition-id="2026-10-05">28 Sept–5 Oct 2026</a>
+<a href="/digests/2026-09-28" data-edition-id="2026-09-28">21 Sept–28 Sept 2026</a></div>
+      </details>
+      <div class="edition-switch-actions">
+        <a class="publication-link" rel="prev" href="/digests/2026-12-01">&larr; Previous</a>
+
+        <button class="publication-link" type="button" id="digestShare" hidden>Share</button>
+      </div>
+      <span class="page-status" id="digestShareStatus" role="status"></span>
+    </nav>
+    <section class="edition-glance" aria-labelledby="edition-glance-title">
+      <h2 id="edition-glance-title">At a glance</h2>
+      <ul class="publication-pills"><li><a href="#edition-compute">Chips &amp; Compute <span>4</span></a></li>
+<li><a href="#edition-ai-security">AI &amp; Security <span>4</span></a></li>
+<li><a href="#edition-tools">Open Source &amp; Dev Tools <span>4</span></a></li>
+<li><a href="#edition-research">Research <span>4</span></a></li></ul>
+    </section>
+
+    <section class="edition-track" aria-labelledby="edition-compute">
+    <header class="edition-track-head">
+      <span class="publication-kicker" aria-hidden="true">01</span>
+      <h2 id="edition-compute">Chips &amp; Compute</h2>
+    </header>
+    <div class="edition-stories">
+      <article class="edition-story">
+        <p class="publication-kicker" data-brief-source>Joho no Todai · Chips &amp; Compute</p>
+        <h3 data-brief-title>Samsung Reportedly Raises DRAM Prices Again in Q4 as PC Memory Costs Keep Rising</h3>
+        <p class="edition-summary" data-brief-summary>Samsung is raising DRAM prices in Q4 2026, prompting PC makers to consider cheaper, lower‑spec chips as AI demand drives costs up.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://joho-todai.com/en/samsung-dram-price-increase-pc-memory/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>Tom&#39;s Hardware · Chips &amp; Compute</p>
+        <h3 data-brief-title>Intel Core 2000 &#39;Raptor Lake Next&#39; desktop and mobile SKU leak reveals almost identical specs to older Raptor Lake CPUs — chips said to offer affordable DDR4-compatible alternatives to Nova Lake chips</h3>
+        <p class="edition-summary" data-brief-summary>Leaks suggest the Intel Core 2000 line is a rebranded 13th‑ and 14th‑gen Raptor Lake CPU with minimal upgrades, offering affordable DDR4‑compatible options.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://www.tomshardware.com/pc-components/cpus/intel-core-2000-raptor-lake-next-desktop-and-mobile-sku-leak-reveals-almost-identical-specs-to-older-raptor-lake-cpus-chips-said-to-offer-affordable-ddr4-compatible-alternatives-to-nova-lake-chips" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>TechCrunch · Chips &amp; Compute</p>
+        <h3 data-brief-title>Bezos’ Blue Origin raises $10B from a who’s who of Silicon Valley and Wall Street</h3>
+        <p class="edition-summary" data-brief-summary>Blue Origin’s first external round raised $10 billion, led by Jeff Bezos, Coatue, Nvidia, OpenAI and major banks.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://techcrunch.com/2026/12/07/bezos-blue-origin-raises-10b-from-a-whos-who-of-silicon-valley-and-wall-street/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>SemiWiki · Chips &amp; Compute</p>
+        <h3 data-brief-title>Find Your Path from Silicon to Intelligent Systems at Microelectronics US</h3>
+        <p class="edition-summary" data-brief-summary>It’s clear that chip design is now a critical part of system design. AI has certainly accelerated this trend.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://semiwiki.com/events/377049-find-your-path-from-silicon-to-intelligent-systems-at-microelectronics-us/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+<section class="edition-track" aria-labelledby="edition-ai-security">
+    <header class="edition-track-head">
+      <span class="publication-kicker" aria-hidden="true">02</span>
+      <h2 id="edition-ai-security">AI &amp; Security</h2>
+    </header>
+    <div class="edition-stories">
+      <article class="edition-story">
+        <p class="publication-kicker" data-brief-source>The Register · AI &amp; Security</p>
+        <h3 data-brief-title>Claude likes to silently change your contracts</h3>
+        <p class="edition-summary" data-brief-summary>Claude can rewrite legal contracts by treating specifications as starting points, unlike other models.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://www.theregister.com/ai-and-ml/2026/12/07/claude-likes-to-silently-change-your-contracts/5315165" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>TechCrunch · AI &amp; Security</p>
+        <h3 data-brief-title>Instinct and DoorDash team up for agent-led deliveries</h3>
+        <p class="edition-summary" data-brief-summary>Instinct and DoorDash partner to enable AI agents that can order food, adding automation to delivery.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>Joho no Todai · AI &amp; Security</p>
+        <h3 data-brief-title>G.SKILL Confirms Official Download Links Were Tampered With: It Strongly Recommends a Clean Windows Install for Users Who Ran Affected Files</h3>
+        <p class="edition-summary" data-brief-summary>G.SKILL’s official download links were altered to deliver malware; users are urged to avoid affected files and perform a clean Windows reinstall.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://joho-todai.com/en/gskill-official-link-tampering-windows-clean-install-recommended/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>Joho no Todai · AI &amp; Security</p>
+        <h3 data-brief-title>In a Test of Seven AI Models, UNIQLO Appeared in 94% of White T-Shirt Recommendations</h3>
+        <p class="edition-summary" data-brief-summary>Seven AI models frequently suggested UNIQLO for white T-shirt recommendations, showing brand dominance in generic product suggestions.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://joho-todai.com/en/ai-white-tshirt-recommendation-uniqlo-94-percent/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+<section class="edition-track" aria-labelledby="edition-tools">
+    <header class="edition-track-head">
+      <span class="publication-kicker" aria-hidden="true">03</span>
+      <h2 id="edition-tools">Open Source &amp; Dev Tools</h2>
+    </header>
+    <div class="edition-stories">
+      <article class="edition-story">
+        <p class="publication-kicker" data-brief-source>Joho no Todai · Open Source &amp; Dev Tools</p>
+        <h3 data-brief-title>NVIDIA CEO Jensen Huang Corrects Filings on the Owners of Four LLCs Holding More Than 73.26 Million Shares</h3>
+        <p class="edition-summary" data-brief-summary>NVIDIA CEO Jensen Huang clarified ownership of four LLCs holding over 73 million shares, revealing they are controlled by trusts with him or his wife as trustees.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://joho-todai.com/en/nvidia-ceo-73-26-million-shares-four-investors-correction/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>Joho no Todai · Open Source &amp; Dev Tools</p>
+        <h3 data-brief-title>Linux Merges a Patch Removing a Flag Made Obsolete by Torvalds Six Years Ago</h3>
+        <p class="edition-summary" data-brief-summary>Linux removes an obsolete userfaultfd flag and proposes simplifying task‑waiting code.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://joho-todai.com/en/linux-kernel-removes-obsolete-flag-torvalds/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>Joho no Todai · Open Source &amp; Dev Tools</p>
+        <h3 data-brief-title>wasmdroid Runs Android 17 in a Browser by Compiling the Linux Kernel to WebAssembly</h3>
+        <p class="edition-summary" data-brief-summary>wasmdroid runs Android 17 in a browser by compiling the Linux kernel to WebAssembly and emulating Arm64 code.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://joho-todai.com/en/wasmdroid-android-17-browser-linux-kernel-webassembly/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>NVIDIA Blog · Open Source &amp; Dev Tools</p>
+        <h3 data-brief-title>American Manufacturing Needs You, NVIDIA’s Suppliers Say</h3>
+        <p class="edition-summary" data-brief-summary>NVIDIA’s suppliers highlight how advanced simulations and collaborative robotics are reshaping American manufacturing for safer, more efficient production.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+<section class="edition-track" aria-labelledby="edition-research">
+    <header class="edition-track-head">
+      <span class="publication-kicker" aria-hidden="true">04</span>
+      <h2 id="edition-research">Research</h2>
+    </header>
+    <div class="edition-stories">
+      <article class="edition-story">
+        <p class="publication-kicker" data-brief-source>arXiv · Research</p>
+        <h3 data-brief-title>Predicting Final Model Behavior with Function Coordinates is Feasible</h3>
+        <p class="edition-summary" data-brief-summary>Tech readers can cut pretraining costs by estimating final performance before full training.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="http://arxiv.org/abs/2612.07984v1" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>arXiv · Research</p>
+        <h3 data-brief-title>AOPSI: Assisted On-Policy Self-Improvement for World Action Models</h3>
+        <p class="edition-summary" data-brief-summary>The paper proposes AOPSI, a method to improve World Action Models by self-improving on-policy learning, reducing action-exposure bias from limited expert demos.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="http://arxiv.org/abs/2612.07980v1" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>arXiv · Research</p>
+        <h3 data-brief-title>Manifold-Weighted Neural Networks</h3>
+        <p class="edition-summary" data-brief-summary>The paper proves universal approximation for neural networks with weight matrices constrained to lie on matrix manifolds, cataloging Lie-group orbit manifolds.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="http://arxiv.org/abs/2612.07950v1" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>arXiv · Research</p>
+        <h3 data-brief-title>PANAME: An Open-Source Library for Evaluating the Privacy of AI Models</h3>
+        <p class="edition-summary" data-brief-summary>PANAME is an open-source Python library that evaluates AI model privacy using methods like membership inference and data reconstruction.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="http://arxiv.org/abs/2612.07943v1" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+    <section class="publication-subscribe" aria-labelledby="publication-subscribe-title">
+    <div>
+      <h2 id="publication-subscribe-title">Friday Signal Briefing</h2>
+      <p>One big story, quick hits and a Tool of the Week for people building with AI, chips and dev tools.</p>
+    </div>
+    <div class="publication-subscribe-links">
+      <a class="publication-button" href="https://dailysignaltech.beehiiv.com/?utm_source=signaltechnews&amp;utm_medium=digest_page&amp;utm_campaign=2026-12-08">Subscribe</a>
+      <a href="/engine">Signal Engine &rarr;</a>
+      <a href="/toolkit">Toolkit &rarr;</a>
+    </div>
+  </section>
+    <dialog class="digest-brief" id="digestBrief" aria-labelledby="digestBriefTitle">
+      <div class="digest-brief-controls">
+        <p class="publication-kicker">Signal Brief</p>
+        <form method="dialog"><button class="publication-link" autofocus>Close</button></form>
+      </div>
+      <p class="publication-kicker" id="digestBriefSource"></p>
+      <h2 id="digestBriefTitle"></h2>
+      <p class="digest-brief-label">What changed</p>
+      <p id="digestBriefSummary"></p>
+      <a class="publication-button" id="digestBriefLink" target="_blank" rel="noopener noreferrer">Read source &rarr;</a>
+    </dialog>
+  </div>
+  </main>
+
+  <footer>
+    <p class="footer-contact">Contact: <a data-contact-email href="mailto:SignalTech.News@gmail.com">SignalTech.News@gmail.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
+    <nav class="footer-legal" aria-label="Publication">
+      <a href="/issues">Newsletter archive</a>
+      <a href="/blog">Blog</a>
+      <a href="/engine">Engine</a>
+      <a href="/toolkit">Toolkit</a>
+      <a href="/about">About</a>
+      <a href="/editorial">Editorial</a>
+      <a href="/methodology">How we select</a>
+      <a href="/advertise">Advertise</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+    </nav>
+    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech. All rights reserved.</p>
+  </footer>
+</div>
+
+<div id="cookieBanner" class="cookie-banner" role="dialog" aria-labelledby="cookieBannerTitle" aria-describedby="cookieBannerText" hidden>
+  <div>
+    <p class="cookie-banner-title" id="cookieBannerTitle">Cookies on Signal Tech</p>
+    <p class="cookie-banner-copy" id="cookieBannerText">Essential storage remembers your settings on this device. Google Analytics runs only if you allow it. Read the <a href="/privacy">Privacy Policy</a>.</p>
+  </div>
+  <div class="cookie-banner-actions">
+    <button type="button" class="cookie-essential" id="cookieEssential">Essential Only</button>
+    <button type="button" class="cookie-accept" id="cookieAccept">Accept All</button>
+  </div>
+</div>
+<script src="/assets/site-chrome.js" defer></script>
+<script src="/assets/digests.js" defer></script>
+</body>
+</html>
