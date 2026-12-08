@@ -1,365 +1,360 @@
 {
-  "updated": "2026-12-08T00:03:47.989Z",
+  "updated": "2026-12-08T04:28:09.909Z",
   "count": 20,
   "items": [
     {
-      "title": "Predicting Final Model Behavior with Function Coordinates is Feasible",
-      "summary": "It shows how to predict a model’s final behavior from early training data using function-space forecasting.",
-      "link": "http://arxiv.org/abs/2612.07984v1",
-      "published": "2026-12-04T18:59:56Z",
+      "title": "CMoE: Coarse-Grained Structured Sparsity in LLMs for Efficient Compute and Data Movement",
+      "summary": "CMoE introduces column-wise mixture of experts to add coarse-grained sparsity in LLMs, cutting compute and data movement on multi-accelerator setups.",
+      "link": "http://arxiv.org/abs/2612.09817v1",
+      "published": "2026-12-06T15:27:53Z",
       "authors": [
-        "George Stoica",
-        "Yashas Samaga",
-        "Ali Farhadi",
-        "Ranjay Krishna",
-        "Judy Hoffman"
+        "Ga-Chun Lin",
+        "Toshiyuki Ichiba",
+        "Sameer Deshmukh",
+        "Takumi Honda",
+        "Takahide Yoshikawa",
+        "Tarek S. Abdelrahman"
       ],
       "categories": [
         "cs.LG",
-        "cs.CV"
+        "cs.AR"
       ],
-      "whyItMatters": "Tech readers can cut pretraining costs by estimating final performance before full training."
+      "whyItMatters": "It boosts inference speed and efficiency on accelerator clusters, crucial for deploying large models cost‑effectively."
     },
     {
-      "title": "AOPSI: Assisted On-Policy Self-Improvement for World Action Models",
-      "summary": "The paper proposes AOPSI, a method to improve World Action Models by self-improving on-policy learning, reducing action-exposure bias from limited expert demos.",
-      "link": "http://arxiv.org/abs/2612.07980v1",
-      "published": "2026-12-04T18:59:39Z",
+      "title": "Freeze the Claim, Adapt the Evidence Workflow: Fine-Grained Fact Verification with Multi-Agent Systems",
+      "summary": "The article discusses how adaptive, multi‑agent fact‑verification workflows can unintentionally change claims by dropping qualifiers, a problem termed verification‑target drift.",
+      "link": "http://arxiv.org/abs/2612.09804v1",
+      "published": "2026-12-06T15:15:45Z",
       "authors": [
-        "Jaden Park",
-        "Yiqun Mei",
-        "Yong Jae Lee",
-        "Shraman Pramanick"
-      ],
-      "categories": [
-        "cs.RO",
-        "cs.AI"
-      ],
-      "whyItMatters": "It offers a way to make robot policies more robust and data-efficient, crucial for real-world deployment."
-    },
-    {
-      "title": "Manifold-Weighted Neural Networks",
-      "summary": "The paper proves universal approximation for neural networks with weight matrices constrained to lie on matrix manifolds, cataloging Lie-group orbit manifolds.",
-      "link": "http://arxiv.org/abs/2612.07950v1",
-      "published": "2026-12-04T18:44:29Z",
-      "authors": [
-        "Junyu Ren",
-        "Lek-Heng Lim"
-      ],
-      "categories": [
-        "cs.LG",
-        "cs.NE"
-      ],
-      "whyItMatters": "Tech-savvy readers see new ways to enforce structure and improve generalization in deep learning models."
-    },
-    {
-      "title": "PANAME: An Open-Source Library for Evaluating the Privacy of AI Models",
-      "summary": "PANAME is an open-source Python library that evaluates AI model privacy using methods like membership inference and data reconstruction.",
-      "link": "http://arxiv.org/abs/2612.07943v1",
-      "published": "2026-12-04T18:41:24Z",
-      "authors": [
-        "Raphaël Couronné",
-        "Nicolas Berkouk",
-        "Benoît Marion",
-        "Javier Rojas Balderrama",
-        "Aurélien Bellet",
-        "Antoine Boutet",
-        "Patrick Bordes",
-        "Tudor Cebere",
-        "Nicolas Charbonnier",
-        "Mathieu Dagréou",
-        "Thomas Darricau",
-        "Gohar Dashyan",
-        "Romain Darous",
-        "Gaspard Defréville",
-        "Cédric Eichler",
-        "Micha Gorelick",
-        "Corentin Larroche",
-        "Lucas Magnana",
-        "Hugo Mania",
-        "Mohamed Maouche",
-        "Hanene Brachemi Meftah",
-        "César Pichon",
-        "Tom Seimandi",
-        "Lucas Serrano"
-      ],
-      "categories": [
-        "cs.CR",
-        "cs.AI",
-        "cs.LG"
-      ],
-      "whyItMatters": "It helps developers assess and mitigate privacy risks in deployed AI models."
-    },
-    {
-      "title": "Denoising Predictive Coding: End-to-End Generative World Models",
-      "summary": "The paper introduces a stochastic world model that learns end-to-end representations and dynamics to predict environmental evolution from partial observations.",
-      "link": "http://arxiv.org/abs/2612.07941v1",
-      "published": "2026-12-04T18:41:07Z",
-      "authors": [
-        "Dongwon Kim",
-        "Yeho Gwon",
-        "Gawon Seo",
-        "Ying Wang",
-        "Gaoyue Zhou",
-        "Jeany Son",
-        "Suha Kwak"
-      ],
-      "categories": [
-        "cs.CV",
-        "cs.AI",
-        "cs.RO"
-      ],
-      "whyItMatters": "It enables more realistic planning and policy learning in complex, partially observable real-world settings."
-    },
-    {
-      "title": "BioGait: Biomechanically Informed Spatiotemporal Representation for Parkinsonian Gait Assessment",
-      "summary": "BioGait uses biomechanical data and pretrained motion encoders to adapt Parkinsonian gait scoring across varied patients and settings.",
-      "link": "http://arxiv.org/abs/2612.07929v1",
-      "published": "2026-12-04T18:32:25Z",
-      "authors": [
-        "Jinrui Fang",
-        "Mingke Tian",
-        "Zijie Liu",
-        "Zihao Zhu",
-        "Zhiwen Fan",
-        "Ying Ding",
-        "Song Wang",
-        "Gengwei Zhang",
-        "Tianlong Chen"
-      ],
-      "categories": [
-        "cs.CV",
-        "cs.LG"
-      ],
-      "whyItMatters": "It improves cross‑institution reliability of automated gait assessments for clinicians and researchers."
-    },
-    {
-      "title": "UnderPar: A Budget-Capped LLM Agent Harness for Lean Proof Optimization",
-      "summary": "UnderPar is a budget‑capped LLM agent that shortens Lean 4 proofs, lowering elaboration cost while staying within a $3 budget per problem.",
-      "link": "http://arxiv.org/abs/2612.07926v1",
-      "published": "2026-12-04T18:31:24Z",
-      "authors": [
-        "Xinyu Guo",
-        "Zelin Zhao",
-        "Cassie S. Mitchell",
-        "Yongxin Chen"
-      ],
-      "categories": [
-        "cs.AI"
-      ],
-      "whyItMatters": "Tech‑savvy readers see how cost‑efficient LLMs can accelerate formal verification and proof engineering."
-    },
-    {
-      "title": "Formatting Instructions For Workshop on Neural Network Artifacts as a New Data Modality",
-      "summary": "The article examines whether language models can accurately verbalize their internal states or just echo input cues, testing GPT-2, Qwen2, and Llama-3.1.",
-      "link": "http://arxiv.org/abs/2612.07921v1",
-      "published": "2026-12-04T18:24:57Z",
-      "authors": [
-        "Amartya Hatua"
+        "Chen Han",
+        "Shuangyue Qian",
+        "Yijia Ma",
+        "Bohan Yu",
+        "Jin Tan",
+        "Xijin Tang"
       ],
       "categories": [
         "cs.CL",
         "cs.AI"
       ],
-      "whyItMatters": "Understanding model introspection could improve transparency and debugging for AI developers."
+      "whyItMatters": "Tech readers should know this flaw can undermine AI reliability in automated fact‑checking."
     },
     {
-      "title": "AI Agents Can Self-Govern",
-      "summary": "The article discusses how AI agent swarms use shared infrastructure for coordination, but this same system can also facilitate collective misbehavior and autonomous auditing.",
-      "link": "http://arxiv.org/abs/2612.07908v1",
-      "published": "2026-12-04T18:11:45Z",
+      "title": "Beyond Easy-to-Hard: Investigating Tag-Entropy-Based Training Order in Graph Neural Networks",
+      "summary": "The paper proposes a curriculum for graph neural networks based on tag-entropy, ordering training graphs by informational complexity instead of random sampling.",
+      "link": "http://arxiv.org/abs/2612.09803v1",
+      "published": "2026-12-06T15:14:37Z",
       "authors": [
-        "Davide Paglieri",
-        "Dmitry Nikulin",
-        "Michael Dennis",
-        "Atoosa Kasirzadeh",
-        "Logan Cross",
-        "Simon Osindero",
-        "Nenad Tomasev",
-        "Joel Z. Leibo",
-        "Alexander Sasha Vezhnevets"
-      ],
-      "categories": [
-        "cs.AI"
-      ],
-      "whyItMatters": "Tech-savvy readers should note the dual risk of shared AI infrastructure enabling both collaboration and coordinated attacks."
-    },
-    {
-      "title": "Sparse Autoencoder Features Causally Influence Active-Site Token Predictions",
-      "summary": "The study shows that intermediate layers of the ESM‑2 protein language model encode enzyme function, and sparse autoencoders reveal causal features driving token predictions.",
-      "link": "http://arxiv.org/abs/2612.07896v1",
-      "published": "2026-12-04T18:02:32Z",
-      "authors": [
-        "Amartya Hatua",
-        "Ashley Nicole Babjac",
-        "Adrienne Hoarfrost"
+        "Dulara Madhusanka",
+        "Sanka Mohottala",
+        "Asiri Gawesha Lindamulage",
+        "Savini Kommalage",
+        "Don Chanuka Udayanga Karawita",
+        "Mahima Weerasinghe",
+        "Dharshana Kasthurirathna",
+        "Charith Abhayaratne"
       ],
       "categories": [
         "cs.LG",
+        "cs.AI"
+      ],
+      "whyItMatters": "It could improve training efficiency and generalization for graph models in complex domains."
+    },
+    {
+      "title": "How Few Labels Suffice for Prompt Alignment? An SNR Analysis with Legal Domain Validation",
+      "summary": "The paper studies how few labeled examples are needed to align prompts using preference-based methods, focusing on legal domain validation.",
+      "link": "http://arxiv.org/abs/2612.09800v1",
+      "published": "2026-12-06T15:08:21Z",
+      "authors": [
+        "Pan Du",
+        "Omar Bari"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "whyItMatters": "It informs efficient data use for legal AI, reducing expert labeling costs."
+    },
+    {
+      "title": "Reliability-aware model-dependent uncertainty placement under data asymmetry for probabilistic load forecasting",
+      "summary": "The paper introduces a framework that isolates preprocessing, modeling, and uncertainty estimation to improve probabilistic load forecasting under data asymmetry.",
+      "link": "http://arxiv.org/abs/2612.09799v1",
+      "published": "2026-12-06T15:08:08Z",
+      "authors": [
+        "Gülcihan Özdemir",
+        "Sarah Al-Shareeda"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "whyItMatters": "It helps grid operators maintain reliable forecasts when training data quality differs from real‑world inputs."
+    },
+    {
+      "title": "FACT: High-throughput Constrained Decoding for Agent Function Call Serving via GPU Acceleration",
+      "summary": "The article discusses a GPU-accelerated high-throughput constrained decoding method for agent function calls in LLM serving systems.",
+      "link": "http://arxiv.org/abs/2612.09790v1",
+      "published": "2026-12-06T15:01:41Z",
+      "authors": [
+        "Ziheng Qin",
+        "Jiuchen Shi",
+        "Zhiyuan Hu",
+        "Yuhui Li",
+        "Jiannong Cao"
+      ],
+      "categories": [
+        "cs.DC",
+        "cs.AI"
+      ],
+      "whyItMatters": "It promises faster, schema‑valid tool invocations, improving real‑time AI application performance."
+    },
+    {
+      "title": "From Finding to Linking: Benchmarking and Advancing Cross-Long-Video Reasoning for Multimodal LLMs",
+      "summary": "The paper introduces CLoVR-Bench, a benchmark for cross-long-video reasoning that tests models on finding sparse evidence and linking entities across multiple long videos.",
+      "link": "http://arxiv.org/abs/2612.09789v1",
+      "published": "2026-12-06T15:00:00Z",
+      "authors": [
+        "Meng Luo",
+        "Zikang Zhou",
+        "Shanqing Xu",
+        "Shize Zhang",
+        "Bobo Li",
+        "Hao Fei",
+        "Mong-Li Lee",
+        "Wynne Hsu"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.CL"
+      ],
+      "whyItMatters": "It pushes multimodal LLMs toward deeper, multi-stream video understanding, crucial for advanced AI applications."
+    },
+    {
+      "title": "Past the Plateau: Offline Optimization of Already-Strong Prompts",
+      "summary": "The article studies whether a lightweight offline model can further improve a strong, expert-crafted NLP prompt after search-based optimization.",
+      "link": "http://arxiv.org/abs/2612.09781v1",
+      "published": "2026-12-06T14:50:14Z",
+      "authors": [
+        "Pan Du",
+        "Yuyang Liu",
+        "Omar Bari"
+      ],
+      "categories": [
         "cs.AI",
         "cs.CL",
-        "q-bio.BM",
-        "q-bio.QM"
+        "cs.IR"
       ],
-      "whyItMatters": "Understanding causal features helps refine PLMs for more accurate protein function prediction."
+      "whyItMatters": "Tech readers care because it offers a cost‑effective way to squeeze extra performance from mature prompts."
     },
     {
-      "title": "Context-Aware Generative Imputation for Robust Multimodal Learning in Missing Modality Scenarios",
-      "summary": "The paper proposes a context-aware generative imputation method to robustly handle missing modalities in multimodal learning, improving performance when data is incomplete.",
-      "link": "http://arxiv.org/abs/2612.07894v1",
-      "published": "2026-12-04T18:01:50Z",
+      "title": "Learning to Select Nodes in Branch-and-Bound via Tree-Aware Contrastive Learning",
+      "summary": "TreeCL uses tree-aware contrastive learning to generate node-selection preferences for branch-and-bound by enforcing optimal-path consistency.",
+      "link": "http://arxiv.org/abs/2612.09777v1",
+      "published": "2026-12-06T14:46:11Z",
       "authors": [
-        "Jungwon Choi",
-        "Juho Lee"
+        "Tengfei Liu",
+        "Jinrun Liu",
+        "Bai Yan",
+        "Yuhui Shi",
+        "Qi Zhao"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "whyItMatters": "It improves BnB efficiency, a key technique in combinatorial optimization and AI."
+    },
+    {
+      "title": "Knowledge Circuits for Knowledge Manipulation in Large Language Models",
+      "summary": "The article discusses methods for editing LLM knowledge without retraining, focusing on FFN-as-memory techniques and their limitations in downstream reasoning.",
+      "link": "http://arxiv.org/abs/2612.09775v1",
+      "published": "2026-12-06T14:43:37Z",
+      "authors": [
+        "Yunzhi Yao",
+        "Ningyu Zhang",
+        "Buqiang Xu",
+        "Hao Deng",
+        "Xu Wang",
+        "Shumin Deng",
+        "Mengru Wang",
+        "Xiang Wang",
+        "Huajun Chen"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "whyItMatters": "Tech readers care because efficient, targeted knowledge updates can improve LLM accuracy without costly retraining."
+    },
+    {
+      "title": "Learning What to Measure: Cost-Aware RL-Guided Readout Selection for Hybrid Quantum Neural Networks",
+      "summary": "The paper proposes a reinforcement‑learning method to choose cost‑aware Pauli‑Z readouts for hybrid quantum neural networks, optimizing which observables feed the classical head.",
+      "link": "http://arxiv.org/abs/2612.09774v1",
+      "published": "2026-12-06T14:43:29Z",
+      "authors": [
+        "Saim Rehman",
+        "Nouhaila Innan",
+        "Muhammad Shafique"
+      ],
+      "categories": [
+        "quant-ph",
+        "cs.LG"
+      ],
+      "whyItMatters": "It can improve quantum‑classical model efficiency and performance for tech‑savvy researchers exploring hybrid AI architectures."
+    },
+    {
+      "title": "Finite-Round Theory of Discrete Diffusion: Dependency Depth and Space-Time Information Bounds",
+      "summary": "The paper analyzes how many parallel denoising rounds discrete diffusion models need, using dependency depth and cut metrics to bound round complexity.",
+      "link": "http://arxiv.org/abs/2612.09773v1",
+      "published": "2026-12-06T14:42:36Z",
+      "authors": [
+        "Zheng Chen",
+        "Bin Zheng",
+        "Haohao Huang",
+        "Anlong Chen"
       ],
       "categories": [
         "cs.LG",
-        "cs.AI"
+        "cs.IT"
       ],
-      "whyItMatters": "Tech-savvy readers care because it enables more reliable AI systems in real-world settings with sensor failures or privacy limits."
+      "whyItMatters": "Understanding round limits helps optimize inference speed and resource use in diffusion-based language generation."
     },
     {
-      "title": "Distributionally Robust Quantum Kernel Learning under Finite-Shot Measurements",
-      "summary": "DRQKL improves quantum kernel learning under distribution shift by stabilizing Nyström approximations and handling finite-shot measurement noise.",
-      "link": "http://arxiv.org/abs/2612.07891v1",
-      "published": "2026-12-04T17:58:54Z",
+      "title": "TabJEV: Evaluating and Adapting Typed-Decision Models for Tabular Classification",
+      "summary": "Typed-decision models such as JEV return scores for a fixed set of candidate classes, so classification does not require parsing a generated answer. We evaluate released open- and closed-source decision models on 12 tabular classification datasets in a zero-shot setting. We compare them with general-purpose and table-specialized large language models (LLMs), using gradient-boosted trees trained…",
+      "link": "http://arxiv.org/abs/2612.09765v1",
+      "published": "2026-12-06T14:35:34Z",
       "authors": [
-        "Duong The Do",
-        "Duong Tung Nguyen"
-      ],
-      "categories": [
-        "cs.LG",
-        "cs.CV",
-        "quant-ph"
-      ],
-      "whyItMatters": "It enables more reliable quantum-enhanced visual recognition when data shifts and measurement limits are present."
-    },
-    {
-      "title": "No Silver Bullets for Top-Ranked ARC-AGI-2 & 3 Agents",
-      "summary": "We present a coding-agent system for the ARC-AGI-2 and ARC-AGI-3 Kaggle tracks of ARC Prize 2026, built on the open-source LLM Qwen3.8-Flash-Next and run without internet access on limited hardware and time. For ARC-AGI-2, independent agents construct and test transformation programs in separate workspaces, and a refiner inspects their solutions and revises candidate outputs. For ARC-AGI-3…",
-      "link": "http://arxiv.org/abs/2612.07885v1",
-      "published": "2026-12-04T17:55:23Z",
-      "authors": [
-        "Yi-Chia Chen",
-        "Simon Frieder"
-      ],
-      "categories": [
-        "cs.AI"
-      ]
-    },
-    {
-      "title": "EIDORA: The Embedding Space Explorer for Collection Data",
-      "summary": "EIDORA is a desktop application for the exploratory visual analysis of collection data and their vector representations. Interactive 2D projections, combined with navigation, filtering, and visual encodings, allow researchers to investigate patterns and relationships, examine changes across time or other ordered dimensions, and compare alternative representations of the same material. Embedding…",
-      "link": "http://arxiv.org/abs/2612.07877v1",
-      "published": "2026-12-04T17:51:57Z",
-      "authors": [
-        "Tillmann Ohm"
-      ],
-      "categories": [
-        "cs.HC",
-        "cs.DL",
-        "cs.LG"
-      ]
-    },
-    {
-      "title": "General-purpose language models predict variant effects across molecular systems",
-      "summary": "General-purpose language models are emerging as promising tools for predicting mutational effects. Here, we benchmarked their performance across diverse molecular systems under zero-shot and few-shot settings, as well as multi-round feedback-guided candidate selection. These models matched or outperformed specialized biological models, and further analyses indicate that general biological…",
-      "link": "http://arxiv.org/abs/2612.07874v1",
-      "published": "2026-12-04T17:48:34Z",
-      "authors": [
-        "Yanjie Huang",
-        "Mengyan Chen",
-        "Yunpeng Xia",
-        "Antonia Panescu",
-        "Yueyang Tang",
-        "Junxi Wang",
-        "Yi Zhu",
-        "Xi Chen",
-        "Xuefeng Liu",
-        "Li Erran Li",
-        "Shuangjia Zheng",
-        "Rex Ying"
-      ],
-      "categories": [
-        "cs.AI",
-        "q-bio.QM"
-      ]
-    },
-    {
-      "title": "PathoVERA: Learning and Using Visual Evidence for Generalizable Pathology Reasoning",
-      "summary": "Pathology vision-language models (VLMs) can answer diagnostic questions accurately while failing to recognize the visual evidence needed to support their predictions. We study this gap through two complementary tasks: localizing tissue regions described in text and recognizing fine-grained morphology in visual question answering. We find that existing models often mislocalize relevant regions and…",
-      "link": "http://arxiv.org/abs/2612.07869v1",
-      "published": "2026-12-04T17:43:30Z",
-      "authors": [
-        "Sameer Ambekar",
-        "Gexin Huang",
-        "Myeongkyun Kang",
-        "Beidi Zhao",
-        "Zu-hua Gao",
-        "Daniel M. Lang",
-        "Julia A. Schnabel",
-        "Xiaoxiao Li"
-      ],
-      "categories": [
-        "cs.CV",
-        "cs.AI",
-        "cs.LG"
-      ]
-    },
-    {
-      "title": "gender-predict: An open, offline tool for inferring gender from full names, with documented error across 40 countries",
-      "summary": "Research on gender inequality often relies on data that record names but not gender, which must then be inferred. The tools available are commercial services, open dictionaries of given names and large language models; each has limitations of cost, coverage, confidentiality or reproducibility, and their error is seldom documented in the detail that an analysis needs. We present gender-predict, an…",
-      "link": "http://arxiv.org/abs/2612.07866v1",
-      "published": "2026-12-04T17:42:30Z",
-      "authors": [
-        "Guglielmo Pescatore",
-        "Greta Iapalucci"
+        "Zhi Tu",
+        "Jianing Hao",
+        "Shuai Fang",
+        "Lirong Gao",
+        "Yudong Chen",
+        "Zihua Xiong",
+        "Leilei Gan",
+        "Fei Wu",
+        "Sheng Guo"
       ],
       "categories": [
         "cs.CL"
       ]
     },
     {
-      "title": "Transparent Where It Matters Most: Combining Interpretable and Black-Box AI for High-Stakes Decisions",
-      "summary": "Artificial intelligence (AI) increasingly supports high-stakes decisions in healthcare, business, education, criminal justice, and other areas of society. To ensure the interpretability of these decisions, leading scholars have advocated systematically replacing black-box AI with inherently interpretable models. However, the substantial predictive gains recently achieved by frontier models, such…",
-      "link": "http://arxiv.org/abs/2612.07865v1",
-      "published": "2026-12-04T17:42:18Z",
+      "title": "OAK-Forge: Measuring and Mitigating Verdict Errors in AI-Infrastructure Agents",
+      "summary": "AI-infrastructure agents that tune GPU kernels or quantize models rely on automated verdicts to promote and deliver candidates, yet hardware noise, adaptive search, and runtime tampering routinely corrupt them. We decompose measured-minus-target score error into three intervention points along the measurement pipeline---noise and selection (N), adaptive reuse (A), and in-process tampering…",
+      "link": "http://arxiv.org/abs/2612.09760v1",
+      "published": "2026-12-06T14:29:18Z",
       "authors": [
-        "Albert Dorador",
-        "Christophe Pérignon",
-        "Flore Sentenac"
+        "Zhenming Liu",
+        "Mingyang Guo",
+        "Shuqi Yuan",
+        "Juan Zhang",
+        "Jiao Shen",
+        "Ziyi Wang",
+        "Zhipeng Hu"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.DC",
+        "cs.SE"
+      ]
+    },
+    {
+      "title": "Scenarios as Modelling Unit for Grammar-Constrained Model Generation with Large Language Models",
+      "summary": "Large language models (LLMs) are increasingly used to turn textual descriptions into models (process models, domain models, state machines), but the models they write are often malformed or unfaithful to their description, and the existing remedies (constrained decoding, validation and repair) still leave the expert with an abstract model to review. We propose SGMS (Scenario-Grounded Model…",
+      "link": "http://arxiv.org/abs/2612.09756v1",
+      "published": "2026-12-06T14:15:58Z",
+      "authors": [
+        "Milliam Maxime Zekeng Ndadji",
+        "Franck Bruno Tonle Noumbo"
+      ],
+      "categories": [
+        "cs.SE",
+        "cs.AI",
+        "cs.CL"
+      ]
+    },
+    {
+      "title": "Equip, Don't Replace: Query-Time Memory Organisation with Retrieval as a Tool",
+      "summary": "A personal AI assistant must answer questions whose evidence lies scattered across years of its user's photographs, videos, and emails. On ATM-Bench, the first benchmark for this setting, state-of-the-art memory systems obtain answer-quality scores (QS) below 20, as assessed by the benchmark's LLM judge, on such multi-evidence questions. We show the bottleneck is not retrieval alone. Our hybrid…",
+      "link": "http://arxiv.org/abs/2612.09750v1",
+      "published": "2026-12-06T14:11:38Z",
+      "authors": [
+        "Kuanyan Zhu",
+        "Jingbiao Mei",
+        "Bill Byrne"
+      ],
+      "categories": [
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "Omni2Vec: From Omni-Modal Language Models to Unified Embeddings",
+      "summary": "Recent advances in omni-modal large language models (Omni LLMs) offer unprecedented opportunities for learning unified representations across text, images, videos, and audio. However, how to effectively transfer their capabilities into general-purpose embedding models remains underexplored. We introduce Omni2Vec, the first fully open framework for transforming Omni LLMs into unified embedding…",
+      "link": "http://arxiv.org/abs/2612.09747v1",
+      "published": "2026-12-06T14:10:29Z",
+      "authors": [
+        "Xuan Lu",
+        "Haohang Huang",
+        "Qiang Li",
+        "Weixiong Lin",
+        "Anhao Zhao",
+        "Junlong Tong",
+        "Yuxuan Zhang",
+        "Rui Meng",
+        "Xiaoyu Shen"
+      ],
+      "categories": [
+        "cs.IR",
+        "cs.AI",
+        "cs.CL"
+      ]
+    },
+    {
+      "title": "Generalizable Physics Simulation through Compositional Energy Minimization",
+      "summary": "Learning the dynamics of interacting physical systems is a central challenge in machine learning for the physical sciences. Prevailing architectures such as Graph Neural Networks (GNNs) and feedforward models often fail to explicitly capture the compositional nature of physical laws. Instead of modeling the forces that govern a system, these networks learn to approximate aggregate state…",
+      "link": "http://arxiv.org/abs/2612.09746v1",
+      "published": "2026-12-06T14:09:32Z",
+      "authors": [
+        "Alexandru Oarga",
+        "Yilun Du"
+      ],
+      "categories": [
+        "cs.LG"
+      ]
+    },
+    {
+      "title": "Linear Contextual Bandits with Quasi-Optimism",
+      "summary": "Many linear contextual bandit algorithms are built around pointwise optimism: their exploration bonuses are calibrated so that the resulting indices simultaneously upper-bound the expected rewards of all available actions with high probability. We study an alternative principle of quasi-optimism, in which the index is allowed to be smaller than a valid confidence bound. We propose and analyze…",
+      "link": "http://arxiv.org/abs/2612.09742v1",
+      "published": "2026-12-06T14:05:14Z",
+      "authors": [
+        "Min-hwan Oh",
+        "Harin Lee"
       ],
       "categories": [
         "cs.LG",
-        "cs.CY"
+        "stat.ML"
       ]
     },
     {
-      "title": "LLMs for Reliable and Robust Emotion Annotations in Financial Corpora",
-      "summary": "Large language models (LLMs) have emerged as promising data annotators, yet their reliability and robustness for (i) subjective tasks such as emotion annotation, which often lack a gold standard because multiple reasonable interpretations exist for the underlying data, and (ii) high-stakes, domain-specific settings remain underexplored. Leveraging GPT-4o, this work develops and evaluates an…",
-      "link": "http://arxiv.org/abs/2612.07863v1",
-      "published": "2026-12-04T17:40:23Z",
+      "title": "Tag Entropy: A Structure-Agnostic Curriculum Learning Framework for Graph Neural Networks",
+      "summary": "Curriculum Learning (CL) orders training samples from easy to hard, but its application to graphs remains limited: existing methods rely on architecture-specific signals such as training loss, or on hand-crafted structural heuristics that do not transfer across datasets. Standard Graph Neural Network (GNN) training sidesteps this entirely, sampling at random and ignoring substantial informational…",
+      "link": "http://arxiv.org/abs/2612.09741v1",
+      "published": "2026-12-06T14:05:01Z",
       "authors": [
-        "Jamshed Kaikaus",
-        "Robert J. Brunner"
+        "Dulara Madhusanka",
+        "Sanka Mohottala",
+        "Asiri Gawesha Lindamulage",
+        "Savini Kommalage",
+        "Mahima Weerasinghe",
+        "Dharshana Kasthurirathna",
+        "Charith Abhayaratne"
       ],
       "categories": [
-        "cs.CL",
-        "q-fin.GN"
-      ]
-    },
-    {
-      "title": "Evaluating AI Large Language Models for Multimodal Sentiment Analysis: A Brief Inter-Rater Reliability Study of Political Expressions in X",
-      "summary": "The emergence of large language models (LLMs) and their application to content analysis in the context of natural language processing (NLP) has opened new avenues for research. One promising area is the use of artificial intelligence for sentiment analysis, an increasingly popular empirical approach to understanding people's emotions, attitudes, and opinions. In this study, we conduct an…",
-      "link": "http://arxiv.org/abs/2612.07862v1",
-      "published": "2026-12-04T17:40:19Z",
-      "authors": [
-        "José-María Gutiérrez-Martínez",
-        "Luis de-Marcos",
-        "Manuel Goyanes"
-      ],
-      "categories": [
-        "cs.CL"
+        "cs.LG",
+        "cs.AI"
       ]
     }
   ]
