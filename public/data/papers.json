@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-09T05:55:01.276Z",
+  "updated": "2026-12-09T13:40:19.917Z",
   "count": 20,
   "items": [
     {
       "title": "AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent",
-      "summary": "AmphionLive is an open-source full‑duplex voice agent pairing a fast spoken frontend with an async LLM backend for real‑time conversation and tool use.",
+      "summary": "AmphionLive is an open-source full-duplex voice agent pairing a fast spoken frontend with an async LLM backend for real-time conversation and tool use.",
       "link": "http://arxiv.org/abs/2612.13684v1",
       "published": "2026-12-08T18:56:50Z",
       "authors": [
@@ -24,7 +24,7 @@
         "cs.AI",
         "cs.SD"
       ],
-      "whyItMatters": "It enables developers to build responsive voice assistants that can be interrupted and steered while still using powerful LLMs."
+      "whyItMatters": "It enables developers to build responsive voice assistants that can interrupt, steer, and show progress in real time."
     },
     {
       "title": "Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation",
@@ -42,11 +42,11 @@
         "cs.AI",
         "cs.GR"
       ],
-      "whyItMatters": "It offers tech-savvy creators a more predictable, editable way to specify complex video dynamics than traditional text or image prompts."
+      "whyItMatters": "It offers a more predictable, author-friendly way to edit complex multi‑object videos, appealing to creators and AI researchers alike."
     },
     {
       "title": "OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents",
-      "summary": "The paper proposes OSCP, a method that predicts ordered state changes to improve sample efficiency in RL agents using foundation models.",
+      "summary": "The paper proposes OSCP, a method that predicts ordered state changes to improve RL efficiency for foundation-model agents.",
       "link": "http://arxiv.org/abs/2612.13675v1",
       "published": "2026-12-08T18:54:25Z",
       "authors": [
@@ -61,11 +61,11 @@
       "categories": [
         "cs.AI"
       ],
-      "whyItMatters": "Tech-savvy readers care because it reduces environment interactions, speeding up training of large RL agents."
+      "whyItMatters": "It reduces environment interactions, speeding up training for complex AI agents."
     },
     {
       "title": "Measuring How AI Agents Persuade and Negotiate: Outcome-Grounded Process Evaluation of Strategic Dialogue",
-      "summary": "The paper proposes measuring AI agents’ persuasive and negotiating behaviors to assess their impact on human decision-making.",
+      "summary": "The paper proposes measuring AI agents’ persuasive and negotiating behavior by evaluating outcomes of strategic dialogue, using LLM judges and human agreement.",
       "link": "http://arxiv.org/abs/2612.13673v1",
       "published": "2026-12-08T18:53:15Z",
       "authors": [
@@ -78,11 +78,11 @@
         "cs.AI",
         "cs.CL"
       ],
-      "whyItMatters": "Understanding AI influence helps ensure technology supports rather than exploits user agency."
+      "whyItMatters": "Understanding AI influence helps ensure it supports user agency rather than exploitation."
     },
     {
       "title": "Are Correct Causal Answers Decodable Even When Model Behavior Is Weak?",
-      "summary": "The paper investigates whether language models encode correct causal answers in hidden states even when they fail to output them, using Corr2Cause and linear probes.",
+      "summary": "The article investigates whether language models encode correct causal answers in hidden states even when they fail to output them, using Corr2Cause and linear probes.",
       "link": "http://arxiv.org/abs/2612.13667v1",
       "published": "2026-12-08T18:46:57Z",
       "authors": [
@@ -92,11 +92,11 @@
         "cs.LG",
         "cs.CL"
       ],
-      "whyItMatters": "It reveals hidden knowledge in models, informing better instruction tuning and debugging for AI systems."
+      "whyItMatters": "It reveals hidden knowledge in models, informing better interpretability and potential for improved inference."
     },
     {
       "title": "Why Does Deep Learning Generalize? Coherent Fitting",
-      "summary": "The article explains how deep learning models avoid overfitting by a coherent fitting process that prioritizes shared features before memorization.",
+      "summary": "The paper explains how deep learning models avoid overfitting by a ratchet-like process called coherent fitting, moving from shared features to finer ones before memorizing.",
       "link": "http://arxiv.org/abs/2612.13660v1",
       "published": "2026-12-08T18:41:26Z",
       "authors": [
@@ -105,11 +105,11 @@
       "categories": [
         "cs.LG"
       ],
-      "whyItMatters": "Understanding this mechanism helps engineers design models that generalize better on real data."
+      "whyItMatters": "It clarifies why neural nets generalize well, informing better architecture and training strategies."
     },
     {
       "title": "A standardized schema for automated meta-analysis of white-matter tracts literature",
-      "summary": "The article proposes a standardized schema to streamline automated meta‑analysis of white‑matter tract studies using diffusion MRI data.",
+      "summary": "The paper proposes a standardized schema to streamline automated meta‑analysis of white‑matter tract studies using diffusion MRI data.",
       "link": "http://arxiv.org/abs/2612.13658v1",
       "published": "2026-12-08T18:40:24Z",
       "authors": [
@@ -123,11 +123,11 @@
         "cs.CL",
         "q-bio.QM"
       ],
-      "whyItMatters": "It enables consistent, large‑scale synthesis of tract research, accelerating insights into brain connectivity and disease."
+      "whyItMatters": "It enables consistent, large‑scale synthesis of tract research, accelerating insights into brain connectivity and neurological disorders."
     },
     {
       "title": "Multitask, Every Region, All at Once: Region-Conditioned Simulation-Based Inference with Signal Detection and Region Evaluation at Colliders",
-      "summary": "The paper proposes a unified simulation-based inference method that simultaneously detects signals, estimates physics parameters, and evaluates signal regions in collider experiments.",
+      "summary": "The paper proposes a unified simulation-based inference method that simultaneously detects signals, estimates physics parameters, and evaluates signal regions in collider data.",
       "link": "http://arxiv.org/abs/2612.13657v1",
       "published": "2026-12-08T18:38:55Z",
       "authors": [
@@ -140,11 +140,11 @@
         "hep-ph",
         "cs.LG"
       ],
-      "whyItMatters": "It streamlines analysis, reducing computational overhead and improving precision for particle physics research."
+      "whyItMatters": "It streamlines collider analyses, potentially speeding up discoveries and improving parameter estimation accuracy."
     },
     {
       "title": "When Early Offline Evaluation Rejects Better Conversion Models",
-      "summary": "The paper shows that early offline evaluation can mistakenly reject better conversion models due to delayed feedback effects.",
+      "summary": "The article explains how early offline evaluation can mistakenly reject superior conversion models due to delayed feedback effects.",
       "link": "http://arxiv.org/abs/2612.13650v1",
       "published": "2026-12-08T18:35:04Z",
       "authors": [
@@ -154,11 +154,11 @@
         "cs.LG",
         "cs.IR"
       ],
-      "whyItMatters": "Tech-savvy readers should note that offline metrics may mislead model selection, impacting ad revenue."
+      "whyItMatters": "Tech-savvy readers should understand evaluation pitfalls to avoid discarding better models."
     },
     {
       "title": "Controlling Robot Behavior at Inference Time: Weights-based SAE Steering in Vision Language Action Models",
-      "summary": "The paper introduces inference‑time steering using a sparse autoencoder to improve interpretability of Vision‑Language Action models for robotics.",
+      "summary": "The paper proposes inference‑time steering using a sparse autoencoder to improve interpretability of Vision‑Language Action models for robotics.",
       "link": "http://arxiv.org/abs/2612.13645v1",
       "published": "2026-12-08T18:28:55Z",
       "authors": [
@@ -175,11 +175,11 @@
         "cs.LG",
         "cs.RO"
       ],
-      "whyItMatters": "It offers safer, more transparent robot control, crucial for tech‑savvy developers working with multimodal AI."
+      "whyItMatters": "It offers safer, more transparent robot control when data are scarce."
     },
     {
       "title": "The G--Equivariant Gromov--Wasserstein distance",
-      "summary": "Introduces a G-equivariant Gromov–Wasserstein distance for metric measure spaces with group actions, proving existence, metric properties, and geometric insights.",
+      "summary": "The paper defines a G-equivariant Gromov–Wasserstein distance for metric measure spaces with group actions, proving existence, metric properties, and exploring geometry.",
       "link": "http://arxiv.org/abs/2612.13644v1",
       "published": "2026-12-08T18:28:40Z",
       "authors": [
@@ -193,11 +193,11 @@
         "cs.LG",
         "stat.ML"
       ],
-      "whyItMatters": "Offers a tool for comparing structured data respecting symmetries, useful for shape analysis and equivariant machine learning."
+      "whyItMatters": "It enables comparison of structured data respecting symmetries, useful for shape analysis and invariant machine learning."
     },
     {
       "title": "FORGE-Bench: Factory-Oriented Reasoning and Generation Evaluation for Industrial Video Generation",
-      "summary": "FORGE-Bench evaluates text-to-video models on industrial task fidelity, structural integrity, and operational compliance, beyond visual quality and temporal consistency.",
+      "summary": "FORGE-Bench evaluates text-to-video models on industrial task fidelity, structural integrity, and operational compliance, beyond visual quality and consistency.",
       "link": "http://arxiv.org/abs/2612.13637v1",
       "published": "2026-12-08T18:24:07Z",
       "authors": [
@@ -213,7 +213,7 @@
         "cs.CV",
         "cs.AI"
       ],
-      "whyItMatters": "Tech-savvy readers care because it ensures AI-generated videos meet real-world industrial standards."
+      "whyItMatters": "Tech-savvy readers care because it aligns AI video generation with real-world industrial standards and safety."
     },
     {
       "title": "Noise Schedule Tuning for Flow Matching",
