@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-08T18:44:44.864Z",
+  "updated": "2026-12-09T00:20:25.796Z",
   "count": 20,
   "items": [
     {
       "title": "EVATalk: Accurate and Diverse Speech-driven 3D Facial Animation Synthesis with Empirical Variational Autoencoders",
-      "summary": "EVATalk uses Empirical Variational Autoencoders to generate diverse, accurate 3D facial animations from speech, balancing lip precision and expression variety.",
+      "summary": "EVATalk uses Empirical Variational Autoencoders to generate diverse, accurate 3D facial animations from speech, balancing lip precision, expression variety, and latency.",
       "link": "http://arxiv.org/abs/2612.11716v1",
       "published": "2026-12-07T18:59:56Z",
       "authors": [
@@ -18,11 +18,11 @@
         "cs.AI",
         "cs.LG"
       ],
-      "whyItMatters": "It enables realistic, low-latency avatar animation for VR, gaming, and telepresence."
+      "whyItMatters": "It enables realistic, low-latency avatar animation for immersive AR/VR and telepresence applications."
     },
     {
       "title": "PointSplatV2: Query-Based Feed-Forward 4D Gaussian Reconstruction",
-      "summary": "The paper introduces PointSplatV2, a feed‑forward method that predicts 4D Gaussian representations for dynamic scenes, enabling stable, real‑time rendering from any viewpoint.",
+      "summary": "PointSplatV2 introduces a query-based feed-forward method that reconstructs dynamic 4D Gaussian scenes in real time, improving stability from arbitrary viewpoints.",
       "link": "http://arxiv.org/abs/2612.11717v1",
       "published": "2026-12-07T18:59:56Z",
       "authors": [
@@ -38,11 +38,11 @@
         "cs.CV",
         "cs.AI"
       ],
-      "whyItMatters": "Tech-savvy readers care because it boosts real‑time spatial computing performance and supports immersive AR/VR experiences."
+      "whyItMatters": "It enables faster, more reliable spatial computing for AR/VR, benefiting developers needing instant, high-quality scene reconstruction."
     },
     {
       "title": "Action Decision Models for Computer Use",
-      "summary": "The article presents Action Decision Models that learn reusable action preferences to improve computer-use tasks.",
+      "summary": "The article introduces Action Decision Models that learn action preferences to improve computer-use tasks, using teacher lookahead and student learning from observations.",
       "link": "http://arxiv.org/abs/2612.11711v1",
       "published": "2026-12-07T18:59:22Z",
       "authors": [
@@ -64,11 +64,11 @@
       "categories": [
         "cs.AI"
       ],
-      "whyItMatters": "It offers a new way to boost AI efficiency and adaptability in interactive applications."
+      "whyItMatters": "It offers a scalable way to train AI agents for more efficient, context-aware computer interactions."
     },
     {
       "title": "How Should We Scale Visual Generation at Test Time? Depth, Breadth, and Hybrid Strategies",
-      "summary": "The paper evaluates how to scale visual generation at test time, comparing depth, breadth, and hybrid sampling strategies for accuracy, latency, and quality.",
+      "summary": "The article evaluates how to scale visual generation at test time, comparing depth, breadth, and hybrid strategies for accuracy, latency, throughput, cost, and quality.",
       "link": "http://arxiv.org/abs/2612.11710v1",
       "published": "2026-12-07T18:59:22Z",
       "authors": [
@@ -87,11 +87,11 @@
         "cs.LG",
         "cs.RO"
       ],
-      "whyItMatters": "Understanding tradeoffs helps tech-savvy readers optimize AI image pipelines for speed and fidelity."
+      "whyItMatters": "It guides engineers on optimizing model performance and resource use for real‑world AI deployments."
     },
     {
       "title": "Data-Aware Inductive Miner (Extended Version)",
-      "summary": "The paper introduces a Data‑Aware Inductive Miner that discovers symbolic process models from execution traces, handling data‑dependent dynamics in AI systems.",
+      "summary": "The paper introduces a Data‑Aware Inductive Miner that extends process discovery to handle data‑dependent dynamic systems, improving symbolic model synthesis from execution traces.",
       "link": "http://arxiv.org/abs/2612.11704v1",
       "published": "2026-12-07T18:58:19Z",
       "authors": [
@@ -103,11 +103,11 @@
       "categories": [
         "cs.AI"
       ],
-      "whyItMatters": "It improves process mining accuracy for AI applications like planning and verification."
+      "whyItMatters": "It enables more accurate modeling for AI planning, verification, and business process management by incorporating data dependencies."
     },
     {
       "title": "Imitation Imports a Teacher's Mistakes; Selection Entrenches the Student's Own",
-      "summary": "The article explores how models learn from teachers, tracing mistakes and using distillation and fine‑tuning to transfer reasoning to students.",
+      "summary": "The article examines how models learn from teachers, tracing mistakes and knowledge transfer through distillation, fine‑tuning, and student‑specific data.",
       "link": "http://arxiv.org/abs/2612.11691v1",
       "published": "2026-12-07T18:54:29Z",
       "authors": [
@@ -122,11 +122,11 @@
         "cs.AI",
         "cs.CL"
       ],
-      "whyItMatters": "Understanding this helps tech‑savvy readers improve AI training and reduce error propagation."
+      "whyItMatters": "Understanding this process helps improve AI training efficiency and reduce error propagation in advanced systems."
     },
     {
       "title": "Credit Without Context: Rethinking Execution Accuracy in Retrieval-Augmented Text-to-SQL",
-      "summary": "The paper argues that execution match metrics overestimate text-to-SQL models’ performance when retrieval is incomplete and tables are unfamiliar.",
+      "summary": "The paper argues that execution match metrics overestimate text-to-SQL model performance when retrieval fails or table names are hidden.",
       "link": "http://arxiv.org/abs/2612.11688v1",
       "published": "2026-12-07T18:54:03Z",
       "authors": [
@@ -138,7 +138,7 @@
         "cs.AI",
         "cs.DB"
       ],
-      "whyItMatters": "Tech readers should note that benchmark scores may not reflect real-world reliability of SQL generation."
+      "whyItMatters": "Tech readers should know benchmark limits to avoid overestimating real-world SQL generation accuracy."
     },
     {
       "title": "MedNav: Navigating Guideline Graphs for Evidence-Grounded Surgical Procedure Coding",
@@ -154,11 +154,11 @@
         "cs.CL",
         "cs.AI"
       ],
-      "whyItMatters": "It could reduce coding errors and save time for medical coders."
+      "whyItMatters": "It could reduce coding errors and save hospitals time and money."
     },
     {
       "title": "BadGNN: Multi-Class, Adaptive, and Learnable Graph Backdoor Attack",
-      "summary": "BadGNN introduces a multi-class, adaptive, learnable backdoor attack on graph neural networks, improving stealth and effectiveness by considering target node context.",
+      "summary": "BadGNN introduces a multi-class, adaptive graph backdoor attack that learns to manipulate node attributes and topology while preserving structural context for stealthy misclassification.",
       "link": "http://arxiv.org/abs/2612.11681v1",
       "published": "2026-12-07T18:52:31Z",
       "authors": [
@@ -169,11 +169,11 @@
         "cs.LG",
         "cs.CR"
       ],
-      "whyItMatters": "It exposes new vulnerabilities in GNNs, urging stronger defenses for high-stakes AI systems."
+      "whyItMatters": "It shows how GNNs can be covertly compromised, highlighting risks for security-critical graph applications."
     },
     {
       "title": "The AI Efficient Market Hypothesis: Ensemble Arbitrage and Model Monoculture",
-      "summary": "The article proposes the AI Efficient Market Hypothesis, questioning whether combining cheaper AI models can outperform the best single model at the same cost.",
+      "summary": "The article proposes the AI Efficient Market Hypothesis, questioning if cheaper model ensembles can outperform the best single model at the same price.",
       "link": "http://arxiv.org/abs/2612.11677v1",
       "published": "2026-12-07T18:51:25Z",
       "authors": [
@@ -188,11 +188,11 @@
         "cs.LG",
         "econ.TH"
       ],
-      "whyItMatters": "It challenges assumptions about model superiority and informs strategies for cost-effective AI deployment."
+      "whyItMatters": "It challenges assumptions about model superiority and informs cost-effective AI deployment strategies."
     },
     {
       "title": "Learning One Decision Tree Across Survival Prediction Horizons",
-      "summary": "The study tests whether a single decision tree can predict survival at multiple future times as effectively as separate trees for each horizon.",
+      "summary": "The article investigates whether a single decision tree can predict survival at multiple future times instead of separate trees for each horizon.",
       "link": "http://arxiv.org/abs/2612.11676v1",
       "published": "2026-12-07T18:50:59Z",
       "authors": [
@@ -206,7 +206,7 @@
     },
     {
       "title": "HIVE: Graph-Valued Probabilistic Latent Memory for Cooperative Multi-Agent Language Models",
-      "summary": "The paper explores scaling AI by using learned latent communication in multi-agent language models to enhance coordination and adaptation.",
+      "summary": "The paper proposes HIVE, a graph-valued latent memory enabling multi‑agent language models to coordinate via learned communication instead of language.",
       "link": "http://arxiv.org/abs/2612.11675v1",
       "published": "2026-12-07T18:50:24Z",
       "authors": [
@@ -218,7 +218,7 @@
         "cs.CL",
         "stat.ML"
       ],
-      "whyItMatters": "It offers a new way to boost collaborative AI performance beyond single-model scaling."
+      "whyItMatters": "It could boost efficiency and robustness of collaborative AI systems by reducing reliance on natural language."
     },
     {
       "title": "MYCELIUM: Communication-Aware Rollout for GPS-Denied Drone Search Under the Canopy",
