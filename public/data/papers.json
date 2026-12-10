@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-10T14:34:46.142Z",
+  "updated": "2026-12-10T20:15:36.214Z",
   "count": 20,
   "items": [
     {
       "title": "Let's Fail Step by Step: Better Contrastive Distillation with Reliable Worse Teachers",
-      "summary": "The paper proposes a scalable contrastive distillation method that uses multiple weaker teachers to train a student policy via log-probability gaps.",
+      "summary": "The paper proposes a scalable contrastive distillation method that uses reliable worse teachers to improve student policies, overcoming limitations of task‑specific RL teachers.",
       "link": "http://arxiv.org/abs/2612.15491v1",
       "published": "2026-12-09T18:59:52Z",
       "authors": [
@@ -18,11 +18,11 @@
         "cs.AI",
         "cs.CL"
       ],
-      "whyItMatters": "Tech-savvy readers will see how this approach enables efficient policy learning with larger, diverse teacher models."
+      "whyItMatters": "It enables more efficient policy learning across diverse tasks, appealing to researchers seeking scalable reinforcement learning solutions."
     },
     {
       "title": "On the science of autonomous research and discovery I",
-      "summary": "The article introduces a framework to assess Multiagent Autonomous Research Systems, focusing on continual learning, idea diversity, and speedup in code optimization tasks.",
+      "summary": "A framework to evaluate Multiagent Autonomous Research Systems that optimize code by measuring continual learning, idea diversity, and speedup.",
       "link": "http://arxiv.org/abs/2612.15488v1",
       "published": "2026-12-09T18:59:03Z",
       "authors": [
@@ -41,11 +41,11 @@
         "cs.LG",
         "cs.MA"
       ],
-      "whyItMatters": "It offers metrics to benchmark AI research agents, guiding improvements in autonomous scientific discovery."
+      "whyItMatters": "Tech-savvy readers care because it advances automated code improvement and collaborative AI research efficiency."
     },
     {
       "title": "AHa-3D: 3D-Based Feedback and Refinement Loop for Agentic Real2Sim",
-      "summary": "The article examines how GPT-6 Astra and similar agents iteratively render, compare, and edit 3D scenes to reconstruct real environments from photos or videos.",
+      "summary": "The article examines how GPT-6 Astra writes Blender scenes from photos, using a feedback‑refinement loop to improve real‑to‑sim reconstruction.",
       "link": "http://arxiv.org/abs/2612.15487v1",
       "published": "2026-12-09T18:58:34Z",
       "authors": [
@@ -58,11 +58,11 @@
         "cs.AI",
         "cs.GR"
       ],
-      "whyItMatters": "It shows a new, automated way to generate accurate 3D models, useful for AR, gaming, and simulation development."
+      "whyItMatters": "Tech readers care because it advances automated 3D modeling and could streamline virtual environment creation."
     },
     {
       "title": "CLEER-Text: An Empirical Framework for Estimating Closed-Model Inference Energy from Pruned Proxies",
-      "summary": "CLEER-Text estimates closed AI model energy use by providing mean and standard deviation for prefill and output tokens through a four-stage process.",
+      "summary": "CLEER estimates energy use of closed AI models using a four‑stage empirical framework for prefill and output tokens.",
       "link": "http://arxiv.org/abs/2612.15475v1",
       "published": "2026-12-09T18:54:52Z",
       "authors": [
@@ -74,11 +74,11 @@
       "categories": [
         "cs.AI"
       ],
-      "whyItMatters": "It helps tech users gauge and reduce AI’s environmental footprint."
+      "whyItMatters": "Tech readers need accurate energy metrics to assess AI’s environmental footprint and guide sustainable deployment."
     },
     {
       "title": "Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use",
-      "summary": "The paper introduces Phycoder, a model that uses efficient RL to convert vision-language models into robot agents without demonstrations or custom action heads.",
+      "summary": "The article discusses a new method, Phycoder, that uses efficient reinforcement learning to adapt vision-language models for robot control without demonstrations or custom action heads.",
       "link": "http://arxiv.org/abs/2612.15470v1",
       "published": "2026-12-09T18:51:44Z",
       "authors": [
@@ -111,11 +111,11 @@
         "cs.RO",
         "cs.LG"
       ],
-      "whyItMatters": "It offers a scalable, low‑cost way to integrate perception and control, appealing to developers seeking generalizable robotic solutions."
+      "whyItMatters": "It could reduce training costs and improve robot autonomy for tech developers."
     },
     {
       "title": "MixLoop: Mixed-Depth Serving of Looped Language Models via Model-System Co-Design",
-      "summary": "The paper introduces MixLoop, a model-system co-design that uses mixed-depth looped Transformers to efficiently handle complex tasks by varying recurrence depth.",
+      "summary": "The paper introduces MixLoop, a model‑system co‑design that uses mixed‑depth looped Transformers to efficiently handle logic‑intensive tasks by varying recurrence depth.",
       "link": "http://arxiv.org/abs/2612.15467v1",
       "published": "2026-12-09T18:50:22Z",
       "authors": [
@@ -131,11 +131,11 @@
         "cs.LG",
         "cs.DC"
       ],
-      "whyItMatters": "Tech-savvy readers care because it promises fewer parameters for higher compute, improving efficiency for logic-heavy NLP workloads."
+      "whyItMatters": "Tech‑savvy readers care because it promises faster, parameter‑efficient inference for complex reasoning."
     },
     {
       "title": "Proof or Hack? Hacks are Contagious, Intelligence is Less So",
-      "summary": "AI-generated proofs, like the 17‑million‑line Lean code for the Riemann Hypothesis, blur the line between genuine breakthroughs and sophisticated hacks.",
+      "summary": "AI-generated proofs, like a 17‑million‑line Lean proof of the Riemann Hypothesis, blur the line between genuine mathematical breakthroughs and sophisticated hacks.",
       "link": "http://arxiv.org/abs/2612.15466v1",
       "published": "2026-12-09T18:50:10Z",
       "authors": [
@@ -146,7 +146,7 @@
         "cs.AI",
         "cs.LG"
       ],
-      "whyItMatters": "Tech-savvy readers must assess AI’s reliability in high‑stakes scientific claims."
+      "whyItMatters": "Tech-savvy readers should question AI’s reliability in high-stakes domains where verification is hard."
     },
     {
       "title": "Time-Domain Similarity Search on a Reconfigurable CAM with Latch-Based Top-1 and Fixed-Radius Selection",
@@ -161,11 +161,11 @@
         "cs.LG",
         "cs.AR"
       ],
-      "whyItMatters": "Tech‑savvy readers care because it offers faster, lower‑power similarity search for ML and LLM workloads."
+      "whyItMatters": "Tech‑savvy readers care because it offers lower power and faster similarity search for ML and LLM workloads."
     },
     {
       "title": "Pretraining Generalizable Optimizers for Constrained Multi-Objective Optimization",
-      "summary": "The article explores training optimizers that generalize to constrained multi-objective optimization problems, addressing gaps in current pretrained methods.",
+      "summary": "The paper proposes pretrained optimizers that generalize to constrained multi-objective optimization, addressing gaps in current learning-based methods limited to specific search strategies.",
       "link": "http://arxiv.org/abs/2612.15448v1",
       "published": "2026-12-09T18:42:44Z",
       "authors": [
@@ -178,11 +178,11 @@
         "cs.AI",
         "cs.NE"
       ],
-      "whyItMatters": "Tech-savvy readers can apply these versatile optimizers to complex, real-world constrained optimization tasks."
+      "whyItMatters": "It could enable more efficient, reusable optimization across varied constrained problems, benefiting AI research and industrial applications."
     },
     {
       "title": "Training LLMs to Guide Research by Studying AI Research Papers",
-      "summary": "The article discusses training language models to assist research by predicting useful feedback for intermediate research decisions, avoiding overly prescriptive rewards.",
+      "summary": "The article discusses training language models to guide research by tackling the challenge of attributing feedback to specific research decisions and avoiding overly prescriptive rewards.",
       "link": "http://arxiv.org/abs/2612.15445v1",
       "published": "2026-12-09T18:40:59Z",
       "authors": [
@@ -197,11 +197,11 @@
         "cs.CL",
         "cs.LG"
       ],
-      "whyItMatters": "It could accelerate scientific discovery by guiding researchers toward promising ideas."
+      "whyItMatters": "It explores how AI can autonomously improve scientific discovery, a key interest for tech innovators."
     },
     {
       "title": "Can Language Models Learn from Failures Alone at Test Time?",
-      "summary": "The paper investigates how effectively language models can adapt during inference by learning solely from failure signals at test time.",
+      "summary": "The paper investigates whether language models can adapt during inference using only failure signals, without explicit rewards, via test-time training.",
       "link": "http://arxiv.org/abs/2612.15433v1",
       "published": "2026-12-09T18:33:24Z",
       "authors": [
@@ -213,7 +213,7 @@
         "cs.LG",
         "cs.CL"
       ],
-      "whyItMatters": "It explores low-resource, on-the-fly adaptation, potentially reducing reliance on labeled data for specialized tasks."
+      "whyItMatters": "It could enable more autonomous, resource‑efficient model fine‑tuning in real‑world deployments."
     },
     {
       "title": "π^2-Flow: Analyzing and Improving π-Flow",
