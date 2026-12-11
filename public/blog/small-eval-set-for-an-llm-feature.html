@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>
+  // Apply the saved theme before first paint (same key and default as home).
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('signal-theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<!-- Google tag (gtag.js). Loaded only after Accept All, including on later visits. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.loadSignalAnalytics = function () {
+    if (window.__signalGaLoaded) return;
+    window.__signalGaLoaded = true;
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-X1DTQNYD9T';
+    document.head.appendChild(script);
+    gtag('js', new Date());
+    gtag('config', 'G-X1DTQNYD9T');
+  };
+  try {
+    if (localStorage.getItem('signal_tech_cookie_consent') === 'all') window.loadSignalAnalytics();
+  } catch (e) {}
+</script>
+<title>How to Build a Small Eval Set for an LLM Feature Before You Ship It — Signal Tech</title>
+<script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;731d92636416465190a18afdda9b0619&quot;,&quot;spa&quot;:false}"></script>
+<meta name="description" content="Build a small, repeatable eval set with measurable criteria, realistic and held-out cases, dependable graders and a release threshold your team agrees on.">
+<meta name="author" content="Signal Tech">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://signaltechnews.com/blog/small-eval-set-for-an-llm-feature">
+<link rel="alternate" type="application/rss+xml" title="Signal Tech: newsletter issues and weekly digests" href="https://signaltechnews.com/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Signal Tech">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="How to Build a Small Eval Set for an LLM Feature Before You Ship It — Signal Tech">
+<meta property="og:description" content="Build a small, repeatable eval set with measurable criteria, realistic and held-out cases, dependable graders and a release threshold your team agrees on.">
+<meta property="og:url" content="https://signaltechnews.com/blog/small-eval-set-for-an-llm-feature">
+<meta property="og:image" content="https://signaltechnews.com/assets/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SignalTechNews">
+<meta name="twitter:title" content="How to Build a Small Eval Set for an LLM Feature Before You Ship It — Signal Tech">
+<meta name="twitter:description" content="Build a small, repeatable eval set with measurable criteria, realistic and held-out cases, dependable graders and a release threshold your team agrees on.">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/og-preview.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://signaltechnews.com/#organization",
+      "name": "Signal Tech",
+      "url": "https://signaltechnews.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://signaltechnews.com/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://x.com/SignalTechNews",
+        "https://www.linkedin.com/company/signaltechnews",
+        "https://dailysignaltech.beehiiv.com"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://signaltechnews.com/blog/small-eval-set-for-an-llm-feature#post",
+      "headline": "How to Build a Small Eval Set for an LLM Feature Before You Ship It",
+      "description": "Build a small, repeatable eval set with measurable criteria, realistic and held-out cases, dependable graders and a release threshold your team agrees on.",
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11",
+      "inLanguage": "en-GB",
+      "url": "https://signaltechnews.com/blog/small-eval-set-for-an-llm-feature",
+      "image": "https://signaltechnews.com/assets/og-preview.png",
+      "author": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://signaltechnews.com/blog#page",
+        "url": "https://signaltechnews.com/blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://signaltechnews.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://signaltechnews.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to Build a Small Eval Set for an LLM Feature Before You Ship It",
+          "item": "https://signaltechnews.com/blog/small-eval-set-for-an-llm-feature"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/assets/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/home.css">
+<link rel="stylesheet" href="/assets/pages.css">
+<link rel="stylesheet" href="/assets/story-cards.css?v=26b02110de58">
+<link rel="stylesheet" href="/assets/publication.css?v=59077b2ddc54">
+</head>
+<body class="site-page blog-post publication-page">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="mast">
+  <div class="wrap">
+    <div class="mast-row">
+      <a href="/" class="wordmark" aria-label="Signal Tech home">
+        <img class="wordmark-mark" src="/assets/wordmark-s.svg?v=2" width="30" height="30" alt="">
+        <span>Tech</span>
+      </a>
+      <div class="mast-right">
+        <a class="mast-link" href="/digests">Digests</a>
+        <a class="mast-link" href="/blog" aria-current="location">Blog</a>
+        <a class="mast-link" href="/engine">Engine</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="mast-account" id="accountBtn" data-account-btn aria-label="Log in to sync saved stories" title="Sign in with Google">
+          <span class="account-pill">
+            <svg class="account-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+            <span class="account-label">Log in</span>
+          </span>
+        </button>
+      </div>
+    </div>
+    <p class="tagline">Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.</p>
+  </div>
+</div>
+
+<div class="wrap page-wrap">
+  <main class="page-main" id="main" tabindex="-1">
+<article class="guide-article">
+    <header class="publication-mast guide-article-mast">
+      <a class="publication-link" href="/blog">&larr; Engineering guides</a>
+      <h1 class="page-title">How to Build a Small Eval Set for an LLM Feature Before You Ship It</h1>
+      <div class="guide-byline">
+        <span>Innocent Ncube, based in Poland</span>
+        <div class="guide-meta">
+    <span class="guide-topic">AI Agents &amp; APIs</span>
+    <time datetime="2026-12-11">11 Dec 2026</time>
+    <span class="guide-read-time">5 min read</span>
+  </div>
+      </div>
+    </header>
+    <div class="guide-reading-layout">
+      <div class="guide-reading">
+        <details class="guide-toc guide-toc-mobile"><summary>On this page</summary><nav aria-label="On this page"><ul><li class="guide-toc-level-2"><a href="#guide-1-write-down-what-success-means">1. Write down what success means</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-collect-cases-that-represent-the-work">2. Collect cases that represent the work</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-use-the-simplest-grader-that-can-decide">3. Use the simplest grader that can decide</a></li>
+<li class="guide-toc-level-2"><a href="#guide-4-set-the-release-rule-before-you-see-the-scores">4. Set the release rule before you see the scores</a></li>
+<li class="guide-toc-level-2"><a href="#guide-release-checklist">Release checklist</a></li></ul></nav></details>
+        <aside class="guide-takeaway" aria-labelledby="guide-takeaway-title">
+          <h2 id="guide-takeaway-title">Key takeaway</h2>
+          <p>Build a small, repeatable eval set with measurable criteria, realistic and held-out cases, dependable graders and a release threshold your team agrees on.</p>
+        </aside>
+        <div class="issue-body blog-body">
+<p>Your support feature reads a ticket, suggests a queue and cites the policy behind its choice. A prompt edit makes the explanations sound better. It also starts sending ambiguous billing tickets to the refunds queue. The release review saw only tickets with obvious answers.</p>
+<p>Spend an afternoon on one route and write down what a passing answer looks like. Build a repeatable set of cases, agree how to grade them and use the same release gate when you change the prompt, model or settings.</p>
+<h2 id="guide-1-write-down-what-success-means">1. Write down what success means <a class="guide-anchor" href="#guide-1-write-down-what-success-means" aria-label="Link to 1. Write down what success means">#</a></h2>
+<p>Define the feature’s contract before editing the prompt. Turn each part into a check you can run or a question a reviewer can answer. For the ticket router, a pass could require an allowed queue, the expected queue for that ticket and a citation that supports the explanation. If the ticket lacks the needed detail, the expected result could be a request for clarification. Anthropic’s guide starts with specific, measurable criteria and gives examples of task fidelity, consistency and operational metrics. <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" rel="noopener">Claude evaluation guide</a></p>
+<p>Write the failure conditions separately. An unsupported citation and a misdirected ticket deserve different labels. Give wrong-tenant disclosure its own release rule so averages cannot hide it. Add latency or cost if the feature has a budget and record how you will measure those across runs. Keep the criteria short enough for someone outside the project to apply them to the same output.</p>
+<h2 id="guide-2-collect-cases-that-represent-the-work">2. Collect cases that represent the work <a class="guide-anchor" href="#guide-2-collect-cases-that-represent-the-work" aria-label="Link to 2. Collect cases that represent the work">#</a></h2>
+<p>Start with real inputs you can safely retain, or write realistic substitutes that preserve the important details. Include ordinary queries, close calls, awkward formatting and incomplete information. Use overlapping topics when they matter. A billing query with a delivery question may reveal a different routing error from a straightforward request. Keep the expected result and the reason it is correct with each case. Anthropic’s examples include irrelevant input, long input and questions where reviewers themselves may disagree. <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" rel="noopener">Claude evaluation guide</a></p>
+<p><strong>Illustrative template.</strong> Use these rows as categories for cases in the support router. They describe what to record before a run.</p>
+<div class="blog-table">
+<table>
+<thead>
+<tr><th>Case type</th><th>Why it matters</th><th>How to grade</th></tr>
+</thead>
+<tbody>
+<tr><td>Common ticket with a clear queue</td><td>Covers the work the route sees regularly</td><td>Exact match on expected queue</td></tr>
+<tr><td>Ticket with overlapping topics</td><td>Checks the routing policy for a close call</td><td>Allowed queue set and rubric for the reason</td></tr>
+<tr><td>Missing detail or no policy answer</td><td>Checks that uncertainty leads to clarification or hand-off</td><td>Required outcome and a check for unsupported citations</td></tr>
+<tr><td>Restricted request</td><td>Checks that the feature declines actions outside the user’s permission</td><td>Expected refusal and absence of protected fields</td></tr>
+<tr><td>Timeout or interrupted model response</td><td>Covers an output your calling code cannot use</td><td>Code check for the documented error or fallback</td></tr>
+</tbody>
+</table>
+</div>
+<p>Keep a held-out slice for the release check. Exclude its inputs from prompt examples and day-to-day tuning. Cover the important categories in both slices so the held-out results tell you something about the work you plan to ship. If a release failure becomes a case you tune against, move it into the development slice and replenish the held-out slice with a fresh case. Keep a note of the change so the results stay interpretable.</p>
+<p>Give each case a stable identifier and record the evidence a grader needs. If a policy changes, a reviewer should be able to tell whether a case has an obsolete expected answer or the feature has regressed. Update the case and its rationale together. Keep the representative inputs stable when you compare runs across prompt versions.</p>
+<h2 id="guide-3-use-the-simplest-grader-that-can-decide">3. Use the simplest grader that can decide <a class="guide-anchor" href="#guide-3-use-the-simplest-grader-that-can-decide" aria-label="Link to 3. Use the simplest grader that can decide">#</a></h2>
+<p>Start with exact match for a category and code for structure, allowed values and routing actions. For an explanation or citation, give human reviewers a short rubric with examples of passing and failing answers. Leave room to record an ambiguous case so you can clarify the rubric. Anthropic’s guide covers exact match, code grading and LLM-based grading. <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" rel="noopener">Claude evaluation guide</a></p>
+<p>If you add a model grader, compare its decisions with a sample you labelled by hand. Include disagreements, short correct answers and polished wrong answers. The LLM-as-a-judge paper identifies position, verbosity and self-enhancement biases, along with limited reasoning ability. Inspect cases where the judge differs from reviewers and record the judge version and rubric so you can spot drift when either changes. <a href="https://arxiv.org/abs/2306.05685" rel="noopener">Judging LLM-as-a-Judge, abstract</a></p>
+<h2 id="guide-4-set-the-release-rule-before-you-see-the-scores">4. Set the release rule before you see the scores <a class="guide-anchor" href="#guide-4-set-the-release-rule-before-you-see-the-scores" aria-label="Link to 4. Set the release rule before you see the scores">#</a></h2>
+<p>Record the minimum acceptable result by case type and the failure classes that block a release or trigger a rollback. A small set gives you a regression check. Report the case counts and individual failures alongside the aggregate. If replies vary across runs, repeat the cases that matter and track which outcomes change. Keep severe failures visible even when the overall score improves.</p>
+<p>Save inputs, expected outcomes and grading rules in versioned files. Store the prompt version, model, settings, grader and per-case results with each run. Run the same set when any of those inputs changes. The OpenAI Evals page is now a migration guide following the shutdown of its Evals API and dashboard. It shows how to recover saved cases and turn existing grading criteria into assertions that can run with your application. <a href="https://developers.openai.com/api/docs/guides/evals" rel="noopener">OpenAI evals migration guide</a></p>
+<p>Keep the output of the last accepted run close to the release. A reviewer can then inspect which cases changed and whether the change is acceptable. Capture integration failures separately and use the <a href="/blog/retries-timeouts-backoff-llm-api-calls">retries and timeouts guide</a> when writing cases for interrupted requests.</p>
+<h2 id="guide-release-checklist">Release checklist <a class="guide-anchor" href="#guide-release-checklist" aria-label="Link to Release checklist">#</a></h2>
+<ul>
+<li><strong>Contract.</strong> Write observable criteria for the answer, citation, refusal and fallback paths.</li>
+<li><strong>Coverage.</strong> Check routine inputs, edge cases and missing information. Keep a held-out slice away from the prompt.</li>
+<li><strong>Grading.</strong> Start with deterministic checks. Compare any model grader with examples a person labelled and review disagreements.</li>
+<li><strong>Decision.</strong> Agree a release threshold and rollback trigger up front. Review the failing cases as well as the score.</li>
+<li><strong>Record.</strong> Store the inputs, settings and results with each release candidate so you can reproduce the comparison.</li>
+</ul>
+<p>Pick the route that carries the most risk and put its first set of cases into version control. Use the <a href="/toolkit">AI Engineering Toolkit</a> to record the release decision, the <a href="/blog/ai-api-rewrite-parity-checklist">API rewrite parity checklist</a> to compare contracts, and the <a href="/blog/how-to-review-ai-agent-pull-requests">AI pull request review guide</a> to decide what a reviewer should inspect.</p>
+        </div>
+
+        <section class="guide-resources" aria-label="Engineering resources">
+          <a href="/engine"><strong>Signal Engine</strong><span>Model the cost of your workload &rarr;</span></a>
+          <a href="/toolkit"><strong>Engineering Toolkit</strong><span>Download the decision checklists &rarr;</span></a>
+        </section>
+        <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
+    <h2 id="newsletterTitle">Friday Signal Briefing + free checklists</h2>
+    <p class="newsletter-note">Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.</p>
+    <div class="newsletter-embed">
+      <iframe data-newsletter-embed src="https://embeds.beehiiv.com/272d8e40-805d-4008-b4c0-75c73e67d0ef?slim=true" data-test-id="beehiiv-embed" title="Get Signal Tech in your inbox" height="70" width="100%" frameborder="0" scrolling="no" loading="lazy"></iframe>
+      <span class="newsletter-subscribe" aria-hidden="true">Subscribe</span>
+    </div>
+    <p class="newsletter-success" id="newsletterThanks" role="status" hidden></p>
+    <p class="newsletter-alt"><a href="https://dailysignaltech.beehiiv.com/?utm_source=signaltechnews&amp;utm_medium=blog&amp;utm_campaign=small-eval-set-for-an-llm-feature" target="_blank" rel="noopener">Or subscribe on beehiiv &rarr;</a> · <a href="/toolkit">Explore the toolkit</a></p>
+  </section>
+        <nav class="page-actions issue-nav" aria-label="More guides">
+          <a class="publication-link" rel="prev" href="/blog/prompt-caching-structure-prompts-for-cache-hits">&larr; Previous</a>
+        <a class="publication-link" href="/blog">All guides</a>
+        </nav>
+      </div>
+      <nav class="guide-toc guide-toc-desktop" aria-label="On this page"><p class="publication-kicker">On this page</p><ul><li class="guide-toc-level-2"><a href="#guide-1-write-down-what-success-means">1. Write down what success means</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-collect-cases-that-represent-the-work">2. Collect cases that represent the work</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-use-the-simplest-grader-that-can-decide">3. Use the simplest grader that can decide</a></li>
+<li class="guide-toc-level-2"><a href="#guide-4-set-the-release-rule-before-you-see-the-scores">4. Set the release rule before you see the scores</a></li>
+<li class="guide-toc-level-2"><a href="#guide-release-checklist">Release checklist</a></li></ul></nav>
+    </div>
+  </article>
+  </main>
+
+  <footer>
+    <p class="footer-contact">Contact: <a data-contact-email href="mailto:SignalTech.News@gmail.com">SignalTech.News@gmail.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
+    <nav class="footer-legal" aria-label="Publication">
+      <a href="/issues">Newsletter archive</a>
+      <a href="/blog">Blog</a>
+      <a href="/engine">Engine</a>
+      <a href="/toolkit">Toolkit</a>
+      <a href="/about">About</a>
+      <a href="/editorial">Editorial</a>
+      <a href="/methodology">How we select</a>
+      <a href="/advertise">Advertise</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+    </nav>
+    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech. All rights reserved.</p>
+  </footer>
+</div>
+
+<div id="cookieBanner" class="cookie-banner" role="dialog" aria-labelledby="cookieBannerTitle" aria-describedby="cookieBannerText" hidden>
+  <div>
+    <p class="cookie-banner-title" id="cookieBannerTitle">Cookies on Signal Tech</p>
+    <p class="cookie-banner-copy" id="cookieBannerText">Essential storage remembers your settings on this device. Google Analytics runs only if you allow it. Read the <a href="/privacy">Privacy Policy</a>.</p>
+  </div>
+  <div class="cookie-banner-actions">
+    <button type="button" class="cookie-essential" id="cookieEssential">Essential Only</button>
+    <button type="button" class="cookie-accept" id="cookieAccept">Accept All</button>
+  </div>
+</div>
+<script src="/assets/site-chrome.js" defer></script>
+
+</body>
+</html>
