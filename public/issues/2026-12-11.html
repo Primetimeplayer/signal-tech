@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>
+  // Apply the saved theme before first paint (same key and default as home).
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('signal-theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<!-- Google tag (gtag.js). Loaded only after Accept All, including on later visits. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.loadSignalAnalytics = function () {
+    if (window.__signalGaLoaded) return;
+    window.__signalGaLoaded = true;
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-X1DTQNYD9T';
+    document.head.appendChild(script);
+    gtag('js', new Date());
+    gtag('config', 'G-X1DTQNYD9T');
+  };
+  try {
+    if (localStorage.getItem('signal_tech_cookie_consent') === 'all') window.loadSignalAnalytics();
+  } catch (e) {}
+</script>
+<title>Make your dependencies wait three days — Signal Tech #9</title>
+<script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;731d92636416465190a18afdda9b0619&quot;,&quot;spa&quot;:false}"></script>
+<meta name="description" content="Signal Tech newsletter #9: Cargo can now make new packages wait. Rust&#39;s package manager can skip versions published in the last few days…">
+<meta name="author" content="Signal Tech">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://signaltechnews.com/issues/2026-12-11">
+<link rel="alternate" type="application/rss+xml" title="Signal Tech: newsletter issues and weekly digests" href="https://signaltechnews.com/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Signal Tech">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Make your dependencies wait three days — Signal Tech #9">
+<meta property="og:description" content="Signal Tech newsletter #9: Cargo can now make new packages wait. Rust&#39;s package manager can skip versions published in the last few days…">
+<meta property="og:url" content="https://signaltechnews.com/issues/2026-12-11">
+<meta property="og:image" content="https://signaltechnews.com/assets/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SignalTechNews">
+<meta name="twitter:title" content="Make your dependencies wait three days — Signal Tech #9">
+<meta name="twitter:description" content="Signal Tech newsletter #9: Cargo can now make new packages wait. Rust&#39;s package manager can skip versions published in the last few days…">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/og-preview.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://signaltechnews.com/#organization",
+      "name": "Signal Tech",
+      "url": "https://signaltechnews.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://signaltechnews.com/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://x.com/SignalTechNews",
+        "https://www.linkedin.com/company/signaltechnews",
+        "https://dailysignaltech.beehiiv.com"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://signaltechnews.com/issues/2026-12-11#article",
+      "headline": "Make your dependencies wait three days",
+      "description": "Signal Tech newsletter #9: Cargo can now make new packages wait. Rust's package manager can skip versions published in the last few days…",
+      "datePublished": "2026-12-11T08:00:00+01:00",
+      "dateModified": "2026-12-11T08:00:00+01:00",
+      "inLanguage": "en-GB",
+      "url": "https://signaltechnews.com/issues/2026-12-11",
+      "mainEntityOfPage": "https://signaltechnews.com/issues/2026-12-11",
+      "image": "https://signaltechnews.com/assets/og-preview.png",
+      "author": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://signaltechnews.com/issues#page",
+        "url": "https://signaltechnews.com/issues"
+      }
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/assets/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/home.css">
+<link rel="stylesheet" href="/assets/pages.css">
+</head>
+<body class="site-page issue-page">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="mast">
+  <div class="wrap">
+    <div class="mast-row">
+      <a href="/" class="wordmark" aria-label="Signal Tech home">
+        <img class="wordmark-mark" src="/assets/wordmark-s.svg?v=2" width="30" height="30" alt="">
+        <span>Tech</span>
+      </a>
+      <div class="mast-right">
+        <a class="mast-link" href="/digests">Digests</a>
+        <a class="mast-link" href="/blog">Blog</a>
+        <a class="mast-link" href="/engine">Engine</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="mast-account" id="accountBtn" data-account-btn aria-label="Log in to sync saved stories" title="Sign in with Google">
+          <span class="account-pill">
+            <svg class="account-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+            <span class="account-label">Log in</span>
+          </span>
+        </button>
+      </div>
+    </div>
+    <p class="tagline">Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.</p>
+  </div>
+</div>
+
+<div class="wrap page-wrap">
+  <main class="page-main" id="main" tabindex="-1">
+    <article class="issue-article">
+      <header class="page-head">
+        <p class="page-kicker">Signal newsletter · Issue #9</p>
+        <h1 class="page-title">Make your dependencies wait three days</h1>
+        <p class="page-sub"><time datetime="2026-12-11">Friday, 11 December 2026</time></p>
+        <div class="page-actions">
+          <a class="page-btn page-btn-primary" href="#newsletterCard">Subscribe free</a>
+          <a class="page-btn" href="https://dailysignaltech.beehiiv.com/p/make-your-dependencies-wait-three-days" rel="noopener">Also on beehiiv</a>
+        </div>
+      </header>
+<div class="issue-body">
+<p>Hello again, and welcome to issue #9! 👋</p><p>This one is practical: safer dependencies, calmer database upgrades and a few references worth bookmarking. Five minutes, tops. Let&#x27;s go.</p><h3>At a glance</h3><ul><li><p><strong>Dev tools:</strong> Cargo cooldowns — hold back brand-new package versions for a few days.</p></li><li><p><strong>Databases:</strong> PostgreSQL 19 — reclaim table space without blocking reads or writes.</p></li><li><p><strong>Runtimes:</strong> Node.js 26 — now the LTS line.</p></li><li><p><strong>Security:</strong> OWASP — ten risks for AI agents.</p></li><li><p><strong>Standards:</strong> MCP — a fixed release calendar.</p></li><li><p><strong>Tool of the Week:</strong> Tachyon — Python 3.15&#x27;s built-in profiler.</p></li></ul><h2>This week at a glance</h2>
+<ul class="week-glance">
+<li><strong>Big Signal.</strong> Cargo can now make new packages wait — Rust&#39;s package manager can skip versions published in the last few days, giving scanners time to catch bad ones.</li>
+<li><strong>Quick hit.</strong> PostgreSQL 19 tackles maintenance pain — the latest major version of the open-source database was released on 19 November.</li>
+<li><strong>Quick hit.</strong> Node.js 26 reaches LTS — the newest Node.js line became the one to run in production.</li>
+<li><strong>Quick hit.</strong> OWASP lists ten agent risks — a security group&#39;s checklist of the biggest risks in AI agents.</li>
+<li><strong>Quick hit.</strong> MCP moves to two releases a year — the Model Context Protocol team will release specifications on a fixed schedule.</li>
+<li><strong>Tool of the Week.</strong> Tachyon — a free profiler built into Python 3.15 that finds slow code in programs that are already running.</li>
+</ul>
+<h2>📡 The Big Signal: Cargo can now make new packages wait</h2><p><em>In short: Rust&#x27;s package manager can skip versions published in the last few days, giving scanners time to catch bad ones.</em></p><p>Rust 1.100, released on 12 November, stabilised &quot;dependency cooldowns&quot;. The Rust team&#x27;s reasoning: malicious package versions are often caught within hours or days of publication, so waiting a little can avoid some of them. Opt in with global-min-publish-age = &quot;3 days&quot; under [registry] in .cargo/config.toml. Cargo then skips anything newer and tells you what it held back.</p><p>When you need a fix straight away, set CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE=allow for a single cargo update. There are limits: versions without a publish time in the registry index are never held back, and cargo install ignores the setting, so pin versions there.</p><p><em>Why this matters:</em> a short delay is a cheap defence against poisoned releases, though the Rust team says it isn&#x27;t a complete one.</p><p>Sources: <a href="https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/" rel="noopener">Rust Blog</a></p><h2>⚡ Quick Hits</h2><p><em>In short: the latest major version of the open-source database was released on 19 November.</em></p><p><strong>PostgreSQL 19 tackles maintenance pain.</strong> REPACK (CONCURRENTLY) reclaims disk space without blocking reads or writes. Logical replication can start without a restart, sequences replicate, and a new WAIT command gives read-your-writes consistency on standbys. Upgrading needs pg_upgrade, dump and restore, or logical replication, and RADIUS support is gone. <a href="https://www.postgresql.org/docs/release/19.0/" rel="noopener">PostgreSQL</a></p><p><em>Why this matters:</em> routine upkeep needs less downtime, but read the incompatibilities before you upgrade.</p><p><em>In short: the newest Node.js line became the one to run in production.</em></p><p><strong>Node.js 26 reaches LTS.</strong> On 28 October it became &quot;Lithium&quot;, supported until the end of April 2029. Temporal, the modern date and time API, is on by default, and http.Server.prototype.writeHeader() and the old _stream_* modules are removed. Linux binaries may need libatomic installed. <a href="https://nodejs.org/en/blog/release/v26.13.0" rel="noopener">Node.js LTS</a> · <a href="https://nodejs.org/en/blog/release/v26.0.0" rel="noopener">Node.js 26.0.0</a></p><p><em>Why this matters:</em> LTS is where long-lived services belong, and the removals can break older code.</p><p><em>In short: a security group&#x27;s checklist of the biggest risks in AI agents.</em></p><p><strong>OWASP lists ten agent risks.</strong> Its Top 10 for Agentic Applications, published in December 2025 with input from more than 100 experts, covers goal hijacking, tool misuse, privilege abuse, supply-chain flaws, unexpected code execution, memory poisoning, insecure agent-to-agent messaging, cascading failures, misplaced human trust and rogue agents. <a href="https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/" rel="noopener">OWASP</a> · <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/" rel="noopener">OWASP resource page</a></p><p><em>Why this matters:</em> it&#x27;s a ready-made checklist for any agent you give tools to.</p><p><em>In short: the Model Context Protocol team will release specifications on a fixed schedule.</em></p><p><strong>MCP moves to two releases a year.</strong> Specifications will generally land on the last Tuesday of March and September. The next, version 2027-03-30, is due on 30 March 2027. Nothing changes for existing clients and servers. <a href="https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/" rel="noopener">MCP blog</a></p><p><em>Why this matters:</em> known dates let you plan SDK upgrades instead of chasing them.</p><h2>🛠️ Tool of the Week: Tachyon</h2><p><em>In short: a free profiler built into Python 3.15 that finds slow code in programs that are already running.</em></p><p>Python 3.15 added profiling.sampling, nicknamed Tachyon. It samples the call stack from outside, so it can attach to a running process without code changes or restarts. Try python -m profiling.sampling run --flamegraph -o profile.html script.py, or attach with a process ID. It&#x27;s unsuited to very short scripts or exact call counts.</p><p><em>Why this matters:</em> you can find hotspots in a live service without adding instrumentation.</p><p>👉 <a href="https://docs.python.org/3/library/profiling.sampling.html" rel="noopener">Read the docs</a></p><h2>📣 Sponsored slot: your tool here</h2><p><em>A house ad: this slot is open.</em></p><p>Building a developer tool? Book the <strong>$99 Featured Dev Tool</strong> slot: the Friday briefing plus a 7-day sidebar. 👉 <a href="https://signaltechnews.com/advertise" rel="noopener">See the details</a></p><h2>💡 One Takeaway</h2><p><strong>Put a short delay between &quot;published&quot; and &quot;installed&quot;.</strong> If you use Cargo, set a three-day cooldown today. Otherwise, check whether your package manager offers something similar, and keep reviewing updates either way.</p><p>That&#x27;s issue #9! What did you make of it? <strong>Just hit reply</strong>: I read every message, and I&#x27;d love to know what you want more (or less) of.</p><p>Saved you some scrolling? <strong>Forward it to a friend</strong> who&#x27;d enjoy it. That&#x27;s how we grow.</p><p>📎 <strong>Share Signal Tech:</strong> <a href="https://signaltechnews.com/" rel="noopener">signaltechnews.com</a></p><p>Until next Friday,</p><p><strong>Innocent Ncube</strong>, curator of Signal Tech 📡</p><p><em>The tech that matters, minus the noise.</em></p>
+</div>
+      <p class="issue-source">First sent by email on Friday, 11 December 2026. <a href="https://signaltechnews.com/issues/2026-12-11">View this issue</a>. <a href="https://dailysignaltech.beehiiv.com/p/make-your-dependencies-wait-three-days" rel="noopener">Also on beehiiv</a>.</p>
+      <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
+    <h2 id="newsletterTitle">Friday Signal Briefing + free checklists</h2>
+    <p class="newsletter-note">Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.</p>
+    <div class="newsletter-embed">
+      <iframe data-newsletter-embed src="https://embeds.beehiiv.com/272d8e40-805d-4008-b4c0-75c73e67d0ef?slim=true" data-test-id="beehiiv-embed" title="Get Signal Tech in your inbox" height="70" width="100%" frameborder="0" scrolling="no" loading="lazy"></iframe>
+      <span class="newsletter-subscribe" aria-hidden="true">Subscribe</span>
+    </div>
+    <p class="newsletter-success" id="newsletterThanks" role="status" hidden></p>
+    <p class="newsletter-alt"><a href="https://dailysignaltech.beehiiv.com/?utm_source=signaltechnews&amp;utm_medium=issue_page&amp;utm_campaign=signup_box" target="_blank" rel="noopener">Or subscribe on beehiiv &rarr;</a> · <a href="/toolkit">Explore the toolkit</a></p>
+  </section>
+      <nav class="page-actions issue-nav" aria-label="More issues">
+        <a class="page-btn" rel="prev" href="/issues/2026-12-04">&larr; Issue #8</a>
+        <a class="page-btn" href="/issues">All issues</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer>
+    <p class="footer-contact">Contact: <a data-contact-email href="mailto:SignalTech.News@gmail.com">SignalTech.News@gmail.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
+    <nav class="footer-legal" aria-label="Publication">
+      <a href="/issues">Newsletter archive</a>
+      <a href="/blog">Blog</a>
+      <a href="/engine">Engine</a>
+      <a href="/toolkit">Toolkit</a>
+      <a href="/about">About</a>
+      <a href="/editorial">Editorial</a>
+      <a href="/methodology">How we select</a>
+      <a href="/advertise">Advertise</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+    </nav>
+    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech. All rights reserved.</p>
+  </footer>
+</div>
+
+<div id="cookieBanner" class="cookie-banner" role="dialog" aria-labelledby="cookieBannerTitle" aria-describedby="cookieBannerText" hidden>
+  <div>
+    <p class="cookie-banner-title" id="cookieBannerTitle">Cookies on Signal Tech</p>
+    <p class="cookie-banner-copy" id="cookieBannerText">Essential storage remembers your settings on this device. Google Analytics runs only if you allow it. Read the <a href="/privacy">Privacy Policy</a>.</p>
+  </div>
+  <div class="cookie-banner-actions">
+    <button type="button" class="cookie-essential" id="cookieEssential">Essential Only</button>
+    <button type="button" class="cookie-accept" id="cookieAccept">Accept All</button>
+  </div>
+</div>
+<script src="/assets/site-chrome.js" defer></script>
+
+</body>
+</html>

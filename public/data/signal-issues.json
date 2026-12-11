@@ -1,6 +1,26 @@
 {
-  "updated": "2026-12-04T10:01:11.270Z",
+  "updated": "2026-12-11T10:33:31.847Z",
   "issues": [
+    {
+      "issueNumber": 9,
+      "title": "Make your dependencies wait three days",
+      "date": "2026-12-11",
+      "url": "https://dailysignaltech.beehiiv.com/p/make-your-dependencies-wait-three-days",
+      "stories": [
+        {
+          "headline": "Cargo can now make new packages wait",
+          "whyItMatters": "Rust's package manager can skip versions published in the last few days…"
+        },
+        {
+          "headline": "PostgreSQL 19 tackles maintenance pain",
+          "whyItMatters": "The latest major version of the open-source database was released on 19…"
+        },
+        {
+          "headline": "Tool of the week: Tachyon",
+          "whyItMatters": "A free profiler built into Python 3.15 that finds slow code in programs that…"
+        }
+      ]
+    },
     {
       "issueNumber": 8,
       "title": "Amazon opens up Ergo, a coding model",

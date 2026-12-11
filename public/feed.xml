@@ -5,13 +5,29 @@
     <link>https://signaltechnews.com/</link>
     <description>The Signal Tech newsletter, weekly digests and original blog guides: AI engineering, chips and dev tools in plain English.</description>
     <language>en-gb</language>
-    <lastBuildDate>Tue, 08 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 09:00:00 GMT</lastBuildDate>
     <atom:link href="https://signaltechnews.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://signaltechnews.com/assets/icon-192.png</url>
       <title>Signal Tech</title>
       <link>https://signaltechnews.com/</link>
     </image>
+    <item>
+      <title>How to Build a Small Eval Set for an LLM Feature Before You Ship It</title>
+      <link>https://signaltechnews.com/blog/small-eval-set-for-an-llm-feature</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/small-eval-set-for-an-llm-feature</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>Build a small, repeatable eval set with measurable criteria, realistic and held-out cases, dependable graders and a release threshold your team agrees on.</description>
+    </item>
+    <item>
+      <title>Issue #9: Make your dependencies wait three days</title>
+      <link>https://signaltechnews.com/issues/2026-12-11</link>
+      <guid isPermaLink="true">https://signaltechnews.com/issues/2026-12-11</guid>
+      <pubDate>Fri, 11 Dec 2026 07:00:00 GMT</pubDate>
+      <category>Newsletter</category>
+      <description>Cargo can now make new packages wait: Rust&#39;s package manager can skip versions published in the last few days… · PostgreSQL 19 tackles maintenance pain: The latest major version of the open-source database was released on 19… · Tool of the week: Tachyon: A free profiler built into Python 3.15 that finds slow code in programs that…</description>
+    </item>
     <item>
       <title>Prompt Caching in Practice: Structure Your Prompts So the Cache Actually Hits</title>
       <link>https://signaltechnews.com/blog/prompt-caching-structure-prompts-for-cache-hits</link>
