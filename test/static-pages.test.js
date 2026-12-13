@@ -152,7 +152,9 @@ test('static bylines and the publication graph agree on the curator', () => {
       const strip = html.match(/<section class="signal-strip"[^>]*>[\s\S]*?<\/section>/)[0];
       assert.ok(strip.includes('Curated by <a href="/about">Innocent Ncube</a>'));
     } else if (file === 'about.html' || file === 'methodology.html') {
-      assert.ok(html.includes(`<a href="${hub}">More about Innocent Ncube</a>`), file);
+      const backlink = `<a href="${hub}">More about Innocent Ncube</a>`;
+      assert.equal(html.split(backlink).length - 1, 1, file);
+      assert.ok(html.split(/<footer\b/)[0].includes(backlink), file);
     } else {
       assert.ok(html.includes('By <a href="/about">Innocent Ncube</a> · Software Engineer &amp; Curator'), file);
       if (editions.includes(file)) {
