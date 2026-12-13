@@ -2,10 +2,13 @@
 # Rules that match the same URL are merged, so each Cache-Control value is
 # set by exactly one rule.
 
+# The theme, consent controls and image fallbacks use inline JavaScript.
+# Web Analytics loads its script and submits measurements on separate hosts.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Content-Security-Policy: script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.googletagmanager.com; connect-src 'self' https://cloudflareinsights.com https://signal-sync.primetimeplayer-signal-sync.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com
 
 # Keep the preview and branch URLs out of search results.
 https://signal-tech.pages.dev/*
@@ -14,8 +17,10 @@ https://signal-tech.pages.dev/*
 https://:version.signal-tech.pages.dev/*
   X-Robots-Tag: noindex
 
-# The service worker must always be checked for updates.
+# The service worker also fetches fonts and story images from external hosts.
+# Keep the document's connection restrictions out of its fetch handler.
 /sw.js
+  ! Content-Security-Policy
   Cache-Control: no-cache
   Service-Worker-Allowed: /
 

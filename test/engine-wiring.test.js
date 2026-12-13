@@ -27,15 +27,41 @@ test('Engine is linked from shared navigation, the mobile homepage and original 
   }
 });
 
-test('committed Engine output has its sitemap entry, source config and shared analytics beacon', () => {
+test('committed Engine output has its sitemap entry and source config', () => {
   const document = html('engine.html');
-  const monetization = JSON.parse(read('data/monetization.json'));
-  const beacon = document.querySelectorAll('#cloudflare-web-analytics');
   assert.equal(document.querySelector('link[rel="canonical"]').getAttribute('href'), 'https://signaltechnews.com/engine');
-  assert.equal(beacon.length, 1);
-  assert.equal(JSON.parse(beacon[0].dataset.cfBeacon).token, monetization.analytics.cloudflareBeaconToken);
   assert.match(read('public/sitemap.xml'), /<loc>https:\/\/signaltechnews\.com\/engine<\/loc>\s*<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
   assert.equal(read('public/data/engine-pricing.json'), read('data/engine-pricing.json'));
+});
+
+test('Pages allows the Cloudflare Web Analytics script and collection endpoint', () => {
+  const globalHeaders = read('public/_headers').match(/^\/\*\r?\n((?:[ \t]+.+\r?\n)+)/m)[1];
+  const policies = [...globalHeaders.matchAll(/^\s*Content-Security-Policy:\s*(.+)$/gim)];
+  assert.equal(policies.length, 1);
+  const directives = policies[0][1].split(';').map(rule => rule.trim().split(/\s+/));
+  const sources = name => directives.find(([directive]) => directive === name);
+  const scriptOrigin = 'https://static.cloudflareinsights.com';
+  assert.ok(sources('script-src').includes(scriptOrigin));
+  if (sources('script-src-elem')) assert.ok(sources('script-src-elem').includes(scriptOrigin));
+  assert.ok(sources('connect-src').includes('https://cloudflareinsights.com'));
+});
+
+test('built landing pages use the configured Cloudflare token exactly once', () => {
+  const token = JSON.parse(read('data/monetization.json')).analytics.cloudflareBeaconToken.trim();
+  for (const file of ['index.html', 'engine.html', 'blog.html', 'digests.html', 'toolkit.html', 'advertise.html']) {
+    const document = html(file);
+    try {
+      assert.equal(document.querySelector('meta[http-equiv="Content-Security-Policy" i]'), null, file);
+      const beacons = document.querySelectorAll('script[data-cf-beacon], script[src^="https://static.cloudflareinsights.com/"]');
+      assert.equal(beacons.length, token ? 1 : 0, file);
+      if (!token) continue;
+      assert.equal(beacons[0].id, 'cloudflare-web-analytics', file);
+      assert.equal(beacons[0].src, 'https://static.cloudflareinsights.com/beacon.min.js', file);
+      assert.deepEqual(JSON.parse(beacons[0].dataset.cfBeacon), { token, spa: false }, file);
+    } finally {
+      document.defaultView.close();
+    }
+  }
 });
 
 test('Engine, Toolkit, Advertise and published guides link to existing internal pages and fragments', () => {
