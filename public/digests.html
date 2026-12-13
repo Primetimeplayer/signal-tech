@@ -55,6 +55,7 @@
 <meta name="twitter:url" content="https://signaltechnews.com/digests">
 <meta name="twitter:image" content="https://signaltechnews.com/assets/og-preview.png">
 <meta name="twitter:image:alt" content="Signal Tech">
+<!-- publication:schema -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -63,7 +64,7 @@
       "@type": "NewsMediaOrganization",
       "@id": "https://signaltechnews.com/#organization",
       "name": "Signal Tech",
-      "url": "https://signaltechnews.com/",
+      "url": "https://signaltechnews.com",
       "logo": {
         "@type": "ImageObject",
         "url": "https://signaltechnews.com/assets/icon-512.png",
@@ -74,6 +75,32 @@
         "https://x.com/SignalTechNews",
         "https://www.linkedin.com/company/signaltechnews",
         "https://dailysignaltech.beehiiv.com"
+      ],
+      "founder": {
+        "@id": "https://innocentncube.com"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://signaltechnews.com/#website",
+      "name": "Signal Tech",
+      "description": "Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.",
+      "url": "https://signaltechnews.com",
+      "publisher": {
+        "@id": "https://innocentncube.com"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://innocentncube.com",
+      "name": "Innocent Ncube",
+      "url": "https://innocentncube.com",
+      "sameAs": [
+        "https://www.linkedin.com/in/MrInnocentN",
+        "https://github.com/Primetimeplayer",
+        "https://x.com/MrInnocentN",
+        "https://innocentncube.com",
+        "https://loftandledge.com"
       ]
     },
     {
@@ -81,12 +108,55 @@
       "@id": "https://signaltechnews.com/digests#page",
       "name": "Weekly digests",
       "url": "https://signaltechnews.com/digests",
-      "isPartOf": { "@id": "https://signaltechnews.com/#website" },
-      "publisher": { "@id": "https://signaltechnews.com/#organization" }
+      "isPartOf": {
+        "@id": "https://signaltechnews.com/#website"
+      },
+      "publisher": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "hasPart": [
+        {
+          "@id": "https://signaltechnews.com/digests/2026-12-08#article"
+        },
+        {
+          "@id": "https://signaltechnews.com/digests/2026-12-01#article"
+        },
+        {
+          "@id": "https://signaltechnews.com/digests/2026-11-24#article"
+        },
+        {
+          "@id": "https://signaltechnews.com/digests/2026-11-23#article"
+        },
+        {
+          "@id": "https://signaltechnews.com/digests/2026-11-16#article"
+        },
+        {
+          "@id": "https://signaltechnews.com/digests/2026-11-09#article"
+        },
+        {
+          "@id": "https://signaltechnews.com/digests/2026-11-02#article"
+        },
+        {
+          "@id": "https://signaltechnews.com/digests/2026-10-26#article"
+        },
+        {
+          "@id": "https://signaltechnews.com/digests/2026-10-19#article"
+        },
+        {
+          "@id": "https://signaltechnews.com/digests/2026-10-12#article"
+        },
+        {
+          "@id": "https://signaltechnews.com/digests/2026-10-05#article"
+        },
+        {
+          "@id": "https://signaltechnews.com/digests/2026-09-28#article"
+        }
+      ]
     }
   ]
 }
 </script>
+<!-- /publication:schema -->
 <link rel="icon" href="/assets/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=2">
@@ -141,7 +211,8 @@
     <header class="publication-mast edition-mast">
       <div>
         <p class="publication-kicker">Weekly digest · Issue 12</p>
-      <h1 class="page-title">Signal Weekly</h1>
+        <h1 class="page-title">Signal Weekly</h1>
+        <p class="page-sub">By <a href="/about">Innocent Ncube</a> · Software Engineer &amp; Curator</p>
         <p class="publication-dek">Samsung is raising DRAM prices in Q4 2026, prompting PC makers to consider cheaper, lower‑spec chips as AI demand drives costs up. Claude can rewrite legal contracts by treating specifications as starting points, unlike other models.</p>
       </div>
       <dl class="edition-facts">

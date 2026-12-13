@@ -60,7 +60,7 @@
       "@type": "NewsMediaOrganization",
       "@id": "https://signaltechnews.com/#organization",
       "name": "Signal Tech",
-      "url": "https://signaltechnews.com/",
+      "url": "https://signaltechnews.com",
       "logo": {
         "@type": "ImageObject",
         "url": "https://signaltechnews.com/assets/icon-512.png",
@@ -71,6 +71,32 @@
         "https://x.com/SignalTechNews",
         "https://www.linkedin.com/company/signaltechnews",
         "https://dailysignaltech.beehiiv.com"
+      ],
+      "founder": {
+        "@id": "https://innocentncube.com"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://signaltechnews.com/#website",
+      "name": "Signal Tech",
+      "description": "Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.",
+      "url": "https://signaltechnews.com",
+      "publisher": {
+        "@id": "https://innocentncube.com"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://innocentncube.com",
+      "name": "Innocent Ncube",
+      "url": "https://innocentncube.com",
+      "sameAs": [
+        "https://www.linkedin.com/in/MrInnocentN",
+        "https://github.com/Primetimeplayer",
+        "https://x.com/MrInnocentN",
+        "https://innocentncube.com",
+        "https://loftandledge.com"
       ]
     },
     {
@@ -78,63 +104,102 @@
       "@id": "https://signaltechnews.com/issues#page",
       "name": "Signal newsletter archive",
       "url": "https://signaltechnews.com/issues",
+      "isPartOf": {
+        "@id": "https://signaltechnews.com/#website"
+      },
       "publisher": {
         "@id": "https://signaltechnews.com/#organization"
       },
       "hasPart": [
         {
           "@type": "Article",
+          "@id": "https://signaltechnews.com/issues/2026-12-11#article",
           "headline": "Make your dependencies wait three days",
           "url": "https://signaltechnews.com/issues/2026-12-11",
-          "datePublished": "2026-12-11"
+          "datePublished": "2026-12-11",
+          "author": {
+            "@id": "https://innocentncube.com"
+          }
         },
         {
           "@type": "Article",
+          "@id": "https://signaltechnews.com/issues/2026-12-04#article",
           "headline": "Amazon opens up Ergo, a coding model",
           "url": "https://signaltechnews.com/issues/2026-12-04",
-          "datePublished": "2026-12-04"
+          "datePublished": "2026-12-04",
+          "author": {
+            "@id": "https://innocentncube.com"
+          }
         },
         {
           "@type": "Article",
+          "@id": "https://signaltechnews.com/issues/2026-11-27#article",
           "headline": "Claude Ship wants to approve your PRs",
           "url": "https://signaltechnews.com/issues/2026-11-27",
-          "datePublished": "2026-11-27"
+          "datePublished": "2026-11-27",
+          "author": {
+            "@id": "https://innocentncube.com"
+          }
         },
         {
           "@type": "Article",
+          "@id": "https://signaltechnews.com/issues/2026-11-20#article",
           "headline": "GPT-6.2 lands. Test before you switch",
           "url": "https://signaltechnews.com/issues/2026-11-20",
-          "datePublished": "2026-11-20"
+          "datePublished": "2026-11-20",
+          "author": {
+            "@id": "https://innocentncube.com"
+          }
         },
         {
           "@type": "Article",
+          "@id": "https://signaltechnews.com/issues/2026-11-13#article",
           "headline": "Gemini 4 Hydrogen: frontier-ish, budget price",
           "url": "https://signaltechnews.com/issues/2026-11-13",
-          "datePublished": "2026-11-13"
+          "datePublished": "2026-11-13",
+          "author": {
+            "@id": "https://innocentncube.com"
+          }
         },
         {
           "@type": "Article",
+          "@id": "https://signaltechnews.com/issues/2026-11-06#article",
           "headline": "Google's TPUs leave Google Cloud",
           "url": "https://signaltechnews.com/issues/2026-11-06",
-          "datePublished": "2026-11-06"
+          "datePublished": "2026-11-06",
+          "author": {
+            "@id": "https://innocentncube.com"
+          }
         },
         {
           "@type": "Article",
+          "@id": "https://signaltechnews.com/issues/2026-10-30#article",
           "headline": "GitHub bets big on AI agents",
           "url": "https://signaltechnews.com/issues/2026-10-30",
-          "datePublished": "2026-10-30"
+          "datePublished": "2026-10-30",
+          "author": {
+            "@id": "https://innocentncube.com"
+          }
         },
         {
           "@type": "Article",
+          "@id": "https://signaltechnews.com/issues/2026-10-23#article",
           "headline": "AI found a PHP hole. Patch it today",
           "url": "https://signaltechnews.com/issues/2026-10-23",
-          "datePublished": "2026-10-23"
+          "datePublished": "2026-10-23",
+          "author": {
+            "@id": "https://innocentncube.com"
+          }
         },
         {
           "@type": "Article",
+          "@id": "https://signaltechnews.com/issues/2026-10-16#article",
           "headline": "Google's Argon lands (and your first Signal)",
           "url": "https://signaltechnews.com/issues/2026-10-16",
-          "datePublished": "2026-10-16"
+          "datePublished": "2026-10-16",
+          "author": {
+            "@id": "https://innocentncube.com"
+          }
         }
       ]
     }
@@ -188,6 +253,7 @@
     <header class="page-head">
       <p class="page-kicker">Every Friday</p>
       <h1 class="page-title">Signal newsletter archive</h1>
+      <p class="page-sub">By <a href="/about">Innocent Ncube</a> · Software Engineer &amp; Curator</p>
       <p class="page-sub">Every issue of the Friday Signal Briefing, newest first: one big story, quick hits and a Tool of the Week, all in a 5-minute read.</p>
       <div class="page-actions">
         <a class="page-btn page-btn-primary" href="#newsletterCard">Subscribe free</a>

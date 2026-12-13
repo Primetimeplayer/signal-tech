@@ -64,7 +64,7 @@ export const SITE = 'https://signaltechnews.com';
 const NEWSLETTER = 'https://dailysignaltech.beehiiv.com';
 const USER_AGENT = 'signal-personal-dashboard/1.0 (+https://github.com/Primetimeplayer/signal-tech)';
 const DATE_ID = /^\d{4}-\d{2}-\d{2}$/;
-const METHODOLOGY_UPDATED = '2026-12-05';
+const METHODOLOGY_UPDATED = '2026-12-13';
 
 export const ORGANIZATION = {
   '@type': 'NewsMediaOrganization',
@@ -74,6 +74,28 @@ export const ORGANIZATION = {
   logo: { '@type': 'ImageObject', url: `${SITE}/assets/icon-512.png`, width: 512, height: 512 },
   sameAs: ['https://x.com/SignalTechNews', 'https://www.linkedin.com/company/signaltechnews', NEWSLETTER],
 };
+
+const HUB = 'https://innocentncube.com';
+const CURATOR = { '@id': HUB };
+const BYLINE = '<p class="page-sub">By <a href="/about">Innocent Ncube</a> · Software Engineer &amp; Curator</p>';
+const PUBLICATION_GRAPH = [
+  { ...ORGANIZATION, url: SITE, founder: CURATOR },
+  {
+    '@type': 'WebSite',
+    '@id': `${SITE}/#website`,
+    name: 'Signal Tech',
+    description: 'Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.',
+    url: SITE,
+    publisher: CURATOR,
+  },
+  {
+    '@type': 'Person',
+    '@id': HUB,
+    name: 'Innocent Ncube',
+    url: HUB,
+    sameAs: ['https://www.linkedin.com/in/MrInnocentN', 'https://github.com/Primetimeplayer', 'https://x.com/MrInnocentN', HUB, 'https://loftandledge.com'],
+  },
+];
 
 // Top-level pages in the sitemap, in order. 404 and offline are left out.
 const STATIC_PAGES = [
@@ -128,6 +150,11 @@ function shortDate(id) {
 function jsonLd(graph) {
   // "</" must not appear inside a <script> block.
   return `<script type="application/ld+json">\n${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).replace(/<\//g, '<\\/')}\n</script>`;
+}
+
+// Keep the hand-authored pages in sync with generated editions on every build.
+function withPublicationGraph(html, ...nodes) {
+  return replaceBlock(html, 'schema', jsonLd([...PUBLICATION_GRAPH, ...nodes]), 'publication');
 }
 
 function writeIfChanged(file, content) {
@@ -413,7 +440,7 @@ function page(chrome, { title, description, url, ogType = 'article', graph, body
   return `${chrome.preamble}
 <title>${t}</title>
 <meta name="description" content="${d}">
-<meta name="author" content="Signal Tech">
+<meta name="author" content="${graph.some((item) => item.author?.['@id'] === HUB) ? 'Innocent Ncube' : 'Signal Tech'}">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="${url}">
 <link rel="alternate" type="application/rss+xml" title="Signal Tech: newsletter issues and weekly digests" href="${SITE}/feed.xml">
@@ -633,6 +660,7 @@ ${(issue.stories || []).map((s) => `<li><strong>${esc(s.headline)}.</strong> ${e
         <p class="page-kicker">Signal newsletter · Issue #${esc(issue.issueNumber)}</p>
         <h1 class="page-title">${esc(issue.title)}</h1>
         <p class="page-sub"><time datetime="${issue.date}">${esc(longDate(issue.date))}</time></p>
+        ${BYLINE}
         <div class="page-actions">
           <a class="page-btn page-btn-primary" href="#newsletterCard">Subscribe free</a>
           ${beehiiv ? `<a class="page-btn" href="${esc(beehiiv)}" rel="noopener">Also on beehiiv</a>` : ''}
@@ -646,7 +674,7 @@ ${body}
       </nav>
     </article>`;
   const graph = [
-    ORGANIZATION,
+    ...PUBLICATION_GRAPH,
     {
       '@type': 'Article',
       '@id': `${url}#article`,
@@ -658,7 +686,7 @@ ${body}
       url,
       mainEntityOfPage: url,
       image: `${SITE}/assets/og-preview.png`,
-      author: { '@id': ORGANIZATION['@id'] },
+      author: CURATOR,
       publisher: { '@id': ORGANIZATION['@id'] },
       isPartOf: { '@type': 'CollectionPage', '@id': `${SITE}/issues#page`, url: `${SITE}/issues` },
     },
@@ -680,6 +708,7 @@ export function issuesIndexPage(chrome, issues) {
   const main = `    <header class="page-head">
       <p class="page-kicker">Every Friday</p>
       <h1 class="page-title">Signal newsletter archive</h1>
+      ${BYLINE}
       <p class="page-sub">Every issue of the Friday Signal Briefing, newest first: one big story, quick hits and a Tool of the Week, all in a 5-minute read.</p>
       <div class="page-actions">
         <a class="page-btn page-btn-primary" href="#newsletterCard">Subscribe free</a>
@@ -694,14 +723,22 @@ ${cards || '          <p class="digest-empty">The first issue is on its way.</p>
     </section>
     ${newsletterBox(chrome, 'issues_archive', { checklists: true })}`;
   const graph = [
-    ORGANIZATION,
+    ...PUBLICATION_GRAPH,
     {
       '@type': 'CollectionPage',
       '@id': `${url}#page`,
       name: 'Signal newsletter archive',
       url,
+      isPartOf: { '@id': `${SITE}/#website` },
       publisher: { '@id': ORGANIZATION['@id'] },
-      hasPart: issues.map((i) => ({ '@type': 'Article', headline: i.title, url: `${SITE}/issues/${i.date}`, datePublished: i.date })),
+      hasPart: issues.map((i) => ({
+        '@type': 'Article',
+        '@id': `${SITE}/issues/${i.date}#article`,
+        headline: i.title,
+        url: `${SITE}/issues/${i.date}`,
+        datePublished: i.date,
+        author: CURATOR,
+      })),
     },
   ];
   return page(chrome, {
@@ -768,7 +805,8 @@ function digestView(entry, data, entries, sponsor, medium) {
     <header class="publication-mast edition-mast">
       <div>
         <p class="publication-kicker">Weekly digest · Issue ${String(issueNumber).padStart(2, '0')}</p>
-      <h1 class="page-title">Signal Weekly</h1>
+        <h1 class="page-title">Signal Weekly</h1>
+        ${BYLINE}
         ${overview ? `<p class="publication-dek">${esc(overview)}</p>` : ''}
       </div>
       <dl class="edition-facts">
@@ -815,7 +853,7 @@ export function digestPage(chrome, entry, data, entries, sponsor = '') {
   const url = `${SITE}/digests/${entry.id}`;
   const { title, description, main } = digestView(entry, data, entries, sponsor, 'digest_page');
   const graph = [
-    ORGANIZATION,
+    ...PUBLICATION_GRAPH,
     {
       '@type': 'Article',
       '@id': `${url}#article`,
@@ -827,7 +865,7 @@ export function digestPage(chrome, entry, data, entries, sponsor = '') {
       url,
       mainEntityOfPage: url,
       image: `${SITE}/assets/og-preview.png`,
-      author: { '@id': ORGANIZATION['@id'] },
+      author: CURATOR,
       publisher: { '@id': ORGANIZATION['@id'] },
       isPartOf: { '@type': 'CollectionPage', '@id': `${SITE}/digests#page`, url: `${SITE}/digests` },
     },
@@ -1128,7 +1166,7 @@ function localeName(region, language) {
 // configuration, so a new feed shows up here on the next static build.
 export function methodologyPage(chrome) {
   const url = `${SITE}/methodology`;
-  const news = NEWS_FEEDS.map((feed) => ({ name: feed.name, url: feed.url }));
+  const news = NEWS_FEEDS.map(({ name, pageUrl, url }) => ({ name, url: pageUrl || url }));
   const reviews = REVIEW_FEEDS.map((feed) => ({ name: feed.name, url: feed.url }));
   const papers = ARXIV_CATEGORIES.map((code) => ({ name: code, url: `https://arxiv.org/list/${code}/recent` }));
   const reddit = SUBREDDITS.map((name) => ({ name: `r/${name}`, url: `https://www.reddit.com/r/${name}/` }));
@@ -1145,6 +1183,7 @@ export function methodologyPage(chrome) {
       <div class="issue-body blog-body">
         <h2>Who picks</h2>
         <p>Signal Tech is a human-curated aggregation desk for people who build and buy AI systems, chips and developer tools. Innocent Ncube, based in Poland, makes the final selection and writes the commentary. Automation only brings candidates in and applies the pre-filters below.</p>
+        <p><a href="${HUB}">More about Innocent Ncube</a></p>
         <h2>What we cover</h2>
         <p>We cover AI engineering, chips and silicon, and developer tools. A news story is kept only when the headline or the short summary is clearly about that work: software and the tools people build with, machine learning, chips, data centres, or software security. Gaming, spaceflight, phones, and general consumer gadgets are not enough on their own. A funding story is kept only when it is also about something a builder would ship.</p>
         <p>We skip general AI hype that does not name a system, a chip, or a tool. We also skip pure promotion. Headlines about deals, coupons, discounts, and percent-off offers are dropped before they reach the page. There is no extra filter that tries to guess the tone of a product announcement beyond that.</p>
@@ -1195,7 +1234,7 @@ export function methodologyPage(chrome) {
       ${newsletterBox(chrome, 'methodology')}
     </article>`;
   const graph = [
-    ORGANIZATION,
+    ...PUBLICATION_GRAPH,
     {
       '@type': 'WebPage',
       '@id': `${url}#page`,
@@ -1482,9 +1521,18 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
   const latest = editions[0];
   const digestIndexContent = latest
     ? digestView(latest.entry, latest.data, builtDigests, digestSponsor, 'digest_index').main
-    : '<header class="publication-mast"><h1>Signal Weekly</h1><p>Weekly editions appear here after publication.</p></header>';
+    : `<header class="publication-mast"><h1>Signal Weekly</h1>${BYLINE}<p>Weekly editions appear here after publication.</p></header>`;
   const digestIndex = replaceBlock(digestIndexHtml, 'weekly', digestIndexContent, 'publication');
-  put('digests.html', replaceBlock(digestIndex, 'styles', `<link rel="stylesheet" href="${PUBLICATION_STYLE}">`, 'publication'));
+  const styledIndex = replaceBlock(digestIndex, 'styles', `<link rel="stylesheet" href="${PUBLICATION_STYLE}">`, 'publication');
+  put('digests.html', withPublicationGraph(styledIndex, {
+    '@type': 'CollectionPage',
+    '@id': `${SITE}/digests#page`,
+    name: 'Weekly digests',
+    url: `${SITE}/digests`,
+    isPartOf: { '@id': `${SITE}/#website` },
+    publisher: { '@id': ORGANIZATION['@id'] },
+    hasPart: builtDigests.map(({ id }) => ({ '@id': `${SITE}/digests/${id}#article` })),
+  }));
 
   const homeTemplates = ['sidebar', 'in-feed'].map((placement) => {
     const sponsor = activeSponsorSlot(placement);
@@ -1493,13 +1541,21 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
   const home = replaceBlock(htmlFile('index.html'), 'home-sponsors', homeTemplates);
   const homeStyles = replaceBlock(home, 'story-cards', `<link rel="stylesheet" href="${STORY_CARD_STYLE.slice(1)}">`, 'publication');
   const briefOffers = `<template id="signalBriefOffers" data-subscribe-url="${esc(subscribeUrl('signal_brief'))}" data-toolkit-url="/toolkit" data-toolkit-price="${esc(monetization.toolkit.price)}"></template>`;
-  put('index.html', replaceBlock(homeStyles, 'signal-brief', briefOffers));
+  put('index.html', withPublicationGraph(replaceBlock(homeStyles, 'signal-brief', briefOffers)));
 
   const cloudflareStatus = beacon
     ? '<p>Cloudflare Web Analytics is currently enabled on this site.</p>'
     : '<p>Cloudflare Web Analytics is currently disabled on this site.</p>';
   put('privacy.html', replaceBlock(htmlFile('privacy.html'), 'cloudflare-status', cloudflareStatus));
-  for (const file of ['404.html', 'about.html', 'contact.html', 'editorial.html', 'terms.html']) put(file, htmlFile(file));
+  for (const file of ['404.html', 'contact.html', 'editorial.html', 'terms.html']) put(file, htmlFile(file));
+  put('about.html', withPublicationGraph(htmlFile('about.html'), {
+    '@type': 'AboutPage',
+    '@id': `${SITE}/about#page`,
+    name: 'About Signal Tech',
+    url: `${SITE}/about`,
+    isPartOf: { '@id': `${SITE}/#website` },
+    about: [{ '@id': ORGANIZATION['@id'] }, CURATOR],
+  }));
 
   put('methodology.html', methodologyPage(chrome));
 

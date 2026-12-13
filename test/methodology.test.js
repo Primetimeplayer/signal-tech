@@ -17,7 +17,10 @@ test('methodology page lists configured sources and the real score', () => {
   assert.ok(html.includes(`News feeds (${NEWS_FEEDS.length})`));
   assert.equal(html.includes('nasa.gov'), false);
   assert.equal(html.includes('spacenews.com'), false);
-  for (const feed of NEWS_FEEDS) assert.ok(html.includes(feed.url), feed.name);
+  for (const feed of NEWS_FEEDS) {
+    assert.ok(html.includes(`href="${feed.pageUrl || feed.url}"`), feed.name);
+    if (feed.pageUrl) assert.ok(!html.includes(`href="${feed.url}"`), feed.name);
+  }
   for (const feed of REVIEW_FEEDS) assert.ok(html.includes(feed.url), feed.name);
   for (const code of CATEGORIES) assert.ok(html.includes(code), code);
   for (const sub of SUBREDDITS) assert.ok(html.includes(`r/${sub}`), sub);

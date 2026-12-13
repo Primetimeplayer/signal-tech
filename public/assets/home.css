@@ -7436,15 +7436,13 @@ main .grid,
   color: #fff;
 }
 
-/* This week's Signal. Fixed height so the strip does not push the feed when the issue loads. */
+/* Reserve space for the byline and two-line headlines while the issue loads. */
 #signalStrip {
   display: flex;
   align-items: center;
   gap: 16px;
   box-sizing: border-box;
-  height: 100px;
-  min-height: 100px;
-  max-height: 100px;
+  min-height: 126px;
   margin: 12px 0 0;
   padding: 10px 18px;
   overflow: hidden;
@@ -7989,6 +7987,27 @@ html:has(.signal-brief[open]) { overflow: hidden; }
 #signalStrip.has-newer {
   --signal-newer: var(--panel-raised);
   --signal-newer-edge: color-mix(in srgb, var(--line) 90%, transparent);
+}
+#signalStrip .signal-curator {
+  flex: none;
+  color: var(--text);
+  font-weight: 500;
+  letter-spacing: normal;
+}
+#signalStrip .signal-curator a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (min-width: 641px) and (max-width: 800px) {
+  #signalStrip .signal-kicker { flex-wrap: wrap; row-gap: 2px; }
+  #signalStrip .signal-curator { flex-basis: 100%; }
+}
+@media (min-width: 801px) {
+  #signalStrip .signal-curator::before {
+    content: ' · ';
+    white-space: pre;
+  }
 }
 #signalStrip .signal-kicker-meta:not(:empty)::before {
   content: ' · ';

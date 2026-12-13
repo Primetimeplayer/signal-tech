@@ -54,7 +54,8 @@ export const FEEDS = [
   { name: 'SemiAnalysis', category: 'news', url: 'https://semianalysis.com/feed/' },
   { name: 'SemiEngineering', category: 'news', url: 'https://semiengineering.com/feed/' },
   { name: 'OpenAI Blog', category: 'news', url: 'https://openai.com/blog/rss.xml' },
-  { name: 'Anthropic', category: 'news', url: 'https://www.anthropic.com/news/rss.xml' },
+  // The configured XML endpoint returns 404. Link readers to the newsroom on /methodology.
+  { name: 'Anthropic', category: 'news', url: 'https://www.anthropic.com/news/rss.xml', pageUrl: 'https://www.anthropic.com/news' },
   { name: 'NVIDIA Blog', category: 'news', url: 'https://blogs.nvidia.com/feed/' },
   { name: 'The Information', category: 'news', url: 'https://www.theinformation.com/feed' },
   // Additional news-rich sources

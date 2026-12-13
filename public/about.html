@@ -28,6 +28,75 @@
 <meta name="twitter:url" content="https://signaltechnews.com/about">
 <meta name="twitter:image" content="https://signaltechnews.com/assets/og-preview.png">
 <meta name="twitter:image:alt" content="Signal Tech">
+<!-- publication:schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://signaltechnews.com/#organization",
+      "name": "Signal Tech",
+      "url": "https://signaltechnews.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://signaltechnews.com/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://x.com/SignalTechNews",
+        "https://www.linkedin.com/company/signaltechnews",
+        "https://dailysignaltech.beehiiv.com"
+      ],
+      "founder": {
+        "@id": "https://innocentncube.com"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://signaltechnews.com/#website",
+      "name": "Signal Tech",
+      "description": "Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.",
+      "url": "https://signaltechnews.com",
+      "publisher": {
+        "@id": "https://innocentncube.com"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://innocentncube.com",
+      "name": "Innocent Ncube",
+      "url": "https://innocentncube.com",
+      "sameAs": [
+        "https://www.linkedin.com/in/MrInnocentN",
+        "https://github.com/Primetimeplayer",
+        "https://x.com/MrInnocentN",
+        "https://innocentncube.com",
+        "https://loftandledge.com"
+      ]
+    },
+    {
+      "@type": "AboutPage",
+      "@id": "https://signaltechnews.com/about#page",
+      "name": "About Signal Tech",
+      "url": "https://signaltechnews.com/about",
+      "isPartOf": {
+        "@id": "https://signaltechnews.com/#website"
+      },
+      "about": [
+        {
+          "@id": "https://signaltechnews.com/#organization"
+        },
+        {
+          "@id": "https://innocentncube.com"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- /publication:schema -->
 <link rel="icon" href="assets/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=2">
@@ -174,7 +243,7 @@
 </header>
 <article class="wrap" id="main" tabindex="-1">
   <h1>About Signal Tech</h1>
-  <p class="updated">Last updated 9 November 2026</p>
+  <p class="updated">Last updated 13 December 2026</p>
   <p>Signal Tech is a briefing for people who build and buy technology. It gathers AI engineering, chips, and developer tools into one page, with a Friday briefing for readers who want the week in one note.</p>
 
   <h2>Mission</h2>
@@ -196,7 +265,8 @@
   <p>Source lists and the rules for excerpts live in <code>scripts/</code>. Corrections and takedown requests go through the <a href="/contact">contact page</a>. The <a href="/editorial">editorial policy</a> describes attribution and fixes.</p>
 
   <h2>Who curates this</h2>
-  <p>Innocent Ncube, based in Poland, curates Signal Tech for people who build software, with a focus on AI engineering, chips, and developer tools. Contact: <a data-contact-email href="mailto:SignalTech.News@gmail.com">SignalTech.News@gmail.com</a>.</p>
+  <p>Innocent Ncube, based in Poland, curates Signal Tech for people who build software, with a focus on AI engineering, chips, and developer tools. <a href="https://innocentncube.com">More about Innocent Ncube</a>.</p>
+  <p>Contact: <a data-contact-email href="mailto:SignalTech.News@gmail.com">SignalTech.News@gmail.com</a>.</p>
 </article>
 <section class="signup" aria-labelledby="newsletterTitle">
   <div class="wrap">
@@ -211,7 +281,8 @@
 </section>
 <footer>
   <div class="wrap">
-    <p class="footer-contact">Contact: <a data-contact-email href="mailto:SignalTech.News@gmail.com">SignalTech.News@gmail.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
+    <p class="footer-contact"><a href="https://innocentncube.com">More about Innocent Ncube</a>.</p>
+  <p>Contact: <a data-contact-email href="mailto:SignalTech.News@gmail.com">SignalTech.News@gmail.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
     <nav class="footer-legal" aria-label="Publication">
       <a href="/issues">Newsletter archive</a>
       <a href="/blog">Blog</a>

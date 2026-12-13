@@ -52,6 +52,7 @@
 <meta name="twitter:image:alt" content="Signal Tech">
 
 <!-- Structured data -->
+<!-- publication:schema -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -60,7 +61,7 @@
       "@type": "NewsMediaOrganization",
       "@id": "https://signaltechnews.com/#organization",
       "name": "Signal Tech",
-      "url": "https://signaltechnews.com/",
+      "url": "https://signaltechnews.com",
       "logo": {
         "@type": "ImageObject",
         "url": "https://signaltechnews.com/assets/icon-512.png",
@@ -71,21 +72,38 @@
         "https://x.com/SignalTechNews",
         "https://www.linkedin.com/company/signaltechnews",
         "https://dailysignaltech.beehiiv.com"
-      ]
+      ],
+      "founder": {
+        "@id": "https://innocentncube.com"
+      }
     },
     {
       "@type": "WebSite",
       "@id": "https://signaltechnews.com/#website",
       "name": "Signal Tech",
       "description": "Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.",
-      "url": "https://signaltechnews.com/",
+      "url": "https://signaltechnews.com",
       "publisher": {
-        "@id": "https://signaltechnews.com/#organization"
+        "@id": "https://innocentncube.com"
       }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://innocentncube.com",
+      "name": "Innocent Ncube",
+      "url": "https://innocentncube.com",
+      "sameAs": [
+        "https://www.linkedin.com/in/MrInnocentN",
+        "https://github.com/Primetimeplayer",
+        "https://x.com/MrInnocentN",
+        "https://innocentncube.com",
+        "https://loftandledge.com"
+      ]
     }
   ]
 }
 </script>
+<!-- /publication:schema -->
 
 <link rel="icon" href="assets/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
@@ -153,7 +171,7 @@
   #topicBar{min-height:40px;margin:0 0 8px}
   #topicBar .top-nav,#topicBar .top-nav-section{display:flex;flex-flow:row nowrap;align-items:center;gap:6px;overflow:hidden}
   #topicBar .filter{flex:0 0 auto;white-space:nowrap}
-  #signalStrip{display:flex;align-items:center;gap:16px;box-sizing:border-box;height:100px;min-height:100px;max-height:100px;margin:12px 0 0;padding:10px 18px;overflow:hidden;background:var(--panel-raised);color:var(--text);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px}
+  #signalStrip{display:flex;align-items:center;gap:16px;box-sizing:border-box;min-height:126px;margin:12px 0 0;padding:10px 18px;overflow:hidden;background:var(--panel-raised);color:var(--text);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px}
   #signalStrip .signal-main{flex:1 1 auto;min-width:0}
   #signalStrip .signal-kicker{margin:0;color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.04em;line-height:1.2;white-space:nowrap}
   #signalStrip .signal-title{margin:0;font-size:18px;line-height:1.15;white-space:nowrap}
@@ -641,6 +659,7 @@
       <p class="signal-kicker">
         <span class="signal-kicker-label" id="signalKickerLabel" data-i18n="signalKicker">Our take · This week's Signal</span>
         <span class="signal-kicker-meta" id="signalMeta"></span>
+        <span class="signal-curator">Curated by <a href="/about">Innocent Ncube</a></span>
       </p>
       <h2 class="signal-title" id="signalTitle"></h2>
       <div class="signal-stories" id="signalStories"></div>

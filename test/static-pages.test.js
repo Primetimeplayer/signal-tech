@@ -125,3 +125,40 @@ test('Gumroad checkout links set wanted=true and keep other query parameters', (
   assert.equal(url.searchParams.get('ref'), 'guide');
   assert.deepEqual(url.searchParams.getAll('wanted'), ['true']);
 });
+
+test('static bylines and the publication graph agree on the curator', () => {
+  const hub = 'https://innocentncube.com';
+  const root = new URL('../public/', import.meta.url);
+  const archives = ['issues', 'digests'];
+  const editions = archives.flatMap((folder) => fs.readdirSync(new URL(folder, root))
+    .filter((name) => name.endsWith('.html')).map((name) => folder + '/' + name));
+  const pages = ['index.html', 'about.html', 'methodology.html', 'issues.html', 'digests.html', ...editions];
+  for (const file of pages) {
+    const html = fs.readFileSync(new URL(file, root), 'utf8');
+    const scripts = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    assert.equal(scripts.length, 1, file);
+    const graph = JSON.parse(scripts[0][1])['@graph'];
+    const node = (type) => graph.find((item) => item['@type'] === type);
+    assert.equal(node('Person')['@id'], hub, file);
+    assert.equal(node('Person').name, 'Innocent Ncube', file);
+    for (const url of ['https://www.linkedin.com/in/MrInnocentN', 'https://github.com/Primetimeplayer', 'https://x.com/MrInnocentN', hub, 'https://loftandledge.com']) {
+      assert.ok(node('Person').sameAs.includes(url), file);
+    }
+    assert.ok(node('NewsMediaOrganization').sameAs.includes('https://x.com/SignalTechNews'), file);
+    assert.ok(!node('Person').sameAs.includes('https://x.com/SignalTechNews'), file);
+    assert.deepEqual(node('NewsMediaOrganization').founder, { '@id': hub }, file);
+    assert.deepEqual(node('WebSite').publisher, { '@id': hub }, file);
+    if (file === 'index.html') {
+      const strip = html.match(/<section class="signal-strip"[^>]*>[\s\S]*?<\/section>/)[0];
+      assert.ok(strip.includes('Curated by <a href="/about">Innocent Ncube</a>'));
+    } else if (file === 'about.html' || file === 'methodology.html') {
+      assert.ok(html.includes(`<a href="${hub}">More about Innocent Ncube</a>`), file);
+    } else {
+      assert.ok(html.includes('By <a href="/about">Innocent Ncube</a> · Software Engineer &amp; Curator'), file);
+      if (editions.includes(file)) {
+        assert.deepEqual(node('Article').author, { '@id': hub }, file);
+        assert.equal(node('Article').publisher['@id'], node('NewsMediaOrganization')['@id'], file);
+      }
+    }
+  }
+});
