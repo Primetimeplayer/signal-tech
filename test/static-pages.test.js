@@ -127,7 +127,7 @@ test('Gumroad checkout links set wanted=true and keep other query parameters', (
 });
 
 test('static bylines and the publication graph agree on the curator', () => {
-  const hub = 'https://innocentncube.com';
+  const hub = 'https://innocentncube.pages.dev';
   const root = new URL('../public/', import.meta.url);
   const archives = ['issues', 'digests'];
   const editions = archives.flatMap((folder) => fs.readdirSync(new URL(folder, root))

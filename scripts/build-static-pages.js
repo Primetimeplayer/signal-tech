@@ -75,7 +75,7 @@ export const ORGANIZATION = {
   sameAs: ['https://x.com/SignalTechNews', 'https://www.linkedin.com/company/signaltechnews', NEWSLETTER],
 };
 
-const HUB = 'https://innocentncube.com';
+const HUB = 'https://innocentncube.pages.dev';
 const CURATOR = { '@id': HUB };
 const BYLINE = '<p class="page-sub">By <a href="/about">Innocent Ncube</a> · Software Engineer &amp; Curator</p>';
 const PUBLICATION_GRAPH = [
