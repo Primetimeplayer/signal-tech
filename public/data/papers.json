@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-13T15:02:00.390Z",
+  "updated": "2026-12-14T01:05:56.537Z",
   "count": 20,
   "items": [
     {
       "title": "MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search",
-      "summary": "MI-MMSearch introduces a multi-image benchmark to evaluate multimodal LLMs’ reasoning when using external search tools for visual question answering.",
+      "summary": "The paper introduces MI-MMSearch, a benchmark using multiple images to evaluate multimodal LLMs’ reasoning when searching and answering visual queries.",
       "link": "http://arxiv.org/abs/2612.17347v1",
       "published": "2026-12-10T18:59:59Z",
       "authors": [
@@ -22,11 +22,11 @@
         "cs.AI",
         "cs.IR"
       ],
-      "whyItMatters": "It pushes models beyond single-image limits, encouraging deeper visual understanding and richer multimodal retrieval capabilities."
+      "whyItMatters": "It pushes multimodal models toward deeper visual reasoning, useful for advanced AI assistants."
     },
     {
       "title": "SoPhy: Physically Plausible Video Generation via Self-Distillation",
-      "summary": "SoPhy uses self-distillation to embed physical plausibility into video diffusion models, improving motion and interaction realism without external pretrained models.",
+      "summary": "SoPhy uses self-distillation to make video diffusion models generate physically plausible motion and interactions without external pretrained models.",
       "link": "http://arxiv.org/abs/2612.17344v1",
       "published": "2026-12-10T18:59:55Z",
       "authors": [
@@ -40,11 +40,11 @@
         "cs.CV",
         "cs.LG"
       ],
-      "whyItMatters": "Tech-savvy readers benefit from more realistic, physics‑consistent synthetic videos for gaming, simulation, and AR/VR applications."
+      "whyItMatters": "It improves realism in AI-generated videos, benefiting gaming, simulation, and virtual production."
     },
     {
       "title": "Learning Electron Densities for Quantum-Informed Modeling of Biological Systems",
-      "summary": "The article discusses using machine learning to predict electron densities for quantum-informed modeling of biological systems, aiming to reduce computational cost.",
+      "summary": "The paper presents a machine‑learning approach to predict electron densities, enabling faster quantum‑informed simulations of biological systems.",
       "link": "http://arxiv.org/abs/2612.17340v1",
       "published": "2026-12-10T18:59:51Z",
       "authors": [
@@ -67,11 +67,11 @@
         "cs.LG",
         "q-bio.BM"
       ],
-      "whyItMatters": "Tech-savvy readers care because faster density predictions enable larger, longer biological simulations with quantum accuracy."
+      "whyItMatters": "It could accelerate accurate modeling of large biomolecules, benefiting drug design and materials science."
     },
     {
       "title": "Agentic Video Motion Editing with Point Tracks",
-      "summary": "The paper introduces an agentic framework that uses point tracks to enable text-driven edits of video motion, altering actions while preserving other visual elements.",
+      "summary": "The article introduces an agentic framework that uses point tracks for text-driven video motion editing, enabling changes in actions while preserving the rest of the footage.",
       "link": "http://arxiv.org/abs/2612.17336v1",
       "published": "2026-12-10T18:59:33Z",
       "authors": [
@@ -88,11 +88,11 @@
         "cs.CV",
         "cs.AI"
       ],
-      "whyItMatters": "Tech-savvy readers care because it improves precise, controllable video editing beyond current models."
+      "whyItMatters": "It offers precise, event-level edits, improving creative control for filmmakers and content creators."
     },
     {
       "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
-      "summary": "Mini-Frontier-Lab tests whether AI agents can autonomously build and train large language models, simulating the full development cycle of frontier models.",
+      "summary": "Mini-Frontier-Lab benchmarks recursive self‑improvement by simulating the full development cycle of large AI models.",
       "link": "http://arxiv.org/abs/2612.17333v1",
       "published": "2026-12-10T18:59:30Z",
       "authors": [
@@ -125,11 +125,11 @@
       "categories": [
         "cs.AI"
       ],
-      "whyItMatters": "It shows how far recursive self‑improvement can go, informing future AI safety and resource planning."
+      "whyItMatters": "It reveals how AI can autonomously advance itself, impacting future research and deployment strategies."
     },
     {
       "title": "Cognitive Zeitgeist: Interactive Framework to map how Tools impact Humans",
-      "summary": "The article introduces an interactive framework that maps how tools influence human cognition and social interaction.",
+      "summary": "The article discusses an interactive framework that maps how tools influence human cognition and social interaction.",
       "link": "http://arxiv.org/abs/2612.17326v1",
       "published": "2026-12-10T18:58:48Z",
       "authors": [
@@ -142,11 +142,11 @@
         "cs.HC",
         "cs.AI"
       ],
-      "whyItMatters": "Understanding tool impact helps tech-savvy readers design better, more supportive AI and digital interfaces."
+      "whyItMatters": "Understanding tool impact helps tech-savvy readers design better, more cognitively friendly interfaces."
     },
     {
       "title": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
-      "summary": "PhysHow teaches robots to learn physical procedures by grounding written instructions in real-world experiments, overcoming the lack of testable feedback in physical tasks.",
+      "summary": "PhysHow teaches robots to learn physical procedures by grounding written instructions into real-world experiments, overcoming the lack of automated tests.",
       "link": "http://arxiv.org/abs/2612.17324v1",
       "published": "2026-12-10T18:58:45Z",
       "authors": [
@@ -165,11 +165,11 @@
         "cs.RO",
         "cs.AI"
       ],
-      "whyItMatters": "It enables AI to acquire practical skills from online guides, expanding automation beyond software into tangible, real-world environments."
+      "whyItMatters": "It enables faster, more reliable robot learning for tasks that rely on nuanced physical interactions."
     },
     {
       "title": "Multi-Objective Layout Optimization for Multi-Robot Coordination in Automated Warehouse",
-      "summary": "The paper tackles optimizing warehouse layouts for multiple robots, balancing throughput and storage capacity in large-scale automated systems.",
+      "summary": "The paper tackles optimizing warehouse layouts for many robots, balancing multiple objectives beyond throughput while considering storage capacity constraints.",
       "link": "http://arxiv.org/abs/2612.17322v1",
       "published": "2026-12-10T18:58:23Z",
       "authors": [
@@ -185,11 +185,11 @@
         "cs.AI",
         "cs.NE"
       ],
-      "whyItMatters": "It offers insights to boost efficiency and reduce operational costs in high-volume robotic warehouses."
+      "whyItMatters": "Improving layout design can boost robot efficiency and reduce operational costs in large-scale automated warehouses."
     },
     {
       "title": "A reliable AI-powered Kaplan-Meier estimator",
-      "summary": "The article presents an AI-enhanced Kaplan-Meier estimator that uses additional covariate data to improve survival analysis when patient enrollment is low.",
+      "summary": "The article presents an AI‑enhanced Kaplan‑Meier estimator that uses additional covariate data to improve survival analysis when patient enrollment is limited.",
       "link": "http://arxiv.org/abs/2612.17321v1",
       "published": "2026-12-10T18:58:07Z",
       "authors": [
@@ -202,11 +202,11 @@
         "stat.ML",
         "cs.LG"
       ],
-      "whyItMatters": "It can boost clinical trial power and accelerate drug development by leveraging broader population data."
+      "whyItMatters": "Tech‑savvy readers care because it boosts trial efficiency and statistical power using AI on sparse data."
     },
     {
       "title": "On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models",
-      "summary": "On-policy self-distillation lets a model learn from a privileged copy, often outperforming RL and shortening reasoning, though it can truncate reasoning on some tasks.",
+      "summary": "On-policy self-distillation lets a model learn from a privileged copy, matching or beating RL while shortening reasoning, though it can sometimes truncate explanations.",
       "link": "http://arxiv.org/abs/2612.17319v1",
       "published": "2026-12-10T18:57:36Z",
       "authors": [
@@ -220,11 +220,11 @@
         "cs.AI",
         "cs.CL"
       ],
-      "whyItMatters": "It offers a simpler, reward-free way to boost model performance and efficiency."
+      "whyItMatters": "It offers a simpler, reward-free way to improve reasoning efficiency in AI systems."
     },
     {
       "title": "Scaling Backward-Differentiable Beam Dynamics Simulations with the Adjoint Method: Reversibility Is All You Need",
-      "summary": "The paper shows how to use the adjoint method to compute gradients in beam dynamics simulations without storing all intermediate states, reducing memory usage.",
+      "summary": "The paper shows that backward‑differentiable beam dynamics can be made memory‑efficient by using reversibility instead of storing all intermediate states.",
       "link": "http://arxiv.org/abs/2612.17314v1",
       "published": "2026-12-10T18:56:30Z",
       "authors": [
@@ -236,11 +236,11 @@
         "cs.LG",
         "physics.comp-ph"
       ],
-      "whyItMatters": "It enables efficient inverse design and digital twins for particle accelerators, saving memory and speeding up optimization."
+      "whyItMatters": "Tech‑savvy readers care because it enables scalable gradient‑based optimization for accelerator design and control."
     },
     {
       "title": "Learning Without Looking Back: Spherical Prototype Routing and Chebyshev Adaptation for Domain-Incremental Learning",
-      "summary": "ScePA introduces a rehearsal-free method for domain-incremental learning using spherical prototype routing and efficient adaptation.",
+      "summary": "ScePA is a rehearsal-free method for domain-incremental learning that uses spherical prototype routing and Chebyshev adaptation to avoid forgetting without domain labels.",
       "link": "http://arxiv.org/abs/2612.17312v1",
       "published": "2026-12-10T18:56:02Z",
       "authors": [
@@ -252,7 +252,7 @@
         "cs.AI",
         "cs.LG"
       ],
-      "whyItMatters": "It enables continuous learning without forgetting, useful for evolving AI systems that must handle new data streams."
+      "whyItMatters": "It offers efficient continual learning without storing past data, appealing for edge devices and privacy-sensitive applications."
     },
     {
       "title": "Smoke on the AI Waters: Benevolent Intentions, Unintended Consequences. A Perspective on AI Alignment through Representational Shifts",
