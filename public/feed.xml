@@ -5,13 +5,21 @@
     <link>https://signaltechnews.com/</link>
     <description>The Signal Tech newsletter, weekly digests and original blog guides: AI engineering, chips and dev tools in plain English.</description>
     <language>en-gb</language>
-    <lastBuildDate>Fri, 11 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 09:00:00 GMT</lastBuildDate>
     <atom:link href="https://signaltechnews.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://signaltechnews.com/assets/icon-192.png</url>
       <title>Signal Tech</title>
       <link>https://signaltechnews.com/</link>
     </image>
+    <item>
+      <title>Dependency Cooldowns: Wait a Few Days Before Adopting New Package Versions</title>
+      <link>https://signaltechnews.com/blog/dependency-cooldowns-cargo-npm-python</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/dependency-cooldowns-cargo-npm-python</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>Set a minimum release age for Cargo, Dependabot, pnpm and uv, keep an escape hatch for urgent fixes and review what each cooldown holds back.</description>
+    </item>
     <item>
       <title>How to Build a Small Eval Set for an LLM Feature Before You Ship It</title>
       <link>https://signaltechnews.com/blog/small-eval-set-for-an-llm-feature</link>

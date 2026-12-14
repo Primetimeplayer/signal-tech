@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-14T06:46:18.934Z",
+  "updated": "2026-12-14T19:36:35.949Z",
   "count": 20,
   "items": [
     {
       "title": "SCHetch: Benchmarking VLMs for Verifiable PCB Schematic Reconstruction from Images",
-      "summary": "SCHetch benchmarks VLMs on reconstructing PCB schematics from images using 2171 real hardware samples.",
+      "summary": "Vision-language models (VLMs) have made promising progress in visual understanding, but it remains under-explored how well they can understand complex visual artifacts and construct practical engineering designs. We introduce SCHetch, a benchmark for verifiable printed circuit board (PCB) schematic reconstruction from images, which comprises 2171 samples from real hardware designs. Reconstructing…",
       "link": "http://arxiv.org/abs/2612.19037v1",
       "published": "2026-12-11T18:59:57Z",
       "authors": [
@@ -16,12 +16,11 @@
       "categories": [
         "cs.CV",
         "cs.AI"
-      ],
-      "whyItMatters": "It tests VLMs on complex engineering tasks, informing their practical design‑automation potential."
+      ]
     },
     {
       "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
-      "summary": "PLAMI merges vision-language-action models with general-purpose agents to create robot agents capable of long-horizon manipulation by coordinating execution, feedback, and recovery.",
+      "summary": "The paper proposes PLAMI, a hybrid system that blends vision‑language‑action models with general‑purpose reasoning to enable efficient long‑horizon robotic manipulation.",
       "link": "http://arxiv.org/abs/2612.19034v1",
       "published": "2026-12-11T18:59:41Z",
       "authors": [
@@ -36,11 +35,11 @@
         "cs.AI",
         "cs.CV"
       ],
-      "whyItMatters": "Tech-savvy readers care because it reduces inference overhead while enabling robust, long-term robotic tasks."
+      "whyItMatters": "Tech‑savvy readers care because it reduces inference cost while improving robot autonomy over extended tasks."
     },
     {
       "title": "Beyond Compliance: Norm Internalisation in Multi-Agent Systems",
-      "summary": "The article investigates how learning agents in multi-agent systems can internalise social norms beyond mere compliance with sanctions, examining different sanctioning regimes.",
+      "summary": "Social norms in multi-agent systems specify expected behaviours, and sanctions promote compliance with them. However, compliance under enforcement does not imply internalisation. A norm is internalised when agents continue to follow it after enforcement stops. We ask whether, and under what sanctioning regimes, learning agents can internalise a norm. We compare centralised individual sanctions…",
       "link": "http://arxiv.org/abs/2612.19031v1",
       "published": "2026-12-11T18:59:07Z",
       "authors": [
@@ -51,12 +50,11 @@
       "categories": [
         "cs.MA",
         "cs.AI"
-      ],
-      "whyItMatters": "Understanding norm internalisation helps design AI that behaves ethically even without external enforcement."
+      ]
     },
     {
       "title": "EigenMark : Robust and Undetectable Image Watermarking",
-      "summary": "EigenMark is a watermarking method for diffusion models that resists common edits like crop‑resize by embedding hidden signals in high‑dimensional latent space.",
+      "summary": "EigenMark is a watermarking method for diffusion models that remains robust yet computationally undetectable, even after edits like crop-resize.",
       "link": "http://arxiv.org/abs/2612.19030v1",
       "published": "2026-12-11T18:59:06Z",
       "authors": [
@@ -70,11 +68,11 @@
         "cs.AI",
         "cs.LG"
       ],
-      "whyItMatters": "It protects image ownership while remaining invisible and robust to typical transformations, a key concern for AI‑generated media."
+      "whyItMatters": "Tech-savvy readers care because it protects image ownership while resisting common manipulation attacks."
     },
     {
       "title": "Paradifferential Neural Operators: Better Call Bony for Non-Linear PDEs",
-      "summary": "ParaNO is a Fourier-based neural operator designed to accurately model complex nonlinear PDE interactions.",
+      "summary": "Neural Operators have emerged as powerful architectures for learning mappings between infinite-dimensional function spaces. While predominantly deployed as PDE surrogates, their broader promise in data-driven AI for Science requires models capable of rigorously resolving complex non-linear interactions. To address this, we introduce ParaNO, a Fourier-based neural operator grounded in…",
       "link": "http://arxiv.org/abs/2612.19029v1",
       "published": "2026-12-11T18:59:04Z",
       "authors": [
@@ -86,12 +84,11 @@
       ],
       "categories": [
         "cs.LG"
-      ],
-      "whyItMatters": "It offers more rigorous, data-driven solutions for scientists tackling nonlinear dynamics."
+      ]
     },
     {
       "title": "True Friends: Cross-Lingual Alignment for Similar Words in Subword, Character-Based and PIXEL Models",
-      "summary": "The paper examines how subword, character, and pixel-based tokenizers align similar words across languages and scripts.",
+      "summary": "The paper examines how subword, character, and pixel-based tokenizers influence cross-lingual alignment of visually similar words across scripts.",
       "link": "http://arxiv.org/abs/2612.19027v1",
       "published": "2026-12-11T18:58:56Z",
       "authors": [
@@ -100,11 +97,11 @@
       "categories": [
         "cs.CL"
       ],
-      "whyItMatters": "It informs better multilingual model design for handling orthographic variation."
+      "whyItMatters": "Understanding tokenizer impact helps improve multilingual NLP models and cross-script transfer learning."
     },
     {
       "title": "AτA: A Benchmark for Multi-Agent Interaction in Agentic Economies",
-      "summary": "The paper introduces AτA, a benchmark assessing multi-agent interactions in agentic economies, highlighting limitations of single-user tests for real-world marketplace deployment.",
+      "summary": "Agents will increasingly take on economically impactful, long-horizon tasks, but most current benchmarks evaluate them in isolated interactions with a single user. While such evaluations are useful for measuring whether agents can accurately accomplish tasks, they fail to capture the broader impact of deploying these agents in real-world marketplaces. In real markets, task completion alone is not…",
       "link": "http://arxiv.org/abs/2612.19026v1",
       "published": "2026-12-11T18:58:44Z",
       "authors": [
@@ -122,12 +119,11 @@
       "categories": [
         "cs.MA",
         "cs.AI"
-      ],
-      "whyItMatters": "Tech-savvy readers care because it reveals how agents perform collaboratively, affecting economic outcomes and marketplace efficiency."
+      ]
     },
     {
       "title": "PolyCoSci: A Recurrent Agent Harness for Polymer Discovery with Molecular Dynamics",
-      "summary": "PolyCoSci presents a recurrent agent that guides molecular dynamics simulations to discover high‑thermal‑conductivity polymers efficiently.",
+      "summary": "The article presents PolyCoSci, a recurrent agent that guides molecular dynamics simulations to discover polymers with improved thermal conductivity.",
       "link": "http://arxiv.org/abs/2612.19022v1",
       "published": "2026-12-11T18:57:36Z",
       "authors": [
@@ -145,11 +141,11 @@
       "categories": [
         "cs.AI"
       ],
-      "whyItMatters": "It speeds up polymer design, saving time and computational cost for researchers targeting better heat‑transfer materials."
+      "whyItMatters": "It speeds up polymer design, saving time and computational cost for engineers seeking high‑performance thermal materials."
     },
     {
       "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
-      "summary": "HarnessKG introduces a hypergraph-based memory system to give LLMs persistent, auditable context, improving reasoning and continuous learning.",
+      "summary": "Large language models (LLMs) have demonstrated remarkable capabilities, but continue to exhibit structural limitations. They do not inherently learn continuously or maintain persistent memory, and their reasoning can be limited and difficult to audit. The performance of LLM-based systems depends both on model weights and on their harness, the set of mechanisms that determines what information is…",
       "link": "http://arxiv.org/abs/2612.19018v1",
       "published": "2026-12-11T18:56:09Z",
       "authors": [
@@ -160,12 +156,11 @@
       "categories": [
         "cs.AI",
         "cs.LG"
-      ],
-      "whyItMatters": "It enhances LLM reliability and transparency, key for developers building dependable AI applications."
+      ]
     },
     {
       "title": "Mathematica Incognita: Characterizing Open-Ended Mathematical Exploration in Language Models",
-      "summary": "The paper studies how language models can perform open-ended mathematical exploration, theory building, and question generation beyond traditional problem solving.",
+      "summary": "The paper studies how language models can engage in open-ended mathematical exploration, theory building, and question generation, beyond traditional problem solving.",
       "link": "http://arxiv.org/abs/2612.19017v1",
       "published": "2026-12-11T18:56:07Z",
       "authors": [
@@ -175,11 +170,11 @@
       "categories": [
         "cs.AI"
       ],
-      "whyItMatters": "It reveals new ways for AI to contribute to mathematical research and innovation."
+      "whyItMatters": "Tech-savvy readers care because it expands AI’s research potential and could accelerate discovery in math and related fields."
     },
     {
       "title": "SSTC: Towards a Fundamental Understanding of Sample-Specific and Sample-Agnostic Triggers in Backdoor Attacks",
-      "summary": "The paper argues that current backdoor attack studies ignore trigger sample‑specificity, leading to incomplete and potentially misleading comparisons.",
+      "summary": "Existing backdoor attack evaluation paradigms primarily analyze the relationship among attack success rate, poisoning rate, and perturbation intensity, while largely overlooking the sample-specificity of triggers. Neglecting this factor can render comparisons between attacks incomplete and potentially misleading, since differences in input-dependent behavior which influence the learnability of…",
       "link": "http://arxiv.org/abs/2612.19015v1",
       "published": "2026-12-11T18:55:43Z",
       "authors": [
@@ -192,12 +187,11 @@
         "cs.CR",
         "cs.AI",
         "cs.LG"
-      ],
-      "whyItMatters": "Understanding trigger variability is crucial for accurately assessing attack robustness and designing effective defenses."
+      ]
     },
     {
       "title": "L2Ofor2SP: Learning-to-Optimize for Two-stage Stochastic Programs with Continuous Recourse",
-      "summary": "The paper introduces a graph neural network framework that predicts scores or solutions for binary first-stage decisions in two-stage stochastic programs with continuous recourse, enabling surrogate optimization.",
+      "summary": "A learning framework uses graph neural networks to predict scores or solutions for binary first-stage decisions in two-stage stochastic programs with continuous recourse.",
       "link": "http://arxiv.org/abs/2612.18998v1",
       "published": "2026-12-11T18:48:56Z",
       "authors": [
@@ -210,7 +204,7 @@
         "math.OC",
         "cs.LG"
       ],
-      "whyItMatters": "It offers faster, data-driven decision-making for complex stochastic optimization problems in tech operations."
+      "whyItMatters": "It speeds up solving complex stochastic optimization problems by leveraging learned surrogate objectives."
     },
     {
       "title": "Topology Governs Steerability: Geometry and Causal Control of Physical Variables in V-JEPA 2",

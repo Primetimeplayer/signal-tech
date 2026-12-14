@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>
+  // Apply the saved theme before first paint (same key and default as home).
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('signal-theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<!-- Google tag (gtag.js). Loaded only after Accept All, including on later visits. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.loadSignalAnalytics = function () {
+    if (window.__signalGaLoaded) return;
+    window.__signalGaLoaded = true;
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-X1DTQNYD9T';
+    document.head.appendChild(script);
+    gtag('js', new Date());
+    gtag('config', 'G-X1DTQNYD9T');
+  };
+  try {
+    if (localStorage.getItem('signal_tech_cookie_consent') === 'all') window.loadSignalAnalytics();
+  } catch (e) {}
+</script>
+<title>Dependency Cooldowns: Wait a Few Days Before Adopting New Package Versions — Signal Tech</title>
+<script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;75d9d356b58a40e4b3f300a3970a1902&quot;,&quot;spa&quot;:false}"></script>
+<meta name="description" content="Set a minimum release age for Cargo, Dependabot, pnpm and uv, keep an escape hatch for urgent fixes and review what each cooldown holds back.">
+<meta name="author" content="Signal Tech">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://signaltechnews.com/blog/dependency-cooldowns-cargo-npm-python">
+<link rel="alternate" type="application/rss+xml" title="Signal Tech: newsletter issues and weekly digests" href="https://signaltechnews.com/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Signal Tech">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Dependency Cooldowns: Wait a Few Days Before Adopting New Package Versions — Signal Tech">
+<meta property="og:description" content="Set a minimum release age for Cargo, Dependabot, pnpm and uv, keep an escape hatch for urgent fixes and review what each cooldown holds back.">
+<meta property="og:url" content="https://signaltechnews.com/blog/dependency-cooldowns-cargo-npm-python">
+<meta property="og:image" content="https://signaltechnews.com/assets/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SignalTechNews">
+<meta name="twitter:title" content="Dependency Cooldowns: Wait a Few Days Before Adopting New Package Versions — Signal Tech">
+<meta name="twitter:description" content="Set a minimum release age for Cargo, Dependabot, pnpm and uv, keep an escape hatch for urgent fixes and review what each cooldown holds back.">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/og-preview.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://signaltechnews.com/#organization",
+      "name": "Signal Tech",
+      "url": "https://signaltechnews.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://signaltechnews.com/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://x.com/SignalTechNews",
+        "https://www.linkedin.com/company/signaltechnews",
+        "https://dailysignaltech.beehiiv.com"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://signaltechnews.com/blog/dependency-cooldowns-cargo-npm-python#post",
+      "headline": "Dependency Cooldowns: Wait a Few Days Before Adopting New Package Versions",
+      "description": "Set a minimum release age for Cargo, Dependabot, pnpm and uv, keep an escape hatch for urgent fixes and review what each cooldown holds back.",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "inLanguage": "en-GB",
+      "url": "https://signaltechnews.com/blog/dependency-cooldowns-cargo-npm-python",
+      "image": "https://signaltechnews.com/assets/og-preview.png",
+      "author": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://signaltechnews.com/blog#page",
+        "url": "https://signaltechnews.com/blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://signaltechnews.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://signaltechnews.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Dependency Cooldowns: Wait a Few Days Before Adopting New Package Versions",
+          "item": "https://signaltechnews.com/blog/dependency-cooldowns-cargo-npm-python"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/assets/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/home.css">
+<link rel="stylesheet" href="/assets/pages.css">
+<link rel="stylesheet" href="/assets/story-cards.css?v=26b02110de58">
+<link rel="stylesheet" href="/assets/publication.css?v=59077b2ddc54">
+</head>
+<body class="site-page blog-post publication-page">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="mast">
+  <div class="wrap">
+    <div class="mast-row">
+      <a href="/" class="wordmark" aria-label="Signal Tech home">
+        <img class="wordmark-mark" src="/assets/wordmark-s.svg?v=2" width="30" height="30" alt="">
+        <span>Tech</span>
+      </a>
+      <div class="mast-right">
+        <a class="mast-link" href="/digests">Digests</a>
+        <a class="mast-link" href="/blog" aria-current="location">Blog</a>
+        <a class="mast-link" href="/engine">Engine</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="mast-account" id="accountBtn" data-account-btn aria-label="Log in to sync saved stories" title="Sign in with Google">
+          <span class="account-pill">
+            <svg class="account-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+            <span class="account-label">Log in</span>
+          </span>
+        </button>
+      </div>
+    </div>
+    <p class="tagline">Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.</p>
+  </div>
+</div>
+
+<div class="wrap page-wrap">
+  <main class="page-main" id="main" tabindex="-1">
+<article class="guide-article">
+    <header class="publication-mast guide-article-mast">
+      <a class="publication-link" href="/blog">&larr; Engineering guides</a>
+      <h1 class="page-title">Dependency Cooldowns: Wait a Few Days Before Adopting New Package Versions</h1>
+      <div class="guide-byline">
+        <span>Innocent Ncube, based in Poland</span>
+        <div class="guide-meta">
+    <span class="guide-topic">AI Agents &amp; APIs</span>
+    <time datetime="2026-12-14">14 Dec 2026</time>
+    <span class="guide-read-time">5 min read</span>
+  </div>
+      </div>
+    </header>
+    <div class="guide-reading-layout">
+      <div class="guide-reading">
+        <details class="guide-toc guide-toc-mobile"><summary>On this page</summary><nav aria-label="On this page"><ul><li class="guide-toc-level-2"><a href="#guide-1-decide-which-step-should-wait">1. Decide which step should wait</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-put-the-window-in-the-tool-that-enforces-it">2. Put the window in the tool that enforces it</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-make-an-exception-for-an-urgent-fix">3. Make an exception for an urgent fix</a></li>
+<li class="guide-toc-level-2"><a href="#guide-4-review-the-releases-the-window-holds-back">4. Review the releases the window holds back</a></li>
+<li class="guide-toc-level-2"><a href="#guide-dependency-cooldown-checklist">Dependency cooldown checklist</a></li></ul></nav></details>
+        <aside class="guide-takeaway" aria-labelledby="guide-takeaway-title">
+          <h2 id="guide-takeaway-title">Key takeaway</h2>
+          <p>Set a minimum release age for Cargo, Dependabot, pnpm and uv, keep an escape hatch for urgent fixes and review what each cooldown holds back.</p>
+        </aside>
+        <div class="issue-body blog-body">
+<p>A routine dependency update opens while your team is busy. CI turns green and the lockfile lands that morning. Later, the maintainer pulls the release. Your team has to work out where the version ran and how to get back to the last good lockfile.</p>
+<p>Give fresh releases an adoption window. Add the policy where your tools choose new versions or propose updates. Write down how you will handle an urgent patch before the first one falls inside the window.</p>
+<h2 id="guide-1-decide-which-step-should-wait">1. Decide which step should wait <a class="guide-anchor" href="#guide-1-decide-which-step-should-wait" aria-label="Link to 1. Decide which step should wait">#</a></h2>
+<p>A cooldown delays eligibility based on publication or upload time. That gives maintainers and other users a chance to find problems before you adopt a release. Treat the window as one check in your update process. Keep reviewing dependency changes, committing lockfiles where your project uses them and running your audits. A version can pass the age check and still need attention. <a href="https://docs.astral.sh/uv/concepts/resolution/" rel="noopener">uv resolution guide</a> · <a href="https://pnpm.io/settings/dependency-resolution" rel="noopener">pnpm resolution settings</a></p>
+<p>Decide whether you want to delay update pull requests, new resolutions, or both. Dependabot applies its policy when it proposes version updates. A resolver policy operates when the package manager selects eligible versions. That distinction matters when someone updates a dependency locally or an urgent fix arrives in an automated pull request. Try the rule in the same commands people use to change your lockfiles. <a href="https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference" rel="noopener">Dependabot options</a> · <a href="https://doc.rust-lang.org/cargo/reference/resolver.html" rel="noopener">Cargo resolver</a></p>
+<p>Check what happens to versions you already use. Cargo’s policy admits a young version already present in its lockfile. Treat rollout as a change to the update process and review the current dependency tree separately. If a version is already flagged for removal, use your incident or patch process on the existing lockfile. <a href="https://doc.rust-lang.org/cargo/reference/resolver.html" rel="noopener">Cargo resolver</a></p>
+<h2 id="guide-2-put-the-window-in-the-tool-that-enforces-it">2. Put the window in the tool that enforces it <a class="guide-anchor" href="#guide-2-put-the-window-in-the-tool-that-enforces-it" aria-label="Link to 2. Put the window in the tool that enforces it">#</a></h2>
+<p><strong>Cargo.</strong> Cargo 1.100, dated 12 November 2026 in the changelog, stabilised minimum publish age. Set the global window in <code>.cargo/config.toml</code>. A registry-specific <code>registries.&lt;name&gt;.min-publish-age</code> overrides it where the registry supplies publish times. With <code>resolver.incompatible-publish-age</code> set to its default of <code>deny</code>, Cargo ignores versions inside the window unless they already appear in <code>Cargo.lock</code>. If a fresh resolution needs a compatible version and every candidate is too young, the version range may be unsatisfiable. <a href="https://github.com/rust-lang/cargo/blob/master/doc/book/src/CHANGELOG.md" rel="noopener">Cargo changelog</a> · <a href="https://doc.rust-lang.org/stable/cargo/reference/config.html" rel="noopener">Cargo configuration</a> · <a href="https://doc.rust-lang.org/cargo/reference/resolver.html" rel="noopener">Cargo resolver</a></p>
+<pre><code>[registry]
+global-min-publish-age = &quot;7 days&quot;</code></pre>
+<p><strong>Dependabot.</strong> Put <code>cooldown</code> inside the relevant <code>updates</code> entry in <code>.github/dependabot.yml</code>. This example makes the documented three-day default explicit. Check the package-manager table for support before adding <code>semver-major-days</code>, <code>semver-minor-days</code> or <code>semver-patch-days</code>. The <code>include</code> and <code>exclude</code> lists narrow the rule to selected dependencies, and an exclusion takes precedence if both match. Dependabot’s cooldown applies to version updates. Its security updates have a separate path. <a href="https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference" rel="noopener">Dependabot options</a></p>
+<pre><code>cooldown:
+  default-days: 3</code></pre>
+<p><strong>pnpm.</strong> In <code>pnpm-workspace.yaml</code>, <code>minimumReleaseAge</code> takes minutes and covers transitive dependencies as well as direct ones. The settings reference uses <code>1440</code> for one day. With <code>minimumReleaseAgeStrict</code> enabled, resolution fails when the requested range has no eligible version. With it disabled, pnpm can fall back to a younger version. The current docs say strict mode defaults to enabled when you explicitly configure the age. <a href="https://pnpm.io/settings" rel="noopener">pnpm settings index</a> · <a href="https://pnpm.io/settings/dependency-resolution" rel="noopener">pnpm resolution settings</a></p>
+<pre><code>minimumReleaseAge: 1440</code></pre>
+<p>Check the source of the publish time if you use a registry mirror. pnpm documents <code>minimumReleaseAgeIgnoreMissingTime</code>, which controls whether packages from a registry with missing time metadata skip the age check. Set it to <code>false</code> if you want missing metadata to fail resolution and check that your mirrors can meet that policy. <a href="https://pnpm.io/settings/dependency-resolution" rel="noopener">pnpm resolution settings</a></p>
+<p><strong>uv.</strong> Use a duration in <code>exclude-newer</code> for a moving window. The resolution guide shows the following <code>pyproject.toml</code> setting and supports duration forms such as <code>P7D</code>. The cutoff applies to each distribution’s upload time. PyPI supplies <code>upload-time</code>. Check private indexes for this field because uv can treat an artefact with missing upload time as unavailable. uv records the resolved cutoff in <code>uv.lock</code> and recalculates it when you perform a new resolution. <a href="https://docs.astral.sh/uv/concepts/resolution/" rel="noopener">uv resolution guide</a></p>
+<pre><code>[tool.uv]
+exclude-newer = &quot;1 week&quot;</code></pre>
+<h2 id="guide-3-make-an-exception-for-an-urgent-fix">3. Make an exception for an urgent fix <a class="guide-anchor" href="#guide-3-make-an-exception-for-an-urgent-fix" aria-label="Link to 3. Make an exception for an urgent fix">#</a></h2>
+<p>Give someone a documented way to select a needed security fix inside the window. For Cargo, apply <code>CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE=allow</code> to the update command. The resolver guide describes pairing that setting with a precise update to pick the intended version. Remove the environment override after generating and reviewing the lockfile. <a href="https://doc.rust-lang.org/stable/cargo/reference/config.html" rel="noopener">Cargo configuration</a> · <a href="https://doc.rust-lang.org/cargo/reference/resolver.html" rel="noopener">Cargo resolver</a></p>
+<p>Dependabot security updates already skip the cooldown. If the package manager also applies an age rule, check that rule when reviewing the fix. For pnpm, <code>minimumReleaseAgeExclude</code> accepts package names and can target a specific version. For uv, the docs show how to opt a package out with <code>exclude-newer-package</code>. Limit an exception to the affected dependency and review any transitive changes before merging. <a href="https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference" rel="noopener">Dependabot options</a> · <a href="https://pnpm.io/settings/dependency-resolution" rel="noopener">pnpm resolution settings</a> · <a href="https://docs.astral.sh/uv/concepts/resolution/" rel="noopener">uv resolution guide</a></p>
+<p>Keep a separate CI job that resolves the latest compatible versions in a disposable checkout and runs your tests. Keep that job’s lockfile out of the release path. Its results can give you a preview of changes that the normal update job will see after the window. Check its permissions and avoid passing release credentials to a job that installs newly published packages.</p>
+<h2 id="guide-4-review-the-releases-the-window-holds-back">4. Review the releases the window holds back <a class="guide-anchor" href="#guide-4-review-the-releases-the-window-holds-back" aria-label="Link to 4. Review the releases the window holds back">#</a></h2>
+<p>Pick a window the team can explain with its current update cadence. Try it in one repository first. Run a normal update and check what happens when the eligible range is empty or the registry has incomplete timestamps. Record which settings need a supported tool version on developers’ machines and in CI.</p>
+<p>Put the setting alongside the rest of the repository’s dependency policy. Include the command a maintainer should use when an update fails to resolve. If different repositories use different windows, record the reason, such as a separate patch cadence or a registry with different metadata.</p>
+<p>Review held-back updates each week. Record which ones became eligible, which needed exceptions and whether the delay got in the way of a fix. Use the record to decide whether to shorten the window or make a specific policy stricter. Give temporary exceptions an owner and a date for review so they stay visible.</p>
+<h2 id="guide-dependency-cooldown-checklist">Dependency cooldown checklist <a class="guide-anchor" href="#guide-dependency-cooldown-checklist" aria-label="Link to Dependency cooldown checklist">#</a></h2>
+<ul>
+<li><strong>Scope.</strong> Write down which tools delay pull requests and which apply the age rule during resolution.</li>
+<li><strong>Units.</strong> Check days, minutes and duration syntax in the docs for the tool version you run.</li>
+<li><strong>Urgent fixes.</strong> Give the patch owner a scoped override and require a lockfile review.</li>
+<li><strong>CI.</strong> Test the normal resolution path and use a separate job to check the latest compatible versions.</li>
+<li><strong>Upkeep.</strong> Review blocked updates and expiring exceptions each week.</li>
+</ul>
+<p>Pick one repository and record its window, update commands and patch exception in the <a href="/toolkit">AI Engineering Toolkit</a>. Keep the <a href="/issues">Friday briefing archive</a> handy when you review new tooling and dependency changes.</p>
+        </div>
+
+        <section class="guide-resources" aria-label="Engineering resources">
+          <a href="/engine"><strong>Signal Engine</strong><span>Model the cost of your workload &rarr;</span></a>
+          <a href="/toolkit"><strong>Engineering Toolkit</strong><span>Download the decision checklists &rarr;</span></a>
+        </section>
+        <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
+    <h2 id="newsletterTitle">Friday Signal Briefing + free checklists</h2>
+    <p class="newsletter-note">Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.</p>
+    <div class="newsletter-embed">
+      <iframe data-newsletter-embed src="https://embeds.beehiiv.com/272d8e40-805d-4008-b4c0-75c73e67d0ef?slim=true" data-test-id="beehiiv-embed" title="Get Signal Tech in your inbox" height="70" width="100%" frameborder="0" scrolling="no" loading="lazy"></iframe>
+      <span class="newsletter-subscribe" aria-hidden="true">Subscribe</span>
+    </div>
+    <p class="newsletter-success" id="newsletterThanks" role="status" hidden></p>
+    <p class="newsletter-alt"><a href="https://dailysignaltech.beehiiv.com/?utm_source=signaltechnews&amp;utm_medium=blog&amp;utm_campaign=dependency-cooldowns-cargo-npm-python" target="_blank" rel="noopener">Or subscribe on beehiiv &rarr;</a> · <a href="/toolkit">Explore the toolkit</a></p>
+  </section>
+        <nav class="page-actions issue-nav" aria-label="More guides">
+          <a class="publication-link" rel="prev" href="/blog/small-eval-set-for-an-llm-feature">&larr; Previous</a>
+        <a class="publication-link" href="/blog">All guides</a>
+        </nav>
+      </div>
+      <nav class="guide-toc guide-toc-desktop" aria-label="On this page"><p class="publication-kicker">On this page</p><ul><li class="guide-toc-level-2"><a href="#guide-1-decide-which-step-should-wait">1. Decide which step should wait</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-put-the-window-in-the-tool-that-enforces-it">2. Put the window in the tool that enforces it</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-make-an-exception-for-an-urgent-fix">3. Make an exception for an urgent fix</a></li>
+<li class="guide-toc-level-2"><a href="#guide-4-review-the-releases-the-window-holds-back">4. Review the releases the window holds back</a></li>
+<li class="guide-toc-level-2"><a href="#guide-dependency-cooldown-checklist">Dependency cooldown checklist</a></li></ul></nav>
+    </div>
+  </article>
+  </main>
+
+  <footer>
+    <p class="footer-contact">Contact: <a data-contact-email href="mailto:SignalTech.News@gmail.com">SignalTech.News@gmail.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
+    <nav class="footer-legal" aria-label="Publication">
+      <a href="/issues">Newsletter archive</a>
+      <a href="/blog">Blog</a>
+      <a href="/engine">Engine</a>
+      <a href="/toolkit">Toolkit</a>
+      <a href="/about">About</a>
+      <a href="/editorial">Editorial</a>
+      <a href="/methodology">How we select</a>
+      <a href="/advertise">Advertise</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+    </nav>
+    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech. All rights reserved.</p>
+  </footer>
+</div>
+
+<div id="cookieBanner" class="cookie-banner" role="dialog" aria-labelledby="cookieBannerTitle" aria-describedby="cookieBannerText" hidden>
+  <div>
+    <p class="cookie-banner-title" id="cookieBannerTitle">Cookies on Signal Tech</p>
+    <p class="cookie-banner-copy" id="cookieBannerText">Essential storage remembers your settings on this device. Google Analytics runs only if you allow it. Read the <a href="/privacy">Privacy Policy</a>.</p>
+  </div>
+  <div class="cookie-banner-actions">
+    <button type="button" class="cookie-essential" id="cookieEssential">Essential Only</button>
+    <button type="button" class="cookie-accept" id="cookieAccept">Accept All</button>
+  </div>
+</div>
+<script src="/assets/site-chrome.js" defer></script>
+
+</body>
+</html>
