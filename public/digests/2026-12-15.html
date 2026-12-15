@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>
+  // Apply the saved theme before first paint (same key and default as home).
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('signal-theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<!-- Google tag (gtag.js). Loaded only after Accept All, including on later visits. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.loadSignalAnalytics = function () {
+    if (window.__signalGaLoaded) return;
+    window.__signalGaLoaded = true;
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-X1DTQNYD9T';
+    document.head.appendChild(script);
+    gtag('js', new Date());
+    gtag('config', 'G-X1DTQNYD9T');
+  };
+  try {
+    if (localStorage.getItem('signal_tech_cookie_consent') === 'all') window.loadSignalAnalytics();
+  } catch (e) {}
+</script>
+<title>Signal Weekly — 8 Dec–15 Dec 2026 — Signal Tech</title>
+<script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;75d9d356b58a40e4b3f300a3970a1902&quot;,&quot;spa&quot;:false}"></script>
+<meta name="description" content="Oracle reported a record $24.4 billion cash burn in the quarter ended 30 Nov, driven by AI data‑centre spend, but said the trend will slow as customer demand stabilises.">
+<meta name="author" content="Innocent Ncube">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://signaltechnews.com/digests/2026-12-15">
+<link rel="alternate" type="application/rss+xml" title="Signal Tech: newsletter issues and weekly digests" href="https://signaltechnews.com/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Signal Tech">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Signal Weekly — 8 Dec–15 Dec 2026 — Signal Tech">
+<meta property="og:description" content="Oracle reported a record $24.4 billion cash burn in the quarter ended 30 Nov, driven by AI data‑centre spend, but said the trend will slow as customer demand stabilises.">
+<meta property="og:url" content="https://signaltechnews.com/digests/2026-12-15">
+<meta property="og:image" content="https://signaltechnews.com/assets/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SignalTechNews">
+<meta name="twitter:title" content="Signal Weekly — 8 Dec–15 Dec 2026 — Signal Tech">
+<meta name="twitter:description" content="Oracle reported a record $24.4 billion cash burn in the quarter ended 30 Nov, driven by AI data‑centre spend, but said the trend will slow as customer demand stabilises.">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/og-preview.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://signaltechnews.com/#organization",
+      "name": "Signal Tech",
+      "url": "https://signaltechnews.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://signaltechnews.com/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://x.com/SignalTechNews",
+        "https://www.linkedin.com/company/signaltechnews",
+        "https://dailysignaltech.beehiiv.com"
+      ],
+      "founder": {
+        "@id": "https://innocentncube.pages.dev"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://signaltechnews.com/#website",
+      "name": "Signal Tech",
+      "description": "Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.",
+      "url": "https://signaltechnews.com",
+      "publisher": {
+        "@id": "https://innocentncube.pages.dev"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://innocentncube.pages.dev",
+      "name": "Innocent Ncube",
+      "url": "https://innocentncube.pages.dev",
+      "sameAs": [
+        "https://www.linkedin.com/in/MrInnocentN",
+        "https://github.com/Primetimeplayer",
+        "https://x.com/MrInnocentN",
+        "https://innocentncube.pages.dev",
+        "https://loftandledge.com"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://signaltechnews.com/digests/2026-12-15#article",
+      "headline": "Signal Weekly — 8 Dec–15 Dec 2026",
+      "description": "Oracle reported a record $24.4 billion cash burn in the quarter ended 30 Nov, driven by AI data‑centre spend, but said the trend will slow as customer demand stabilises.",
+      "datePublished": "2026-12-15T11:15:56.116Z",
+      "dateModified": "2026-12-15T11:15:56.116Z",
+      "inLanguage": "en-GB",
+      "url": "https://signaltechnews.com/digests/2026-12-15",
+      "mainEntityOfPage": "https://signaltechnews.com/digests/2026-12-15",
+      "image": "https://signaltechnews.com/assets/og-preview.png",
+      "author": {
+        "@id": "https://innocentncube.pages.dev"
+      },
+      "publisher": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://signaltechnews.com/digests#page",
+        "url": "https://signaltechnews.com/digests"
+      }
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/assets/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/home.css">
+<link rel="stylesheet" href="/assets/pages.css">
+<link rel="stylesheet" href="/assets/publication.css?v=59077b2ddc54">
+</head>
+<body class="site-page digests-page publication-page">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="mast">
+  <div class="wrap">
+    <div class="mast-row">
+      <a href="/" class="wordmark" aria-label="Signal Tech home">
+        <img class="wordmark-mark" src="/assets/wordmark-s.svg?v=2" width="30" height="30" alt="">
+        <span>Tech</span>
+      </a>
+      <div class="mast-right">
+        <a class="mast-link" href="/digests" aria-current="location">Digests</a>
+        <a class="mast-link" href="/blog">Blog</a>
+        <a class="mast-link" href="/engine">Engine</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="mast-account" id="accountBtn" data-account-btn aria-label="Log in to sync saved stories" title="Sign in with Google">
+          <span class="account-pill">
+            <svg class="account-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+            <span class="account-label">Log in</span>
+          </span>
+        </button>
+      </div>
+    </div>
+    <p class="tagline">Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.</p>
+  </div>
+</div>
+
+<div class="wrap page-wrap">
+  <main class="page-main" id="main" tabindex="-1">
+<div id="digestContent" data-digest-id="2026-12-15">
+    <header class="publication-mast edition-mast">
+      <div>
+        <p class="publication-kicker">Weekly digest · Issue 13</p>
+        <h1 class="page-title">Signal Weekly</h1>
+        <p class="page-sub">By <a href="/about">Innocent Ncube</a> · Software Engineer &amp; Curator</p>
+        <p class="publication-dek">Oracle reported a record $24.4 billion cash burn in the quarter ended 30 Nov, driven by AI data‑centre spend, but said the trend will slow as customer demand stabilises.</p>
+      </div>
+      <dl class="edition-facts">
+        <div><dt>Edition</dt><dd><time datetime="2026-12-15">8 Dec–15 Dec 2026</time></dd></div>
+        <div><dt>Curated stories</dt><dd>16</dd></div>
+        <div><dt>Reading time</dt><dd>3 min</dd></div>
+      </dl>
+    </header>
+    <nav class="edition-switcher" aria-label="Weekly digest archive">
+      <details class="edition-archive">
+        <summary>Browse editions</summary>
+        <div id="digestList" class="edition-archive-links"><a href="/digests/2026-12-15" data-edition-id="2026-12-15" aria-current="page">8 Dec–15 Dec 2026</a>
+<a href="/digests/2026-12-08" data-edition-id="2026-12-08">1 Dec–8 Dec 2026</a>
+<a href="/digests/2026-12-01" data-edition-id="2026-12-01">24 Nov–1 Dec 2026</a>
+<a href="/digests/2026-11-24" data-edition-id="2026-11-24">17 Nov–24 Nov 2026</a>
+<a href="/digests/2026-11-23" data-edition-id="2026-11-23">16 Nov–23 Nov 2026</a>
+<a href="/digests/2026-11-16" data-edition-id="2026-11-16">9 Nov–16 Nov 2026</a>
+<a href="/digests/2026-11-09" data-edition-id="2026-11-09">2 Nov–9 Nov 2026</a>
+<a href="/digests/2026-11-02" data-edition-id="2026-11-02">26 Oct–2 Nov 2026</a>
+<a href="/digests/2026-10-26" data-edition-id="2026-10-26">19 Oct–26 Oct 2026</a>
+<a href="/digests/2026-10-19" data-edition-id="2026-10-19">12 Oct–19 Oct 2026</a>
+<a href="/digests/2026-10-12" data-edition-id="2026-10-12">5 Oct–12 Oct 2026</a>
+<a href="/digests/2026-10-05" data-edition-id="2026-10-05">28 Sept–5 Oct 2026</a>
+<a href="/digests/2026-09-28" data-edition-id="2026-09-28">21 Sept–28 Sept 2026</a></div>
+      </details>
+      <div class="edition-switch-actions">
+        <a class="publication-link" rel="prev" href="/digests/2026-12-08">&larr; Previous</a>
+
+        <button class="publication-link" type="button" id="digestShare" hidden>Share</button>
+      </div>
+      <span class="page-status" id="digestShareStatus" role="status"></span>
+    </nav>
+    <section class="edition-glance" aria-labelledby="edition-glance-title">
+      <h2 id="edition-glance-title">At a glance</h2>
+      <ul class="publication-pills"><li><a href="#edition-compute">Chips &amp; Compute <span>3</span></a></li>
+<li><a href="#edition-ai-security">AI &amp; Security <span>5</span></a></li>
+<li><a href="#edition-tools">Open Source &amp; Dev Tools <span>4</span></a></li>
+<li><a href="#edition-research">Research <span>4</span></a></li></ul>
+    </section>
+
+    <section class="edition-track" aria-labelledby="edition-compute">
+    <header class="edition-track-head">
+      <span class="publication-kicker" aria-hidden="true">01</span>
+      <h2 id="edition-compute">Chips &amp; Compute</h2>
+    </header>
+    <div class="edition-stories">
+      <article class="edition-story">
+        <p class="publication-kicker" data-brief-source>SemiEngineering · Chips &amp; Compute</p>
+        <h3 data-brief-title>Room-Temp Deposition Of Low-k Boron Nitride Dielectrics For Advanced Interconnects (UT Austin, TEL)</h3>
+        <p class="edition-summary" data-brief-summary>UT Austin and Tokyo Electron researchers demonstrated room‑temperature plasma‑enhanced growth of low‑κ amorphous boron nitride thin films on silicon, offering a scalable route to high‑performance interconnect dielectrics.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://semiengineering.com/room-temp-deposition-of-low-k-boron-nitride-dielectrics-for-advanced-interconnects-ut-austin-tel/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>SemiWiki · Chips &amp; Compute</p>
+        <h3 data-brief-title>What New Backside Power Delivery Export Controls Mean for Chip Designers and Foundries</h3>
+        <p class="edition-summary" data-brief-summary>The U.S. Bureau of Industry and Security (BIS) is adding worldwide licensing requirements for certain software and technology used to develop or manufacture chips with backside power delivery.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://semiwiki.com/semiconductor-manufacturers/intel/377483-what-new-backside-power-delivery-export-controls-mean-for-chip-designers-and-foundries/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>TechCrunch · Chips &amp; Compute</p>
+        <h3 data-brief-title>Kara raises $8.2M to cool AI chips with lab-grown diamonds</h3>
+        <p class="edition-summary" data-brief-summary>Cooling AI chips has become one of the industry’s most stubborn and expensive bottlenecks.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://techcrunch.com/2026/12/14/kara-raises-8-2m-to-cool-ai-chips-with-lab-grown-diamonds/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+<section class="edition-track" aria-labelledby="edition-ai-security">
+    <header class="edition-track-head">
+      <span class="publication-kicker" aria-hidden="true">02</span>
+      <h2 id="edition-ai-security">AI &amp; Security</h2>
+    </header>
+    <div class="edition-stories">
+      <article class="edition-story">
+        <p class="publication-kicker" data-brief-source>The Information · AI &amp; Security</p>
+        <h3 data-brief-title>Oracle Burned $24.4 Billion In November Quarter But Says the Trend Will Reverse</h3>
+        <p class="edition-summary" data-brief-summary>Oracle reported a record $24.4 billion cash burn in the quarter ended 30 Nov, driven by AI data‑centre spend, but said the trend will slow as customer demand stabilises.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://www.theinformation.com/briefings/oracle-burned-24-4-billion-november-quarter-says-trend-will-reverse" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>Joho no Todai · AI &amp; Security</p>
+        <h3 data-brief-title>Meta Envisioned Scanning About 20 Million Books to Train AI</h3>
+        <p class="edition-summary" data-brief-summary>Meta digitized ~20 million books for AI training, but removing disputed titles harmed performance and sparked author‑compensation disputes.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://joho-todai.com/en/meta-ai-training-20-million-books-scanning/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>Joho no Todai · AI &amp; Security</p>
+        <h3 data-brief-title>40 U.S. States Enacted 181 AI Laws in 2026: Trump Administration Proposes National Standards</h3>
+        <p class="edition-summary" data-brief-summary>In 2026, 40 states passed 181 AI laws, while the Trump administration proposed national standards to override state regulations it deems burdensome.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://joho-todai.com/en/ai-laws-181-states-2026-trump-national-standards/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>Joho no Todai · AI &amp; Security</p>
+        <h3 data-brief-title>Samsung May Move HBM4E Mass Production Up to March 2027</h3>
+        <p class="edition-summary" data-brief-summary>Samsung may accelerate HBM4E production to March 2027, offering 48 GB in 12 layers for AI workloads.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://joho-todai.com/en/samsung-hbm4e-mass-production-march-2027/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>Joho no Todai · AI &amp; Security</p>
+        <h3 data-brief-title>Can the Small Internet Bring People Together Again in the AI Era? Cal Newport&#39;s Case</h3>
+        <p class="edition-summary" data-brief-summary>Cal Newport argues that small, subscription-based communities can preserve authentic, written communication amid AI-driven social media.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://joho-todai.com/en/can-small-internet-bring-people-together-cal-newport/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+<section class="edition-track" aria-labelledby="edition-tools">
+    <header class="edition-track-head">
+      <span class="publication-kicker" aria-hidden="true">03</span>
+      <h2 id="edition-tools">Open Source &amp; Dev Tools</h2>
+    </header>
+    <div class="edition-stories">
+      <article class="edition-story">
+        <p class="publication-kicker" data-brief-source>TechCrunch · Open Source &amp; Dev Tools</p>
+        <h3 data-brief-title>Oracle said it immediately sold Microsoft’s abandoned GPUs</h3>
+        <p class="edition-summary" data-brief-summary>Shows Oracle’s ability to monetize surplus hardware and highlights Microsoft’s shifting cloud strategy.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://techcrunch.com/2026/12/14/oracle-said-it-immediately-sold-microsofts-abandoned-gpus/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>Joho no Todai · Open Source &amp; Dev Tools</p>
+        <h3 data-brief-title>Android 18 Beta 1 Code Prioritizes Post-Quantum Key Exchange for Apps&#39; Encrypted Connections</h3>
+        <p class="edition-summary" data-brief-summary>Android 18 Beta 1 prioritizes X25519MLKEM768 for encrypted connections, enabling post‑quantum security for apps using the OS networking library.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://joho-todai.com/en/android-18-beta-1-quantum-resistant-encryption/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>Joho no Todai · Open Source &amp; Dev Tools</p>
+        <h3 data-brief-title>GitHub Sponsors Payments to Developers Delayed for Months in Manual Payout Mode</h3>
+        <p class="edition-summary" data-brief-summary>GitHub Sponsors delayed payments for developers in 2025-2026, affecting new and existing recipients.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://joho-todai.com/en/github-sponsors-developer-payments-delayed-months/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>Ars Technica · Open Source &amp; Dev Tools</p>
+        <h3 data-brief-title>Apple’s messy compliance with Russia sanctions hits developers who left country</h3>
+        <p class="edition-summary" data-brief-summary>Apple ignores citizenship, requires developers to remove apps to reinstate accounts.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://arstechnica.com/tech-policy/2026/12/apples-messy-compliance-with-russia-sanctions-hits-developers-who-left-country/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+<section class="edition-track" aria-labelledby="edition-research">
+    <header class="edition-track-head">
+      <span class="publication-kicker" aria-hidden="true">04</span>
+      <h2 id="edition-research">Research</h2>
+    </header>
+    <div class="edition-stories">
+      <article class="edition-story">
+        <p class="publication-kicker" data-brief-source>arXiv · Research</p>
+        <h3 data-brief-title>Decide on a Copy, Act on Behalf: What a Process Sandbox, Can and Cannot Guarantee for Self-Evolving Agents</h3>
+        <p class="edition-summary" data-brief-summary>An agent can write and run code over private data, saves successful scripts as skills, and call a hosted services using a secret key.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="http://arxiv.org/abs/2612.20339v1" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>arXiv · Research</p>
+        <h3 data-brief-title>From Predictive Evidence to Ethical Judgment: A Retrospective Audit of Automobile Insurance Models</h3>
+        <p class="edition-summary" data-brief-summary>The paper audits 10,301 auto insurance records, linking predictive models to ethical standards from Kantian, utilitarian, and Rawlsian views.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="http://arxiv.org/abs/2612.20338v1" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>arXiv · Research</p>
+        <h3 data-brief-title>CogFaith: Counterfactual Auditing of LLM Rationales for Cognitive Screening from Language</h3>
+        <p class="edition-summary" data-brief-summary>Large language models (LLMs) are increasingly explored for language-based cognitive screening from picture-description speech, such as the classic Cookie Theft task, and can provide natural-language rationales alongside their predictions.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="http://arxiv.org/abs/2612.20329v1" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>arXiv · Research</p>
+        <h3 data-brief-title>Transformers Learn to Optimize In-Context Harnesses</h3>
+        <p class="edition-summary" data-brief-summary>Transformers can learn to rewrite in-context harnesses, improving frozen language models by adjusting demonstrations based on execution feedback.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="http://arxiv.org/abs/2612.20328v1" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+    <section class="publication-subscribe" aria-labelledby="publication-subscribe-title">
+    <div>
+      <h2 id="publication-subscribe-title">Friday Signal Briefing</h2>
+      <p>One big story, quick hits and a Tool of the Week for people building with AI, chips and dev tools.</p>
+    </div>
+    <div class="publication-subscribe-links">
+      <a class="publication-button" href="https://dailysignaltech.beehiiv.com/?utm_source=signaltechnews&amp;utm_medium=digest_page&amp;utm_campaign=2026-12-15">Subscribe</a>
+      <a href="/engine">Signal Engine &rarr;</a>
+      <a href="/toolkit">Toolkit &rarr;</a>
+    </div>
+  </section>
+    <dialog class="digest-brief" id="digestBrief" aria-labelledby="digestBriefTitle">
+      <div class="digest-brief-controls">
+        <p class="publication-kicker">Signal Brief</p>
+        <form method="dialog"><button class="publication-link" autofocus>Close</button></form>
+      </div>
+      <p class="publication-kicker" id="digestBriefSource"></p>
+      <h2 id="digestBriefTitle"></h2>
+      <p class="digest-brief-label">What changed</p>
+      <p id="digestBriefSummary"></p>
+      <a class="publication-button" id="digestBriefLink" target="_blank" rel="noopener noreferrer">Read source &rarr;</a>
+    </dialog>
+  </div>
+  </main>
+
+  <footer>
+    <p class="footer-contact">Contact: <a data-contact-email href="mailto:SignalTech.News@gmail.com">SignalTech.News@gmail.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
+    <nav class="footer-legal" aria-label="Publication">
+      <a href="/issues">Newsletter archive</a>
+      <a href="/blog">Blog</a>
+      <a href="/engine">Engine</a>
+      <a href="/toolkit">Toolkit</a>
+      <a href="/about">About</a>
+      <a href="/editorial">Editorial</a>
+      <a href="/methodology">How we select</a>
+      <a href="/advertise">Advertise</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+    </nav>
+    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech. All rights reserved.</p>
+  </footer>
+</div>
+
+<div id="cookieBanner" class="cookie-banner" role="dialog" aria-labelledby="cookieBannerTitle" aria-describedby="cookieBannerText" hidden>
+  <div>
+    <p class="cookie-banner-title" id="cookieBannerTitle">Cookies on Signal Tech</p>
+    <p class="cookie-banner-copy" id="cookieBannerText">Essential storage remembers your settings on this device. Google Analytics runs only if you allow it. Read the <a href="/privacy">Privacy Policy</a>.</p>
+  </div>
+  <div class="cookie-banner-actions">
+    <button type="button" class="cookie-essential" id="cookieEssential">Essential Only</button>
+    <button type="button" class="cookie-accept" id="cookieAccept">Accept All</button>
+  </div>
+</div>
+<script src="/assets/site-chrome.js" defer></script>
+<script src="/assets/digests.js" defer></script>
+</body>
+</html>
