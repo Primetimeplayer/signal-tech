@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T19:30:23.617Z",
+  "updated": "2026-12-16T21:56:09.247Z",
   "count": 20,
   "items": [
     {
@@ -21,7 +21,7 @@
     },
     {
       "title": "PokeBot: Physics-Ready Digital Twins from a Phone and a Poke",
-      "summary": "PokeBot uses phone captures and force‑measured pokes to create digital twins with accurate physics properties for real‑to‑simulation workflows.",
+      "summary": "PokeBot uses phone captures and force‑sensing pokes to generate digital twins with accurate physics for real‑to‑simulation workflows.",
       "link": "http://arxiv.org/abs/2612.25144v1",
       "published": "2026-12-15T18:59:02Z",
       "authors": [
@@ -36,7 +36,7 @@
         "cs.RO",
         "cs.AI"
       ],
-      "whyItMatters": "It enables realistic simulation of objects using only a phone, benefiting robotics and AR developers."
+      "whyItMatters": "It enables realistic physics modeling from simple phone setups, benefiting simulation and robotics developers."
     },
     {
       "title": "SafeUMM: Safety Alignment of Unified Multimodal Models with Learned Refinement and Utility-Aware Rewards",
@@ -56,7 +56,7 @@
     },
     {
       "title": "BanDiT: Pruning Frozen Diffusion Transformers Once for Any Budget",
-      "summary": "BanDiT prunes frozen Diffusion Transformers once, creating a single elastic model that adapts to any sparsity budget without retraining or separate weight corrections.",
+      "summary": "BanDiT prunes frozen Diffusion Transformers once, enabling a single pretrained model to adapt to any sparsity budget without retraining.",
       "link": "http://arxiv.org/abs/2612.25139v1",
       "published": "2026-12-15T18:58:23Z",
       "authors": [
@@ -70,7 +70,7 @@
         "cs.CV",
         "cs.LG"
       ],
-      "whyItMatters": "It cuts inference costs for diffusion models, enabling faster, cheaper generation across diverse hardware constraints."
+      "whyItMatters": "It cuts inference costs for AI artists and developers who need flexible, low‑latency diffusion models."
     },
     {
       "title": "The Case for Machine Cognition",
@@ -99,7 +99,7 @@
     },
     {
       "title": "Training for Track & Field: A Benchmark of Machine-Learning-Based Track Finders in High-Luminosity LHC Conditions",
-      "summary": "The article evaluates graph neural network track-finders for reconstructing conventional tracks in high-luminosity LHC data.",
+      "summary": "The paper evaluates graph neural network track-finders for conventional tracks in high-luminosity LHC data, comparing performance across varied datasets.",
       "link": "http://arxiv.org/abs/2612.25133v1",
       "published": "2026-12-15T18:56:58Z",
       "authors": [
@@ -111,7 +111,7 @@
         "cs.LG",
         "physics.ins-det"
       ],
-      "whyItMatters": "Tech-savvy readers care because improved track reconstruction boosts particle physics discoveries."
+      "whyItMatters": "It informs how ML can improve particle tracking accuracy in future collider experiments."
     },
     {
       "title": "Hearing Notes, Missing Melodies: Why Frontier Audio Models Need Relational Pitch Geometry",
@@ -129,7 +129,7 @@
     },
     {
       "title": "RoboRSIBench: Benchmarking Recursive Self-Improvement in Embodied Agents",
-      "summary": "The paper introduces RoboRSIBench, a benchmark to evaluate recursive self‑improvement in embodied agents, distinguishing true skill growth from task memorization.",
+      "summary": "RoboRSIBench tests embodied agents’ recursive self‑improvement by distinguishing genuine skill growth from memorized task trajectories.",
       "link": "http://arxiv.org/abs/2612.25122v1",
       "published": "2026-12-15T18:54:04Z",
       "authors": [
@@ -153,7 +153,7 @@
         "cs.RO",
         "cs.AI"
       ],
-      "whyItMatters": "It helps assess whether AI agents genuinely learn and adapt, a key concern for future autonomous systems."
+      "whyItMatters": "It helps evaluate whether AI can truly generalize and adapt beyond single‑task overfitting."
     },
     {
       "title": "NeoGFM: A Prior-Fitted Graph Foundation Model for Node and Link Tasks",
@@ -170,7 +170,7 @@
     },
     {
       "title": "Oblivion-Resistant Continual Model Merging via Streaming Subspace Tracking",
-      "summary": "The paper proposes a streaming subspace tracking method to merge task-specific models continually without losing performance on earlier tasks.",
+      "summary": "The paper presents a method for merging task-specific models in a streaming fashion that prevents forgetting earlier tasks.",
       "link": "http://arxiv.org/abs/2612.25108v1",
       "published": "2026-12-15T18:50:03Z",
       "authors": [
@@ -180,7 +180,7 @@
       "categories": [
         "cs.AI"
       ],
-      "whyItMatters": "It addresses task oblivion, a key challenge for scalable, real-time AI model updates."
+      "whyItMatters": "It offers a robust way to build multi‑task models without losing performance on initial tasks."
     },
     {
       "title": "CPGLM: An Agentic Workflow for Drafting Clinical Practice Guidelines with Minimally Important Difference Context",
