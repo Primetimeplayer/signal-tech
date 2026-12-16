@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T15:29:15.359Z",
+  "updated": "2026-12-16T00:46:22.876Z",
   "count": 20,
   "items": [
     {
@@ -22,7 +22,7 @@
     },
     {
       "title": "Jacobian-Based versus Unscented Nonlinear Recursive Input-Rejection Estimation: Joint Identification of Stiffness, Damping, and Bouc-Wen Hysteresis",
-      "summary": "The paper presents an unscented version of NRIRE for output‑only identification of stiffness, damping, and Bouc‑Wen hysteresis without needing input models.",
+      "summary": "The paper presents an unscented version of NRIRE for identifying stiffness, damping, and Bouc‑Wen hysteresis without knowing input signals.",
       "link": "http://arxiv.org/abs/2612.22960v1",
       "published": "2026-12-14T18:59:41Z",
       "authors": [
@@ -35,7 +35,7 @@
         "eess.SY",
         "math.OC"
       ],
-      "whyItMatters": "It enables accurate structural parameter estimation in noisy, unmeasured‑excitation environments, useful for smart building diagnostics."
+      "whyItMatters": "It enables accurate structural parameter estimation in real‑world scenarios where excitation is unknown."
     },
     {
       "title": "AtomHarness: Atomic-Level Harnessing for Efficient Agentic Robots",
@@ -58,7 +58,7 @@
     },
     {
       "title": "Provenance Tracing for World Models: Was This Agent Trained in My World Model?",
-      "summary": "DreamPrint introduces a watermarking technique to trace an agent back to the specific world model it was trained in.",
+      "summary": "DreamPrint introduces a watermarking method to trace an agent back to the specific world model it was trained in.",
       "link": "http://arxiv.org/abs/2612.22953v1",
       "published": "2026-12-14T18:59:16Z",
       "authors": [
@@ -88,7 +88,7 @@
     },
     {
       "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
-      "summary": "The article discusses a just-in-time world model that dynamically generates and updates virtual regions as users explore, combining video realism with explicit state management.",
+      "summary": "The paper proposes a just‑in‑time world model that dynamically generates and updates regions as users explore, combining video realism with explicit state management.",
       "link": "http://arxiv.org/abs/2612.22951v1",
       "published": "2026-12-14T18:59:05Z",
       "authors": [
@@ -110,7 +110,7 @@
         "cs.CV",
         "cs.AI"
       ],
-      "whyItMatters": "It promises more responsive, persistent virtual environments for immersive tech applications."
+      "whyItMatters": "It could enable more immersive, responsive AR/VR experiences by letting environments evolve in real time."
     },
     {
       "title": "The Metacognitive Anatomy of Multi-Turn Failures in LLMs",
@@ -136,7 +136,7 @@
     },
     {
       "title": "BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching",
-      "summary": "BigRabbit introduces dynamic right‑sized batching for local MoE engines, optimizing GPU memory use and improving decode throughput for concurrent users.",
+      "summary": "BigRabbit introduces a dynamic right‑sized batching strategy for concurrent local MoE inference on consumer GPUs, optimizing throughput as context sizes vary.",
       "link": "http://arxiv.org/abs/2612.22935v1",
       "published": "2026-12-14T18:57:31Z",
       "authors": [
@@ -155,7 +155,7 @@
         "cs.PF",
         "cs.SE"
       ],
-      "whyItMatters": "It boosts performance of consumer‑GPU MoE deployments, enabling faster, more efficient inference for tech‑savvy developers."
+      "whyItMatters": "It boosts performance for on‑prem MoE workloads, enabling more efficient use of limited GPU memory."
     },
     {
       "title": "From Zero to Evolved: Autonomous Model Development for Self-Improvement with Zevo",
@@ -177,7 +177,7 @@
     },
     {
       "title": "The minimax regret of convex bandits on an interval",
-      "summary": "The paper establishes that in a one-dimensional convex bandit setting, the minimax expected regret grows as √T log(2T).",
+      "summary": "The paper establishes that in one‑dimensional convex bandits, the minimax expected regret scales as √T log(2T) when losses vary each round.",
       "link": "http://arxiv.org/abs/2612.22929v1",
       "published": "2026-12-14T18:56:14Z",
       "authors": [
@@ -187,7 +187,7 @@
       "categories": [
         "cs.LG"
       ],
-      "whyItMatters": "It quantifies the unavoidable cost of convex loss variability, guiding algorithm design for online learning."
+      "whyItMatters": "It quantifies the unavoidable cost of non‑stationary convex losses, guiding algorithm design for dynamic environments."
     },
     {
       "title": "Where Does Forgetting Live in Actor-Critic? Component-Wise Diagnosis and Targeted Protection in Continual Reinforcement Learning",
@@ -207,7 +207,7 @@
     },
     {
       "title": "Private Adapters Can Forget Without Changing: Shared Drift and Private Repair in Multi-Task PEFT",
-      "summary": "The paper discusses how shared parameters in multi-task parameter-efficient fine-tuning can drift, altering earlier tasks’ predictions even when adapters are frozen.",
+      "summary": "The paper explains how shared parameters in parameter-efficient fine-tuning can drift, altering earlier tasks’ predictions even when adapters are frozen.",
       "link": "http://arxiv.org/abs/2612.22920v1",
       "published": "2026-12-14T18:54:04Z",
       "authors": [
@@ -221,7 +221,7 @@
       "categories": [
         "cs.LG"
       ],
-      "whyItMatters": "It highlights a hidden risk in shared LoRA setups, crucial for maintaining reliable performance across tasks."
+      "whyItMatters": "Tech-savvy readers care because it highlights risks of shared drift in multi-task models and the need for private repair strategies."
     },
     {
       "title": "A System Identification Approach to Analyzing T-Wave Amplitude Heart Rate Adaptation: A Case Study in Myocardial Infarction Detection",
