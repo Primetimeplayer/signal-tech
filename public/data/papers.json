@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T08:41:45.698Z",
+  "updated": "2026-12-16T12:53:35.747Z",
   "count": 20,
   "items": [
     {
@@ -36,7 +36,7 @@
         "cs.RO",
         "cs.AI"
       ],
-      "whyItMatters": "It enables realistic physics modeling from simple phone setups, boosting simulation fidelity for developers and researchers."
+      "whyItMatters": "It enables realistic simulation of objects without expensive equipment, benefiting robotics and AR developers."
     },
     {
       "title": "SafeUMM: Safety Alignment of Unified Multimodal Models with Learned Refinement and Utility-Aware Rewards",
@@ -56,7 +56,7 @@
     },
     {
       "title": "BanDiT: Pruning Frozen Diffusion Transformers Once for Any Budget",
-      "summary": "BanDiT prunes frozen Diffusion Transformers to fit any budget by making a pretrained model elastic across sparsities.",
+      "summary": "BanDiT prunes frozen Diffusion Transformers to fit any budget by making a pretrained model elastic, avoiding per-sparsity retraining.",
       "link": "http://arxiv.org/abs/2612.25139v1",
       "published": "2026-12-15T18:58:23Z",
       "authors": [
@@ -70,7 +70,7 @@
         "cs.CV",
         "cs.LG"
       ],
-      "whyItMatters": "It cuts inference costs without retraining, boosting efficiency for AI developers and users."
+      "whyItMatters": "It cuts inference costs without extra training, appealing for efficient AI deployment."
     },
     {
       "title": "The Case for Machine Cognition",
@@ -99,7 +99,7 @@
     },
     {
       "title": "Training for Track & Field: A Benchmark of Machine-Learning-Based Track Finders in High-Luminosity LHC Conditions",
-      "summary": "The article evaluates graph neural network track-finders for reconstructing conventional tracks in high-luminosity LHC data.",
+      "summary": "The paper evaluates graph neural network track-finders for reconstructing conventional tracks in high-luminosity LHC data.",
       "link": "http://arxiv.org/abs/2612.25133v1",
       "published": "2026-12-15T18:56:58Z",
       "authors": [
@@ -111,7 +111,7 @@
         "cs.LG",
         "physics.ins-det"
       ],
-      "whyItMatters": "It informs how ML can improve particle tracking accuracy for future collider experiments."
+      "whyItMatters": "Tech-savvy readers see improved particle tracking efficiency and potential for faster, more accurate data analysis."
     },
     {
       "title": "Hearing Notes, Missing Melodies: Why Frontier Audio Models Need Relational Pitch Geometry",
@@ -129,7 +129,7 @@
     },
     {
       "title": "RoboRSIBench: Benchmarking Recursive Self-Improvement in Embodied Agents",
-      "summary": "RoboRSIBench introduces a benchmark to measure recursive self‑improvement in embodied agents, distinguishing genuine skill growth from task‑specific memorization.",
+      "summary": "RoboRSIBench evaluates recursive self‑improvement in embodied agents, distinguishing genuine skill growth from task‑specific memorization.",
       "link": "http://arxiv.org/abs/2612.25122v1",
       "published": "2026-12-15T18:54:04Z",
       "authors": [
@@ -153,7 +153,7 @@
         "cs.RO",
         "cs.AI"
       ],
-      "whyItMatters": "It helps evaluate whether AI can truly generalize and improve autonomously, a key goal for future adaptive robotics."
+      "whyItMatters": "It helps gauge AI generalization, crucial for building reliable, adaptable robotic systems."
     },
     {
       "title": "NeoGFM: A Prior-Fitted Graph Foundation Model for Node and Link Tasks",
@@ -170,7 +170,7 @@
     },
     {
       "title": "Oblivion-Resistant Continual Model Merging via Streaming Subspace Tracking",
-      "summary": "The paper introduces a method for continual merging of task-specific models that prevents forgetting earlier tasks while maintaining overall performance.",
+      "summary": "The paper introduces a method for merging task-specific models in a streaming fashion that prevents forgetting earlier tasks.",
       "link": "http://arxiv.org/abs/2612.25108v1",
       "published": "2026-12-15T18:50:03Z",
       "authors": [
@@ -180,7 +180,7 @@
       "categories": [
         "cs.AI"
       ],
-      "whyItMatters": "Tech-savvy readers care because it offers a scalable way to update AI models without losing prior knowledge."
+      "whyItMatters": "It offers a way to keep performance stable when adding new models, crucial for continuous learning systems."
     },
     {
       "title": "CPGLM: An Agentic Workflow for Drafting Clinical Practice Guidelines with Minimally Important Difference Context",
@@ -198,7 +198,7 @@
     },
     {
       "title": "Tokenizer Choice and the Measured AdamW--SGD Gap in Small Language Models",
-      "summary": "The article investigates how different tokenizers affect the performance gap between AdamW and SGD in small GPT-2 models on TinyStories and WikiText-103.",
+      "summary": "The article investigates how different tokenizers affect the performance gap between AdamW and SGD in small GPT‑2 models on TinyStories and WikiText‑103.",
       "link": "http://arxiv.org/abs/2612.25092v1",
       "published": "2026-12-15T18:43:33Z",
       "authors": [
