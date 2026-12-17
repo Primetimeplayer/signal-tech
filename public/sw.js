@@ -5,12 +5,13 @@
    with a 308 to /page, so redirects are passed through to the browser and
    cached copies are stored without the redirected flag. */
 // BEGIN GENERATED GUIDE PRECACHE
-const GUIDE_REVISION = 'afae01c54cf9';
+const GUIDE_REVISION = 'fac135d9edfd';
 const GUIDE_PAGES = [
   "./blog/8b-vs-70b-open-weights-production.html",
   "./blog/ai-accelerator-portability-checklist.html",
   "./blog/ai-api-rewrite-parity-checklist.html",
   "./blog/dependency-cooldowns-cargo-npm-python.html",
+  "./blog/harden-github-actions-workflows.html",
   "./blog/hosted-llm-apis-vs-dedicated-gpus.html",
   "./blog/how-to-review-ai-agent-pull-requests.html",
   "./blog/inference-engine-decision-framework.html",
