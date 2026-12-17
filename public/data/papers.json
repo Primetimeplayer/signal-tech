@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T10:03:06.331Z",
+  "updated": "2026-12-17T17:57:24.877Z",
   "count": 20,
   "items": [
     {
@@ -27,7 +27,7 @@
     },
     {
       "title": "Sampling a Language Model by Perturbing Its Weights",
-      "summary": "The article explores sampling language models by perturbing their weights instead of token outputs, creating new model variants from a distribution around the original.",
+      "summary": "The article explores sampling language models by perturbing their weights instead of token outputs, creating a distribution of models around the original.",
       "link": "http://arxiv.org/abs/2612.27227v1",
       "published": "2026-12-16T18:59:34Z",
       "authors": [
@@ -43,7 +43,7 @@
         "cs.AI",
         "cs.CL"
       ],
-      "whyItMatters": "It offers a novel way to generate diverse model behaviors, potentially improving robustness and exploration in AI research."
+      "whyItMatters": "It offers new ways to generate diverse language outputs and study model robustness."
     },
     {
       "title": "MOSAIC: Benchmarking Late-Bound Robotic Manipulation",
@@ -72,7 +72,7 @@
     },
     {
       "title": "DeFormer: Latent-Based Music Source Separation Beyond Four Stems",
-      "summary": "DeFormer uses latent-based modeling to separate stereo music into more than four stems, improving instrument isolation beyond drums, bass, vocals, and residual.",
+      "summary": "DeFormer uses latent-based transformer architecture to separate stereo music into more than four stems, improving granularity beyond drums, bass, vocals, and residual.",
       "link": "http://arxiv.org/abs/2612.27220v1",
       "published": "2026-12-16T18:59:00Z",
       "authors": [
@@ -83,7 +83,7 @@
         "cs.SD",
         "cs.LG"
       ],
-      "whyItMatters": "Tech-savvy readers care because it enables finer-grained remixing and analysis of complex mixes."
+      "whyItMatters": "Tech-savvy readers care because finer stem separation enables advanced remixing, audio editing, and AI-driven music analysis."
     },
     {
       "title": "Causal Parallel Decoding Distillation for Few-Step Autoregressive Video Generation",
@@ -111,7 +111,7 @@
     },
     {
       "title": "Reckless Self-Improvement: Measuring If AIs Can Be Trusted With AI Development",
-      "summary": "The article discusses how AI companies are using AI to develop AI, a risky recursive self‑improvement process that could spiral out of human control.",
+      "summary": "The article examines the risks of AI systems autonomously developing other AIs through recursive self‑improvement, potentially leading to uncontrolled outcomes.",
       "link": "http://arxiv.org/abs/2612.27214v1",
       "published": "2026-12-16T18:58:06Z",
       "authors": [
@@ -131,7 +131,7 @@
         "cs.CL",
         "cs.CY"
       ],
-      "whyItMatters": "Tech readers should watch RSI, as it may accelerate AI capabilities and amplify governance challenges."
+      "whyItMatters": "Tech‑savvy readers should understand how RSI could undermine human oversight and safety in AI development."
     },
     {
       "title": "Unit Tests for Circuit Boards: Closing the Feedback Loop for AI Hardware Design",
@@ -153,7 +153,7 @@
     },
     {
       "title": "Data-Free Training of Neural Network Subgrid-Scale Models via Online Optimization of the Germano Identity",
-      "summary": "The paper introduces an online optimization approach using the Germano identity to train neural network subgrid-scale models for LES without DNS data.",
+      "summary": "The paper introduces an online optimization method using the Germano identity to train neural network subgrid-scale models for LES without DNS data.",
       "link": "http://arxiv.org/abs/2612.27198v1",
       "published": "2026-12-16T18:53:39Z",
       "authors": [
@@ -165,7 +165,7 @@
         "physics.flu-dyn",
         "cs.LG"
       ],
-      "whyItMatters": "It enables scalable, stable ML SGS models for high-Re flows, reducing computational costs for advanced turbulence simulations."
+      "whyItMatters": "It enables scalable, stable ML SGS models for high-Re flows, reducing computational cost for advanced turbulence simulations."
     },
     {
       "title": "Conformal Prediction Under Calibration Data Leakage in Language Models",
@@ -184,7 +184,7 @@
     },
     {
       "title": "Object-side Representation Engineering: Social Representations and their Function in Large Language Models",
-      "summary": "The paper explores how large language models internally represent other agents socially and proposes engineering these representations to improve multi‑agent safety.",
+      "summary": "The paper explores how large language models internally represent other agents and introduces methods to engineer these social representations.",
       "link": "http://arxiv.org/abs/2612.27167v1",
       "published": "2026-12-16T18:43:22Z",
       "authors": [
@@ -200,7 +200,7 @@
       "categories": [
         "cs.CL"
       ],
-      "whyItMatters": "Understanding internal social impressions can help design safer, more predictable AI interactions."
+      "whyItMatters": "Understanding and shaping these internal impressions can improve multi‑agent safety and cooperation."
     },
     {
       "title": "Prediction-Powered Corpus Mining: Coverage-Valid Statistics from Scarce Labels",
@@ -223,7 +223,7 @@
     },
     {
       "title": "Prior Beliefs about Causal Structure: On the Consequences of Assuming Exchangeability",
-      "summary": "The paper examines how symmetry and full support priors over causal graphs influence probability assignments to causal claims in Bayesian nonparametrics.",
+      "summary": "The paper examines how symmetry and full support priors in Bayesian nonparametrics influence probabilities of causal claims without explicit specification.",
       "link": "http://arxiv.org/abs/2612.27143v1",
       "published": "2026-12-16T18:31:25Z",
       "authors": [
@@ -235,7 +235,7 @@
         "stat.ME",
         "stat.ML"
       ],
-      "whyItMatters": "It shows that prior structure can pre‑determine causal beliefs, guiding model selection for tech researchers."
+      "whyItMatters": "It clarifies hidden assumptions in causal modeling, helping practitioners avoid unintended bias in inference."
     },
     {
       "title": "PathMark: Structured Encoding and Two-Stage List Decoding for Multi-Bit LLM Watermarking",
