@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>
+  // Apply the saved theme before first paint (same key and default as home).
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('signal-theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<title>Why AI waits on memory, not maths — Friday Signal Briefing · Signal Tech #10</title>
+<script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;75d9d356b58a40e4b3f300a3970a1902&quot;,&quot;spa&quot;:false}"></script>
+<meta name="description" content="Friday Signal Briefing · Signal Tech #10: AI answers wait on memory, not maths. How fast a model writes its reply depends mostly on how quickly data reaches…">
+<meta name="author" content="Innocent Ncube">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://signaltechnews.com/issues/2026-12-18">
+<link rel="alternate" type="application/rss+xml" title="Friday Signal Briefing · Signal Tech: issues, digests and guides" href="https://signaltechnews.com/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Friday Signal Briefing · Signal Tech">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Why AI waits on memory, not maths — Friday Signal Briefing · Signal Tech #10">
+<meta property="og:description" content="Friday Signal Briefing · Signal Tech #10: AI answers wait on memory, not maths. How fast a model writes its reply depends mostly on how quickly data reaches…">
+<meta property="og:url" content="https://signaltechnews.com/issues/2026-12-18">
+<meta property="og:image" content="https://signaltechnews.com/assets/og-issue.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SignalTechNews">
+<meta name="twitter:title" content="Why AI waits on memory, not maths — Friday Signal Briefing · Signal Tech #10">
+<meta name="twitter:description" content="Friday Signal Briefing · Signal Tech #10: AI answers wait on memory, not maths. How fast a model writes its reply depends mostly on how quickly data reaches…">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/og-issue.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://signaltechnews.com/#organization",
+      "name": "Signal Tech",
+      "url": "https://signaltechnews.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://signaltechnews.com/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://x.com/SignalTechNews",
+        "https://www.linkedin.com/company/signaltechnews",
+        "https://dailysignaltech.beehiiv.com"
+      ],
+      "founder": {
+        "@id": "https://innocentncube.pages.dev"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://signaltechnews.com/#website",
+      "name": "Friday Signal Briefing · Signal Tech",
+      "description": "Production AI engineering math, inference benchmarks and the 5-minute Friday briefing for engineers shipping AI systems.",
+      "url": "https://signaltechnews.com",
+      "publisher": {
+        "@id": "https://innocentncube.pages.dev"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://innocentncube.pages.dev",
+      "name": "Innocent Ncube",
+      "url": "https://innocentncube.pages.dev",
+      "sameAs": [
+        "https://www.linkedin.com/in/MrInnocentN",
+        "https://github.com/Primetimeplayer",
+        "https://x.com/MrInnocentN",
+        "https://innocentncube.pages.dev",
+        "https://loftandledge.com"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://signaltechnews.com/issues/2026-12-18#article",
+      "headline": "Why AI waits on memory, not maths",
+      "description": "Friday Signal Briefing · Signal Tech #10: AI answers wait on memory, not maths. How fast a model writes its reply depends mostly on how quickly data reaches…",
+      "datePublished": "2026-12-18T08:00:00+01:00",
+      "dateModified": "2026-12-18T08:00:00+01:00",
+      "inLanguage": "en-GB",
+      "url": "https://signaltechnews.com/issues/2026-12-18",
+      "mainEntityOfPage": "https://signaltechnews.com/issues/2026-12-18",
+      "image": "https://signaltechnews.com/assets/og-issue.png",
+      "author": {
+        "@id": "https://innocentncube.pages.dev"
+      },
+      "publisher": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://signaltechnews.com/issues#page",
+        "url": "https://signaltechnews.com/issues"
+      }
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/assets/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/home.css?v=3">
+<link rel="stylesheet" href="/assets/pages.css?v=1">
+<link rel="stylesheet" href="/assets/signup.css?v=2">
+<link rel="stylesheet" href="/assets/signup.css?v=9da4733ea162">
+</head>
+<body class="site-page issue-page">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="mast">
+  <div class="wrap">
+    <div class="mast-row">
+      <a href="/" class="wordmark" aria-label="Signal Tech home">
+        <img class="wordmark-mark" src="/assets/wordmark-s.svg?v=2" width="30" height="30" alt="">
+        <span>Tech</span>
+      </a>
+      <div class="mast-right">
+        <a class="mast-link" href="/feed">Live Feed</a>
+        <a class="mast-link" href="/blog">Guides</a>
+        <a class="mast-link" href="/engine">Signal Engine</a>
+        <a class="mast-link" href="/digests">Newsletter</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+    <p class="tagline">Friday Signal Briefing · Signal Tech — production AI engineering math, inference benchmarks and dev-tool headlines.</p>
+  </div>
+</div>
+
+<div class="wrap page-wrap">
+  <main class="page-main" id="main" tabindex="-1">
+    <article class="issue-article">
+      <header class="page-head">
+        <p class="page-kicker">Friday Signal Briefing · Issue #10</p>
+        <h1 class="page-title">Why AI waits on memory, not maths</h1>
+        <p class="page-sub"><time datetime="2026-12-18">Friday, 18 December 2026</time></p>
+        <p class="page-sub">By <a href="/about">Innocent Ncube</a> · Software Engineer &amp; Curator</p>
+        <div class="page-actions">
+          <a class="page-btn page-btn-primary" href="#newsletterCard">Subscribe free</a>
+          <a class="page-btn" href="https://dailysignaltech.beehiiv.com/p/why-ai-waits-on-memory-not-maths" rel="noopener">Also on beehiiv</a>
+        </div>
+      </header>
+<div class="issue-body">
+<p>Hello again, and welcome to issue #10! 👋</p><p>This is a calm explainer to end the year on, plus a few durable updates and a tool worth installing. Five minutes, tops. Let&#x27;s go.</p><h3>At a glance</h3><ul><li><p><strong>AI hardware:</strong> Memory — why AI answers are limited by moving data, not arithmetic.</p></li><li><p><strong>Languages:</strong> Python 3.15 — lazy imports and UTF-8 by default.</p></li><li><p><strong>Languages:</strong> Go 1.27 — generic methods and JSON v2.</p></li><li><p><strong>Cloud:</strong> Kubernetes 1.37 — idle workloads can scale to zero.</p></li><li><p><strong>Regulation:</strong> EU AI Act — new dates for high-risk rules.</p></li><li><p><strong>Tool of the Week:</strong> uv — one tool for Python versions, projects and scripts.</p></li></ul><h2>This week at a glance</h2>
+<ul class="week-glance">
+<li><strong>Core breakdown.</strong> AI answers wait on memory, not maths — how fast a model writes its reply depends mostly on how quickly data reaches the chip.</li>
+<li><strong>Production signal.</strong> Python 3.15 arrived on 9 October — Python&#39;s October release adds faster start-up and saner text handling.</li>
+<li><strong>Production signal.</strong> Go 1.27 adds generic methods — Go&#39;s August release lets methods have their own type parameters.</li>
+<li><strong>Production signal.</strong> Kubernetes 1.37 takes HPA scale-to-zero to beta — Kubernetes can now shut idle workloads down completely.</li>
+<li><strong>Production signal.</strong> The EU AI Omnibus is in force — the EU has pushed back the date its strictest AI rules apply.</li>
+<li><strong>Tool of the Week.</strong> uv — a free, very fast Python tool that handles packages, projects and Python versions in one place.</li>
+</ul>
+<h2>📡 The Core Engineering Breakdown: AI answers wait on memory, not maths</h2><p><em>In short: how fast a model writes its reply depends mostly on how quickly data reaches the chip.</em></p><p>An AI reply happens in two phases. In prefill, the model reads your whole prompt at once, a big parallel job that keeps a GPU busy. In decode, it writes one token at a time, and NVIDIA&#x27;s engineers explain that the speed at which weights and cached data move from memory dominates the delay, not the arithmetic.</p><p>That cache of keys and values grows with every token and every request in a batch. NVIDIA&#x27;s example: a 7-billion-parameter model in 16-bit precision needs about 14GB for its weights, and a 4,096-token request adds roughly 2GB of cache. Batching spreads the weight-loading cost across requests, until the cache fills memory. That&#x27;s why memory makers matter: Micron says its HBM4 delivers over 2.8TB/s, 2.3 times its HBM3E.</p><p><em>Why this matters:</em> when you compare hardware or hosted models, memory bandwidth and capacity often set speed and context length, not raw compute.</p><p>Sources: <a href="https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/" rel="noopener">NVIDIA Technical Blog</a> · <a href="https://investors.micron.com/news/press-release/2026/Micron-in-High-Volume-Production-of-HBM4-Designed-for-NVIDIA-Vera-Rubin-PCIe-Gen6-SSD-and-SOCAMM2-03-16-2026/default.aspx" rel="noopener">Micron</a></p><h2>⚡ Three Production Signals</h2><p><em>In short: Python&#x27;s October release adds faster start-up and saner text handling.</em></p><p><strong>Python 3.15 arrived on 9 October.</strong> Explicit lazy imports promise faster start-up, UTF-8 is now the default encoding, and frozendict and sentinel join the built-ins. The experimental JIT is 7–8% faster on x86-64 Linux. <a href="https://blog.python.org/2026/10/python-3150-final-is-here/" rel="noopener">Python Insider</a></p><p><em>Why this matters:</em> lazy imports can trim start-up time for command-line tools, so they&#x27;re worth a trial.</p><p><em>In short: Go&#x27;s August release lets methods have their own type parameters.</em></p><p><strong>Go 1.27 adds generic methods.</strong> It also ships encoding/json/v2, a generally available goroutine-leak profile, and post-quantum ML-DSA signatures in crypto/mldsa. <a href="https://go.dev/blog/go1.27" rel="noopener">Go blog</a></p><p><em>Why this matters:</em> the leak profile and JSON upgrade help even if you never write a generic method.</p><p><em>In short: Kubernetes can now shut idle workloads down completely.</em></p><p><strong>Kubernetes 1.37 takes HPA scale-to-zero to beta.</strong> Enabled by default, it lets autoscalers drop to zero pods when idle, for workloads using object or external metrics, then restore them when demand returns. Pod checkpoint and restore arrives as alpha. <a href="https://kubernetes.io/blog/2026/08/26/kubernetes-v1-37-release/" rel="noopener">Kubernetes</a></p><p><em>Why this matters:</em> it can cut costs for queue consumers and batch jobs.</p><p><em>In short: the EU has pushed back the date its strictest AI rules apply.</em></p><p><strong>The EU AI Omnibus is in force.</strong> In force since 27 July, it sets rules for high-risk AI systems in Annex III from 2 December 2027, and for AI embedded in products such as machinery and toys from 2 August 2028. <a href="https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force" rel="noopener">European Commission</a></p><p><em>Why this matters:</em> if you ship AI features into the EU, check which category you&#x27;re in and put the date on your roadmap.</p><h2>🛠️ Tool of the Week: uv</h2><p><em>In short: a free, very fast Python tool that handles packages, projects and Python versions in one place.</em></p><p>Astral&#x27;s uv is a single tool meant to replace pip, pipx, pyenv, virtualenv and more. It runs single-file scripts with dependencies declared inline, runs tools with uvx, and installs Python versions with uv python install.</p><p><em>Why this matters:</em> one install replaces a pile of separate tools.</p><p>👉 <a href="https://docs.astral.sh/uv/" rel="noopener">Read the docs</a></p><h2>📣 Sponsored slot: your tool here</h2><p><em>A house ad: this slot is open.</em></p><p>Building a developer tool? Book the <strong>$99 Featured Dev Tool</strong> slot: the Friday briefing plus a 7-day sidebar. 👉 <a href="https://signaltechnews.com/advertise" rel="noopener">See the details</a></p><h2>💡 One Takeaway</h2><p><strong>Do the memory sums first.</strong> Before you pick a model or GPU, add its weights to the cache needed per request, multiplied by the requests you expect at once. If that doesn&#x27;t fit in memory, find out before you buy.</p><p>That&#x27;s issue #10! What did you make of it? <strong>Just hit reply</strong>: I read every message, and I&#x27;d love to know what you want more (or less) of.</p><p>Saved you some scrolling? <strong>Forward it to a friend</strong> who&#x27;d enjoy it. That&#x27;s how we grow.</p><p>📎 <strong>Share Signal Tech:</strong> <a href="https://signaltechnews.com/" rel="noopener">signaltechnews.com</a></p><p>Wishing you a restful festive season, and until the next issue,</p><p><strong>Innocent Ncube</strong>, curator of Signal Tech 📡</p><p><em>The tech that matters, minus the noise.</em></p>
+</div>
+      <p class="issue-source">First sent by email on Friday, 18 December 2026. <a href="https://signaltechnews.com/issues/2026-12-18">View this issue</a>. <a href="https://dailysignaltech.beehiiv.com/p/why-ai-waits-on-memory-not-maths" rel="noopener">Also on beehiiv</a>.</p>
+      <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
+    <h2 id="newsletterTitle">Friday Signal Briefing + free checklists</h2>
+    <p class="newsletter-note">Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.</p>
+    <form class="signup-form" data-signup-form data-source="newsletter_card" data-medium="issue_page" data-campaign="signup_box" data-loading-label="Sending…" data-success-message="You are in. Check your inbox to confirm the Friday Signal Briefing." action="/form/subscribe" method="post" novalidate>
+      <div class="signup-field">
+        <label class="visually-hidden" for="newsletterEmail">Work email</label>
+        <input id="newsletterEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required>
+      </div>
+      <input class="signup-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="utm_source" value="signaltechnews">
+      <input type="hidden" name="utm_medium" value="issue_page">
+      <input type="hidden" name="utm_campaign" value="signup_box">
+      <button type="submit">Subscribe free</button>
+      <p class="signup-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+      <nav class="page-actions issue-nav" aria-label="More issues">
+        <a class="page-btn" rel="prev" href="/issues/2026-12-11">&larr; Issue #9</a>
+        <a class="page-btn" href="/issues">All issues</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer>
+    <p class="footer-contact">Contact: <a data-contact-email href="mailto:desk@signaltechnews.com">desk@signaltechnews.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
+    <nav class="footer-legal" aria-label="Publication">
+      <a href="/feed">Live Feed</a>
+      <a href="/issues">Newsletter archive</a>
+      <a href="/blog">Guides</a>
+      <a href="/engine">Signal Engine</a>
+      <a href="/toolkit">Toolkit</a>
+      <a href="/about">About</a>
+      <a href="/editorial">Editorial</a>
+      <a href="/methodology">How we select</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/advertise">Sponsorships</a>
+    </nav>
+    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech · Friday Signal Briefing. All rights reserved.</p>
+  </footer>
+</div>
+
+<script src="/assets/site-chrome.js?v=18dabebf4b1a" defer></script>
+<script src="/assets/signup.js?v=95d16ef81248" defer></script>
+
+</body>
+</html>
