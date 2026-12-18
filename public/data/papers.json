@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T05:35:38.279Z",
+  "updated": "2026-12-18T12:58:55.894Z",
   "count": 20,
   "items": [
     {
@@ -22,7 +22,7 @@
     },
     {
       "title": "Self-Sparsifying Representations in Joint-Embedding Predictive Architectures",
-      "summary": "Rectified LpJEPA lets users tune sparsity in joint-embedding predictive models, but extreme sparsity hurts performance mainly due to optimization issues.",
+      "summary": "The paper studies how enforcing extreme sparsity in joint-embedding predictive models hurts performance mainly due to optimization issues, not representational limits.",
       "link": "http://arxiv.org/abs/2612.29447v1",
       "published": "2026-12-17T18:59:58Z",
       "authors": [
@@ -36,7 +36,7 @@
         "cs.CV",
         "cs.LG"
       ],
-      "whyItMatters": "Tech-savvy readers care because it informs how to balance sparsity and training stability in self-supervised learning."
+      "whyItMatters": "Tech readers should know sparsity can stall training, affecting model efficiency and feature quality."
     },
     {
       "title": "Accelerating Video World Models at the Edge via Defect-Adaptive Reanchoring",
@@ -58,7 +58,7 @@
     },
     {
       "title": "Joint Discrete Diffusion",
-      "summary": "Joint Discrete Diffusion adds a CRF head to a frozen diffusion backbone to model token dependencies, improving quality at low step counts.",
+      "summary": "Joint Discrete Diffusion adds a CRF head to a frozen diffusion backbone to model joint token distributions, improving quality at low step counts.",
       "link": "http://arxiv.org/abs/2612.29437v1",
       "published": "2026-12-17T18:59:35Z",
       "authors": [
@@ -88,7 +88,7 @@
     },
     {
       "title": "Hybrid Analytic Differentiability for Physics Simulation",
-      "summary": "The article discusses a hybrid analytic differentiability approach for physics simulation, improving gradient stability without altering forward dynamics via GPU-batched differentiable simulators.",
+      "summary": "The article discusses hybrid analytic differentiability for physics simulation, improving gradient stability without altering forward dynamics.",
       "link": "http://arxiv.org/abs/2612.29429v1",
       "published": "2026-12-17T18:58:36Z",
       "authors": [
@@ -100,7 +100,7 @@
         "cs.RO",
         "cs.LG"
       ],
-      "whyItMatters": "It offers more accurate, stable gradients for AI-driven physics modeling, enhancing simulation fidelity and training efficiency."
+      "whyItMatters": "Tech-savvy readers care for more accurate, efficient differentiable physics in AI and robotics."
     },
     {
       "title": "FrontierCutBench: Benchmarking AI Agents for Professional Video Editing and Creation",
@@ -138,7 +138,7 @@
     },
     {
       "title": "Tokens Where it Matters: Surprise-Driven Adaptive Tokenization for 3D Masked Autoencoding",
-      "summary": "The paper introduces ATOM, an adaptive tokenization method for 3D point clouds that selects tokens based on content complexity rather than fixed geometry.",
+      "summary": "The paper introduces ATOM, an adaptive tokenization method that selects tokens based on scene complexity for better 3D masked autoencoding.",
       "link": "http://arxiv.org/abs/2612.29421v1",
       "published": "2026-12-17T18:57:40Z",
       "authors": [
@@ -151,7 +151,7 @@
         "cs.AI",
         "cs.CL"
       ],
-      "whyItMatters": "It improves self‑supervised 3D representation learning, enabling more efficient and accurate scene understanding for AI applications."
+      "whyItMatters": "It improves self‑supervised 3D representation learning by focusing computation on informative regions."
     },
     {
       "title": "Executable annotations of SAE features",
@@ -169,7 +169,7 @@
     },
     {
       "title": "DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models",
-      "summary": "The article examines how full-duplex speech models grow KV cache memory over time, analyzing cache content and token loss costs in MiniCPM-o 4.5 and Raon-SpeechChat.",
+      "summary": "The article examines how full‑duplex speech models grow KV cache memory over time and analyzes cache contents in MiniCPM‑o 4.5 and Raon‑SpeechChat.",
       "link": "http://arxiv.org/abs/2612.29415v1",
       "published": "2026-12-17T18:56:48Z",
       "authors": [
@@ -183,7 +183,7 @@
         "cs.LG",
         "cs.SD"
       ],
-      "whyItMatters": "Understanding cache eviction helps optimize real‑time dialogue systems for efficiency and lower latency."
+      "whyItMatters": "Understanding KV eviction helps optimize real‑time dialogue systems for memory efficiency and better user experience."
     },
     {
       "title": "What Your Policy Cannot See: Robot Data Curation via Observability Estimation",
@@ -206,7 +206,7 @@
     },
     {
       "title": "Ask Twice: Bidirectional Cross-Encoder Scoring for Faithfulness Evaluation",
-      "summary": "The paper proposes a bidirectional cross‑encoder scoring method to assess whether LLM‑generated claims are fully supported by cited evidence.",
+      "summary": "The paper proposes a bidirectional cross‑encoder scoring method to assess whether LLM‑generated answers are fully supported by cited evidence.",
       "link": "http://arxiv.org/abs/2612.29410v1",
       "published": "2026-12-17T18:55:38Z",
       "authors": [
@@ -217,7 +217,7 @@
         "cs.CL",
         "cs.AI"
       ],
-      "whyItMatters": "It offers a more accurate faithfulness metric, helping developers build trustworthy AI that reliably cites sources."
+      "whyItMatters": "Tech‑savvy readers care because it improves QA system reliability and trustworthiness."
     },
     {
       "title": "Minimal Front-Door Adjustment Sets: Fast Algorithms for a Generalized Complete Criterion",
