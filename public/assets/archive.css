@@ -1,0 +1,67 @@
+.issues-page {
+  --archive-ink: #0f172a;
+  --archive-muted: #475569;
+  --archive-link: #1d4ed8;
+  --archive-line: #e2e8f0;
+  --archive-card: #fff;
+  --archive-tint: #eff6ff;
+}
+:root[data-theme="dark"] .issues-page {
+  --archive-ink: #f1f5f9;
+  --archive-muted: #a3b2c7;
+  --archive-link: #93c5fd;
+  --archive-line: #1e293b;
+  --archive-card: rgb(15 23 42 / 80%);
+  --archive-tint: rgb(30 58 138 / 45%);
+}
+.issues-page .page-head { padding-top: 20px; margin-bottom: 20px; }
+.issues-page :is(.page-title, .digest-section-title) {
+  font-family: 'Space Grotesk', Inter, sans-serif;
+  color: var(--archive-ink);
+  text-wrap: balance;
+}
+.issues-page .page-title { font-size: clamp(1.75rem, 4vw, 2.25rem); }
+.issues-page .page-sub {
+  max-width: 66ch;
+  font-size: .875rem;
+  color: var(--archive-muted);
+  opacity: 1;
+}
+.issues-page .page-sub a { color: var(--archive-link); text-decoration: none; font-weight: 600; }
+.issues-page .page-btn { min-height: 38px; border-radius: 9px; padding-inline: 12px; }
+.issues-page .page-btn-primary { background: #1d4ed8; border-color: transparent; color: white; }
+.issues-page .page-btn-primary:hover { background: #1e40af; }
+.archive-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.archive-card {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--archive-line);
+  border-radius: 16px;
+  background: var(--archive-card);
+  color: var(--archive-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: border-color .16s, box-shadow .16s;
+}
+.archive-card:is(:hover, :focus-visible) {
+  border-color: var(--archive-link);
+  box-shadow: 0 4px 14px rgb(15 23 42 / 9%);
+}
+.archive-meta {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--archive-tint);
+  color: var(--archive-link);
+  font: 600 .75rem/1.35 ui-monospace, monospace;
+}
+.archive-card h3 { margin: 0; font: 700 1.125rem/1.32 'Space Grotesk', Inter, sans-serif; letter-spacing: -.02em; }
+.archive-card p { margin: 0; color: var(--archive-muted); font-size: .875rem; line-height: 1.6; }
+.archive-card .archive-tool { font-weight: 500; font-size: .8125rem; }
+.archive-read { margin-top: 4px; color: var(--archive-link); font-size: .875rem; font-weight: 600; }
+.archive-card:is(:hover, :focus-visible) .archive-read,
+.issues-page .page-sub a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 640px) {
+  .archive-card { padding: 20px; }
+}

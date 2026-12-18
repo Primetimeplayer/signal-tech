@@ -210,9 +210,10 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/assets/home.css?v=5">
 <link rel="stylesheet" href="/assets/pages.css?v=2">
-<link rel="stylesheet" href="/assets/masthead.css?v=2">
+<link rel="stylesheet" href="/assets/masthead.css?v=3">
 <link rel="stylesheet" href="/assets/signup.css?v=2">
 <link rel="stylesheet" href="/assets/signup.css?v=9da4733ea162">
+<link rel="stylesheet" href="/assets/archive.css?v=c5a4148c059a">
 </head>
 <body class="site-page issues-page">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -245,7 +246,7 @@
       <p class="page-kicker">Every Friday</p>
       <h1 class="page-title">Friday Signal Briefing archive</h1>
       <p class="page-sub">By <a href="/about">Innocent Ncube</a> · Software Engineer &amp; Curator</p>
-      <p class="page-sub">Every issue of Friday Signal Briefing · Signal Tech, newest first: one Core Engineering Breakdown, three Production Signals with what breaks and what it costs, and a Tool of the Week. A 5-minute read.</p>
+      <p class="page-sub">One engineering breakdown, three production signals and a tool of the week. Five minutes to read, newest issues first.</p>
       <div class="page-actions">
         <a class="page-btn page-btn-primary" href="#newsletterCard">Subscribe free</a>
         <a class="page-btn" href="/digests">Weekly digests</a>
@@ -253,57 +254,76 @@
     </header>
     <section class="digest-section" aria-labelledby="issues-all">
       <h2 class="digest-section-title" id="issues-all">All issues</h2>
-      <div class="digest-grid">
-          <a class="latest-card digest-card" href="/issues/2026-12-18">
-            <div class="cat">Issue #10 · Dec 18, 2026</div>
-            <h3>Why AI waits on memory, not maths</h3>
-            <p class="digest-card-summary">AI answers wait on memory, not maths · Python 3.15 arrived on 9 October · Tool of the week: uv</p>
-          </a>
-          <a class="latest-card digest-card" href="/issues/2026-12-11">
-            <div class="cat">Issue #9 · Dec 11, 2026</div>
-            <h3>Make your dependencies wait three days</h3>
-            <p class="digest-card-summary">Cargo can now make new packages wait · PostgreSQL 19 tackles maintenance pain · Tool of the week: Tachyon</p>
-          </a>
-          <a class="latest-card digest-card" href="/issues/2026-12-04">
-            <div class="cat">Issue #8 · Dec 4, 2026</div>
-            <h3>Amazon opens up Ergo, a coding model</h3>
-            <p class="digest-card-summary">Amazon opens up Ergo, a model for coding agents · Google ships Gemini 4 Live and Live Translate · Tool of the week: ty 1.0</p>
-          </a>
-          <a class="latest-card digest-card" href="/issues/2026-11-27">
-            <div class="cat">Issue #7 · Nov 27, 2026</div>
-            <h3>Claude Ship wants to approve your PRs</h3>
-            <p class="digest-card-summary">Claude Ship lets AI approve your pull requests · Cognition releases SWE-2.1 · Tool of the week: Vite 8.4</p>
-          </a>
-          <a class="latest-card digest-card" href="/issues/2026-11-20">
-            <div class="cat">Issue #6 · Nov 20, 2026</div>
-            <h3>GPT-6.2 lands. Test before you switch</h3>
-            <p class="digest-card-summary">GPT-6.2 is cheaper, sharper… and divisive · Google ships Gemini 4 Neon · Tool of the week: VS Code 1.147</p>
-          </a>
-          <a class="latest-card digest-card" href="/issues/2026-11-13">
-            <div class="cat">Issue #5 · Nov 13, 2026</div>
-            <h3>Gemini 4 Hydrogen: frontier-ish, budget price</h3>
-            <p class="digest-card-summary">Gemini 4 Hydrogen makes fast cheap · Google&#39;s TPU family gets 8tx and 8i Max · Tool of the week: Modern Web Guidance 1.0</p>
-          </a>
-          <a class="latest-card digest-card" href="/issues/2026-11-06">
-            <div class="cat">Issue #4 · Nov 6, 2026</div>
-            <h3>Google&#39;s TPUs leave Google Cloud</h3>
-            <p class="digest-card-summary">Google’s TPUs land on a rival cloud · CUDA 13.5 makes Vera Rubin generally available · Tool of the week: QuartusIQ</p>
-          </a>
-          <a class="latest-card digest-card" href="/issues/2026-10-30">
-            <div class="cat">Issue #3 · Oct 30, 2026</div>
-            <h3>GitHub bets big on AI agents</h3>
-            <p class="digest-card-summary">GitHub rebuilds itself around AI agents · OpenAI&#39;s GPT-6.1 Terra halves the price · Tool of the week: Local Code</p>
-          </a>
-          <a class="latest-card digest-card" href="/issues/2026-10-23">
-            <div class="cat">Issue #2 · Oct 23, 2026</div>
-            <h3>AI found a PHP hole. Patch it today</h3>
-            <p class="digest-card-summary">AI finds critical PHP flaws, and everyone needs to patch · Claude Duet wants to be your proactive co-worker · Tool of the week: VegaLoad</p>
-          </a>
-          <a class="latest-card digest-card" href="/issues/2026-10-16">
-            <div class="cat">Issue #1 · Oct 16, 2026</div>
-            <h3>Google&#39;s Argon lands (and your first Signal)</h3>
-            <p class="digest-card-summary">Google ships Gemini 4 Argon · AI chip designers hit a wall · ML Drift goes open source</p>
-          </a>
+      <div class="archive-list">
+        <a class="archive-card" href="/issues/2026-12-18">
+          <span class="archive-meta">Issue #10 · <time datetime="2026-12-18">Dec 18, 2026</time></span>
+          <h3>Why AI waits on memory, not maths</h3>
+          <p>AI answers wait on memory, not maths. Python 3.15 arrived on 9 October.</p>
+          <p class="archive-tool">Tool of the week: uv</p>
+          <span class="archive-read">Read issue <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="archive-card" href="/issues/2026-12-11">
+          <span class="archive-meta">Issue #9 · <time datetime="2026-12-11">Dec 11, 2026</time></span>
+          <h3>Make your dependencies wait three days</h3>
+          <p>Cargo can now make new packages wait. PostgreSQL 19 tackles maintenance pain.</p>
+          <p class="archive-tool">Tool of the week: Tachyon</p>
+          <span class="archive-read">Read issue <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="archive-card" href="/issues/2026-12-04">
+          <span class="archive-meta">Issue #8 · <time datetime="2026-12-04">Dec 4, 2026</time></span>
+          <h3>Amazon opens up Ergo, a coding model</h3>
+          <p>Amazon opens up Ergo, a model for coding agents. Google ships Gemini 4 Live and Live Translate.</p>
+          <p class="archive-tool">Tool of the week: ty 1.0</p>
+          <span class="archive-read">Read issue <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="archive-card" href="/issues/2026-11-27">
+          <span class="archive-meta">Issue #7 · <time datetime="2026-11-27">Nov 27, 2026</time></span>
+          <h3>Claude Ship wants to approve your PRs</h3>
+          <p>Claude Ship lets AI approve your pull requests. Cognition releases SWE-2.1.</p>
+          <p class="archive-tool">Tool of the week: Vite 8.4</p>
+          <span class="archive-read">Read issue <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="archive-card" href="/issues/2026-11-20">
+          <span class="archive-meta">Issue #6 · <time datetime="2026-11-20">Nov 20, 2026</time></span>
+          <h3>GPT-6.2 lands. Test before you switch</h3>
+          <p>GPT-6.2 is cheaper, sharper… and divisive. Google ships Gemini 4 Neon.</p>
+          <p class="archive-tool">Tool of the week: VS Code 1.147</p>
+          <span class="archive-read">Read issue <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="archive-card" href="/issues/2026-11-13">
+          <span class="archive-meta">Issue #5 · <time datetime="2026-11-13">Nov 13, 2026</time></span>
+          <h3>Gemini 4 Hydrogen: frontier-ish, budget price</h3>
+          <p>Gemini 4 Hydrogen makes fast cheap. Google&#39;s TPU family gets 8tx and 8i Max.</p>
+          <p class="archive-tool">Tool of the week: Modern Web Guidance 1.0</p>
+          <span class="archive-read">Read issue <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="archive-card" href="/issues/2026-11-06">
+          <span class="archive-meta">Issue #4 · <time datetime="2026-11-06">Nov 6, 2026</time></span>
+          <h3>Google&#39;s TPUs leave Google Cloud</h3>
+          <p>Google’s TPUs land on a rival cloud. CUDA 13.5 makes Vera Rubin generally available.</p>
+          <p class="archive-tool">Tool of the week: QuartusIQ</p>
+          <span class="archive-read">Read issue <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="archive-card" href="/issues/2026-10-30">
+          <span class="archive-meta">Issue #3 · <time datetime="2026-10-30">Oct 30, 2026</time></span>
+          <h3>GitHub bets big on AI agents</h3>
+          <p>GitHub rebuilds itself around AI agents. OpenAI&#39;s GPT-6.1 Terra halves the price.</p>
+          <p class="archive-tool">Tool of the week: Local Code</p>
+          <span class="archive-read">Read issue <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="archive-card" href="/issues/2026-10-23">
+          <span class="archive-meta">Issue #2 · <time datetime="2026-10-23">Oct 23, 2026</time></span>
+          <h3>AI found a PHP hole. Patch it today</h3>
+          <p>AI finds critical PHP flaws, and everyone needs to patch. Claude Duet wants to be your proactive co-worker.</p>
+          <p class="archive-tool">Tool of the week: VegaLoad</p>
+          <span class="archive-read">Read issue <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="archive-card" href="/issues/2026-10-16">
+          <span class="archive-meta">Issue #1 · <time datetime="2026-10-16">Oct 16, 2026</time></span>
+          <h3>Google&#39;s Argon lands (and your first Signal)</h3>
+          <p>Google ships Gemini 4 Argon. AI chip designers hit a wall. ML Drift goes open source.</p>
+          <span class="archive-read">Read issue <span aria-hidden="true">&rarr;</span></span>
+        </a>
       </div>
     </section>
     <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">

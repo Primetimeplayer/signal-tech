@@ -88,9 +88,18 @@ html {
   }
 }
 
+/* Shared mobile frame for the masthead, homepage, feed and subpages. */
+@media (max-width: 800px) {
+  body { --story-mobile-gutter: 6px; }
+  .mast-inner, .home-v2 .wrap { width: calc(100% - 2 * var(--story-mobile-gutter)); }
+  body.site-page .page-wrap { padding-inline: var(--story-mobile-gutter) !important; }
+  .site-page .issue-article { max-width: none; }
+  .blog-post .guide-article .blog-body { padding-inline: 0; }
+}
+
 @media (max-width: 540px) {
   html { --mast-height: 56px; }
-  .mast-inner { gap: 8px; width: calc(100% - 16px); }
+  .mast-inner { gap: 8px; }
   .mast-inner .theme-toggle { width: 34px; height: 34px; }
   .site-nav { flex: 1; justify-content: space-evenly; gap: 8px; }
   .site-nav .mast-link { font-size: 13px; letter-spacing: -.02em; }

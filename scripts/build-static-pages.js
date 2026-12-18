@@ -578,10 +578,6 @@ ${[...scripts.map((src) => `<script src="${src}" defer></script>`), ...modules.m
 `;
 }
 
-function storiesText(issue) {
-  return (issue.stories || []).map((s) => s.headline).filter(Boolean).join(' · ');
-}
-
 function blockText(inner = '') {
   return decodeEntities(String(inner).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 }
@@ -809,16 +805,23 @@ ${body}
 
 export function issuesIndexPage(chrome, issues) {
   const url = `${SITE}/issues`;
-  const cards = issues.map((i) => `          <a class="latest-card digest-card" href="/issues/${i.date}">
-            <div class="cat">Issue #${esc(i.issueNumber)} · ${esc(shortDate(i.date))}</div>
-            <h3>${esc(i.title)}</h3>
-            <p class="digest-card-summary">${esc(storiesText(i))}</p>
-          </a>`).join('\n');
+  const cards = issues.map((issue) => {
+    const headlines = (issue.stories || []).map(story => story.headline?.trim()).filter(Boolean);
+    const tool = headlines.find(text => /^tool of the week:/i.test(text));
+    const summary = headlines.filter(text => text !== tool)
+      .map(text => /[.!?…]$/.test(text) ? text : text + '.').join(' ');
+    return `        <a class="archive-card" href="/issues/${issue.date}">
+          <span class="archive-meta">Issue #${esc(issue.issueNumber)} · <time datetime="${issue.date}">${esc(shortDate(issue.date))}</time></span>
+          <h3>${esc(issue.title)}</h3>
+          ${summary ? `<p>${esc(summary)}</p>` : ''}${tool ? `\n          <p class="archive-tool">${esc(tool)}</p>` : ''}
+          <span class="archive-read">Read issue <span aria-hidden="true">&rarr;</span></span>
+        </a>`;
+  }).join('\n');
   const main = `    <header class="page-head">
       <p class="page-kicker">Every Friday</p>
       <h1 class="page-title">Friday Signal Briefing archive</h1>
       ${BYLINE}
-      <p class="page-sub">Every issue of Friday Signal Briefing · Signal Tech, newest first: one Core Engineering Breakdown, three Production Signals with what breaks and what it costs, and a Tool of the Week. A 5-minute read.</p>
+      <p class="page-sub">One engineering breakdown, three production signals and a tool of the week. Five minutes to read, newest issues first.</p>
       <div class="page-actions">
         <a class="page-btn page-btn-primary" href="#newsletterCard">Subscribe free</a>
         <a class="page-btn" href="/digests">Weekly digests</a>
@@ -826,7 +829,7 @@ export function issuesIndexPage(chrome, issues) {
     </header>
     <section class="digest-section" aria-labelledby="issues-all">
       <h2 class="digest-section-title" id="issues-all">All issues</h2>
-      <div class="digest-grid">
+      <div class="archive-list">
 ${cards || '          <p class="digest-empty">The first issue is on its way.</p>'}
       </div>
     </section>
@@ -853,7 +856,7 @@ ${cards || '          <p class="digest-empty">The first issue is on its way.</p>
   return page(chrome, {
     title: `Newsletter archive — ${SITE_NAME}`,
     description: 'Every issue of Friday Signal Briefing · Signal Tech: one Core Engineering Breakdown, three Production Signals with cost impact, and a Tool of the Week.',
-    url, ogType: 'website', graph, bodyClass: 'issues-page', main, image: `${SITE}/assets/${OG.issues}`,
+    url, ogType: 'website', graph, bodyClass: 'issues-page', main, styles: [versionedAsset('archive.css')], image: `${SITE}/assets/${OG.issues}`,
   });
 }
 
