@@ -3684,8 +3684,8 @@ initAuth();
   // --- This week's Signal: issue stack ---
   // data/signal-issues.json holds every issue, newest first. The newest sits
   // on top and older ones peek out underneath (box-shadow layers in home.css).
-  // Swipe up on the card (or ↑ / the up arrow) brings the previous issue
-  // forward; swipe down (or ↓ / the down arrow) brings the newer one back.
+  // Swipe up on the card (or press ↑ or ←) to bring the previous issue
+  // forward; swipe down (or press ↓ or →) brings the newer one back.
   // The card only claims a vertical swipe when there is an issue in that
   // direction, the card is fully on screen and the page is not mid-scroll,
   // so ordinary page scrolling over the card keeps working.
@@ -3743,8 +3743,8 @@ initAuth();
       nav.className = 'signal-nav';
       nav.id = 'signalNav';
       nav.innerHTML = `
-        <button type="button" class="signal-nav-btn" data-signal-step="1"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg></button>
-        <button type="button" class="signal-nav-btn" data-signal-step="-1"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button type="button" class="signal-nav-btn" data-signal-step="1"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg></button>
+        <button type="button" class="signal-nav-btn" data-signal-step="-1"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
         <span class="signal-live" id="signalLive" aria-live="polite"></span>`;
       const actions = strip.querySelector('.signal-actions');
       strip.insertBefore(nav, actions || null);
@@ -3757,6 +3757,17 @@ initAuth();
     newerBtn.setAttribute('aria-label', t('signalNewer'));
     newerBtn.title = t('signalNewer');
     newerBtn.disabled = signalIndex < 1;
+  }
+
+  // The lead story often rephrases the issue title. Keep its explanation.
+  function repeatsSignalTitle(title, headline) {
+    const words = text => new Set((text.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [])
+      .map(word => word.replace(/(\w{3,})s$/, '$1')));
+    const a = words(title);
+    const b = words(headline);
+    const common = [...a].filter(word => b.has(word)).length;
+    if (common && common === a.size && common === b.size) return true;
+    return common >= 4 && 2 * common / (a.size + b.size) >= 0.8;
   }
 
   function renderSignalIssue() {
@@ -3781,13 +3792,16 @@ initAuth();
       signalIssue.stories.forEach((story) => {
         const item = document.createElement('div');
         item.className = 'signal-story';
-        const headline = document.createElement('p');
-        headline.className = 'signal-headline';
-        headline.textContent = story.headline;
+        if (!story.whyItMatters || !repeatsSignalTitle(signalIssue.title, story.headline)) {
+          const headline = document.createElement('p');
+          headline.className = 'signal-headline';
+          headline.textContent = story.headline;
+          item.appendChild(headline);
+        }
         const why = document.createElement('p');
         why.className = 'signal-why';
         why.textContent = story.whyItMatters;
-        item.append(headline, why);
+        item.appendChild(why);
         storiesEl.appendChild(item);
       });
     }
@@ -3940,7 +3954,8 @@ initAuth();
     });
     strip.addEventListener('keydown', (event) => {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
-      const step = event.key === 'ArrowUp' ? 1 : event.key === 'ArrowDown' ? -1 : 0;
+      const step = ['ArrowUp', 'ArrowLeft'].includes(event.key) ? 1
+        : ['ArrowDown', 'ArrowRight'].includes(event.key) ? -1 : 0;
       if (event.key === 'Home' && signalIndex > 0) {
         event.preventDefault();
         stepSignal(-signalIndex);

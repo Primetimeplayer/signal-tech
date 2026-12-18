@@ -273,6 +273,27 @@ function emptyFeeds(extra) {
   };
 }
 
+test('the issue card keeps the explanation and omits only the repeated headline', async (t) => {
+  const server = await startServer();
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const issue = {
+    issueNumber: 10, title: 'Why AI waits on memory, not maths', url: '/issues/2026-12-18',
+    stories: [
+      { headline: 'AI answers wait on memory, not maths', whyItMatters: 'Memory bandwidth limits throughput.' },
+      { headline: 'Python 3.15 arrived', whyItMatters: 'Startup is faster.' },
+    ],
+  };
+  const { dom } = await openDashboard(server.address().port, async url =>
+    jsonResponse(String(url).endsWith('signal-issues.json') ? { issues: [issue] } : { items: [] }));
+  t.after(() => dom.window.close());
+  const { document } = dom.window;
+  await waitFor(() => document.querySelector('#signalStories .signal-story'), 2000);
+  assert.equal(document.querySelector('#signalTitle').textContent, issue.title);
+  assert.equal(document.querySelector('#signalStories .signal-why').textContent, issue.stories[0].whyItMatters);
+  assert.deepEqual([...document.querySelectorAll('#signalStories .signal-headline')].map(el => el.textContent),
+    [issue.stories[1].headline]);
+});
+
 test('invalid RSS proxy JSON renders stale localStorage items and hides the skeleton', async (t) => {
   const server = await startServer();
   const { port } = server.address();

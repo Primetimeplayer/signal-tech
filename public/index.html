@@ -105,12 +105,12 @@
 }
 </script>
 <!-- /publication:schema -->
-<link rel="icon" href="/assets/favicon.ico?v=2" sizes="48x48">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=2">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
-<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="icon" href="/assets/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=3">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<link rel="manifest" href="/site.webmanifest?v=3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Signal Tech">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -127,8 +127,8 @@
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/assets/homepage.css?v=2">
-<link rel="stylesheet" href="/assets/masthead.css?v=1">
+<link rel="stylesheet" href="/assets/homepage.css?v=3">
+<link rel="stylesheet" href="/assets/masthead.css?v=2">
 <link rel="stylesheet" href="/assets/signup.css?v=2">
 <!-- Cloudflare Web Analytics: cookieless, no storage. The build injects the beacon from data/monetization.json. If Cloudflare Pages injects its own beacon automatically, leave analytics.cloudflareBeaconToken empty to keep one beacon per page. -->
 </head>
@@ -138,7 +138,12 @@
 <header class="mast site-mast">
   <div class="mast-inner">
     <a href="/" class="brand" aria-label="Friday Signal Briefing, Signal Tech home">
-      <img class="wordmark-mark" src="/assets/wordmark-s.svg?v=2" width="32" height="32" alt="">
+      <svg class="wordmark-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Signal Tech">
+        <rect x="3" y="15" width="4" height="9" rx="2" fill="currentColor" fill-opacity="0.45"/>
+        <rect x="9.5" y="10" width="4" height="14" rx="2" fill="currentColor" fill-opacity="0.75"/>
+        <rect x="16" y="5" width="4" height="19" rx="2" fill="currentColor"/>
+        <circle cx="24" cy="7" r="2.25" fill="#10B981"/>
+      </svg>
     </a>
     <nav class="site-nav" aria-label="Primary">
       <a class="mast-link" href="/feed">Live Feed</a>
@@ -292,7 +297,7 @@
       </div>
       <div class="issue-strip">
         <article class="issue-card">
-          <span class="kicker">Latest issue · #9 · 11 Dec 2026</span>
+          <span class="kicker">Latest issue · #9 · <time datetime="2026-12-11">Dec 11, 2026</time></span>
           <h3>Make your dependencies wait three days</h3>
           <p>Cargo minimum publish age, PostgreSQL 19 maintenance fixes, and a Tool of the Week pick. Read the issue on-site in under five minutes.</p>
           <div class="card-links">

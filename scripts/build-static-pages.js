@@ -200,7 +200,7 @@ function longDate(id) {
 }
 
 function shortDate(id) {
-  return new Date(`${id}T12:00:00Z`).toLocaleDateString('en-GB', {
+  return new Date(`${id}T12:00:00Z`).toLocaleDateString('en-US', {
     day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
   });
 }

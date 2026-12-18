@@ -5014,7 +5014,7 @@ footer,
 .result-meta {
   display: flex !important;
   align-items: center !important;
-  justify-content: flex-start !important;
+  justify-content: space-between !important;
   gap: 8px !important;
   min-width: 0 !important;
   margin-top: 8px !important;
@@ -5031,8 +5031,8 @@ footer,
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   margin: 0;
   padding: 0;
   border: 1px solid #e5e7eb;
@@ -7022,6 +7022,7 @@ main .grid,
 :root[data-theme="dark"] .search-row:focus-within,
 :root[data-theme="dark"] .search-row.is-open,
 :root[data-theme="dark"] .search-suggest {
+  color: #e8eaed;
   background: #48494c !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55), 0 4px 8px 3px rgba(0, 0, 0, 0.4) !important;
 }
@@ -7065,8 +7066,15 @@ main .grid,
   background: var(--panel-raised);
   color: var(--text);
   border: 1px solid var(--line);
-  border-left: 4px solid var(--accent);
+  position: relative;
   border-radius: 14px;
+}
+#signalStrip::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: #2563eb;
 }
 #signalStrip[hidden] {
   display: none !important;
@@ -7162,7 +7170,7 @@ main .grid,
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  min-height: 32px;
+  min-height: 40px;
   padding: 0 14px;
   border-radius: 999px;
   font-family: 'Space Grotesk', sans-serif;
@@ -7174,15 +7182,21 @@ main .grid,
   white-space: nowrap;
 }
 #signalStrip .signal-btn-read {
-  background: var(--accent);
+  background: #2563eb;
   color: #fff;
   border: 1px solid transparent;
 }
 #signalStrip .signal-btn-free {
   background: transparent;
-  color: var(--text);
-  border: 1px solid var(--line);
+  color: var(--text-muted);
+  border: 0;
 }
+#signalStrip .signal-btn-free:is(:hover, :focus-visible) {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#signalStrip .signal-btn-read:hover { background: #1d4ed8; }
 #signalStrip .signal-btn:focus-visible {
   outline: 2px solid var(--focus, var(--accent));
   outline-offset: 2px;
@@ -7238,12 +7252,8 @@ main .grid,
   background: var(--panel-raised);
   color: var(--text);
   border-color: var(--line);
-  border-left-color: var(--accent);
 }
-:root[data-theme="dark"] #signalStrip .signal-btn-free {
-  color: var(--text);
-  border-color: var(--line);
-}
+:root[data-theme="dark"] #signalStrip::before { background: #60a5fa; }
 
 /* Story photos and the space they reserve. List cards keep a 96x72 thumb
    (80x60 on phones), radius 8px. A missing photo is a brand tile, not an
@@ -7612,9 +7622,10 @@ html:has(.signal-brief[open]) { overflow: hidden; }
 }
 #signalStrip .signal-curator a {
   color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration: none;
+  text-underline-offset: 4px;
 }
+#signalStrip .signal-curator a:is(:hover, :focus-visible) { text-decoration: underline; }
 @media (min-width: 641px) and (max-width: 800px) {
   #signalStrip .signal-kicker { flex-wrap: wrap; row-gap: 2px; }
   #signalStrip .signal-curator { flex-basis: 100%; }
@@ -7632,8 +7643,8 @@ html:has(.signal-brief[open]) { overflow: hidden; }
 #signalStrip .signal-nav {
   display: flex;
   flex: 0 0 auto;
-  flex-direction: column;
-  gap: 4px;
+  background: var(--accent-soft);
+  border-radius: 10px;
 }
 #signalStrip .signal-nav[hidden] {
   display: none;
@@ -7642,22 +7653,22 @@ html:has(.signal-brief[open]) { overflow: hidden; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 38px;
+  height: 38px;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 50%;
+  border: 0;
+  border-radius: 10px;
   background: transparent;
-  color: var(--text-muted);
+  color: var(--text);
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
 }
 #signalStrip .signal-nav-btn:hover:not(:disabled) {
-  background: var(--accent-soft);
+  background: var(--line);
   color: var(--text);
 }
 #signalStrip .signal-nav-btn:disabled {
-  opacity: 0.35;
+  opacity: 0.3;
   cursor: default;
 }
 #signalStrip .signal-nav-btn:focus-visible {
@@ -7707,7 +7718,7 @@ html:has(.signal-brief[open]) { overflow: hidden; }
     flex-direction: column;
     align-items: flex-start;
     gap: 2px;
-    padding-right: 68px;
+    padding-right: 84px;
   }
   #signalStrip.is-stack .signal-kicker-meta:not(:empty)::before {
     content: none;
@@ -7716,11 +7727,6 @@ html:has(.signal-brief[open]) { overflow: hidden; }
     position: absolute;
     top: 10px;
     right: 12px;
-    flex-direction: row;
-  }
-  #signalStrip .signal-nav-btn {
-    width: 30px;
-    height: 30px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

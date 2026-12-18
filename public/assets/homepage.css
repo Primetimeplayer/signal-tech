@@ -183,6 +183,7 @@ body.home-v2 input:focus-visible { outline: 2px solid var(--home-accent-bright);
   display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 22px;
   border: 1px solid var(--home-line); border-radius: 14px; background: var(--home-card);
 }
+.issue-card .kicker time { text-transform: none; letter-spacing: normal; }
 .issue-card .kicker { color: var(--home-accent); font: 650 11px/1.3 var(--home-mono); letter-spacing: .07em; text-transform: uppercase; }
 .issue-card h3 { margin: 0; font: 680 1.2rem/1.28 var(--home-display); letter-spacing: -.02em; }
 .issue-card p { margin: 0; color: var(--home-muted); font-size: 14px; line-height: 1.55; }

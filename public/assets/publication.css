@@ -222,8 +222,8 @@
 #digestBriefSummary { margin: 0 0 20px; color: var(--pub-muted); line-height: 1.6; }
 
 .guide-index-mast { grid-template-columns: minmax(0, 1fr) auto; }
-.guide-library-count { margin: 0; padding-left: 15px; border-left: 1px solid var(--line); color: var(--pub-muted); font-size: .83rem; }
-.guide-library-count strong { display: block; color: var(--pub-accent); font: 700 2rem/1.15 var(--pub-display); }
+.guide-library-count { display: flex; align-items: baseline; gap: 5px; margin: 0; padding-left: 15px; border-left: 1px solid var(--line); color: var(--pub-muted); font-size: .83rem; }
+.guide-library-count strong { color: var(--pub-accent); font: 700 1rem/1.4 var(--pub-display); }
 .guide-filters {
   display: grid;
   grid-template-columns: minmax(0, auto) minmax(12rem, 1fr);
@@ -360,6 +360,7 @@
   letter-spacing: .035em;
   text-transform: uppercase;
 }
+.guide-meta time { text-transform: none; letter-spacing: normal; }
 .guide-meta :is(time, .guide-read-time) { white-space: nowrap; }
 .guide-meta :is(time, .guide-read-time)::before { content: '·'; margin-right: 7px; color: var(--pub-accent); }
 .guide-topic { padding: 4px 7px; border-radius: 5px; background: var(--pub-tint); color: var(--pub-accent); }
@@ -426,8 +427,18 @@
   .guide-reading-layout, .edition-stories { grid-template-columns: minmax(0, 1fr); }
   .edition-facts { padding: 0; border: 0; }
   .edition-facts > div { border-top: 1px solid var(--line); }
-  .guide-library-count { display: flex; align-items: baseline; gap: 6px; padding: 0; border: 0; }
-  .guide-library-count strong { font-size: 1.2rem; }
+  .guide-library-count { padding: 0; border: 0; }
+  .guide-topics {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-block: 4px;
+    margin-block: -4px;
+  }
+  .guide-topics::-webkit-scrollbar { display: none; }
+  .guide-topics button { flex: none; white-space: nowrap; min-height: 40px; padding-inline: 8px; }
+  .guide-topics button:focus-visible { outline-offset: -3px; }
+  .guide-feature h2, .guide-feature-tool h3, .guide-card h2 { line-height: 1.22; }
   .guide-toc-desktop { display: none; }
   .guide-toc-mobile { display: block; margin-bottom: var(--story-card-gap); padding: 0 10px; }
   .guide-toc-mobile ul { padding-bottom: 8px; }

@@ -49,7 +49,9 @@ test('the masthead has an accessible icon-only home link and marks the active se
     const { document } = new JSDOM(read(`public/${file}.html`)).window;
     const mast = document.querySelector('header.mast');
     const home = mast.querySelector('a[href="/"]');
-    assert.ok(home.querySelector('img'), file);
+    const mark = home.querySelector('svg.wordmark-mark');
+    assert.equal(mark.querySelectorAll('rect[fill="currentColor"]').length, 3, file);
+    assert.ok(mark.querySelector('circle[fill="#10B981"]'), file);
     assert.equal(home.textContent.trim(), '', file);
     assert.match(home.getAttribute('aria-label'), /Signal Tech home/, file);
     assert.ok(mast.querySelector('button#themeToggle[aria-label]'), file);

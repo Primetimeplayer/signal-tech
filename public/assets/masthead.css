@@ -36,7 +36,8 @@ html {
   flex: none;
   min-height: 44px;
 }
-.wordmark-mark { display: block; width: 32px; height: 32px; }
+.mast .wordmark-mark { display: block; flex: none; color: #2563eb; }
+:root[data-theme="dark"] .mast .wordmark-mark { color: #60a5fa; }
 .site-nav {
   display: flex;
   align-items: center;
@@ -90,7 +91,6 @@ html {
 @media (max-width: 540px) {
   html { --mast-height: 56px; }
   .mast-inner { gap: 8px; width: calc(100% - 16px); }
-  .mast-inner .wordmark-mark { width: 28px; height: 28px; }
   .mast-inner .theme-toggle { width: 34px; height: 34px; }
   .site-nav { flex: 1; justify-content: space-evenly; gap: 8px; }
   .site-nav .mast-link { font-size: 13px; letter-spacing: -.02em; }

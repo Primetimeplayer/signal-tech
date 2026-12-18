@@ -5,7 +5,7 @@
    with a 308 to /page, so redirects are passed through to the browser and
    cached copies are stored without the redirected flag. */
 // BEGIN GENERATED GUIDE PRECACHE
-const GUIDE_REVISION = '379cae386fd5';
+const GUIDE_REVISION = '533d2c212312';
 const GUIDE_PAGES = [
   "./blog/8b-vs-70b-open-weights-production.html",
   "./blog/ai-accelerator-portability-checklist.html",
@@ -38,13 +38,13 @@ const DIGEST_PAGES = [
   "./digests/2026-12-15.html"
 ];
 const PUBLICATION_ASSETS = [
-  "./assets/publication.css?v=db69c22b0747",
+  "./assets/publication.css?v=0c8f8b1af9b4",
   "./assets/story-cards.css?v=26b02110de58",
   "./assets/blog.js?v=cd4c8e5539e5",
   "./assets/signup.css?v=9da4733ea162"
 ];
 // END GENERATED GUIDE PRECACHE
-const VERSION = 'signal-tech-v59-' + GUIDE_REVISION;
+const VERSION = 'signal-tech-v60-' + GUIDE_REVISION;
 const CACHE = VERSION;
 const IMAGE_CACHE = VERSION + '-images';
 const IMAGE_LIMIT = 60;
@@ -57,7 +57,7 @@ const SHELL = [
   './index.html',
   './feed.html',
   './assets/homepage.css',
-  './assets/homepage.css?v=2',
+  './assets/homepage.css?v=3',
   './assets/signup.css',
   './assets/signup.css?v=2',
   './assets/signup.js',
@@ -76,11 +76,11 @@ const SHELL = [
   './offline.html',
   './privacy.html',
   './terms.html',
-  './assets/masthead.css?v=1',
-  './assets/home.css?v=4',
+  './assets/masthead.css?v=2',
+  './assets/home.css?v=5',
   './assets/home.css',
   './assets/home.js',
-  './assets/home.js?v=4',
+  './assets/home.js?v=5',
   './assets/pages.css',
   './assets/pages.css?v=2',
   ...PUBLICATION_ASSETS,
@@ -91,27 +91,25 @@ const SHELL = [
   './recent-items.js',
   './feed-cache.js',
   './site.webmanifest',
-  './site.webmanifest?v=2',
+  './site.webmanifest?v=3',
   './assets/favicon.ico',
-  './assets/favicon.ico?v=2',
+  './assets/favicon.ico?v=3',
   './assets/favicon.svg',
-  './assets/favicon.svg?v=2',
-  './assets/wordmark-s.svg',
-  './assets/wordmark-s.svg?v=2',
+  './assets/favicon.svg?v=3',
   './assets/favicon-16x16.png',
-  './assets/favicon-16x16.png?v=2',
+  './assets/favicon-16x16.png?v=3',
   './assets/favicon-32x32.png',
-  './assets/favicon-32x32.png?v=2',
+  './assets/favicon-32x32.png?v=3',
   './assets/apple-touch-icon.png',
-  './assets/apple-touch-icon.png?v=2',
+  './assets/apple-touch-icon.png?v=3',
   './assets/icon-192.png',
-  './assets/icon-192.png?v=2',
+  './assets/icon-192.png?v=3',
   './assets/icon-512.png',
-  './assets/icon-512.png?v=2',
+  './assets/icon-512.png?v=3',
   './assets/icon-192-maskable.png',
-  './assets/icon-192-maskable.png?v=2',
+  './assets/icon-192-maskable.png?v=3',
   './assets/icon-512-maskable.png',
-  './assets/icon-512-maskable.png?v=2',
+  './assets/icon-512-maskable.png?v=3',
   './data/news.json',
   './data/papers.json',
   './data/reviews.json',
