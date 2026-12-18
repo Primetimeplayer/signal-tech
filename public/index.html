@@ -127,7 +127,8 @@
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/assets/homepage.css?v=1">
+<link rel="stylesheet" href="/assets/homepage.css?v=2">
+<link rel="stylesheet" href="/assets/masthead.css?v=1">
 <link rel="stylesheet" href="/assets/signup.css?v=2">
 <!-- Cloudflare Web Analytics: cookieless, no storage. The build injects the beacon from data/monetization.json. If Cloudflare Pages injects its own beacon automatically, leave analytics.cloudflareBeaconToken empty to keep one beacon per page. -->
 </head>
@@ -135,20 +136,19 @@
 <a class="skip-link" href="#main">Skip to main content</a>
 
 <header class="mast site-mast">
-  <div class="wrap mast-inner">
+  <div class="mast-inner">
     <a href="/" class="brand" aria-label="Friday Signal Briefing, Signal Tech home">
-      <img src="/assets/wordmark-s.svg?v=2" width="32" height="32" alt="">
-      <span>Signal Tech<small>Friday Signal Briefing</small></span>
+      <img class="wordmark-mark" src="/assets/wordmark-s.svg?v=2" width="32" height="32" alt="">
     </a>
     <nav class="site-nav" aria-label="Primary">
-      <a href="/feed">Live Feed</a>
-      <a href="/blog">Guides</a>
-      <a href="/engine">Signal Engine</a>
-      <a href="/issues">Archive</a>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      </button>
+      <a class="mast-link" href="/feed">Live Feed</a>
+      <a class="mast-link" href="/blog">Guides</a>
+      <a class="mast-link" href="/engine">Signal Engine</a>
+      <a class="mast-link" href="/issues">Archive</a>
     </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
   </div>
 </header>
 

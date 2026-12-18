@@ -64,6 +64,11 @@ test('the news desk lives on /feed and stays out of the homepage hero', () => {
   const feed = new JSDOM(feedHtml).window.document;
   assert.equal(feed.querySelector('link[rel="canonical"]').getAttribute('href'), 'https://signaltechnews.com/feed');
   assert.ok(feed.querySelector('.mast a[href="/feed"]'));
+  assert.ok(feed.querySelector('#feedIntro form[data-signup-form]'));
+  assert.equal(feed.querySelector('.home-intro'), null);
+  assert.doesNotMatch(feed.body.textContent, /Signal Tech is a tech news dashboard for people who build software/);
+  assert.ok(feed.querySelector('#feedFilters #sourceTrigger'));
+  assert.ok(feed.querySelector('#feedFilters #dateTrigger'));
   assert.ok(feed.getElementById('feed'), '/feed renders the news desk');
   assert.match(feedHtml, /src="\/?assets\/home\.js/);
   assert.match(feedHtml, /src="\/?feed-cache\.js"/);

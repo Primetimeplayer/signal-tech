@@ -377,7 +377,7 @@
 }
 .guide-reading { min-width: 0; }
 .guide-toc { min-width: 0; color: var(--pub-muted); }
-.guide-toc-desktop { position: sticky; top: 20px; max-height: 77vh; overflow-y: auto; padding: 3px 0 5px 14px; border-left: 1px solid var(--line); }
+.guide-toc-desktop { position: sticky; top: calc(var(--mast-height) + 20px); max-height: 77vh; overflow-y: auto; padding: 3px 0 5px 14px; border-left: 1px solid var(--line); }
 .guide-toc-mobile { display: none; }
 .guide-toc ul { padding: 0; margin: 8px 0 0; list-style: none; }
 .guide-toc li { margin: 0 0 3px; }

@@ -1350,8 +1350,20 @@ initAuth();
   function placeFilterMenu(c) {
     const menu = c.menuEl;
     menu.style.transform = '';
+    menu.style.maxHeight = '';
     const rect = menu.getBoundingClientRect();
     const vw = document.documentElement.clientWidth;
+    // On short screens the filters can sit just above the bottom edge.
+    const trigger = c.triggerEl.getBoundingClientRect();
+    const mastBottom = document.querySelector('header.mast').getBoundingClientRect().bottom;
+    const above = trigger.top - Math.max(0, mastBottom);
+    const below = document.documentElement.clientHeight - trigger.bottom;
+    const clearance = 14; // 6px between trigger and menu, 8px at the viewport edge
+    const openUp = below < rect.height + clearance && above > below;
+    menu.classList.toggle('opens-up', openUp);
+    const available = (openUp ? above : below) - clearance;
+    if (available < rect.height) menu.style.maxHeight = available + 'px';
+
     let shift = 0;
     if (rect.right > vw - 8) shift = vw - 8 - rect.right;
     if (rect.left + shift < 8) shift = 8 - rect.left;
@@ -2877,7 +2889,7 @@ initAuth();
   const sidebarCloseEl = document.getElementById('sidebarClose');
   // The search bar lives in the masthead, so it is listed alongside the
   // toolbar row: everything the drawer covers must stop taking input.
-  const sidebarBehindTargets = Array.from(document.querySelectorAll('.skip-link, #heroSignup, .topic-wrap, .home-intro, .controls > .row2, .mast .search-row, .locale-controls, #topicBar .search-row, main, footer'));
+  const sidebarBehindTargets = Array.from(document.querySelectorAll('.skip-link, #feedIntro, .topic-wrap, .controls > .row2, .mast .search-row, .locale-controls, #topicBar .search-row, main, footer'));
   let sidebarInertSnapshot = null;
 
   function setSidebarOpen(open) {

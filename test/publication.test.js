@@ -42,6 +42,22 @@ test('digest selection rejects deals, consumer gaming and ineligible publication
   assert.equal(digestSummary('This could reshape everything. The patch repairs guest isolation.'), 'The patch repairs guest isolation.');
 });
 
+test('the masthead has an accessible icon-only home link and marks the active section', () => {
+  for (const [file, current] of [
+    ['index', null], ['feed', '/feed'], ['blog', '/blog'], ['engine', '/engine'], ['digests', '/digests'],
+  ]) {
+    const { document } = new JSDOM(read(`public/${file}.html`)).window;
+    const mast = document.querySelector('header.mast');
+    const home = mast.querySelector('a[href="/"]');
+    assert.ok(home.querySelector('img'), file);
+    assert.equal(home.textContent.trim(), '', file);
+    assert.match(home.getAttribute('aria-label'), /Signal Tech home/, file);
+    assert.ok(mast.querySelector('button#themeToggle[aria-label]'), file);
+    assert.deepEqual([...mast.querySelectorAll('a[aria-current="page"]')].map(a => a.getAttribute('href')),
+      current ? [current] : [], file);
+  }
+});
+
 test('the mobile drawer places the Blog link directly below Engine', () => {
   const { document } = new JSDOM(read('public/feed.html')).window;
   const engine = document.querySelector('#filters #drawerEngineNav');

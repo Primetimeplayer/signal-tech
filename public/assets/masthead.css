@@ -1,0 +1,105 @@
+/* Shared by the homepage, publication pages and Live Feed toolbar. */
+html {
+  --mast-height: 64px;
+  scroll-padding-top: calc(var(--mast-height) + 1px);
+}
+.mast {
+  --mast-accent: #185abc;
+  --mast-line: #d5e0ee;
+  --toggle-line: #75828f;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #fff;
+  border-bottom: 1px solid var(--mast-line);
+  color: #0b1a30;
+}
+:root[data-theme="dark"] .mast {
+  --mast-accent: #8ab4f8;
+  --mast-line: #364d70;
+  --toggle-line: #80858a;
+  background: #0f1f38;
+  color: #eaf1fb;
+}
+
+.mast-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: min(1140px, 100% - 40px);
+  min-height: var(--mast-height);
+  margin-inline: auto;
+}
+.mast .brand, .mast .wordmark {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 44px;
+}
+.wordmark-mark { display: block; width: 32px; height: 32px; }
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-left: auto;
+}
+.mast .mast-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font: 600 14px/1.4 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.mast .mast-link:hover, .mast .mast-link[aria-current] { color: var(--mast-accent); }
+.mast .mast-link[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--toggle-line);
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.theme-toggle svg { display: block; width: 16px; height: 16px; }
+.theme-toggle:hover { color: var(--mast-accent); border-color: currentColor; }
+
+/* Extend the icon hit areas to 44px without crowding the navigation. */
+@media (pointer: coarse) {
+  .mast :is(.brand, .wordmark, .theme-toggle) { position: relative; }
+  .mast :is(.brand, .wordmark, .theme-toggle)::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (max-width: 540px) {
+  html { --mast-height: 56px; }
+  .mast-inner { gap: 8px; width: calc(100% - 16px); }
+  .mast-inner .wordmark-mark { width: 28px; height: 28px; }
+  .mast-inner .theme-toggle { width: 34px; height: 34px; }
+  .site-nav { flex: 1; justify-content: space-evenly; gap: 8px; }
+  .site-nav .mast-link { font-size: 13px; letter-spacing: -.02em; }
+}
+
+/* Keep all four links together when the icons need a separate row. */
+@media (max-width: 374px) {
+  html:has(.site-mast) { --mast-height: 92px; }
+  .mast-inner { flex-wrap: wrap; row-gap: 0; padding-top: 4px; }
+  .mast-inner .theme-toggle { margin-left: auto; }
+  .site-nav { order: 1; flex-basis: 100%; justify-content: space-between; overflow-x: auto; padding-inline: 4px; }
+}

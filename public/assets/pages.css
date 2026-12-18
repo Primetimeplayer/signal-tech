@@ -6,18 +6,6 @@
 .site-page .page-main { display: block; min-width: 0; }
 .site-page footer { margin-top: 40px; }
 
-/* Secondary pages keep navigation and account controls in the mast on phones. */
-@media (max-width: 800px) {
-  .site-page .mast-right .mast-link { display: inline-flex !important; align-items: center; }
-  .site-page .mast-right .mast-account { display: inline-flex; }
-}
-@media (max-width: 480px) {
-  .site-page .mast-row { flex-wrap: wrap; gap: 8px 6px !important; }
-  .site-page .mast-right { gap: 4px !important; flex-wrap: wrap; min-width: 0; }
-  .site-page .mast-right a.mast-link { padding-inline: 6px !important; }
-}
-.site-page .mast-link[aria-current] { text-decoration: underline; text-underline-offset: 4px; }
-
 /* Page heading */
 .page-head { margin: 0 0 20px; padding-top: 36px; }
 @media (max-width: 800px) { .page-head { padding-top: 20px; } }
