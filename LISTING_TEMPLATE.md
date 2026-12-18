@@ -5,10 +5,10 @@ Listing copy for Flippa and Acquire.com. Replace every `[SELLER FILLS]` block be
 ## Before you publish
 
 - **SEO score.** The site ships canonicals, Open Graph, a Twitter large-image card, JSON-LD, `robots.txt`, `sitemap.xml`, a manifest, and a 1200×630 preview. Run a current Lighthouse (or equivalent) SEO audit on the production URL and attach the report. The headline line “100/100 SEO audit score” is a placeholder for that result. If the fresh score is different, replace the number. Do not publish a score you have not just measured.
-- **GA4.** Measurement ID `G-X1DTQNYD9T` is installed on the dashboard and the digest page. The tag loads only after the visitor clicks Accept All. Open the property, accept cookies, and attach a Realtime or acquisition screenshot. Leave traffic totals blank until that screenshot supports them.
+- **Analytics.** The site uses cookieless Cloudflare Web Analytics and runs no Google Analytics. Attach a Cloudflare Web Analytics screenshot before quoting traffic; leave traffic totals blank until that screenshot supports them.
 - **Vanilla JS.** The pages visitors load are HTML, CSS, and vanilla JavaScript. There is no React app and no frontend build. Node packages (`rss-parser`, `node-fetch`, `xml2js`, plus test and Worker dev tools) run the scheduled fetch jobs. Describe it as a vanilla JavaScript frontend, not as a repository with zero npm packages.
 - **Monetization.** Three ad / sponsor placements are laid out. IDs are placeholders (`ca-pub-xxxxxxxxxxxxxxxx`, slots `0000000000`, `0000000001`, `0000000002`) and `adsbygoogle.js` is not loaded. Report revenue only if you have it. Otherwise say the layout is ready and earnings have not started.
-- **Privacy.** `privacy.html`, `terms.html`, and the cookie banner are in the site. Analytics stays off until consent.
+- **Privacy.** `privacy.html` and `terms.html` are in the site. Analytics is cookieless Cloudflare Web Analytics, with no cookie banner.
 - **List size.** Newsletter rows are stored in each browser under `signal_tech_newsletter`. There is no exportable subscriber list. Say that plainly.
 - **Domain.** The live URL is the GitHub Pages project URL. A custom domain is not included unless you attach one before closing.
 
@@ -24,7 +24,7 @@ Signal Tech — turnkey tech news dashboard, vanilla JS, GA4 installed, ad slots
 
 ### Short summary
 
-Signal Tech aggregates tech news, AI papers, device reviews, and community posts into one static dashboard. GitHub Actions refreshes the data every 3 hours and deploys the site from the `public/` folder. The buyer gets the repository, the Pages workflow, a weekly digest, consent-gated GA4 (`G-X1DTQNYD9T`), a cookie banner with Privacy Policy and Terms, and a monetization layout waiting for real AdSense or sponsor units.
+Signal Tech aggregates tech news, AI papers, device reviews, and community posts into one static dashboard. GitHub Actions refreshes the data every 3 hours and deploys the site from the `public/` folder. The buyer gets the repository, the Pages workflow, a weekly digest, cookieless Cloudflare Web Analytics (`G-X1DTQNYD9T`), a cookie banner with Privacy Policy and Terms, and a monetization layout waiting for real AdSense or sponsor units.
 
 ### Full description
 
@@ -39,7 +39,7 @@ Visitors get:
 - Skeleton placeholders while the first feed loads
 - Search, a light/dark theme, share-to-clipboard, and a weekly digest page with Markdown and thread export
 - An email card, “Get the Signal Tech Digest,” that validates the address and can POST new signups to a webhook
-- A GDPR-style banner: Accept All loads analytics, Essential Only does not
+- No cookie banner: analytics is cookieless Cloudflare Web Analytics
 
 **100/100 SEO audit score.** *[Replace 100/100 with the score from the audit you attach. Delete this sentence if you are not attaching a report.]* The implementation behind that claim is a self-referencing canonical on each primary page, Open Graph and Twitter `summary_large_image` tags, a 1200×630 `og:image`, JSON-LD `WebSite` and `NewsMediaOrganization`, `robots.txt` allowing all agents, and `sitemap.xml` listing the home page and the digest page. A web app manifest and multi-size icons are included.
 
@@ -47,9 +47,9 @@ Visitors get:
 
 **Turnkey monetization layout.** One in-feed unit, one sidebar sponsor unit (hidden below 768px), and one digest banner are already placed. Swap in an AdSense publisher ID and three slot IDs, or drop a direct sponsor into the sidebar. The AdSense script is intentionally unloaded until those IDs are real, which keeps the current privacy copy accurate.
 
-**GDPR and privacy compliance.** The cookie choice is stored as `signal_tech_cookie_consent`. Analytics does not start before Accept All. Privacy Policy and Terms of Service are linked from the footer. Read them before you represent a specific legal outcome; they describe this product’s actual data practices, including RSS aggregation, local storage, and GA4.
+**GDPR and privacy compliance.** The site runs no Google Analytics, sets no tracking cookies and has no cookie banner. The only measurement is cookieless Cloudflare Web Analytics. The cookie choice key is gone; preferences live in `localStorage` as described in `privacy.html`.
 
-**GA4 tracking verified.** *[Attach your Realtime screenshot, then keep this sentence.]* The site is wired to measurement ID `G-X1DTQNYD9T` on the dashboard and the digest page. The tag is the official gtag snippet and it runs only after consent. Legal pages do not load it.
+**Analytics verified.** *[Attach a Cloudflare Web Analytics screenshot, then keep this sentence.]* Each page loads a single cookieless Cloudflare Web Analytics beacon gated by `data/monetization.json`; no Google Analytics script is present.
 
 ### Assets included
 
@@ -83,13 +83,13 @@ Other income paths already supported by the product: a webhook-connected newslet
 
 ### Traffic and analytics
 
-- GA4 property ID: `G-X1DTQNYD9T`
+- Analytics: cookieless Cloudflare Web Analytics via `data/monetization.json`
 - Monthly users: `[SELLER FILLS from GA4]`
 - Monthly sessions: `[SELLER FILLS from GA4]`
 - Top countries: `[SELLER FILLS]`
 - Reporting window: `[SELLER FILLS]`
 
-Analytics is consent-gated, so GA4 under-counts visitors who choose Essential Only or ignore the banner.
+Cloudflare Web Analytics is cookieless, so no consent banner is needed.
 
 ### Operations
 
@@ -110,7 +110,7 @@ Time to operate: the feeds refresh unattended. A new owner edits `FEEDS`, arXiv 
 - Asking price: `[SELLER FILLS]`
 - Monthly profit: `[SELLER FILLS or “pre-revenue”]`
 - Reason for sale: `[SELLER FILLS]`
-- Transfer: GitHub repository plus GA4 property `G-X1DTQNYD9T`, following `TRANSFER.md`
+- Transfer: GitHub repository following `TRANSFER.md`
 
 ---
 
@@ -118,7 +118,7 @@ Time to operate: the feeds refresh unattended. A new owner edits `FEEDS`, arXiv 
 
 ### One-liner
 
-Signal Tech is a turnkey tech-news dashboard: vanilla JavaScript, scheduled RSS aggregation, consent-gated GA4, and a monetization layout ready for ads or sponsors.
+Signal Tech is a turnkey tech-news dashboard: vanilla JavaScript, scheduled RSS aggregation, cookieless Cloudflare Web Analytics, and a monetization layout ready for ads or sponsors.
 
 ### Business overview
 
@@ -132,7 +132,7 @@ The public site is static. GitHub Actions commits fresh JSON every 3 hours and d
 
 Visitor preferences (theme, region, language, bookmarks, cookie choice, and the digest signup) stay in `localStorage`. That keeps the Pages site free of a user database. It also means the newsletter has no central export. New subscribers can be forwarded with one HTTPS webhook when the buyer connects a provider.
 
-GA4 `G-X1DTQNYD9T` is installed and verified in the page source: the gtag script is injected only when cookie consent is `all`. `[SELLER FILLS — link or attach the Realtime screenshot you captured in the GA4 property.]`
+Cloudflare Web Analytics is enabled with a cookieless beacon. No Google Analytics tag and no cookie banner are present. `[SELLER FILLS — attach a Cloudflare Web Analytics screenshot.]`
 
 Search and social metadata are in place for the current `github.io` URL: canonicals, Open Graph, Twitter large image, JSON-LD, robots, and sitemap. **100/100 SEO audit score** — publish this figure only with the audit export attached, and substitute the measured score if it is not 100.
 
@@ -156,8 +156,8 @@ Hosting is GitHub Pages. Variable costs are optional LLM keys, domain, email pro
 - Frontend: HTML, CSS, vanilla JavaScript, no React, no frontend build
 - Data: committed JSON refreshed by Node scripts (RSS, arXiv API, Reddit public JSON)
 - Hosting: GitHub Actions → GitHub Pages, publish directory `public/`
-- Analytics: GA4 `G-X1DTQNYD9T`, consent-gated
-- Compliance surface: cookie banner, `privacy.html`, `terms.html`
+- Analytics: cookieless Cloudflare Web Analytics (no Google Analytics, no cookie banner)
+- Compliance surface: `privacy.html`, `terms.html`
 - Monetization surface: in-feed, sidebar, and digest slots, currently placeholders
 - License: MIT for the dashboard code. Source articles remain with their publishers.
 - Out of repo: Cloudflare Worker account, AdSense account, custom domain

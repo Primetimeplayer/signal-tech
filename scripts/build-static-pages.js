@@ -23,7 +23,7 @@
 // If beehiiv cannot be reached the page uses the issue's short stories and
 // is filled in on a later run.
 //
-// The header, footer, newsletter card and cookie banner are copied from
+// The header, footer and newsletter card are copied from
 // public/digests.html (between the <!-- shared:... --> markers), so the
 // pages always match the rest of the site.
 //
@@ -58,10 +58,67 @@ function versionedAsset(filename) {
 
 const PUBLICATION_STYLE = versionedAsset('publication.css');
 const STORY_CARD_STYLE = versionedAsset('story-cards.css');
+const SIGNUP_STYLE = versionedAsset('signup.css');
+const SIGNUP_SCRIPT = versionedAsset('signup.js');
+const SITE_CHROME_SCRIPT = versionedAsset('site-chrome.js');
 const GUIDE_FILTER_SCRIPT = versionedAsset('blog.js');
 const monetization = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'monetization.json'), 'utf8'));
 export const SITE = 'https://signaltechnews.com';
+export const SITE_NAME = 'Friday Signal Briefing · Signal Tech';
 const NEWSLETTER = 'https://dailysignaltech.beehiiv.com';
+const SUBSCRIBE_ACTION = '/form/subscribe';
+
+// Per-page Open Graph cards (all 1200x630 PNG files in public/assets).
+const OG = {
+  default: 'og-briefing.png',
+  home: 'og-home.png',
+  feed: 'og-feed.png',
+  engine: 'og-engine.png',
+  blog: 'og-blog.png',
+  issue: 'og-issue.png',
+  issues: 'og-issues.png',
+  digest: 'og-digest.png',
+  toolkit: 'og-toolkit.png',
+};
+
+// Contextual mid-article content upgrades for the top engineering guides.
+// Each box carries its own one-field beehiiv form with a guide-specific source tag.
+const GUIDE_UPGRADES = {
+  'prompt-caching-structure-prompts-for-cache-hits': {
+    title: 'Download the Prompt Prefix Audit &amp; Cache ROI Sheet',
+    blurb: 'A one-page audit for your rendered request order, cache-read fields and the monthly saving from stable prefixes. Uses the same £528 → £285 model as this guide.',
+    cta: 'Email me the cache ROI sheet',
+  },
+  'hosted-llm-apis-vs-dedicated-gpus': {
+    title: 'Get the GPU Break-Even Calculation Sheet',
+    blurb: 'A worksheet for replica cost, API cost per request, capacity at 65% utilisation and the first request count where a dedicated GPU wins — plus the second-replica check.',
+    cta: 'Send the break-even sheet',
+  },
+  '8b-vs-70b-open-weights-production': {
+    title: 'Grab the VRAM &amp; KV-Cache Sizing Cheat Sheet',
+    blurb: 'Weight footprints for BF16, 8-bit and 4-bit checkpoints, KV-cache bytes per live token for 8B and 70B, and the concurrency points that break 24 GiB and 48 GiB budgets.',
+    cta: 'Send the sizing cheat sheet',
+  },
+  'small-eval-set-for-an-llm-feature': {
+    title: 'Get the JSON/YAML Eval Release Gate Template',
+    blurb: 'Copy-paste case files, graders, a held-out slice and a release threshold that blocks releases on severe failures instead of averages.',
+    cta: 'Send the eval gate template',
+  },
+  'dependency-cooldowns-cargo-npm-python': {
+    title: 'Get the Cargo, pnpm &amp; uv Cooldown Config Pack',
+    blurb: 'Copy-paste configs for Cargo, Dependabot, pnpm and uv, with a scoped override command for urgent security fixes and a weekly review checklist.',
+    cta: 'Send the cooldown configs',
+  },
+  'production-rag-cost-traps': {
+    title: 'Get the RAG Cost Trap Audit Sheet',
+    blurb: 'Chunk-overlap math, the reranker budget test and the four-passage versus eight-passage comparison ($600 → $408 a month in the worked example).',
+    cta: 'Send the RAG audit sheet',
+  },
+};
+
+function ogForGuide(slug) {
+  return slug in GUIDE_UPGRADES ? `og-${slug}.png` : OG.blog;
+}
 const USER_AGENT = 'signal-personal-dashboard/1.0 (+https://github.com/Primetimeplayer/signal-tech)';
 const DATE_ID = /^\d{4}-\d{2}-\d{2}$/;
 const METHODOLOGY_UPDATED = '2026-12-13';
@@ -83,8 +140,8 @@ const PUBLICATION_GRAPH = [
   {
     '@type': 'WebSite',
     '@id': `${SITE}/#website`,
-    name: 'Signal Tech',
-    description: 'Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.',
+    name: SITE_NAME,
+    description: 'Production AI engineering math, inference benchmarks and the 5-minute Friday briefing for engineers shipping AI systems.',
     url: SITE,
     publisher: CURATOR,
   },
@@ -100,6 +157,7 @@ const PUBLICATION_GRAPH = [
 // Top-level pages in the sitemap, in order. 404 and offline are left out.
 const STATIC_PAGES = [
   ['/', 'index.html'],
+  ['/feed', 'feed.html'],
   ['/digests', 'digests.html'],
   ['/issues', null],
   ['/blog', 'blog.html'],
@@ -378,6 +436,7 @@ export function readChrome(digestsHtml) {
     return m[1].trim();
   };
   const head = /^([\s\S]*?)<title>/.exec(digestsHtml);
+  const cookieBlock = /<!-- shared:cookie[^>]*-->([\s\S]*?)<!-- \/shared:cookie -->/.exec(digestsHtml);
   const assets = /(<link rel="icon"[\s\S]*?)<\/head>/.exec(digestsHtml);
   const newsletter = /<template id="newsletterTemplate">([\s\S]*?)<\/template>/.exec(digestsHtml);
   if (!head || !assets || !newsletter) throw new Error('public/digests.html does not have the expected head or newsletter template');
@@ -389,7 +448,7 @@ export function readChrome(digestsHtml) {
       .trimEnd(),
     mast: block('mast').replace(/\s+aria-current="page"/, ''),
     footer: block('footer'),
-    cookie: block('cookie'),
+    cookie: cookieBlock ? cookieBlock[1].trim() : '',
     newsletter: newsletter[1].trim(),
   };
 }
@@ -407,30 +466,66 @@ function campaignValue(campaign) {
 }
 
 export function newsletterBox(chrome, medium, campaign) {
-  // The default publication URL opens the hosted form. Beehiiv's /subscribe
-  // route adds a modal over the same form.
   // The third argument sets utm_campaign (a slug string, or { campaign }).
   // Callers that omit it keep signup_box.
-  const link = subscribeUrl(medium, campaignValue(campaign));
+  const campaignSlug = campaignValue(campaign);
   const checklists = campaign?.checklists === true;
-  const heading = checklists ? 'Friday Signal Briefing + free checklists' : 'Get Signal Tech every Friday';
+  const heading = checklists ? 'Friday Signal Briefing + free checklists' : 'Friday Signal Briefing · Signal Tech';
   const note = checklists
     ? 'Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.'
-    : 'One big story, quick hits and a Tool of the Week. Free, 5-minute read.';
-  const toolkit = checklists ? ' · <a href="/toolkit">Explore the toolkit</a>' : '';
+    : 'One deep engineering breakdown, three production signals and a Tool of the Week. Free, 5-minute read.';
   const template = checklists
     ? chrome.newsletter.replace('class="newsletter-card page-newsletter"', 'class="newsletter-card page-newsletter lead-magnet"')
     : chrome.newsletter;
-  return template
+  const form = template
     .replace(/(<h2 id="newsletterTitle">)[\s\S]*?(<\/h2>)/, '$1' + heading + '$2')
     .replace(/(<p class="newsletter-note">)[\s\S]*?(<\/p>)/, '$1' + note + '$2')
-    .replace(/\s*<\/section>\s*$/, `\n    <p class="newsletter-alt"><a href="${esc(link)}" target="_blank" rel="noopener">Or subscribe on beehiiv &rarr;</a>${toolkit}</p>\n  </section>`);
+    .replace('data-source="newsletter_card"', `data-source="newsletter_card" data-medium="${esc(medium)}"`)
+    .replace('data-campaign="signup_box"', `data-campaign="${esc(campaignSlug)}"`)
+    .replace(/(<input type="hidden" name="utm_medium" value=")[^"]*"/, `$1${esc(medium)}"`)
+    .replace(/(<input type="hidden" name="utm_campaign" value=")[^"]*"/, `$1${esc(campaignSlug)}"`);
+  return form;
+}
+
+// Inline one-field signup form used by content upgrades and the Engine report card.
+export function inlineSignup({ source, medium, campaign, action = SUBSCRIBE_ACTION, cta = 'Subscribe free', extra = {}, successMessage }) {
+  const extraFields = Object.entries(extra).map(([name, value]) =>
+    `<input type="hidden" name="${esc(name)}" value="${esc(value)}">`,
+  ).join('\n      ');
+  return `<form class="signup-form" data-signup-form data-source="${esc(source)}" data-campaign="${esc(campaign)}" data-loading-label="Sending…"${successMessage ? ` data-success-message="${esc(successMessage)}"` : ''} action="${esc(action)}" method="post" novalidate>
+      <div class="signup-field">
+        <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@company.com" aria-label="Work email" required>
+      </div>
+      <input class="signup-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="utm_source" value="signaltechnews">
+      <input type="hidden" name="utm_medium" value="${esc(medium)}">
+      <input type="hidden" name="utm_campaign" value="${esc(campaign)}">${extraFields ? '\n      ' + extraFields : ''}
+      <button type="submit">${esc(cta)}</button>
+      <p class="signup-status" role="status" aria-live="polite"></p>
+    </form>`;
+}
+
+export function guideUpgradeBox(slug) {
+  const upgrade = GUIDE_UPGRADES[slug];
+  if (!upgrade) return '';
+  const source = `guide:${slug}`;
+  return `<aside class="guide-upgrade" aria-label="Content upgrade" data-content-upgrade="${esc(slug)}">
+  <p class="guide-upgrade-kicker">Free worksheet · ${esc(GUIDE_UPGRADES[slug].title.replace(/&amp;/g, '&'))}</p>
+  <h3>${upgrade.title}</h3>
+  <p>${upgrade.blurb}</p>
+  ${inlineSignup({ source, medium: `guide_${slug}`, campaign: `guide_${slug}`, cta: upgrade.cta, successMessage: 'On its way. Check your inbox for the worksheet, and look for the Friday Signal Briefing.' })}
+  <p class="guide-upgrade-note">Free PDF delivered by Friday Signal Briefing · Signal Tech. No spam. Unsubscribe in one click.</p>
+</aside>`;
+}
+
+function brandTitle(title) {
+  return String(title).replace(/\s+—\s+Signal Tech$/, ` — ${SITE_NAME}`);
 }
 
 function page(chrome, { title, description, url, ogType = 'article', graph, bodyClass, main, scripts = [], styles = [], modules = [], image }) {
-  const t = esc(title);
+  const t = esc(brandTitle(title));
   const d = esc(description);
-  const imageUrl = esc(image || `${SITE}/assets/og-preview.png`);
+  const imageUrl = esc(image || `${SITE}/assets/${OG.default}`);
   const pathname = new URL(url).pathname;
   const mast = chrome.mast.replace(/(<a class="mast-link" href="(\/[^"]+)")/g, (tag, _, href) => {
     if (pathname === href) return tag + ' aria-current="page"';
@@ -443,9 +538,9 @@ function page(chrome, { title, description, url, ogType = 'article', graph, body
 <meta name="author" content="${graph.some((item) => item.author?.['@id'] === HUB) ? 'Innocent Ncube' : 'Signal Tech'}">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="${url}">
-<link rel="alternate" type="application/rss+xml" title="Signal Tech: newsletter issues and weekly digests" href="${SITE}/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="${SITE_NAME}: issues, digests and guides" href="${SITE}/feed.xml">
 <meta property="og:type" content="${ogType}">
-<meta property="og:site_name" content="Signal Tech">
+<meta property="og:site_name" content="${SITE_NAME}">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="${t}">
 <meta property="og:description" content="${d}">
@@ -460,6 +555,7 @@ function page(chrome, { title, description, url, ogType = 'article', graph, body
 <meta name="twitter:image" content="${imageUrl}">
 ${jsonLd(graph)}
 ${chrome.assets}
+<link rel="stylesheet" href="${SIGNUP_STYLE}">
 ${styles.map((href) => `<link rel="stylesheet" href="${href}">\n`).join('')}</head>
 <body class="site-page ${bodyClass}">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -474,8 +570,8 @@ ${main}
   ${chrome.footer}
 </div>
 
-${chrome.cookie}
-<script src="/assets/site-chrome.js" defer></script>
+<script src="${SITE_CHROME_SCRIPT}" defer></script>
+<script src="${SIGNUP_SCRIPT}" defer></script>
 ${[...scripts.map((src) => `<script src="${src}" defer></script>`), ...modules.map((src) => `<script type="module" src="${src}"></script>`)].join('\n')}
 </body>
 </html>
@@ -516,8 +612,8 @@ export function repairSourceLines(html = '') {
 
 function sectionKind(heading = '') {
   const text = heading.toLowerCase();
-  if (text.includes('big signal')) return 'big';
-  if (text.includes('quick hit')) return 'quick';
+  if (text.includes('core engineering breakdown') || text.includes('core breakdown') || text.includes('big signal')) return 'big';
+  if (text.includes('production signal') || text.includes('quick hit')) return 'quick';
   if (text.includes('tool of the week')) return 'tool';
   return '';
 }
@@ -569,7 +665,7 @@ export function glanceItems(html = '') {
       kind = sectionKind(block.text);
       if (kind === 'big' || kind === 'tool') {
         items.push({
-          label: kind === 'big' ? 'Big Signal' : 'Tool of the Week',
+          label: kind === 'big' ? 'Core breakdown' : 'Tool of the Week',
           title: afterColon(block.text),
           soWhat: soWhatIn(sectionParas(blocks, i)),
         });
@@ -586,14 +682,14 @@ export function glanceItems(html = '') {
           break;
         }
       }
-      if (title) items.push({ label: 'Quick hit', title, soWhat: inShort(block.text) });
+      if (title) items.push({ label: 'Production signal', title, soWhat: inShort(block.text) });
       continue;
     }
     const strong = /^<strong>([\s\S]*?)<\/strong>/i.exec(block.html.trim());
     if (!strong) continue;
     const title = blockText(strong[1]).replace(/\.$/, '');
     if (title && !items.some((item) => item.title === title)) {
-      items.push({ label: 'Quick hit', title, soWhat: '' });
+      items.push({ label: 'Production signal', title, soWhat: '' });
     }
   }
   return items;
@@ -614,7 +710,7 @@ function glanceFromStories(stories = []) {
     const headline = String(story.headline);
     const tool = /tool of the week/i.test(headline);
     return {
-      label: tool ? 'Tool of the Week' : index === 0 ? 'Big Signal' : 'Quick hit',
+      label: tool ? 'Tool of the Week' : index === 0 ? 'Core breakdown' : 'Production signal',
       title: headline.replace(/^tool of the week:\s*/i, ''),
       soWhat: String(story.whyItMatters || '').trim(),
     };
@@ -623,8 +719,21 @@ function glanceFromStories(stories = []) {
 
 // Presentation fixes applied when a page is built. The archive keeps the
 // fetched post; this is what readers see at /issues/YYYY-MM-DD.
+// Newsletter format v2 (future issues):
+//   1. The Core Engineering Breakdown  (one deep, quantified takeaway)
+//   2. Three Production Signals       (each paired with what breaks / cost impact)
+//   3. Tool of the Week
+// Older beehiiv issues used "Big Signal" and "Quick Hits". They are mapped to the
+// new headings on the archive page so every issue reads in the same structure.
+export function normaliseIssueHeadings(html = '') {
+  return String(html)
+    .replace(/(<h[2-4]\b[^>]*>[^<]*?)The Big Signal/gi, '$1The Core Engineering Breakdown')
+    .replace(/(<h[2-4]\b[^>]*>[^<]*?)Big Signal/gi, '$1The Core Engineering Breakdown')
+    .replace(/(<h[2-4]\b[^>]*>[^<]*?)Quick Hits?/gi, '$1Three Production Signals');
+}
+
 export function prepareIssueHtml(html = '') {
-  let body = repairSourceLines(html).replace(/The Signal Tech team/g, 'Innocent Ncube');
+  let body = normaliseIssueHeadings(repairSourceLines(html)).replace(/The Signal Tech team/g, 'Innocent Ncube');
   if (/This week at a glance/i.test(body)) return body;
   const glance = glanceHtml(glanceItems(body));
   if (!glance) return body;
@@ -634,7 +743,7 @@ export function prepareIssueHtml(html = '') {
 function issueDescription(issue) {
   const first = (issue.stories || [])[0];
   const text = first ? `${first.headline}. ${first.whyItMatters || ''}` : issue.title;
-  return `Signal Tech newsletter #${issue.issueNumber}: ${text}`.replace(/\s+/g, ' ').trim().slice(0, 200);
+  return `Friday Signal Briefing · Signal Tech #${issue.issueNumber}: ${text}`.replace(/\s+/g, ' ').trim().slice(0, 200);
 }
 
 export function issuePage(chrome, issue, older, newer) {
@@ -657,7 +766,7 @@ ${(issue.stories || []).map((s) => `<li><strong>${esc(s.headline)}.</strong> ${e
   ].filter(Boolean).join('\n        ');
   const main = `    <article class="issue-article">
       <header class="page-head">
-        <p class="page-kicker">Signal newsletter · Issue #${esc(issue.issueNumber)}</p>
+        <p class="page-kicker">Friday Signal Briefing · Issue #${esc(issue.issueNumber)}</p>
         <h1 class="page-title">${esc(issue.title)}</h1>
         <p class="page-sub"><time datetime="${issue.date}">${esc(longDate(issue.date))}</time></p>
         ${BYLINE}
@@ -685,16 +794,16 @@ ${body}
       inLanguage: 'en-GB',
       url,
       mainEntityOfPage: url,
-      image: `${SITE}/assets/og-preview.png`,
+      image: `${SITE}/assets/${OG.issue}`,
       author: CURATOR,
       publisher: { '@id': ORGANIZATION['@id'] },
       isPartOf: { '@type': 'CollectionPage', '@id': `${SITE}/issues#page`, url: `${SITE}/issues` },
     },
   ];
   return page(chrome, {
-    title: `${issue.title} — Signal Tech #${issue.issueNumber}`,
+    title: `${issue.title} — ${SITE_NAME} #${issue.issueNumber}`,
     description: issueDescription(issue),
-    url, graph, bodyClass: 'issue-page', main,
+    url, graph, bodyClass: 'issue-page', main, image: `${SITE}/assets/${OG.issue}`,
   });
 }
 
@@ -707,9 +816,9 @@ export function issuesIndexPage(chrome, issues) {
           </a>`).join('\n');
   const main = `    <header class="page-head">
       <p class="page-kicker">Every Friday</p>
-      <h1 class="page-title">Signal newsletter archive</h1>
+      <h1 class="page-title">Friday Signal Briefing archive</h1>
       ${BYLINE}
-      <p class="page-sub">Every issue of the Friday Signal Briefing, newest first: one big story, quick hits and a Tool of the Week, all in a 5-minute read.</p>
+      <p class="page-sub">Every issue of Friday Signal Briefing · Signal Tech, newest first: one Core Engineering Breakdown, three Production Signals with what breaks and what it costs, and a Tool of the Week. A 5-minute read.</p>
       <div class="page-actions">
         <a class="page-btn page-btn-primary" href="#newsletterCard">Subscribe free</a>
         <a class="page-btn" href="/digests">Weekly digests</a>
@@ -727,7 +836,7 @@ ${cards || '          <p class="digest-empty">The first issue is on its way.</p>
     {
       '@type': 'CollectionPage',
       '@id': `${url}#page`,
-      name: 'Signal newsletter archive',
+      name: 'Friday Signal Briefing archive',
       url,
       isPartOf: { '@id': `${SITE}/#website` },
       publisher: { '@id': ORGANIZATION['@id'] },
@@ -742,9 +851,9 @@ ${cards || '          <p class="digest-empty">The first issue is on its way.</p>
     },
   ];
   return page(chrome, {
-    title: 'Signal newsletter archive — Signal Tech',
-    description: 'Every issue of the Signal Tech newsletter: one big story on AI, chips or dev tools, quick hits and a Tool of the Week, every Friday.',
-    url, ogType: 'website', graph, bodyClass: 'issues-page', main,
+    title: `Newsletter archive — ${SITE_NAME}`,
+    description: 'Every issue of Friday Signal Briefing · Signal Tech: one Core Engineering Breakdown, three Production Signals with cost impact, and a Tool of the Week.',
+    url, ogType: 'website', graph, bodyClass: 'issues-page', main, image: `${SITE}/assets/${OG.issues}`,
   });
 }
 
@@ -852,6 +961,7 @@ function digestView(entry, data, entries, sponsor, medium) {
 export function digestPage(chrome, entry, data, entries, sponsor = '') {
   const url = `${SITE}/digests/${entry.id}`;
   const { title, description, main } = digestView(entry, data, entries, sponsor, 'digest_page');
+  const image = `${SITE}/assets/${OG.digest}`;
   const graph = [
     ...PUBLICATION_GRAPH,
     {
@@ -864,15 +974,15 @@ export function digestPage(chrome, entry, data, entries, sponsor = '') {
       inLanguage: 'en-GB',
       url,
       mainEntityOfPage: url,
-      image: `${SITE}/assets/og-preview.png`,
+      image,
       author: CURATOR,
       publisher: { '@id': ORGANIZATION['@id'] },
       isPartOf: { '@type': 'CollectionPage', '@id': `${SITE}/digests#page`, url: `${SITE}/digests` },
     },
   ];
   return page(chrome, {
-    title: `${title} — Signal Tech`, description, url, graph,
-    bodyClass: 'digests-page publication-page', main, styles: [PUBLICATION_STYLE], scripts: ['/assets/digests.js'],
+    title: `${title} — ${SITE_NAME}`, description, url, graph, image,
+    bodyClass: 'digests-page publication-page', main, styles: [PUBLICATION_STYLE], scripts: [versionedAsset('digests.js')],
   });
 }
 
@@ -918,12 +1028,26 @@ export function blogNowFromArgs(args) {
 
 function postImage(image) {
   const raw = String(image || '').trim();
+  if (!raw) return '';
   if (raw.startsWith('/') && !raw.startsWith('//') && !/[\s<>"']/.test(raw)) return `${SITE}${raw}`;
   try {
     const url = new URL(raw);
     if (url.protocol === 'https:' || url.protocol === 'http:') return url.href;
   } catch { /* fall through to the default share image */ }
-  return `${SITE}/assets/og-preview.png`;
+  return '';
+}
+
+// Insert a content-upgrade box before the second <h2> so it sits mid-article.
+function insertMidArticle(html, block) {
+  if (!block) return html;
+  const h2s = [...html.matchAll(/<h2\b/g)];
+  if (h2s.length >= 2) {
+    const at = h2s[1].index;
+    return html.slice(0, at) + block + '\n' + html.slice(at);
+  }
+  const p = html.indexOf('</p>');
+  if (p >= 0) return html.slice(0, p + 4) + '\n' + block + html.slice(p + 4);
+  return block + html;
 }
 
 export function readBlogPostSources(contentDir) {
@@ -1063,9 +1187,9 @@ export function blogIndexPage(chrome, posts) {
     },
   ];
   return page(chrome, {
-    title: 'Signal Tech blog — Signal Tech',
+    title: `Engineering guides — ${SITE_NAME}`,
     description: 'Worked examples and decision checklists for engineers running AI systems, infrastructure and developer tools.',
-    url, ogType: 'website', graph, bodyClass: 'blog-page publication-page', main, styles: [STORY_CARD_STYLE, PUBLICATION_STYLE], scripts: [GUIDE_FILTER_SCRIPT],
+    url, ogType: 'website', graph, bodyClass: 'blog-page publication-page', main, styles: [STORY_CARD_STYLE, PUBLICATION_STYLE], scripts: [GUIDE_FILTER_SCRIPT], image: `${SITE}/assets/${OG.blog}`,
   });
 }
 
@@ -1074,10 +1198,11 @@ export function blogPostPage(chrome, post, posts) {
   const index = posts.findIndex((item) => item.slug === post.slug);
   const newer = index > 0 ? posts[index - 1] : null;
   const older = posts[index + 1];
-  const image = postImage(post.image);
+  const image = postImage(post.image) || `${SITE}/assets/${ogForGuide(post.slug)}`;
   const topic = guideTopic(post);
   const headings = [];
-  const body = mdToHtml(post.body, { headings });
+  const upgrade = guideUpgradeBox(post.slug);
+  const body = insertMidArticle(mdToHtml(post.body, { headings }), upgrade);
   const links = headings.map(({ id, label, level }) =>
     `<li class="guide-toc-level-${level}"><a href="#${id}">${esc(label)}</a></li>`
   ).join('\n');
@@ -1112,7 +1237,7 @@ ${builderStack(post.slug)}
           <a href="/engine"><strong>Signal Engine</strong><span>Model the cost of your workload &rarr;</span></a>
           <a href="/toolkit"><strong>Engineering Toolkit</strong><span>Download the decision checklists &rarr;</span></a>
         </section>
-        ${newsletterBox(chrome, 'blog', { campaign: post.slug, checklists: true })}
+        ${upgrade ? '' : newsletterBox(chrome, 'blog', { campaign: post.slug, checklists: true })}
         <nav class="page-actions issue-nav" aria-label="More guides">
           ${nav}
         </nav>
@@ -1123,8 +1248,8 @@ ${builderStack(post.slug)}
   const graph = [
     ORGANIZATION,
     {
-      '@type': 'BlogPosting',
-      '@id': `${url}#post`,
+      '@type': 'Article',
+      '@id': `${url}#article`,
       headline: post.title,
       description: post.description,
       datePublished: post.date,
@@ -1132,6 +1257,8 @@ ${builderStack(post.slug)}
       inLanguage: 'en-GB',
       url,
       image,
+      articleSection: topic.label,
+      keywords: (post.tags || []).join(', '),
       author: { '@id': ORGANIZATION['@id'] },
       publisher: { '@id': ORGANIZATION['@id'] },
       isPartOf: { '@type': 'CollectionPage', '@id': `${SITE}/blog#page`, url: `${SITE}/blog` },
@@ -1146,7 +1273,7 @@ ${builderStack(post.slug)}
     },
   ];
   return page(chrome, {
-    title: `${post.title} — Signal Tech`,
+    title: `${post.title} — ${SITE_NAME}`,
     description: post.description,
     url, graph, bodyClass: 'blog-post publication-page', main, image, styles: [STORY_CARD_STYLE, PUBLICATION_STYLE],
   });
@@ -1254,15 +1381,15 @@ export function methodologyPage(chrome) {
     },
   ];
   return page(chrome, {
-    title: 'How we select stories — Signal Tech',
+    title: `How we select stories — ${SITE_NAME}`,
     description: 'How Signal Tech chooses stories: the human check, a simple score, and the sources we read.',
-    url, ogType: 'website', graph, bodyClass: 'methodology-page', main,
+    url, ogType: 'website', graph, bodyClass: 'methodology-page', main, image: `${SITE}/assets/${OG.default}`,
   });
 }
 
 function advertisePage(chrome, issues, posts) {
   const url = SITE + '/advertise';
-  const title = 'Advertise with Signal Tech';
+  const title = 'Sponsorships';
   const description = 'Fixed-price sponsorships for developer tools, AI infrastructure, and products built for engineers.';
   const packages = Object.values(monetization.sponsorPackages).map((offer) => {
     const checkout = gumroadCheckoutUrl(offer.checkoutUrl);
@@ -1279,7 +1406,8 @@ function advertisePage(chrome, issues, posts) {
   }).join('\n');
   const sourceCount = NEWS_FEEDS.length + REVIEW_FEEDS.length + ARXIV_CATEGORIES.length + SUBREDDITS.length;
   const main = `    <header class="page-head">
-      <h1 class="page-title">${title}</h1>
+      <p class="page-kicker">Sponsor Friday Signal Briefing</p>
+      <h1 class="page-title">Sponsorships</h1>
       <p class="page-sub">Reach engineers, founders, and tech leads who build with AI, chips, and developer tools.</p>
     </header>
     <section aria-labelledby="sponsorPackagesTitle">
@@ -1304,7 +1432,7 @@ ${packages}
       <p>For available dates or creative questions, email ${contactLink()}. Review the <a href="/methodology">editorial selection rules</a>.</p>
     </section>`;
   const graph = [ORGANIZATION, { '@type': 'WebPage', name: title, url, description }];
-  return page(chrome, { title: 'Advertise — Signal Tech', description, url, ogType: 'website', graph, bodyClass: 'advertise-page', main });
+  return page(chrome, { title: `Sponsorships — ${SITE_NAME}`, description, url, ogType: 'website', graph, bodyClass: 'advertise-page', main, image: `${SITE}/assets/${OG.default}` });
 }
 
 function toolkitPage(chrome) {
@@ -1344,7 +1472,7 @@ function toolkitPage(chrome) {
       </section>
     </div>`;
   const graph = [ORGANIZATION, { '@type': 'WebPage', name: title, url, description }];
-  return page(chrome, { title: title + ' — Signal Tech', description, url, ogType: 'website', graph, bodyClass: 'toolkit-page', main });
+  return page(chrome, { title: title + ' — Signal Tech', description, url, ogType: 'website', graph, bodyClass: 'toolkit-page', main, image: `${SITE}/assets/${OG.toolkit}` });
 }
 
 function enginePage(chrome, pricing) {
@@ -1358,15 +1486,26 @@ function enginePage(chrome, pricing) {
     ]),
   });
   const graph = [ORGANIZATION, {
-    '@type': 'WebApplication',
-    name: 'Signal Engine',
+    '@type': 'SoftwareApplication',
+    name: 'Signal Engine — AI Inference & GPU Break-Even Calculator',
     url: options.url,
     description: options.description,
     applicationCategory: 'DeveloperApplication',
     operatingSystem: 'Web',
     isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    featureList: [
+      'Compare hosted LLM API and GPU rental monthly costs',
+      'Dedicated GPU break-even curve and first break-even request count',
+      'Shareable scenario links with URL query parameters',
+    ],
+    publisher: { '@id': ORGANIZATION['@id'] },
   }];
-  return page(chrome, { ...options, graph });
+  return page(chrome, {
+    ...options, graph, image: `${SITE}/assets/${OG.engine}`,
+    styles: options.styles.map((href) => versionedAsset(path.basename(href))),
+    modules: options.modules.map((href) => versionedAsset(path.basename(href))),
+  });
 }
 
 // ---------- feed and sitemap ----------
@@ -1403,15 +1542,15 @@ export function buildFeed(issues, digests, posts = []) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Signal Tech</title>
+    <title>${SITE_NAME}</title>
     <link>${SITE}/</link>
-    <description>The Signal Tech newsletter, weekly digests and original blog guides: AI engineering, chips and dev tools in plain English.</description>
+    <description>Friday Signal Briefing · Signal Tech: one deep AI engineering breakdown, three production signals with cost impact, a Tool of the Week, weekly digests and original blog guides.</description>
     <language>en-gb</language>
     <lastBuildDate>${built}</lastBuildDate>
     <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>${SITE}/assets/icon-192.png</url>
-      <title>Signal Tech</title>
+      <title>${SITE_NAME}</title>
       <link>${SITE}/</link>
     </image>
 ${items.map((it) => `    <item>
@@ -1459,7 +1598,7 @@ function updatePublicationPrecache(worker, posts, digests, readPage) {
   const guides = posts.map((post) => `./blog/${post.slug}.html`).sort();
   const editions = digests.map((entry) => `./digests/${entry.id}.html`).sort();
   const pages = ['./blog.html', './digests.html', ...guides, ...editions];
-  const assets = [PUBLICATION_STYLE, STORY_CARD_STYLE, GUIDE_FILTER_SCRIPT].map((asset) => '.' + asset);
+  const assets = [PUBLICATION_STYLE, STORY_CARD_STYLE, GUIDE_FILTER_SCRIPT, SIGNUP_STYLE].map((asset) => '.' + asset);
   const revision = createHash('sha256');
   for (const page of pages) revision.update(page).update('\0').update(readPage(page)).update('\0');
   const markup = /^\/\/ BEGIN GENERATED GUIDE PRECACHE\n[\s\S]*?^\/\/ END GENERATED GUIDE PRECACHE$/m;
@@ -1534,14 +1673,36 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
     hasPart: builtDigests.map(({ id }) => ({ '@id': `${SITE}/digests/${id}#article` })),
   }));
 
-  const homeTemplates = ['sidebar', 'in-feed'].map((placement) => {
+  // Homepage: static conversion funnel (hero, inline signup, featured guides, Engine).
+  put('index.html', withPublicationGraph(htmlFile('index.html'), {
+    '@type': 'WebPage',
+    '@id': `${SITE}/#webpage`,
+    name: 'Production AI engineering math and the Friday Signal Briefing',
+    url: `${SITE}/`,
+    description: 'Practical LLM cost breakdowns, Signal Engine updates and weekly chip and dev-tool takeaways for engineers shipping AI systems.',
+    isPartOf: { '@id': `${SITE}/#website` },
+    about: [{ '@id': ORGANIZATION['@id'] }, CURATOR],
+    primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/assets/${OG.home}`, width: 1200, height: 630 },
+  }));
+
+  // Live Feed: the 3-hour news desk now lives on its own route.
+  const sponsorTemplates = ['sidebar', 'in-feed'].map((placement) => {
     const sponsor = activeSponsorSlot(placement);
     return sponsor ? '<template id="sponsor-' + placement + '-template">' + sponsor + '</template>' : '';
   }).filter(Boolean).join('\n');
-  const home = replaceBlock(htmlFile('index.html'), 'home-sponsors', homeTemplates);
-  const homeStyles = replaceBlock(home, 'story-cards', `<link rel="stylesheet" href="${STORY_CARD_STYLE.slice(1)}">`, 'publication');
+  const feed = replaceBlock(htmlFile('feed.html'), 'home-sponsors', sponsorTemplates);
+  const feedStyles = replaceBlock(feed, 'story-cards', `<link rel="stylesheet" href="${STORY_CARD_STYLE}">`, 'publication');
   const briefOffers = `<template id="signalBriefOffers" data-subscribe-url="${esc(subscribeUrl('signal_brief'))}" data-toolkit-url="/toolkit" data-toolkit-price="${esc(monetization.toolkit.price)}"></template>`;
-  put('index.html', withPublicationGraph(replaceBlock(homeStyles, 'signal-brief', briefOffers)));
+  put('feed.html', withPublicationGraph(replaceBlock(feedStyles, 'signal-brief', briefOffers), {
+    '@type': 'CollectionPage',
+    '@id': `${SITE}/feed#page`,
+    name: 'Live Feed — AI engineering, chips and dev tools',
+    url: `${SITE}/feed`,
+    description: 'Headlines from AI research, chips, security and developer tools, refreshed every 3 hours.',
+    isPartOf: { '@id': `${SITE}/#website` },
+    publisher: { '@id': ORGANIZATION['@id'] },
+    primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/assets/${OG.feed}`, width: 1200, height: 630 },
+  }));
 
   const cloudflareStatus = beacon
     ? '<p>Cloudflare Web Analytics is currently enabled on this site.</p>'
@@ -1587,6 +1748,7 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
   const newestPost = posts[0] ? posts[0].date : '';
   const extra = {
     '/': dataDay,
+    '/feed': dataDay,
     '/digests': newestDigest,
     '/issues': newestIssue,
     '/blog': maxDay(newestPost, ...posts.map(({ updated }) => updated)),

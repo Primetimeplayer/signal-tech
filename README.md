@@ -1,6 +1,6 @@
 # Signal Tech — Commercial Asset Overview
 
-Signal Tech is a turn-key news aggregation dashboard for technology, AI research, device reviews, and community discussion. The published site is static HTML, CSS, and vanilla JavaScript. GitHub Actions refreshes the data and rebuilds the committed HTML. Cloudflare Pages serves `public/`, and the dashboard reads the feed JSON in the browser.
+Signal Tech publishes the Friday Signal Briefing, engineering guides and Signal Engine. The homepage (`public/index.html`) is a static conversion page with an inline beehiiv signup, and the 3-hour news desk lives at `/feed` (`public/feed.html`). The site is static HTML, CSS, and vanilla JavaScript. GitHub Actions refreshes the data and rebuilds the committed HTML. Cloudflare Pages serves `public/`, and the feed page reads the feed JSON in the browser.
 
 Live site: [https://signaltechnews.com/](https://signaltechnews.com/) (Cloudflare Pages). The old address https://primetimeplayer.github.io/signal-tech/ now redirects there (`scripts/build-ghpages-redirect.js`).
 
@@ -12,12 +12,12 @@ Handover steps are in [TRANSFER.md](TRANSFER.md). Marketplace copy is in [LISTIN
 
 ## What a buyer receives
 
-- A deployed dashboard (`public/index.html`) and a weekly digest browser (`public/digests.html`).
+- A static homepage (`public/index.html`), the Live Feed news desk at `/feed` (`public/feed.html`) and a weekly digest browser (`public/digests.html`).
 - A refresh pipeline that refetches sources every 3 hours and writes a weekly digest every Monday at 14:00 UTC.
 - Search, topic filters, region and language selection, bookmarks with notes, share-to-clipboard, and a light/dark theme.
-- SEO files, a web app manifest, favicons, and a 1200×630 social preview.
-- Google Analytics 4 measurement ID `G-X1DTQNYD9T`, loaded only after the visitor chooses Accept All.
-- A Privacy Policy, Terms of Service, and a GDPR-style cookie banner.
+- Per-page 1200×630 Open Graph cards, `sitemap.xml`, `feed.xml`, JSON-LD, a web app manifest and favicons.
+- Cookieless Cloudflare Web Analytics, gated by `analytics.cloudflareBeaconToken` in `data/monetization.json`. No Google Analytics, no third-party tracking cookies, no cookie banner.
+- A Privacy Policy and Terms of Service.
 - Friday Signal Briefing signups through beehiiv and an AI Engineering Toolkit with free checklists and a paid pack.
 - Fixed-price sponsor packages and three labelled direct-sponsorship placements.
 - An optional Cloudflare Worker for live Google News proxying and saved-item sync. That worker lives in a separate Cloudflare account and does not move when the GitHub repository is transferred.
@@ -61,26 +61,19 @@ Other browser keys:
 | `signal-saved` | Bookmarks and notes |
 | `feed_cache_${region}_${language}` | Live news cache, 5 minutes |
 | `techDashboardRecents` | Up to five recently opened items |
-| `signal_tech_cookie_consent` | `all` or `essential` |
 | `signal-auth-token` | Worker session, only after sign-in |
 
 ### Skeleton screen loading
 
 While the first feed is loading, the dashboard shows a pulsing skeleton grid (`.skeleton-grid`). The skeleton is removed when stories arrive. If nothing can be shown, the status line clears and an error banner offers Retry Connection.
 
-### GA4 analytics
+### Privacy and analytics
 
-`public/index.html` and `public/digests.html` define `gtag` and `loadSignalAnalytics`. The function injects `https://www.googletagmanager.com/gtag/js?id=G-X1DTQNYD9T` and calls `gtag('config', 'G-X1DTQNYD9T')` only when `signal_tech_cookie_consent` is `all`, including on later visits. Essential Only stores `essential` and leaves the script unloaded.
+The site runs no Google Analytics, no advertising pixels and no consent-gated scripts. The static build injects one cookieless Cloudflare Web Analytics beacon on every landing page when `analytics.cloudflareBeaconToken` is set (see `cloudflareBeacon()` in `scripts/build-static-pages.js`). If Cloudflare Pages injects its own beacon automatically, leave the token empty to keep one beacon per page. The beacon uses no cookies or local storage. There is no cookie banner. `public/_headers` sets the CSP, security headers and cache rules.
 
-The static build can add a separate Cloudflare Web Analytics beacon to the site. It measures document loads independently of the Google Analytics consent choice and uses no browser storage.
+### Email capture and subscriber widget
 
-### GDPR cookie banner
-
-`#cookieBanner` is fixed to the bottom of the dashboard and the digest page. It stays hidden until the script confirms there is no stored choice. Accept All writes `all` and loads Analytics. Essential Only writes `essential`. The choice is shared by both pages, so the banner does not return in that browser. Footer links point to `privacy.html` and `terms.html`.
-
-### Email subscriber widget
-
-The homepage, issues, and original guides use the beehiiv embed for Friday Signal Briefing signups. The toolkit links to the same publication’s signup page. beehiiv stores the subscriber list and sends the welcome email.
+The homepage hero, guide content-upgrade boxes, newsletter cards and the Signal Engine Workload Report use a one-field inline form (`public/assets/signup.js`) that sends JSON to `/form/subscribe`, a Cloudflare Pages Function (`functions/form/subscribe.js`). The standalone `signal-sync` Worker owns `/api/*` on the live domain, so the signup Function lives under `/form/`. The function validates the email, silently accepts honeypot spam, and forwards the signup server-to-server to the beehiiv API v2. Each form sends UTM parameters (`utm_source=signaltechnews`; `home_hero`, `guide_<slug>`, `engine_report` and similar mediums). The form shows success only when the function returns `2xx` with `{ ok: true }`; on any failure it shows the error and a direct beehiiv subscribe link. Set `BEEHIIV_API_KEY` and `BEEHIIV_PUBLICATION_ID` in Cloudflare Pages → Settings → Environment variables for Production and Preview. Without both values the function returns `503` and the form shows an error. On a guide upgrade submit and on the Signal Engine report submit, the browser also downloads an instant Markdown summary after a successful signup. beehiiv stores the subscriber list and sends the welcome email. Set the beehiiv welcome email to deliver the AI Engineering Decision Checklists PDF.
 
 ### Monetization settings
 
@@ -88,7 +81,7 @@ Edit [data/monetization.json](data/monetization.json), run `npm run build:pages 
 
 | Field | Value |
 | --- | --- |
-| `contactEmail` | Inbox for checkout requests, contact links, and the site footer. Use `sponsors@signaltechnews.com` when its Cloudflare Email Routing rule is active. |
+| `contactEmail` | `desk@signaltechnews.com` inbox for contact links, checkout requests, privacy requests and the site footer. Route it to Gmail with Cloudflare Email Routing. |
 | `analytics.cloudflareBeaconToken` | Optional Web Analytics site token from the manual setup for `signaltechnews.com`. Turn off Cloudflare’s automatic beacon injection when using this field so each page has a single beacon. |
 | `sponsorPackages.featuredDevTool.checkoutUrl`, `sponsorPackages.inFeed.checkoutUrl`, `sponsorPackages.fullSignal.checkoutUrl` | Gumroad product URLs for the $99, $149, and $249 packages. The build adds `wanted=true` for direct checkout. An empty link uses a prefilled email for that package. |
 | `activeSponsors` | Set `sidebar`, `inFeed` or `digest` to `null` or to an object with `name`, an HTTPS `url` and an optional `tagline`. The digest slot appears on the latest edition and the digest index. |
@@ -104,13 +97,12 @@ Signal Engine uses [data/engine-pricing.json](data/engine-pricing.json) for its 
 
 ### SEO, sharing, and install metadata
 
-- Self-referencing canonicals on the dashboard and the digest page.
-- Open Graph and Twitter Card tags. The Twitter card is `summary_large_image`. There is no `twitter:site` handle until a real account is added.
-- Preview image: `public/assets/og-preview.png` (1200×630).
-- JSON-LD `WebSite` and `NewsMediaOrganization` named Signal Tech.
+- Self-referencing canonicals on every page; publication branding is “Friday Signal Briefing · Signal Tech” in titles, meta tags and headers.
+- Per-page Open Graph and Twitter Card images (1200×630 PNGs under `public/assets/og-*.png`) generated for the homepage, `/engine`, `/feed`, guides and archive pages. The Twitter card is `summary_large_image`.
+- JSON-LD: publication graph on the homepage and archive pages, `Article` on guides, `SoftwareApplication` on `/engine`.
 - `public/robots.txt` allows all agents and points at the sitemap.
-- `public/sitemap.xml` lists the homepage and `digests.html`.
-- `public/site.webmanifest` (`Signal Tech` / `Signal`, standalone, theme `#ffffff`) plus SVG, 32, 180, 192, and 512 icons.
+- `public/sitemap.xml` lists the homepage, `/engine`, `/feed`, `/toolkit`, every guide, issue, digest and site page. `public/feed.xml` is the RSS feed.
+- `public/site.webmanifest` plus SVG, 32, 180, 192, and 512 icons.
 
 These tags are implemented in the repository. A numeric SEO audit score is not stored here. Attach a fresh audit before using a score in a sales listing.
 
@@ -119,7 +111,8 @@ These tags are implemented in the repository. A numeric SEO audit score is not s
 ```
 signal-tech/
 ├── public/                     GitHub Pages publish directory
-│   ├── index.html              Dashboard
+│   ├── index.html              Static homepage (hero signup, guides, Engine showcase)
+│   ├── feed.html               Live Feed dashboard (/feed)
 │   ├── digests.html            Weekly digest browser
 │   ├── privacy.html            Privacy Policy
 │   ├── terms.html              Terms of Service
@@ -142,6 +135,7 @@ signal-tech/
 │   ├── summarize.js            Optional “why it matters” notes
 │   ├── generate-digest.js      Weekly digest and thread version
 │   └── lib/                    Excerpt, image, and locale helpers
+├── functions/form/subscribe.js  Pages Function for the inline signup forms
 ├── cloudflare-worker/          Optional sync and news proxy (separate account)
 ├── .github/workflows/
 │   ├── deploy-pages.yml        Publishes public/ on every push to main
@@ -220,4 +214,4 @@ After a custom domain or a repository rename, update the absolute URLs in the ca
 
 ## License
 
-Copyright (c) 2026 Signal Tech. All rights reserved. The source code, design, text, logo and branding in this repository may not be copied, modified, redistributed or used to create another website or product without prior written permission. Viewing the code on GitHub does not grant any licence. Contact: SignalTech.News@gmail.com
+Copyright (c) 2026 Signal Tech. All rights reserved. The source code, design, text, logo and branding in this repository may not be copied, modified, redistributed or used to create another website or product without prior written permission. Viewing the code on GitHub does not grant any licence. Contact: desk@signaltechnews.com

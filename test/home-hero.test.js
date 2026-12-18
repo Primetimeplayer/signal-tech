@@ -6,52 +6,85 @@ import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const html = fs.readFileSync(path.resolve(__dirname, '../public/index.html'), 'utf8');
+const read = (file) => fs.readFileSync(path.resolve(__dirname, '../public', file), 'utf8');
+const html = read('index.html');
+const feedHtml = read('feed.html');
+const clean = (value) => value.replace(/\s+/g, ' ').trim();
 
-test('home page has exactly one h1, the hero headline', () => {
+test('home page has exactly one h1, the dev-native hero headline', () => {
   const { document } = new JSDOM(html).window;
   const h1s = document.querySelectorAll('h1');
   assert.equal(h1s.length, 1, `Expected one h1 on the home page, found ${h1s.length}`);
   assert.equal(h1s[0].id, 'heroTitle');
-  assert.equal(h1s[0].textContent.trim(), 'Tech news that matters, in 5 minutes');
-  assert.equal(document.querySelectorAll('.wordmark').length >= 1, true, 'Wordmark must still be present');
-  assert.equal(document.querySelectorAll('h1.wordmark').length, 0, 'Wordmark must not be an h1');
+  assert.equal(clean(h1s[0].textContent),
+    'Production AI engineering math, inference benchmarks, and the 5-minute Friday briefing.');
+  assert.equal(clean(document.querySelector('.hero-sub').textContent),
+    'Practical LLM cost breakdowns, Signal Engine updates, and weekly chip/dev-tool takeaways for engineers shipping AI systems.');
+  assert.ok(document.querySelector('header .brand'), 'Wordmark must be present');
+  assert.equal(document.querySelectorAll('h1 .brand, h1.wordmark').length, 0, 'Wordmark must not be an h1');
+  assert.equal(document.querySelectorAll('.mast a[href="/advertise"]').length, 0, 'Advertise stays out of the top nav');
+  assert.ok(document.querySelector('footer a[href="/advertise"]'), 'Sponsorships link stays in the footer');
+  assert.match(document.querySelector('footer a[href="/advertise"]').textContent, /Sponsorships/);
 });
 
-test('hero signup is the on-page beehiiv embed, not an off-site subscribe link', () => {
+test('hero has a one-field inline signup form, secondary links and the checklist note', () => {
   const { document } = new JSDOM(html).window;
-  const frame = document.querySelector('#heroSignup iframe#heroSubscribe');
-  assert.ok(frame, 'Hero signup embed must exist');
-  assert.equal(document.querySelectorAll('#heroSignup a[href*="beehiiv"], #heroSignup a[href*="/subscribe"]').length, 0,
-    'Hero must not send the reader to beehiiv or /subscribe');
-  const url = new URL(frame.getAttribute('src'));
-  assert.equal(url.origin + url.pathname, 'https://embeds.beehiiv.com/272d8e40-805d-4008-b4c0-75c73e67d0ef');
-  assert.equal(url.searchParams.get('slim'), 'true');
-  assert.equal(frame.getAttribute('height'), '52');
-  assert.equal(document.querySelector('#heroSignup .hero-signup-submit').textContent.trim(), 'Subscribe');
-  assert.equal(document.querySelector('#heroTitle').textContent.trim(), 'Tech news that matters, in 5 minutes');
+  const hero = document.getElementById('heroTitle').closest('section');
+  const form = hero.querySelector('form.signup-form[data-signup-form]');
+  assert.ok(form, 'Hero inline signup form must exist');
+  assert.equal(form.getAttribute('action'), '/form/subscribe');
+  assert.equal(form.getAttribute('method'), 'post');
+  assert.equal(form.querySelectorAll('input[type="email"]').length, 1, 'Hero form is a single email field');
+  assert.ok(form.querySelector('input.signup-hp[name="website"][tabindex="-1"][autocomplete="off"][aria-hidden="true"]'),
+    'Hero form has the hidden honeypot');
+  assert.equal(form.querySelector('[name="utm_source"]').value, 'signaltechnews');
+  assert.equal(form.querySelector('[name="utm_medium"]').value, 'home_hero');
+  assert.ok(form.querySelector('button[type="submit"]'));
+  assert.ok(form.querySelector('.signup-status[role="status"]'));
+  assert.equal(hero.querySelectorAll('a[href*="beehiiv"], a[href*="/subscribe"]').length, 0,
+    'Hero must not send the reader off-domain to beehiiv');
+  assert.equal(/Or subscribe on beehiiv/i.test(html), false);
+
+  const links = [...hero.querySelectorAll('.hero-links a')];
+  assert.deepEqual(links.map((link) => link.getAttribute('href')), ['/engine', '/issues/2026-12-11']);
+  assert.match(links[0].textContent, /^Launch Signal Engine/);
+  assert.match(links[1].textContent, /^Read Latest Issue/);
+  assert.match(clean(document.body.textContent), /subscribing unlocks the free AI Engineering Decision Checklists/i);
 });
 
-test('homepage topic bar has no Gaming or Space filters', () => {
-  const { document } = new JSDOM(html).window;
-  assert.equal(document.querySelectorAll('[data-cat="gaming"]').length, 0);
-  assert.equal(document.querySelectorAll('[data-cat="space"]').length, 0);
-  assert.ok(document.querySelector('[data-cat="chips"]'));
-  assert.ok(document.querySelector('[data-cat="security"]'));
+test('the news desk lives on /feed and stays out of the homepage hero', () => {
+  const home = new JSDOM(html).window.document;
+  assert.ok(home.querySelector('.mast a[href="/feed"]'), 'Nav has a Live Feed link');
+  assert.match(home.querySelector('.mast a[href="/feed"]').textContent, /Live Feed/);
+  assert.ok(home.querySelector('main a[href="/feed"]'), 'Homepage links to the Live Feed below the fold');
+  assert.equal(home.getElementById('feed'), null, 'Homepage must not render the live feed grid');
+  assert.equal(html.includes('feed-cache.js'), false, 'Homepage must not load feed scripts');
+  assert.equal(html.includes('/assets/home.js'), false, 'Homepage must not load the dashboard bundle');
+
+  const feed = new JSDOM(feedHtml).window.document;
+  assert.equal(feed.querySelector('link[rel="canonical"]').getAttribute('href'), 'https://signaltechnews.com/feed');
+  assert.ok(feed.querySelector('.mast a[href="/feed"]'));
+  assert.ok(feed.getElementById('feed'), '/feed renders the news desk');
+  assert.match(feedHtml, /src="\/?assets\/home\.js/);
+  assert.match(feedHtml, /src="\/?feed-cache\.js"/);
+  assert.match(feedHtml, /<title>[^<]*Live Feed[^<]*Friday Signal Briefing · Signal Tech<\/title>/);
 });
 
-test('Latest Stories strip is gone and the Signal strip remains', () => {
+test('homepage ships signup assets, per-page OG card and no tracking or cookie banner', () => {
   const { document } = new JSDOM(html).window;
-  assert.equal(document.getElementById('latestSection'), null);
-  assert.equal(document.getElementById('latestRow'), null);
-  assert.equal(document.getElementById('latest'), null);
-  assert.equal(document.querySelector('.latest-nav'), null);
-  assert.equal(document.querySelector('#signalStrip'), document.querySelector('.signal-strip'));
-  assert.ok(document.querySelector('#signalStrip'), 'Signal strip must stay on the page');
-  const homeJs = fs.readFileSync(path.resolve(__dirname, '../public/assets/home.js'), 'utf8');
-  assert.equal(homeJs.includes('function renderLatest'), false);
-  assert.equal(homeJs.includes('LATEST_WINDOW_MS'), false);
-  assert.equal(homeJs.includes('function dedupeByTitle'), true);
-  assert.equal(html.includes('#latestSection{min-height'), false);
-  assert.equal(html.includes('#latestRow{min-height'), false);
+  assert.match(html, /href="\/assets\/homepage\.css/);
+  assert.match(html, /href="\/assets\/signup\.css/);
+  assert.match(html, /src="\/assets\/signup\.js/);
+  assert.match(document.title, /Friday Signal Briefing · Signal Tech/);
+  assert.ok(document.querySelector('meta[name="description"]').content.length > 50);
+  assert.equal(document.querySelector('link[rel="canonical"]').getAttribute('href'), 'https://signaltechnews.com/');
+  assert.equal(document.querySelector('meta[property="og:site_name"]').content, 'Friday Signal Briefing · Signal Tech');
+  assert.equal(document.querySelector('meta[property="og:image"]').content, 'https://signaltechnews.com/assets/og-home.png');
+  assert.equal(document.querySelector('meta[name="twitter:image"]').content, 'https://signaltechnews.com/assets/og-home.png');
+
+  for (const source of [html, feedHtml]) {
+    assert.doesNotMatch(source, /googletagmanager|gtag\(|G-X1DTQNYD9T/i);
+    assert.doesNotMatch(source, /cookieBanner|Accept All|Essential Only|cookie-banner/i);
+    assert.doesNotMatch(source, /SignalTech\.News@gmail\.com/);
+  }
 });

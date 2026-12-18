@@ -43,7 +43,7 @@ test('digest selection rejects deals, consumer gaming and ineligible publication
 });
 
 test('the mobile drawer places the Blog link directly below Engine', () => {
-  const { document } = new JSDOM(read('public/index.html')).window;
+  const { document } = new JSDOM(read('public/feed.html')).window;
   const engine = document.querySelector('#filters #drawerEngineNav');
   const blog = engine.nextElementSibling;
   assert.equal(blog.getAttribute('href'), '/blog');
@@ -160,7 +160,7 @@ test('service worker precaches edition and guide URLs with clean and trailing-sl
   for (const file of ['digests.html', 'digests/' + entry.id + '.html', 'blog.html', 'blog/hosted-llm-apis-vs-dedicated-gpus.html']) {
     assert.ok(read('public/' + file).includes(`rel="stylesheet" href="${css}"`), file);
   }
-  assert.ok(read('public/index.html').includes(`rel="stylesheet" href="${storyCss.slice(1)}"`));
+  assert.ok(read('public/feed.html').includes(`rel="stylesheet" href="${storyCss}"`));
   for (const file of ['blog.html', 'blog/hosted-llm-apis-vs-dedicated-gpus.html']) {
     assert.ok(read('public/' + file).includes(`rel="stylesheet" href="${storyCss}"`), file);
   }

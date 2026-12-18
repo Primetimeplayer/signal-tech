@@ -4,29 +4,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<title>Contact — Signal Tech</title>
+<title>Contact — Friday Signal Briefing · Signal Tech</title>
 <script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;75d9d356b58a40e4b3f300a3970a1902&quot;,&quot;spa&quot;:false}"></script>
 <meta name="description" content="Contact Signal Tech and send a news tip, correction, or sponsorship pitch.">
 <meta name="copyright" content="Signal Tech">
 <meta name="author" content="Signal Tech">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://signaltechnews.com/contact">
-<link rel="alternate" type="application/rss+xml" title="Signal Tech: newsletter issues and weekly digests" href="https://signaltechnews.com/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Friday Signal Briefing · Signal Tech: issues, digests and guides" href="https://signaltechnews.com/feed.xml">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Signal Tech">
+<meta property="og:site_name" content="Friday Signal Briefing · Signal Tech">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Contact — Signal Tech">
+<meta property="og:title" content="Contact — Friday Signal Briefing · Signal Tech">
 <meta property="og:description" content="Contact Signal Tech and send a news tip, correction, or sponsorship pitch.">
 <meta property="og:url" content="https://signaltechnews.com/contact">
-<meta property="og:image" content="https://signaltechnews.com/assets/og-preview.png">
+<meta property="og:image" content="https://signaltechnews.com/assets/og-briefing.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Signal Tech">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Contact — Signal Tech">
+<meta name="twitter:title" content="Contact — Friday Signal Briefing · Signal Tech">
 <meta name="twitter:description" content="Contact Signal Tech and send a news tip, correction, or sponsorship pitch.">
 <meta name="twitter:url" content="https://signaltechnews.com/contact">
-<meta name="twitter:image" content="https://signaltechnews.com/assets/og-preview.png">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/og-briefing.png">
 <meta name="twitter:image:alt" content="Signal Tech">
 <link rel="icon" href="assets/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
@@ -196,9 +196,9 @@
 <article class="wrap" id="main" tabindex="-1">
   <h1>Contact</h1>
   <p class="updated">Last updated 28 November 2026</p>
-  <p>Email <a data-contact-email href="mailto:SignalTech.News@gmail.com">SignalTech.News@gmail.com</a> is the main way to reach Signal Tech for a news tip, a correction, a privacy request, or a sponsorship. The form below opens a public GitHub issue on the Signal Tech repository. The Pages site does not store the form.</p>
+  <p>Email <a data-contact-email href="mailto:desk@signaltechnews.com">desk@signaltechnews.com</a> for a news tip, a correction, a privacy request, or a sponsorship. The form below opens your email app with the message ready to send. Signal Tech does not store the form.</p>
 
-  <form id="contactForm" method="post" action="https://github.com/Primetimeplayer/signal-tech/issues/new" novalidate>
+  <form id="contactForm" method="post" action="mailto:desk@signaltechnews.com" enctype="text/plain" novalidate>
     <div>
       <label for="contactName">Name</label>
       <input id="contactName" name="name" type="text" autocomplete="name" required>
@@ -223,7 +223,7 @@
     </div>
     <p class="form-error" id="contactError" role="alert" hidden></p>
     <button type="submit">Send</button>
-    <p class="form-note">You will review the issue on GitHub before it is filed. For a correction, include the Signal Tech URL and the original story URL.</p>
+    <p class="form-note">This opens your email app with the message ready to send to desk@signaltechnews.com. For a correction, include the Signal Tech URL and the original story URL.</p>
   </form>
 </article>
 <section class="signup" aria-labelledby="newsletterTitle">
@@ -238,25 +238,25 @@
   </div>
 </section>
 <footer>
-  <div class="wrap">
-    <p class="footer-contact">Contact: <a data-contact-email href="mailto:SignalTech.News@gmail.com">SignalTech.News@gmail.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
+    <div class="wrap">
+    <p class="footer-contact">Contact: <a data-contact-email href="mailto:desk@signaltechnews.com">desk@signaltechnews.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
     <nav class="footer-legal" aria-label="Publication">
+      <a href="/feed">Live Feed</a>
       <a href="/issues">Newsletter archive</a>
-      <a href="/blog">Blog</a>
-      <a href="/engine">Engine</a>
+      <a href="/blog">Guides</a>
+      <a href="/engine">Signal Engine</a>
       <a href="/toolkit">Toolkit</a>
       <a href="/about">About</a>
       <a href="/editorial">Editorial</a>
       <a href="/methodology">How we select</a>
-      <a href="/advertise">Advertise</a>
       <a href="/contact">Contact</a>
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms of Service</a>
-      <a href="/">Home</a>
+      <a href="/advertise">Sponsorships</a>
     </nav>
-    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech. All rights reserved.</p>
-  </div>
-</footer>
+    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech · Friday Signal Briefing. All rights reserved.</p>
+    </div>
+  </footer>
 <script>
 (function () {
   var form = document.getElementById('contactForm');
@@ -276,11 +276,9 @@
       return;
     }
     error.hidden = true;
-    var title = 'Signal Tech — ' + topic;
+    var subject = 'Signal Tech — ' + topic;
     var body = 'Name: ' + name + '\nEmail: ' + email + '\nTopic: ' + topic + '\n\n' + message;
-    var url = 'https://github.com/Primetimeplayer/signal-tech/issues/new?title='
-      + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
-    window.location.assign(url);
+    window.location.assign('mailto:desk@signaltechnews.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
   });
 })();
 </script>

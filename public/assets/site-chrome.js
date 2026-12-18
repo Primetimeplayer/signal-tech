@@ -82,24 +82,7 @@
       .catch(function () {});
   }
 
-  // --- Cookie banner (same key and behaviour as the home page) ---
-  var KEY = 'signal_tech_cookie_consent';
-  var banner = document.getElementById('cookieBanner');
-  var choice = store(KEY);
-  if (banner && choice !== 'all' && choice !== 'essential') {
-    banner.hidden = false;
-    var accept = document.getElementById('cookieAccept');
-    var essential = document.getElementById('cookieEssential');
-    if (accept) accept.addEventListener('click', function () {
-      store(KEY, 'all');
-      if (window.loadSignalAnalytics) window.loadSignalAnalytics();
-      banner.hidden = true;
-    });
-    if (essential) essential.addEventListener('click', function () {
-      store(KEY, 'essential');
-      banner.hidden = true;
-    });
-  }
+  // No cookie banner or consent gate: the site sets no tracking cookies.
 
   // --- Copyright year ---
   var year = String(new Date().getFullYear());

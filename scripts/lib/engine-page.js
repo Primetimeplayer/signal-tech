@@ -40,7 +40,7 @@ function priceSources(pricing) {
 
 export function enginePageOptions({ site, monetization, pricing, subscribeHref, checkoutHref }) {
   const url = `${site}/engine`;
-  const title = 'Signal Engine — AI Inference & GPU Break-Even Calculator';
+  const title = 'Signal Engine — AI Inference & GPU Break-Even Calculator — Friday Signal Briefing · Signal Tech';
   const description = 'Compare monthly hosted AI inference and GPU rental costs, calculate dedicated GPU break-even, and choose a stack for your workload.';
   const affiliateJson = JSON.stringify(affiliateLinks(monetization.affiliateStack)).replaceAll('<', '\\u003c');
   const assumptions = pricing.assumptions;
@@ -94,6 +94,15 @@ export function enginePageOptions({ site, monetization, pricing, subscribeHref, 
               <p><strong id="engineBreakEven"></strong></p>
               <p class="engine-muted" id="engineBreakEvenDetail"></p>
             </section>
+            <figure class="engine-chart-card" aria-labelledby="engineChartTitle">
+              <figcaption id="engineChartTitle">Break-even cost curve: hosted API vs. dedicated GPU (monthly USD, log scales)</figcaption>
+              <svg id="engineChart" viewBox="0 0 640 300" role="img" aria-label="Monthly hosted API and dedicated GPU cost curves as daily request volume changes" preserveAspectRatio="xMidYMid meet"></svg>
+              <ul class="engine-chart-legend">
+                <li><span style="background:#3b82f6"></span>Hosted API</li>
+                <li><span style="background:#f59e0b"></span>Dedicated GPU (whole replicas)</li>
+                <li><span style="background:#22c55e"></span>Break-even point</li>
+              </ul>
+            </figure>
             <section class="engine-panel engine-comparison" aria-labelledby="engineComparisonTitle">
               <h2 class="engine-heading" id="engineComparisonTitle">Estimated monthly spend</h2>
               <p class="engine-muted" id="engineComparisonNote"></p>
@@ -103,9 +112,31 @@ export function enginePageOptions({ site, monetization, pricing, subscribeHref, 
               </table>
               <p class="engine-muted" id="engineDisclosure">Signal Tech may earn a commission through links marked Affiliate link. Rates and comparisons are independent of these relationships.</p>
             </section>
+            <section class="engine-report" id="engineReport" aria-labelledby="engineReportTitle">
+              <div>
+                <p class="engine-report-kicker">Free workload report</p>
+                <h2 id="engineReportTitle">Email me this workload breakdown + the GPU &amp; Inference Selection Worksheet (PDF)</h2>
+                <p>We send the worksheet PDF to your inbox. The exact Markdown breakdown for this scenario downloads in your browser as soon as you submit.</p>
+              </div>
+              <div>
+                <form class="signup-form" id="engineReportForm" data-signup-form data-source="signal-engine" data-campaign="engine_report" data-loading-label="Sending…" data-success-message="Report downloaded. Check your inbox for the GPU &amp; Inference Selection Worksheet (PDF)." action="/form/subscribe" method="post" novalidate>
+                  <div class="signup-field">
+                    <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@company.com" aria-label="Work email" required>
+                  </div>
+                  <input class="signup-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+                  <input type="hidden" name="utm_source" value="signal-engine">
+                  <input type="hidden" name="utm_medium" value="engine_report">
+                  <input type="hidden" name="utm_campaign" value="engine_report">
+                  <input type="hidden" name="utm_content" id="engineReportSummary" value="">
+                  <button type="submit">Email report + worksheet</button>
+                  <p class="signup-status" role="status" aria-live="polite"></p>
+                </form>
+                <p class="engine-report-note">The calculator stays 100% free with no paywall. The worksheet PDF is free with the Friday Signal Briefing.</p>
+              </div>
+            </section>
             <div class="page-actions">
-              <button class="page-btn" id="engineCopyLink" type="button">Copy Share Link</button>
-              <button class="page-btn" id="engineCopyMarkdown" type="button">Copy Markdown Summary</button>
+              <button class="page-btn" id="engineCopyLink" type="button">Copy Scenario Link</button>
+              <button class="page-btn" id="engineCopyMarkdown" type="button">Download Markdown Breakdown</button>
               <span class="page-status" id="engineCopyStatus" role="status"></span>
             </div>
             <textarea class="engine-copy-fallback" id="engineCopyFallback" aria-label="Text to copy" rows="6" readonly hidden></textarea>

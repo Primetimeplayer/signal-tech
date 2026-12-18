@@ -3,55 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<!-- Google tag (gtag.js). Loaded only after Accept All, including on later visits. -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  window.loadSignalAnalytics = function () {
-    if (window.__signalGaLoaded) return;
-    window.__signalGaLoaded = true;
-    var script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-X1DTQNYD9T';
-    document.head.appendChild(script);
-    gtag('js', new Date());
-    gtag('config', 'G-X1DTQNYD9T');
-  };
-  try {
-    if (localStorage.getItem('signal_tech_cookie_consent') === 'all') window.loadSignalAnalytics();
-  } catch (e) {}
-</script>
-<title>Signal Tech — Curated briefing on AI engineering, chips, and dev tools</title>
+<meta name="theme-color" content="#0b1c36">
+<title>Friday Signal Briefing · Signal Tech — Production AI engineering math &amp; inference benchmarks</title>
 <script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;75d9d356b58a40e4b3f300a3970a1902&quot;,&quot;spa&quot;:false}"></script>
-<meta name="description" content="Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.">
+<meta name="description" content="Practical LLM cost breakdowns, Signal Engine updates, and weekly chip/dev-tool takeaways for engineers shipping AI systems. Free 5-minute Friday briefing.">
 <meta name="author" content="Signal Tech">
 <meta name="copyright" content="Signal Tech">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://signaltechnews.com/">
-<link rel="alternate" type="application/rss+xml" title="Signal Tech: newsletter issues and weekly digests" href="https://signaltechnews.com/feed.xml">
-
-<!-- Open Graph -->
+<link rel="alternate" type="application/rss+xml" title="Friday Signal Briefing · Signal Tech: issues, digests and guides" href="https://signaltechnews.com/feed.xml">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Signal Tech">
+<meta property="og:site_name" content="Friday Signal Briefing · Signal Tech">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Signal Tech — Curated briefing on AI engineering, chips, and dev tools">
-<meta property="og:description" content="Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.">
+<meta property="og:title" content="Production AI engineering math, inference benchmarks, and the 5-minute Friday briefing.">
+<meta property="og:description" content="Practical LLM cost breakdowns, Signal Engine updates, and weekly chip/dev-tool takeaways for engineers shipping AI systems.">
 <meta property="og:url" content="https://signaltechnews.com/">
-<meta property="og:image" content="https://signaltechnews.com/assets/og-preview.png">
+<meta property="og:image" content="https://signaltechnews.com/assets/og-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Signal Tech">
-
-<!-- Twitter Card -->
+<meta property="og:image:alt" content="Friday Signal Briefing · Signal Tech: L40S break-even at 134,154 requests per day">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Signal Tech — Curated briefing on AI engineering, chips, and dev tools">
-<meta name="twitter:description" content="Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.">
+<meta name="twitter:site" content="@SignalTechNews">
+<meta name="twitter:title" content="Production AI engineering math, inference benchmarks, and the 5-minute Friday briefing.">
+<meta name="twitter:description" content="Practical LLM cost breakdowns, Signal Engine updates, and weekly chip/dev-tool takeaways for engineers shipping AI systems.">
 <meta name="twitter:url" content="https://signaltechnews.com/">
-<meta name="twitter:image" content="https://signaltechnews.com/assets/og-preview.png">
-<meta name="twitter:image:alt" content="Signal Tech">
-
-<!-- Structured data -->
+<meta name="twitter:image" content="https://signaltechnews.com/assets/og-home.png">
+<meta name="twitter:image:alt" content="Friday Signal Briefing · Signal Tech: L40S break-even at 134,154 requests per day">
 <!-- publication:schema -->
 <script type="application/ld+json">
 {
@@ -80,8 +57,8 @@
     {
       "@type": "WebSite",
       "@id": "https://signaltechnews.com/#website",
-      "name": "Signal Tech",
-      "description": "Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.",
+      "name": "Friday Signal Briefing · Signal Tech",
+      "description": "Production AI engineering math, inference benchmarks and the 5-minute Friday briefing for engineers shipping AI systems.",
       "url": "https://signaltechnews.com",
       "publisher": {
         "@id": "https://innocentncube.pages.dev"
@@ -99,699 +76,271 @@
         "https://innocentncube.pages.dev",
         "https://loftandledge.com"
       ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://signaltechnews.com/#webpage",
+      "name": "Production AI engineering math and the Friday Signal Briefing",
+      "url": "https://signaltechnews.com/",
+      "description": "Practical LLM cost breakdowns, Signal Engine updates and weekly chip and dev-tool takeaways for engineers shipping AI systems.",
+      "isPartOf": {
+        "@id": "https://signaltechnews.com/#website"
+      },
+      "about": [
+        {
+          "@id": "https://signaltechnews.com/#organization"
+        },
+        {
+          "@id": "https://innocentncube.pages.dev"
+        }
+      ],
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://signaltechnews.com/assets/og-home.png",
+        "width": 1200,
+        "height": 630
+      }
     }
   ]
 }
 </script>
 <!-- /publication:schema -->
-
-<link rel="icon" href="assets/favicon.ico?v=2" sizes="48x48">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=2">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png?v=2">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
-<link rel="manifest" href="site.webmanifest?v=2">
+<link rel="icon" href="/assets/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Signal Tech">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://wsrv.nl" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;700&family=Space+Grotesk:wght@500..700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;700&family=Space+Grotesk:wght@500..700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet"></noscript>
-<style>
-  :root{--accent:#1A73E8;--panel:#fff;--panel-raised:#fff;--text:#14294B;--text-muted:#5f6368;--line:#e5e7eb;--bg:#F3F8FC}
-  html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,sans-serif}
-  .skip-link{position:absolute;left:12px;top:8px;z-index:1000;padding:10px 14px;background:#1a73e8;color:#fff;border-radius:8px;font:600 14px/1 Inter,ui-sans-serif,system-ui,sans-serif;text-decoration:none;transform:translateY(-150%)}
-  .skip-link:focus{transform:none;outline:2px solid #14294b;outline-offset:2px}
-  #main:focus{outline:none}
-  .wrap{box-sizing:border-box;width:100%;padding:0 24px}
-  .mast{background:#fff;border-bottom:1px solid #dadce0}
-  .mast-row{display:flex;align-items:center;gap:16px;min-height:64px}
-  .mast-right{display:flex;align-items:center;gap:8px;flex:0 0 auto}
-  .wordmark{display:inline-flex;flex:none;align-items:center;gap:8px;margin:0;color:var(--accent);font:750 36px/1 'Space Grotesk',Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.04em;text-decoration:none;white-space:nowrap}
-  .wordmark-mark{display:block;width:48px;height:48px;flex:none}
-  :root[data-theme="dark"] .wordmark{color:#8ab4f8}
-  .mast .tagline{margin:6px 0 2px;font-size:14px;line-height:1.45}
-  .mast .search-row{display:flex;align-items:center;flex:1 1 auto;height:40px;min-height:40px;min-width:0}
-  .locale-controls select.locale-native{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);border:0}
-  .menu-toggle,.sidebar-backdrop,#filters{display:none}
-  #heroSignup{box-sizing:border-box;min-height:118px;background:#14294b;border-bottom:1px solid #31476b;font-family:Inter,ui-sans-serif,system-ui,sans-serif}
-  #heroSignup .hero-signup-inner{display:flex;align-items:center;justify-content:space-between;gap:10px 32px;min-height:110px;padding-top:12px;padding-bottom:12px}
-  #heroSignup .hero-signup-copy{flex:1 1 auto;min-width:0}
-  #heroSignup .hero-signup-title{margin:0;color:#fff;font:700 20px/1.3 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.01em;text-wrap:balance}
-  #heroSignup .tagline{margin:4px 0 0 !important;padding:0 !important;max-width:none !important;color:#d6e3f4;font-size:14px !important;line-height:20px !important}
-  #heroSignup .hero-signup-offer{margin:8px 0 0;color:#f3f8fc;font-size:14px;line-height:1.5}
-  #heroSignup .hero-toolkit{color:#b8d6ff;font-weight:650;text-decoration:underline;text-underline-offset:2px}
-  #heroSignup .hero-signup-cta{display:flex;flex:0 0 auto;flex-direction:column;align-items:stretch;gap:6px;width:min(340px,100%)}
-  #heroSignup .hero-signup-control{position:relative;height:52px;min-height:52px;border-radius:8px;overflow:hidden;background:#fff}
-  #heroSignup .hero-signup-embed{display:block;box-sizing:border-box;width:100%;height:52px;min-height:52px;border:0;background:#fff}
-  /* The slim embed’s button is a fixed 100px neon block with no label, and its field border is the same green. These two layers sit on top, let clicks through, and paint Signal’s own field edge and Subscribe control. */
-  #heroSignup .hero-signup-field,
-  #heroSignup .hero-signup-submit{position:absolute;top:0;bottom:0;box-sizing:border-box;pointer-events:none}
-  #heroSignup .hero-signup-field{left:0;width:calc(100% - 100px);border:2px solid #dadce0;border-radius:8px 0 0 8px}
-  #heroSignup .hero-signup-submit{right:0;width:100px;display:flex;align-items:center;justify-content:center;background:#185abc;color:#fff;border-radius:0 8px 8px 0;font:600 14px/1 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:0}
-  #heroSignup .hero-signup-control:focus-within{outline:2px solid #8ab4f8;outline-offset:2px}
-  #heroSignup .hero-signup-control:focus-within .hero-signup-field{border-color:#1a73e8}
-  #heroSignup .hero-signup-meta{margin:0;color:#d6e3f4;font-size:12px;line-height:16px;white-space:nowrap}
-  #heroSignup .hero-signup-meta span{white-space:nowrap}
-  :root[data-theme="dark"] #heroSignup .hero-signup-control{background:#202124}
-  :root[data-theme="dark"] #heroSignup .hero-signup-embed{filter:invert(1) hue-rotate(180deg);background:#202124}
-  :root[data-theme="dark"] #heroSignup .hero-signup-field{border-color:#5f6368}
-  :root[data-theme="dark"] #heroSignup .hero-signup-control:focus-within .hero-signup-field{border-color:#8ab4f8}
-  @media (max-width:899px){
-    /* The copy's flex-grow is for the desktop row. In this column it was swallowing the reserved height and opening a band under the tagline. Size the hero to its content instead. */
-    #heroSignup,#heroSignup .hero-signup-inner{min-height:0}
-    #heroSignup .hero-signup-inner{flex-direction:column;align-items:stretch;justify-content:flex-start;padding-top:14px;padding-bottom:14px}
-    #heroSignup .hero-signup-copy{flex:0 1 auto}
-    #heroSignup .hero-signup-title{font-size:18px;line-height:1.35}
-    #heroSignup .hero-signup-cta{width:100%;max-width:420px}
-    #heroSignup .hero-signup-meta{white-space:normal}
-  }
-  #topicBar{min-height:40px;margin:0 0 8px}
-  #topicBar .top-nav,#topicBar .top-nav-section{display:flex;flex-flow:row nowrap;align-items:center;gap:6px;overflow:hidden}
-  #topicBar .filter{flex:0 0 auto;white-space:nowrap}
-  #signalStrip{display:flex;align-items:center;gap:16px;box-sizing:border-box;min-height:126px;margin:12px 0 0;padding:10px 18px;overflow:hidden;background:var(--panel-raised);color:var(--text);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px}
-  #signalStrip .signal-main{flex:1 1 auto;min-width:0}
-  #signalStrip .signal-kicker{margin:0;color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.04em;line-height:1.2;white-space:nowrap}
-  #signalStrip .signal-title{margin:0;font-size:18px;line-height:1.15;white-space:nowrap}
-  #signalStrip .signal-actions{display:flex;flex:0 0 auto;flex-direction:column;gap:6px}
-  #newsletterCard{min-height:72px}
-  .newsletter-embed{min-height:52px}
-  #feed .hero-media,#feed .hero-thumb,#feed .hero-media img{display:block;width:100%;height:240px;min-height:240px;max-height:240px;object-fit:cover;background:#f3f4f6;box-sizing:border-box}
-  main .skeleton-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.25rem}
-  .skeleton-card{min-height:220px;box-sizing:border-box;background:#f3f4f6;border-radius:16px}
-  .skeleton-card:first-child{grid-column:span 2;min-height:400px}
-  .cookie-banner{position:fixed;z-index:800;left:16px;right:16px;bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:16px 20px;width:min(760px,calc(100% - 32px));margin:0 auto;padding:16px 18px;box-sizing:border-box;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px rgba(23,33,43,.14);font-family:Inter,ui-sans-serif,system-ui,sans-serif}
-  .cookie-banner[hidden]{display:none !important}
-  .cookie-banner p{margin:0}
-  .cookie-banner-title{margin-bottom:4px;font-size:14px;font-weight:700;letter-spacing:-.01em}
-  .cookie-banner-copy{font-size:13px;line-height:1.45;color:var(--text-muted)}
-  .cookie-banner-copy a{color:#1a73e8}
-  .cookie-banner-actions{display:flex;flex:none;gap:8px}
-  .cookie-banner button{min-height:40px;padding:0 14px;border-radius:999px;font:600 13px/1 Inter,ui-sans-serif,system-ui,sans-serif;cursor:pointer}
-  .cookie-banner .cookie-essential{background:transparent;color:inherit;border:1px solid var(--line)}
-  .cookie-banner .cookie-accept{background:#185abc;color:#fff;border:1px solid #185abc}
-  @media (max-width:800px){
-    .wordmark{font-size:26px}
-    .wordmark-mark{width:38px;height:38px}
-    .menu-toggle{display:inline-flex;width:34px;height:34px}
-    main .skeleton-grid{grid-template-columns:minmax(0,1fr)}
-    .skeleton-card:first-child{grid-column:auto;min-height:220px}
-  }
-  @media (max-width:767px){
-    .mast .search-row{display:none}
-    #topicBar .top-nav-item:not(#digestsNav){display:none}
-  }
-  @media (max-width:640px){
-    #signalStrip{flex-direction:column;align-items:stretch;height:auto;min-height:240px;max-height:none;padding:14px 18px;gap:10px}
-    #signalStrip .signal-kicker,#signalStrip .signal-title{white-space:normal}
-    .cookie-banner{flex-direction:column;align-items:stretch}
-    .cookie-banner-actions{width:100%}
-    .cookie-banner-actions button{flex:1}
-  }
-   /* First-paint layout: mirrors the final home.css sizes so nothing moves when it loads. */
-   .mast{position:sticky;top:0;z-index:100;box-sizing:border-box;height:65px}
-   .mast>.wrap{height:64px}
-   .mast-row{height:64px;gap:0 16px}
-   .mast-right{margin-left:auto}
-   .mast-link{display:block;box-sizing:border-box;height:32px;padding:7px 13px;border:1px solid var(--line);border-radius:18px;color:inherit;font-size:13px;line-height:16px;text-decoration:none;white-space:nowrap}
-   .status{padding:0 4px;font-size:11px;line-height:14px;white-space:nowrap}
-   .locale-controls{display:flex;align-items:center;gap:8px;flex:0 0 auto}
-   .locale-field{position:relative;display:flex;align-items:center}
-   .locale-trigger{display:flex;align-items:center;justify-content:center;gap:4px;box-sizing:border-box;height:34px;margin:0;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;font:inherit}
-   .locale-icon{display:block;flex:0 0 auto;width:16px;height:16px}
-   .locale-badge{display:block;font-size:11px;font-weight:700;line-height:11px;letter-spacing:.03em}
-   .theme-toggle{display:flex;align-items:center;justify-content:center;flex:0 0 auto;box-sizing:border-box;width:36px;height:36px;margin:0;padding:0;border:1px solid var(--line);border-radius:50%;background:transparent;color:inherit}
-   .theme-toggle svg{display:block;width:16px;height:16px}
-   .mast-account{position:relative;display:block;flex:0 0 36px;box-sizing:border-box;width:36px;height:36px;margin:0;padding:0;border:0;background:transparent;color:inherit}
-   .mast-account .account-pill{position:absolute;top:0;right:0;display:inline-flex;align-items:center;box-sizing:border-box;height:36px;min-width:36px}
-   .mast-account .account-label{display:inline-block;max-width:0;overflow:hidden;opacity:0}
-   .mast-account .account-icon{width:16px;height:16px;flex:none}
-   .menu-toggle{align-items:center;justify-content:center;box-sizing:border-box;margin:0;padding:0;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit}
-   .menu-toggle svg{display:block;width:18px;height:18px}
-   .controls{display:flex;flex-direction:column;box-sizing:border-box}
-   #topicBar{display:flex;align-items:center;box-sizing:border-box;padding:3px 0}
-   #topicBar .filter{display:flex;align-items:center;justify-content:center;box-sizing:border-box;margin:0;padding:7.2px 15.2px;border:0;border-radius:999px;background:transparent;color:inherit;font-size:13.12px;font-weight:500;line-height:15.744px;text-decoration:none}
-   .result-meta{display:flex;align-items:center;gap:8px;min-height:17px;margin-top:8px}
-   .result-count{margin:0;font-size:13px;line-height:17px;white-space:nowrap}
-   .search-toggle{display:none}
-   #signalStrip{position:relative}
-   #signalStrip .signal-main{display:flex;flex-direction:column;justify-content:center;gap:2px}
-   #signalStrip .signal-kicker{display:flex;align-items:baseline;flex-wrap:nowrap;gap:8px;overflow:hidden;font-size:11px;line-height:13.2px}
-   #signalStrip .signal-title{font-size:18px;font-weight:650;line-height:20.7px;overflow:hidden;text-overflow:ellipsis}
-   #signalStories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:2px}
-   #signalStories .signal-headline{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:0;font-size:13px;font-weight:700;line-height:16.25px}
-   #signalStories .signal-why{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:1px 0 0;font-size:12px;line-height:15px}
-   #signalStrip .signal-actions{justify-content:center}
-   #signalStrip .signal-btn{display:flex;align-items:center;justify-content:center;box-sizing:border-box;height:32px;min-height:32px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:650;line-height:13px;white-space:nowrap;text-decoration:none}
-   .signal-nav{display:flex;flex:0 0 auto;flex-direction:column;gap:4px}
-   #signalStrip .signal-nav-btn{box-sizing:border-box;width:28px;height:28px;margin:0;padding:0}
-   .signal-hint-wrap{position:relative;z-index:3;height:0;pointer-events:none}
-   .signal-hint-wrap .signal-hint{position:absolute;top:11px;left:50%;margin:0;padding:3px 10px;font-size:11px;line-height:1.2;white-space:nowrap;opacity:0;transform:translate(-50%,-4px)}
-   #topicBar .top-nav{flex:1 1 auto;min-width:0}
-   .section-heading{display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;min-height:44px;margin:14px 0 2px;padding:10px 0 8px}
-   .section-heading h2{margin:0;font-size:22px;font-weight:700;line-height:26.4px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-   /* Space the data-driven parts take once filled, so the feed and The Signal do not jump when the JSON arrives. */
-   main #skeleton{margin-top:0!important}
-   .status{min-width:120px;text-align:right;font-variant-numeric:tabular-nums}
-   #signalMeta:empty{min-height:13.2px}
-   #signalTitle:empty{min-height:20.7px}
-   #signalStories:empty{min-height:47.25px}
-   @media (max-width:800px){
-     .mast-link,.status,.mast-account{display:none}
-     .controls{gap:.8rem;padding-bottom:4px}
-     body.home-page .wrap:not(.latest-wrap){padding-inline:8px}
-     body.home-page .wrap.latest-wrap{margin-inline:0;padding-inline:0}
-     #topicBar{display:block}
-     #topicBar .top-nav,#topicBar .top-nav-section{flex-wrap:wrap;gap:2px;overflow:visible}
-     #topicBar #digestsNav{display:inline-flex;padding:.45rem .95rem;border:1px solid var(--line);font-size:.82rem;line-height:1.2}
-   }
-   @media (min-width:801px){
-     #topicBar #digestsNav{display:none}
-   }
-   @media (max-width:360px){
-     .wordmark{gap:5px;font-size:22px}
-     .wordmark-mark{width:32px;height:32px}
-     .home-page .mast-row{column-gap:8px}
-   }
-   @media (max-width:767px){
-     #topicBar{display:flex;flex-wrap:wrap;align-items:normal;padding:0}
-     #topicBar .top-nav,#topicBar .top-nav-section{flex:0 0 auto}
-     .search-toggle{display:flex;align-items:center;justify-content:center;flex:0 0 auto;box-sizing:border-box;width:34px;height:34px;margin:0;padding:0;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit}
-   }
-   @media (min-width:641px) and (max-width:1023px){
-     #signalStories{grid-template-columns:repeat(2,minmax(0,1fr))}
-     #signalStrip .signal-story:nth-child(n+3){display:none}
-     #signalStories:empty{min-height:63.5px}
-   }
-   @media (max-width:640px){
-     #signalStrip .signal-kicker{flex-direction:column;flex-wrap:wrap;align-items:flex-start;gap:2px;padding-right:68px}
-     #signalStories{grid-template-columns:minmax(0,1fr);gap:8px}
-     #signalStrip .signal-story:nth-child(n+3){display:none}
-     #signalStrip .signal-actions{flex-direction:row;gap:6px}
-     #signalStrip .signal-btn{flex:1 1 0;padding:0 10px}
-     .signal-nav{position:absolute;top:10px;right:12px;flex-direction:row}
-     #signalStrip .signal-nav-btn{width:30px;height:30px}
-     #signalMeta:empty{min-height:15.2px}
-     #signalStories:empty{min-height:96px}
-   }
- </style>
 <script>
+  // Apply the saved theme before first paint (same key as the feed and guides).
   (function () {
-    if (window.matchMedia('(max-width: 800px)').matches) return;
-    fetch('data/news.json').then(function (res) { return res.json(); }).then(function (data) {
-      var items = (data && data.items) || [];
-      var raw = '';
-      for (var i = 0; i < items.length; i++) {
-        var candidate = items[i] && (items[i].image || items[i].imageUrl || items[i].thumbnail) || '';
-        candidate = String(candidate).trim();
-        if (/^https?:\/\//i.test(candidate)) { raw = candidate; break; }
-      }
-      if (!raw || document.head.querySelector('link[data-hero-preload]')) return;
-      var one = 'https://wsrv.nl/?url=' + encodeURIComponent(raw) + '&w=800&q=85&output=webp&we';
-      var two = 'https://wsrv.nl/?url=' + encodeURIComponent(raw) + '&w=1600&q=85&output=webp&we';
-      var three = 'https://wsrv.nl/?url=' + encodeURIComponent(raw) + '&w=2400&q=85&output=webp&we';
-      var link = document.createElement('link');
-      link.rel = 'preload';
-      link.as = 'image';
-      link.href = one;
-      link.setAttribute('imagesrcset', one + ' 1x, ' + two + ' 2x, ' + three + ' 3x');
-      link.setAttribute('fetchpriority', 'high');
-      link.setAttribute('data-hero-preload', '1');
-      document.head.appendChild(link);
-    }).catch(function () {});
+    var theme = null;
+    try { theme = localStorage.getItem('signal-theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
   })();
 </script>
-<link rel="stylesheet" href="assets/home.css?v=3">
-<!-- publication:story-cards -->
-<link rel="stylesheet" href="assets/story-cards.css?v=26b02110de58">
-<!-- /publication:story-cards -->
-
-<!-- LATEST STORIES — COMPACT CAROUSEL -->
-<!-- Placed last in <head> on purpose: the earlier style stack contains inert
-     blocks (e.g. <style media="not all">) so source order is not the cascade.
-     Mobile keeps native touch scrolling; controls are hidden on narrow screens. -->
-
-
-<!-- SIDEBAR NAVIGATION — DESKTOP GROUPING + MOBILE DRAWER -->
-<!-- Last in <head> on purpose; earlier blocks include an inert
-     <style media="not all"> sheet, so source order is not the cascade. -->
-
-
-<!-- CARD DESIGN — CONTEXTUAL CHIPS + READABILITY -->
-<!-- Last in <head> on purpose; earlier blocks include an inert
-     <style media="not all"> sheet, so source order is not the cascade. -->
-
-
-<!-- MOBILE COMFORT — compact drawer, touch-sized dismiss affordances, and a
-     search placeholder that fits phones.
-     Placed after every other sheet (only focus-visibility follows) so it wins
-     ties against the older mobile rules; every rule is inside a narrow-screen
-     media query, so desktop rendering is untouched. -->
-
-<!-- Dashboard story surfaces share their theme colors with the phone layout. -->
-<style>
-  :root:not([data-theme="dark"]) { --bg: #ffffff; }
-
-  /* Articles end on the gradient: no rule above the Save/Share row. */
-  #feed .card .card-actions,
-  #feed .card .actions {
-    border-top: 0 !important;
-  }
-
-  #feed .card:is(.hero-story, .hero-story.is-hardware, .follow-card, .follow-card.is-hardware, .pick-card, .pick-card.is-hardware, .story-row, .story-row.is-hardware),
-  #feed .card:is(.hero-story, .hero-story.is-hardware, .follow-card, .follow-card.is-hardware, .pick-card, .pick-card.is-hardware, .story-row, .story-row.is-hardware):hover,
-  #feed .briefing-card > .card:is(.hero-story, .hero-story.is-hardware, .follow-card, .follow-card.is-hardware, .pick-card, .pick-card.is-hardware, .story-row, .story-row.is-hardware),
-  #feed .briefing-card > .card:is(.hero-story, .hero-story.is-hardware, .follow-card, .follow-card.is-hardware, .pick-card, .pick-card.is-hardware, .story-row, .story-row.is-hardware):hover,
-  #feed :is(.briefing-fill, .gn-col) > .card:is(.story-row, .story-row.is-hardware, .story-row:last-child, .story-row.is-hardware:last-child),
-  #feed :is(.briefing-fill, .gn-col) > .card:is(.story-row, .story-row.is-hardware, .story-row:last-child, .story-row.is-hardware:last-child):hover {
-    background-image: none !important;
-    border-color: var(--story-card-border-color) !important;
-    border-radius: var(--story-card-radius) !important;
-    box-shadow: var(--story-card-shadow) !important;
-    isolation: isolate;
-  }
-
-  :root[data-theme="dark"] #feed .card:is(.hero-story, .hero-story.is-hardware, .follow-card, .follow-card.is-hardware, .pick-card, .pick-card.is-hardware, .story-row, .story-row.is-hardware),
-  :root[data-theme="dark"] #feed .card:is(.hero-story, .hero-story.is-hardware, .follow-card, .follow-card.is-hardware, .pick-card, .pick-card.is-hardware, .story-row, .story-row.is-hardware):hover,
-  :root[data-theme="dark"] #feed .briefing-card > .card:is(.hero-story, .hero-story.is-hardware, .follow-card, .follow-card.is-hardware, .pick-card, .pick-card.is-hardware, .story-row, .story-row.is-hardware),
-  :root[data-theme="dark"] #feed .briefing-card > .card:is(.hero-story, .hero-story.is-hardware, .follow-card, .follow-card.is-hardware, .pick-card, .pick-card.is-hardware, .story-row, .story-row.is-hardware):hover,
-  :root[data-theme="dark"] #feed :is(.briefing-fill, .gn-col) > .card:is(.story-row, .story-row.is-hardware, .story-row:last-child, .story-row.is-hardware:last-child),
-  :root[data-theme="dark"] #feed :is(.briefing-fill, .gn-col) > .card:is(.story-row, .story-row.is-hardware, .story-row:last-child, .story-row.is-hardware:last-child):hover {
-    background-image: none !important;
-    border-color: var(--story-card-border-color) !important;
-    border-radius: var(--story-card-radius) !important;
-    box-shadow: var(--story-card-shadow) !important;
-    isolation: isolate;
-  }
-
-  /* Widen only the tint, never the article. The cards are already
-     position: relative, so this layer can bleed past the article box on
-     both sides while the content keeps its size and position; z-index -1
-     keeps it behind the text, and isolation on the card keeps it above the
-     card's own surface instead of slipping behind the page. */
-  #feed .card::after {
-    content: "" !important;
-    display: block !important;
-    position: absolute;
-    inset-block: 0;
-    inset-inline: 0;
-    border-radius: inherit;
-    background-image: var(--story-card-gradient);
-    box-shadow: var(--story-card-shadow) !important;
-    pointer-events: none;
-    z-index: -1;
-  }
-
-  /* Phone feed proportions live in home.css (max-width: 800px). This
-     sheet used to repeat them, and the link styles in home.css kept winning. */
-</style>
-
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/homepage.css?v=1">
+<link rel="stylesheet" href="/assets/signup.css?v=2">
+<!-- Cloudflare Web Analytics: cookieless, no storage. The build injects the beacon from data/monetization.json. If Cloudflare Pages injects its own beacon automatically, leave analytics.cloudflareBeaconToken empty to keep one beacon per page. -->
 </head>
-<body class="home-page">
+<body class="home-v2">
+<a class="skip-link" href="#main">Skip to main content</a>
 
-<a class="skip-link" href="#main" data-i18n="skipToMain">Skip to main content</a>
-
-<noscript>
-  <style>#skeleton{display:none !important}</style>
-  <div class="mast"><div class="wrap">
-    <a href="/" class="wordmark" aria-label="Signal Tech home">
-      <img class="wordmark-mark" src="/assets/wordmark-s.svg?v=2" width="48" height="48" alt="">
-      <span>Tech</span>
+<header class="mast site-mast">
+  <div class="wrap mast-inner">
+    <a href="/" class="brand" aria-label="Friday Signal Briefing, Signal Tech home">
+      <img src="/assets/wordmark-s.svg?v=2" width="32" height="32" alt="">
+      <span>Signal Tech<small>Friday Signal Briefing</small></span>
     </a>
-    <p class="tagline" data-i18n="tagline">Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.</p>
-    <p data-i18n="noscript" style="color: var(--text-muted); font-family: 'Space Grotesk', sans-serif; margin-top: 2rem;">This publication requires JavaScript to load and display articles. Please enable JavaScript to continue.</p>
-    <p style="font-family: 'Space Grotesk', sans-serif;"><a href="feed.xml">RSS feed</a> · <a href="digests.html">Weekly digests</a> · <a data-newsletter-noscript href="https://dailysignaltech.beehiiv.com/?utm_source=signaltechnews&amp;utm_medium=noscript&amp;utm_campaign=signup_box">Subscribe free</a></p>
-  </div></div>
-</noscript>
-
-<div class="mast">
-  <div class="wrap">
-    <div class="mast-row">
-      <a href="/" class="wordmark" aria-label="Signal Tech home">
-        <img class="wordmark-mark" src="/assets/wordmark-s.svg?v=2" width="48" height="48" alt="">
-        <span>Tech</span>
-      </a>
-      <div class="search-row">
-        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <label for="search" class="visually-hidden" data-i18n="searchLabel">Search headlines and summaries</label>
-        <input id="search" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="searchSuggest" data-i18n-placeholder="searchPlaceholder" placeholder="Search headlines" autocomplete="off">
-        <button type="button" class="search-clear" id="searchClear" hidden data-i18n-aria="clearSearch" aria-label="Clear search">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-        <span class="search-hint" id="searchHint" aria-hidden="true">/</span>
-        <div id="searchSuggest" class="search-suggest" role="listbox" aria-label="Search suggestions" hidden></div>
-      </div>
-      <div class="mast-right">
-        <button type="button" class="menu-toggle" id="menuToggle" data-i18n-aria="openMenu" aria-label="Open navigation menu" aria-controls="filters" aria-expanded="false" aria-haspopup="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-        <a class="mast-link" href="/digests" data-i18n="digests">Digests</a>
-        <a class="mast-link" href="/blog">Blog</a>
-        <a class="mast-link" href="/engine">Engine</a>
-        <div class="status" id="status">loading feed…</div>
-        <div class="locale-controls" role="group" data-i18n-aria="localeGroup" aria-label="News region and language">
-          <div class="locale-field">
-            <button type="button" class="locale-trigger is-set" id="regionTrigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="regionMenu" aria-label="US, change region" title="US, change region">
-              <svg class="locale-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 3.9 5.8 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.8-3.9-9s1.3-6.3 3.9-9z"/></svg>
-              <span class="locale-badge" id="regionBadge">US</span>
-            </button>
-            <select id="regionSelect" class="locale-native" tabindex="-1" aria-hidden="true" data-i18n-aria="regionAria" data-i18n-title="regionAria" aria-label="News region" title="News region">
-              <option value="US" data-i18n="regionUS">Worldwide / US</option>
-              <option value="GB" data-i18n="regionGB">United Kingdom</option>
-              <option value="INT" data-i18n="regionINT">Global / International</option>
-              <option value="DE" data-i18n="regionDE">Germany</option>
-              <option value="FR" data-i18n="regionFR">France</option>
-              <option value="JP" data-i18n="regionJP">Japan</option>
-              <option value="IN" data-i18n="regionIN">India</option>
-              <option value="ES" data-i18n="regionES">Spain</option>
-              <option value="BR" data-i18n="regionBR">Brazil</option>
-              <option value="MX" data-i18n="regionMX">Mexico</option>
-              <option value="CA" data-i18n="regionCA">Canada</option>
-              <option value="AU" data-i18n="regionAU">Australia</option>
-              <option value="KR" data-i18n="regionKR">South Korea</option>
-              <option value="IT" data-i18n="regionIT">Italy</option>
-              <option value="NL" data-i18n="regionNL">Netherlands</option>
-            </select>
-            <div class="locale-menu" id="regionMenu" role="listbox" hidden></div>
-          </div>
-          <div class="locale-field">
-            <button type="button" class="locale-trigger is-set" id="languageTrigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="languageMenu" aria-label="EN, change language" title="EN, change language">
-              <svg class="locale-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4.5 5h7v1.8h-2.5V15H7.2V6.8H4.5V5zm8.2 2.1c.7 1.5 1.6 2.8 2.8 3.8-1.2.6-2.4 1-3.8 1.2l.4 1.7c1.8-.3 3.4-.9 4.7-1.8 1.3.9 2.9 1.5 4.7 1.8l.4-1.7c-1.4-.2-2.6-.6-3.8-1.2 1.2-1 2.1-2.3 2.8-3.8h-1.8c-.5 1.2-1.2 2.2-2.1 3-1-.8-1.6-1.8-2.1-3h-2.2z"/></svg>
-              <span class="locale-badge" id="languageBadge">EN</span>
-            </button>
-            <select id="languageSelect" class="locale-native" tabindex="-1" aria-hidden="true" data-i18n-aria="languageAria" data-i18n-title="languageAria" aria-label="News language" title="News language">
-              <option value="en-US" data-i18n="langEn">English</option>
-              <option value="es-419" data-i18n="langEs">Spanish</option>
-              <option value="fr" data-i18n="langFr">French</option>
-              <option value="de" data-i18n="langDe">German</option>
-              <option value="ja" data-i18n="langJa">Japanese</option>
-              <option value="pt-BR" data-i18n="langPt">Portuguese</option>
-              <option value="hi" data-i18n="langHi">Hindi</option>
-              <option value="ko" data-i18n="langKo">Korean</option>
-              <option value="zh-CN" data-i18n="langZh">Chinese</option>
-              <option value="it" data-i18n="langIt">Italian</option>
-              <option value="nl" data-i18n="langNl">Dutch</option>
-            </select>
-            <div class="locale-menu" id="languageMenu" role="listbox" hidden></div>
-          </div>
-        </div>
-        <button class="theme-toggle" id="themeToggle" data-i18n-aria="themeToggle" data-i18n-title="themeTitle" aria-label="Toggle light and dark theme" title="Toggle theme">
-          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-        </button>
-        <button type="button" class="mast-account" id="accountBtn" data-account-btn data-i18n-aria="logInSync" data-i18n-title="signInGoogle" aria-label="Log in to sync saved stories" title="Sign in with Google">
-          <span class="account-pill">
-            <svg class="account-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
-            <span class="account-label" data-i18n="logIn">Log in</span>
-          </span>
-        </button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<section class="hero-signup" id="heroSignup" aria-labelledby="heroTitle">
-  <div class="wrap hero-signup-inner">
-    <div class="hero-signup-copy">
-      <div class="hero-title-row">
-        <h1 class="hero-signup-title" id="heroTitle">Tech news that matters, in 5 minutes</h1>
-        <a class="hero-digests" id="heroDigests" href="/digests" data-i18n="digests">Digests</a>
-      </div>
-      <p class="tagline" data-i18n="tagline">Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.</p>
-      <p class="hero-signup-offer">Subscribe to the Friday Signal Briefing and get the free <a class="hero-toolkit" href="/toolkit">AI Engineering Decision Checklists</a> for API rewrite verification and inference selection.</p>
-    </div>
-    <div class="hero-signup-cta">
-      <div class="hero-signup-control">
-        <iframe class="hero-signup-embed" id="heroSubscribe" data-newsletter-embed src="https://embeds.beehiiv.com/272d8e40-805d-4008-b4c0-75c73e67d0ef?slim=true" title="Email address. Subscribe is the button on the right." height="52" width="340" frameborder="0" scrolling="no"></iframe>
-        <span class="hero-signup-field" aria-hidden="true"></span>
-        <span class="hero-signup-submit" aria-hidden="true">Subscribe</span>
-      </div>
-      <p class="hero-signup-meta"><span>Free · Every Friday ·</span> <span>5-minute read</span></p>
-    </div>
-  </div>
-</section>
-
-<div class="wrap topic-wrap">
-  <div class="topic-bar" id="topicBar">
-    <nav class="top-nav" id="topNav" data-i18n-aria="topics" aria-label="Topics">
-      <div class="top-nav-section">
-        <button type="button" class="filter top-nav-item" data-cat="all" data-i18n="catAll" aria-pressed="true">All News</button>
-        <button type="button" class="filter top-nav-item" data-cat="software" data-i18n="catSoftware" aria-pressed="false">Software</button>
-        <button type="button" class="filter top-nav-item" data-cat="papers" data-i18n="catPapers" aria-pressed="false">AI</button>
-        <button type="button" class="filter top-nav-item" data-cat="chips" data-i18n="catChips" aria-pressed="false">Chips</button>
-        <button type="button" class="filter top-nav-item" data-cat="security" data-i18n="catSecurity" aria-pressed="false">Cybersecurity</button>
-        <button type="button" class="filter top-nav-item" data-cat="gadgets" data-i18n="catGadgets" aria-pressed="false">Gadgets</button>
-        <button type="button" class="filter top-nav-item" data-cat="news" data-i18n="catTechnology" aria-pressed="false">Technology</button>
-        <button type="button" class="filter top-nav-item" data-cat="reviews" data-i18n="catReviews" aria-pressed="false">Reviews</button>
-        <button type="button" class="filter top-nav-item" data-cat="reddit" data-i18n="catCommunity" aria-pressed="false">Community</button>
-        <button type="button" class="filter top-nav-item toggle-hw" id="hwToggle" data-i18n="hardware" aria-pressed="false">Hardware</button>
-        <button type="button" class="filter top-nav-item toggle-saved" id="savedToggle" data-i18n="saved" aria-pressed="false">Saved</button>
-        <a class="filter top-nav-item digests-nav" id="digestsNav" href="/digests" data-i18n="digests">Digests</a>
-      </div>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/feed">Live Feed</a>
+      <a href="/blog">Guides</a>
+      <a href="/engine">Signal Engine</a>
+      <a href="/issues">Archive</a>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
     </nav>
   </div>
-</div>
+</header>
 
-<div class="home-intro">
-  <div class="wrap home-intro-inner">
-    <p>Signal Tech is a tech news dashboard for people who build software: AI, chips, dev tools and security, refreshed through the day and ranked so the stories that matter rise to the top. Every Friday we send a short issue with one big story, quick hits and a Tool of the Week. Tech news that matters, in 5 minutes — read the feed here, or get it by email.</p>
-  </div>
-</div>
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">Friday Signal Briefing · Signal Tech</p>
+        <h1 id="heroTitle">Production AI engineering math, inference benchmarks, and the <span>5-minute Friday briefing.</span></h1>
+        <p class="hero-sub">Practical LLM cost breakdowns, Signal Engine updates, and weekly chip/dev-tool takeaways for engineers shipping AI systems.</p>
 
-<div id="searchOverlay" class="search-overlay" hidden>
-  <div class="search-overlay-bar" id="searchOverlayBar"></div>
-</div>
+        <div class="hero-form-wrap">
+          <form class="signup-form" data-signup-form data-source="home_hero" data-campaign="home_hero" data-loading-label="Sending…" data-success-message="You are in. Check your inbox to confirm the Friday Signal Briefing." action="/form/subscribe" method="post" novalidate>
+            <div class="signup-field">
+              <label class="visually-hidden" for="heroEmail">Work email</label>
+              <input id="heroEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required>
+            </div>
+            <input class="signup-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="utm_source" value="signaltechnews">
+            <input type="hidden" name="utm_medium" value="home_hero">
+            <input type="hidden" name="utm_campaign" value="friday_signal_briefing">
+            <button type="submit">Get the Friday briefing</button>
+            <p class="signup-status" role="status" aria-live="polite"></p>
+          </form>
+          <p class="hero-meta">Free · Every Friday · One email · Unsubscribe in one click</p>
+        </div>
 
-<button type="button" class="sidebar-backdrop" id="sidebarBackdrop" data-i18n-aria="closeMenu" tabindex="-1" aria-label="Close navigation menu"></button>
-
-<div class="wrap">
-  <div class="controls">
-  <div class="filters" id="filters">
-
-  <div class="sidebar-drawer-head">
-    <div class="sidebar-heading" data-i18n="navigation">Navigation</div>
-    <button type="button" class="sidebar-drawer-close" id="sidebarClose" data-i18n-aria="closeMenu" aria-label="Close navigation menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-  </div>
-  <!-- Navigation drawer -->
-  <nav class="top-nav" data-i18n-aria="libraryNav" aria-label="Library">
-    <a class="top-nav-item" id="drawerEngineNav" href="/engine">Engine</a>
-    <a class="top-nav-item" id="drawerBlogNav" href="/blog">Blog</a>
-    <div class="top-nav-section drawer-categories">
-      <span class="top-nav-label" data-i18n="topics">Topics</span>
-      <button type="button" class="filter top-nav-item" data-cat="all" data-i18n="catAll" aria-pressed="true">All News</button>
-      <button type="button" class="filter top-nav-item" data-cat="software" data-i18n="catSoftware" aria-pressed="false">Software</button>
-      <button type="button" class="filter top-nav-item" data-cat="papers" data-i18n="catPapers" aria-pressed="false">AI</button>
-      <button type="button" class="filter top-nav-item" data-cat="chips" data-i18n="catChips" aria-pressed="false">Chips</button>
-      <button type="button" class="filter top-nav-item" data-cat="security" data-i18n="catSecurity" aria-pressed="false">Cybersecurity</button>
-      <button type="button" class="filter top-nav-item" data-cat="gadgets" data-i18n="catGadgets" aria-pressed="false">Gadgets</button>
-      <button type="button" class="filter top-nav-item" data-cat="news" data-i18n="catTechnology" aria-pressed="false">Technology</button>
-      <button type="button" class="filter top-nav-item" data-cat="reviews" data-i18n="catReviews" aria-pressed="false">Reviews</button>
-      <button type="button" class="filter top-nav-item" data-cat="reddit" data-i18n="catCommunity" aria-pressed="false">Community</button>
-      <button type="button" class="filter top-nav-item toggle-hw" data-i18n="hardware" aria-pressed="false">Hardware</button>
-      <button type="button" class="filter top-nav-item toggle-saved" data-i18n="saved" aria-pressed="false">Saved</button>
-    </div>
-
-    <div class="top-nav-divider"></div>
-
-    <div class="top-nav-section sidebar-account">
-      <button type="button" class="top-nav-item" id="syncSettingsBtn" data-account-btn data-i18n-aria="logInSync" data-i18n-title="signInGoogle" aria-label="Log in to sync saved stories" title="Sign in with Google">
-        <svg class="account-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
-        <span class="account-label" data-i18n="logIn">Log in</span>
-      </button>
-    </div>
-
-    <div class="top-nav-divider"></div>
-
-    <div class="top-nav-section sidebar-recents">
-      <span class="top-nav-label" data-i18n="recents">Recents</span>
-      <div id="recentArticles"></div>
-      <div class="recent-empty">
-        <p class="recent-empty-label" data-i18n="noRecents">No recent items yet</p>
+        <div class="hero-links">
+          <a href="/engine">Launch Signal Engine &rarr;</a>
+          <a href="/issues/2026-12-11">Read Latest Issue &rarr;</a>
+        </div>
+        <p class="hero-note">Subscribing unlocks the free <a href="/toolkit">AI Engineering Decision Checklists</a>.</p>
       </div>
-    </div>
-  </nav>
-  </div>
-    <div class="row2 feed-filters" id="feedFilters" role="group" data-i18n-aria="storyFilters" aria-label="Filter stories">
-      <div class="filter-field" data-filter="source">
-        <span class="visually-hidden" id="sourceFilterLabel" data-i18n="filterBySource">Filter by source</span>
-        <select id="sourceFilter" class="filter-native" name="source" tabindex="-1" aria-hidden="true">
-          <option value="all" data-i18n="allSources">All sources</option>
-        </select>
-        <button type="button" class="filter-trigger" id="sourceTrigger" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="sourceMenu" aria-labelledby="sourceFilterLabel sourceValue">
-          <svg class="filter-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 9h3v8a2 2 0 0 1-2 2h-1"/><path d="M8 9h5M8 13h5"/></svg>
-          <span class="filter-value" id="sourceValue">All sources</span>
-          <svg class="filter-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="filter-menu" id="sourceMenu" role="listbox" aria-labelledby="sourceFilterLabel" hidden></div>
-      </div>
-      <div class="filter-field" data-filter="date">
-        <span class="visually-hidden" id="dateFilterLabel" data-i18n="filterByDate">Filter by date</span>
-        <select id="dateFilter" class="filter-native" name="date" tabindex="-1" aria-hidden="true">
-          <option value="all" data-i18n="anyTime">Any time</option>
-          <option value="today" data-i18n="today">Today</option>
-          <option value="week" data-i18n="thisWeek">This week</option>
-        </select>
-        <button type="button" class="filter-trigger" id="dateTrigger" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="dateMenu" aria-labelledby="dateFilterLabel dateValue">
-          <svg class="filter-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
-          <span class="filter-value" id="dateValue">Any time</span>
-          <svg class="filter-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="filter-menu" id="dateMenu" role="listbox" aria-labelledby="dateFilterLabel" hidden></div>
-      </div>
-      <p class="filters-status visually-hidden" id="filtersStatus" role="status" aria-live="polite" hidden></p>
-      <button type="button" id="clearFilters" class="clear-filters" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-i18n="clearFilters">Clear filters</span></button>
-    </div>
-  </div>
 
-  <div class="result-meta">
-    <p class="result-count" id="resultCount" role="status" aria-live="polite" aria-atomic="true"></p>
-    <button type="button" class="search-toggle" id="searchToggle" aria-expanded="false" aria-controls="searchOverlay" data-i18n-aria="searchLabel" data-i18n-title="searchLabel" aria-label="Search headlines and summaries" title="Search headlines and summaries">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    </button>
-  </div>
-
-<div class="wrap latest-wrap">
-  <section class="signal-strip" id="signalStrip" aria-labelledby="signalKickerLabel">
-    <div class="signal-main">
-      <p class="signal-kicker">
-        <span class="signal-kicker-label" id="signalKickerLabel" data-i18n="signalKicker">Our take · This week's Signal</span>
-        <span class="signal-kicker-meta" id="signalMeta"></span>
-        <span class="signal-curator">Curated by <a href="/about">Innocent Ncube</a> · <a href="https://innocentncube.pages.dev" rel="author" aria-label="Innocent Ncube’s profile">Profile</a></span>
-      </p>
-      <h2 class="signal-title" id="signalTitle"></h2>
-      <div class="signal-stories" id="signalStories"></div>
-    </div>
-    <div class="signal-actions">
-      <a class="signal-btn signal-btn-read" id="signalRead" data-i18n="signalRead" target="_blank" rel="noopener noreferrer">Read the issue</a>
-      <a class="signal-btn signal-btn-free" id="signalFree" data-i18n="signalFree" href="#newsletterCard">Get it free</a>
+      <aside class="hero-math" aria-label="Break-even math from the hosted APIs versus dedicated GPUs guide">
+        <div class="hero-math-head">
+          <span>Break-even snapshot</span>
+          <small>Dec 2026 reference prices</small>
+        </div>
+        <table>
+          <thead><tr><th scope="col">Support assistant</th><th scope="col">Rate</th></tr></thead>
+          <tbody>
+            <tr><td>Hosted API · 8B · 1k in / 300 out</td><td>$0.000195 / req</td></tr>
+            <tr><td>L40S Secure Cloud Pod · $1.09/hr × 720 hr</td><td>$784.80 / mo</td></tr>
+            <tr><td>One-replica capacity at 65% utilisation</td><td>188,070 req/day</td></tr>
+            <tr><td>Two replicas from</td><td>188,071 req/day</td></tr>
+          </tbody>
+        </table>
+        <p class="math-eq">floor(784.80 / (30 × 0.000195)) + 1 = <strong>134,154 req/day</strong> break-even</p>
+        <p class="hero-math-foot">The same GPU needs a second replica at 190,000 req/day, so the hosted API wins again. <a href="/blog/hosted-llm-apis-vs-dedicated-gpus">See the full math &rarr;</a></p>
+      </aside>
     </div>
   </section>
-</div>
 
-  <div class="section-heading">
-    <div class="section-heading-main">
-      <h2 data-i18n="topStories">Top stories</h2>
-    </div>
-  </div>
-
-  <div class="error-banner" id="errorBanner"></div>
-
-  <main id="main" tabindex="-1">
-    <div class="skeleton-grid" id="skeleton" aria-busy="true" data-i18n-aria="loadingStories" aria-label="Loading stories">
-      <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line full"></div><div class="skeleton-line full"></div><div class="skeleton-line medium"></div></div>
-      <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line full"></div><div class="skeleton-line full"></div><div class="skeleton-line medium"></div></div>
-      <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line full"></div><div class="skeleton-line full"></div><div class="skeleton-line medium"></div></div>
-      <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line full"></div><div class="skeleton-line full"></div><div class="skeleton-line medium"></div></div>
-      <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line full"></div><div class="skeleton-line full"></div><div class="skeleton-line medium"></div></div>
-      <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line full"></div><div class="skeleton-line full"></div><div class="skeleton-line medium"></div></div>
-    </div>
-    <div class="grid" id="feed" style="display:none;"></div>
-    <div id="river"></div>
-    <section class="newsletter-card" id="newsletterCard" aria-labelledby="newsletterTitle">
-      <h2 id="newsletterTitle">Friday Signal Briefing</h2>
-      <p class="newsletter-note" id="newsletterNote">One email every Friday at 9:00 (CET): one big story, quick hits and a Tool of the Week. Free, 5-minute read, and you can unsubscribe in one click.</p>
-      <div class="newsletter-embed">
-        <iframe data-newsletter-embed src="https://embeds.beehiiv.com/272d8e40-805d-4008-b4c0-75c73e67d0ef?slim=true" data-test-id="beehiiv-embed" title="Get Signal Tech in your inbox" height="70" width="100%" frameborder="0" scrolling="no" loading="lazy"></iframe>
-        <span class="newsletter-subscribe" aria-hidden="true">Subscribe</span>
+  <section class="home-section" aria-labelledby="guidesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Start with the math</p>
+          <h2 id="guidesTitle">Engineering guides with real numbers</h2>
+          <p>Every guide shows the equation, the assumptions and the failure mode. No hand-waving.</p>
+        </div>
+        <a class="section-link" href="/blog">All guides &rarr;</a>
       </div>
-      <p class="newsletter-success" id="newsletterThanks" role="status" hidden></p>
-    </section>
-    <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
-      <button class="load-more" id="loadMoreBtn" data-i18n="showMore">Show more</button>
+      <div class="guide-grid-home">
+        <a class="guide-card-home" href="/blog/prompt-caching-structure-prompts-for-cache-hits">
+          <span class="metric">£528 → £285 / month</span>
+          <h3>Prompt Caching in Practice</h3>
+          <p>Stable prefixes cut a policy assistant’s input bill by £243 a month when 75% of requests read the shared section from cache.</p>
+          <span class="read">Read the guide &rarr;</span>
+        </a>
+        <a class="guide-card-home" href="/blog/hosted-llm-apis-vs-dedicated-gpus">
+          <span class="metric">134,154 req/day break-even</span>
+          <h3>Hosted LLM APIs vs. Renting Dedicated GPUs</h3>
+          <p>A $784.80/month L40S pod beats a $0.000195/request API only inside one replica’s capacity. A second replica moves the line.</p>
+          <span class="read">Read the guide &rarr;</span>
+        </a>
+        <a class="guide-card-home" href="/blog/8b-vs-70b-open-weights-production">
+          <span class="metric">14.9 GiB vs 130.4 GiB</span>
+          <h3>Running 8B vs. 70B Open-Weights Models</h3>
+          <p>BF16 weights, 128 KiB vs 320 KiB KV cache per live token, and the concurrency point where a 24 GiB or 48 GiB card runs out of room.</p>
+          <span class="read">Read the guide &rarr;</span>
+        </a>
+        <a class="guide-card-home" href="/blog/small-eval-set-for-an-llm-feature">
+          <span class="metric">Release gate before scores</span>
+          <h3>How to Build a Small Eval Set for an LLM Feature</h3>
+          <p>Turn the feature contract into case types, graders and a held-out slice. Block releases on severe failures, not averages.</p>
+          <span class="read">Read the guide &rarr;</span>
+        </a>
+        <a class="guide-card-home" href="/blog/dependency-cooldowns-cargo-npm-python">
+          <span class="metric">7-day adoption window</span>
+          <h3>Dependency Cooldowns</h3>
+          <p>Set a minimum release age in Cargo, Dependabot, pnpm and uv, with a documented override for urgent security fixes.</p>
+          <span class="read">Read the guide &rarr;</span>
+        </a>
+        <a class="guide-card-home" href="/blog/production-rag-cost-traps">
+          <span class="metric">$600 → $408 / month</span>
+          <h3>Production RAG Cost Traps</h3>
+          <p>100-token overlap adds 25% more chunks. Dropping from eight passages to four saves 192 million input tokens a month.</p>
+          <span class="read">Read the guide &rarr;</span>
+        </a>
+      </div>
     </div>
-  </main>
+  </section>
 
-  <footer>
-    <p class="footer-contact">Contact: <a data-contact-email href="mailto:SignalTech.News@gmail.com">SignalTech.News@gmail.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
-    <nav class="footer-legal" aria-label="Publication">
-      <a href="/issues">Newsletter archive</a>
-      <a href="/blog">Blog</a>
-      <a href="/engine">Engine</a>
-      <a href="/toolkit">Toolkit</a>
-      <a href="/about">About</a>
-      <a href="/editorial">Editorial</a>
-      <a href="/methodology">How we select</a>
-      <a href="/advertise">Advertise</a>
-      <a href="/contact">Contact</a>
-      <a href="/privacy">Privacy Policy</a>
-      <a href="/terms">Terms of Service</a>
-    </nav>
-    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech. All rights reserved.</p>
-  </footer>
-</div>
+  <section class="home-section" aria-labelledby="engineTitle">
+    <div class="wrap">
+      <div class="engine-showcase">
+        <div>
+          <p class="section-kicker">Signal Engine · Free · No signup</p>
+          <h2 id="engineTitle">Find your inference break-even in 30 seconds</h2>
+          <p>Enter daily requests, average token counts and a deployment constraint. Signal Engine prices hosted APIs against serverless, dedicated and local GPUs using published reference rates, then draws the break-even cost curve.</p>
+          <p>Share the exact scenario with a link. Copy a Markdown breakdown for your design doc or pull request.</p>
+          <div class="cta-row">
+            <a class="btn-primary" href="/engine">Launch Signal Engine &rarr;</a>
+            <a class="btn-quiet" href="/blog/inference-engine-decision-framework">Read the decision framework &rarr;</a>
+          </div>
+        </div>
+        <div class="math-panel" aria-label="Example Signal Engine calculation">
+          <div><span>Workload</span><span>chat · 10,000 req/day</span></div>
+          <div><span>Tokens</span><span>1,000 in · 300 out</span></div>
+          <div><span>Tier</span><span>Open-weights small</span></div>
+          <div><span>Monthly tokens</span><span>390,000,000</span></div>
+          <div><span>Hosted API</span><span>$58.50 / mo</span></div>
+          <div><span>Dedicated GPU</span><span>$784.80 / mo</span></div>
+          <div class="math-result"><span>Break-even</span><span>134,154 req/day</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<!-- monetization:home-sponsors -->
-<!-- /monetization:home-sponsors -->
-<!-- monetization:signal-brief -->
-<template id="signalBriefOffers" data-subscribe-url="https://dailysignaltech.beehiiv.com/?utm_source=signaltechnews&amp;utm_medium=signal_brief&amp;utm_campaign=signup_box" data-toolkit-url="/toolkit" data-toolkit-price="$29"></template>
-<!-- /monetization:signal-brief -->
-<script src="ui-i18n.js" defer></script>
-<script src="feed-cache.js" defer></script>
-<script src="assets/home.js" defer></script>
-<script src="recent-items.js" defer></script>
+  <section class="home-section" aria-labelledby="briefingTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">The briefing</p>
+          <h2 id="briefingTitle">One deep breakdown. Three production signals. One tool.</h2>
+          <p>Every Friday issue follows the same structure: a quantified engineering breakdown, news paired with what breaks and what it costs, and a Tool of the Week.</p>
+        </div>
+        <a class="section-link" href="/issues">Issue archive &rarr;</a>
+      </div>
+      <div class="issue-strip">
+        <article class="issue-card">
+          <span class="kicker">Latest issue · #9 · 11 Dec 2026</span>
+          <h3>Make your dependencies wait three days</h3>
+          <p>Cargo minimum publish age, PostgreSQL 19 maintenance fixes, and a Tool of the Week pick. Read the issue on-site in under five minutes.</p>
+          <div class="card-links">
+            <a href="/issues/2026-12-11">Read issue #9 &rarr;</a>
+            <a href="/issues">All issues &rarr;</a>
+          </div>
+        </article>
+        <article class="issue-card">
+          <span class="kicker">Live Feed · Every 3 hours</span>
+          <h3>The news desk moved to its own page</h3>
+          <p>Headlines from AI, chips, security and dev tools are still ranked and refreshed every three hours. They now live at /feed so this page stays focused on the math.</p>
+          <div class="card-links">
+            <a href="/feed">Open the Live Feed &rarr;</a>
+            <a href="/toolkit">Free decision checklists &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
 
-
-<div id="cookieBanner" class="cookie-banner" role="dialog" aria-labelledby="cookieBannerTitle" aria-describedby="cookieBannerText" hidden>
-  <div>
-    <p class="cookie-banner-title" id="cookieBannerTitle">Cookies on Signal Tech</p>
-    <p class="cookie-banner-copy" id="cookieBannerText">Essential storage remembers your settings on this device. Google Analytics runs only if you allow it. Read the <a href="/privacy">Privacy Policy</a>.</p>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-contact">Contact: <a data-contact-email href="mailto:desk@signaltechnews.com">desk@signaltechnews.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
+        <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech · Friday Signal Briefing. All rights reserved.</p>
+        <p class="footer-copy">Curated by <a href="https://innocentncube.pages.dev" rel="author">Innocent Ncube</a>.</p>
+      </div>
+      <nav class="footer-legal" aria-label="Publication">
+        <a href="/feed">Live Feed</a>
+        <a href="/issues">Newsletter archive</a>
+        <a href="/blog">Guides</a>
+        <a href="/engine">Signal Engine</a>
+        <a href="/toolkit">Toolkit</a>
+        <a href="/about">About</a>
+        <a href="/editorial">Editorial</a>
+        <a href="/methodology">How we select</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/advertise">Sponsorships</a>
+      </nav>
+    </div>
   </div>
-  <div class="cookie-banner-actions">
-    <button type="button" class="cookie-essential" id="cookieEssential">Essential Only</button>
-    <button type="button" class="cookie-accept" id="cookieAccept">Accept All</button>
-  </div>
-</div>
-<script>
-(function () {
-  var KEY = 'signal_tech_cookie_consent';
-  var banner = document.getElementById('cookieBanner');
-  function read() {
-    try { return localStorage.getItem(KEY); } catch (e) { return null; }
-  }
-  function write(value) {
-    try { localStorage.setItem(KEY, value); } catch (e) {}
-  }
-  function hide() { if (banner) banner.hidden = true; }
-  var choice = read();
-  if (choice === 'all' || choice === 'essential') { hide(); return; }
-  if (banner) banner.hidden = false;
-  var accept = document.getElementById('cookieAccept');
-  var essential = document.getElementById('cookieEssential');
-  if (accept) accept.addEventListener('click', function () {
-    write('all');
-    if (window.loadSignalAnalytics) window.loadSignalAnalytics();
-    hide();
-  });
-  if (essential) essential.addEventListener('click', function () {
-    write('essential');
-    hide();
-  });
-})();
-</script>
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js', { scope: './' });
-    });
-  }
-</script>
-<script>
-(function () {
-  function stamp() {
-    var year = String(new Date().getFullYear());
-    var nodes = document.querySelectorAll('[data-i18n="copyright"]');
-    for (var i = 0; i < nodes.length; i++) {
-      nodes[i].textContent = nodes[i].textContent.replace(/20\d{2}/, year);
-    }
-  }
-  stamp();
-  document.addEventListener('DOMContentLoaded', stamp);
-  var lang = document.getElementById('languageSelect');
-  if (lang) lang.addEventListener('change', function () { setTimeout(stamp, 0); });
-})();
-</script>
+</footer>
+
+<script src="/assets/site-chrome.js" defer></script>
+<script src="/assets/signup.js?v=3" defer></script>
 </body>
 </html>

@@ -13,45 +13,27 @@
     document.documentElement.setAttribute('data-theme', theme);
   })();
 </script>
-<!-- Google tag (gtag.js). Loaded only after Accept All, including on later visits. -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  window.loadSignalAnalytics = function () {
-    if (window.__signalGaLoaded) return;
-    window.__signalGaLoaded = true;
-    var script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-X1DTQNYD9T';
-    document.head.appendChild(script);
-    gtag('js', new Date());
-    gtag('config', 'G-X1DTQNYD9T');
-  };
-  try {
-    if (localStorage.getItem('signal_tech_cookie_consent') === 'all') window.loadSignalAnalytics();
-  } catch (e) {}
-</script>
-<title>How to Build a Small Eval Set for an LLM Feature Before You Ship It — Signal Tech</title>
+<title>How to Build a Small Eval Set for an LLM Feature Before You Ship It — Friday Signal Briefing · Signal Tech</title>
 <script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;75d9d356b58a40e4b3f300a3970a1902&quot;,&quot;spa&quot;:false}"></script>
 <meta name="description" content="Build a small, repeatable eval set with measurable criteria, realistic and held-out cases, dependable graders and a release threshold your team agrees on.">
 <meta name="author" content="Signal Tech">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://signaltechnews.com/blog/small-eval-set-for-an-llm-feature">
-<link rel="alternate" type="application/rss+xml" title="Signal Tech: newsletter issues and weekly digests" href="https://signaltechnews.com/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Friday Signal Briefing · Signal Tech: issues, digests and guides" href="https://signaltechnews.com/feed.xml">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Signal Tech">
+<meta property="og:site_name" content="Friday Signal Briefing · Signal Tech">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="How to Build a Small Eval Set for an LLM Feature Before You Ship It — Signal Tech">
+<meta property="og:title" content="How to Build a Small Eval Set for an LLM Feature Before You Ship It — Friday Signal Briefing · Signal Tech">
 <meta property="og:description" content="Build a small, repeatable eval set with measurable criteria, realistic and held-out cases, dependable graders and a release threshold your team agrees on.">
 <meta property="og:url" content="https://signaltechnews.com/blog/small-eval-set-for-an-llm-feature">
-<meta property="og:image" content="https://signaltechnews.com/assets/og-preview.png">
+<meta property="og:image" content="https://signaltechnews.com/assets/og-small-eval-set-for-an-llm-feature.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@SignalTechNews">
-<meta name="twitter:title" content="How to Build a Small Eval Set for an LLM Feature Before You Ship It — Signal Tech">
+<meta name="twitter:title" content="How to Build a Small Eval Set for an LLM Feature Before You Ship It — Friday Signal Briefing · Signal Tech">
 <meta name="twitter:description" content="Build a small, repeatable eval set with measurable criteria, realistic and held-out cases, dependable graders and a release threshold your team agrees on.">
-<meta name="twitter:image" content="https://signaltechnews.com/assets/og-preview.png">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/og-small-eval-set-for-an-llm-feature.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -74,15 +56,17 @@
       ]
     },
     {
-      "@type": "BlogPosting",
-      "@id": "https://signaltechnews.com/blog/small-eval-set-for-an-llm-feature#post",
+      "@type": "Article",
+      "@id": "https://signaltechnews.com/blog/small-eval-set-for-an-llm-feature#article",
       "headline": "How to Build a Small Eval Set for an LLM Feature Before You Ship It",
       "description": "Build a small, repeatable eval set with measurable criteria, realistic and held-out cases, dependable graders and a release threshold your team agrees on.",
       "datePublished": "2026-12-11",
       "dateModified": "2026-12-11",
       "inLanguage": "en-GB",
       "url": "https://signaltechnews.com/blog/small-eval-set-for-an-llm-feature",
-      "image": "https://signaltechnews.com/assets/og-preview.png",
+      "image": "https://signaltechnews.com/assets/og-small-eval-set-for-an-llm-feature.png",
+      "articleSection": "AI Agents & APIs",
+      "keywords": "ai, evals, testing, developers",
       "author": {
         "@id": "https://signaltechnews.com/#organization"
       },
@@ -131,8 +115,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/assets/home.css">
-<link rel="stylesheet" href="/assets/pages.css">
+<link rel="stylesheet" href="/assets/home.css?v=3">
+<link rel="stylesheet" href="/assets/pages.css?v=1">
+<link rel="stylesheet" href="/assets/signup.css?v=2">
+<link rel="stylesheet" href="/assets/signup.css?v=9da4733ea162">
 <link rel="stylesheet" href="/assets/story-cards.css?v=26b02110de58">
 <link rel="stylesheet" href="/assets/publication.css?v=59077b2ddc54">
 </head>
@@ -147,21 +133,16 @@
         <span>Tech</span>
       </a>
       <div class="mast-right">
-        <a class="mast-link" href="/digests">Digests</a>
-        <a class="mast-link" href="/blog" aria-current="location">Blog</a>
-        <a class="mast-link" href="/engine">Engine</a>
+        <a class="mast-link" href="/feed">Live Feed</a>
+        <a class="mast-link" href="/blog" aria-current="location">Guides</a>
+        <a class="mast-link" href="/engine">Signal Engine</a>
+        <a class="mast-link" href="/digests">Newsletter</a>
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
-        <button type="button" class="mast-account" id="accountBtn" data-account-btn aria-label="Log in to sync saved stories" title="Sign in with Google">
-          <span class="account-pill">
-            <svg class="account-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
-            <span class="account-label">Log in</span>
-          </span>
-        </button>
       </div>
     </div>
-    <p class="tagline">Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.</p>
+    <p class="tagline">Friday Signal Briefing · Signal Tech — production AI engineering math, inference benchmarks and dev-tool headlines.</p>
   </div>
 </div>
 
@@ -197,6 +178,23 @@
 <h2 id="guide-1-write-down-what-success-means">1. Write down what success means <a class="guide-anchor" href="#guide-1-write-down-what-success-means" aria-label="Link to 1. Write down what success means">#</a></h2>
 <p>Define the feature’s contract before editing the prompt. Turn each part into a check you can run or a question a reviewer can answer. For the ticket router, a pass could require an allowed queue, the expected queue for that ticket and a citation that supports the explanation. If the ticket lacks the needed detail, the expected result could be a request for clarification. Anthropic’s guide starts with specific, measurable criteria and gives examples of task fidelity, consistency and operational metrics. <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" rel="noopener">Claude evaluation guide</a></p>
 <p>Write the failure conditions separately. An unsupported citation and a misdirected ticket deserve different labels. Give wrong-tenant disclosure its own release rule so averages cannot hide it. Add latency or cost if the feature has a budget and record how you will measure those across runs. Keep the criteria short enough for someone outside the project to apply them to the same output.</p>
+<aside class="guide-upgrade" aria-label="Content upgrade" data-content-upgrade="small-eval-set-for-an-llm-feature">
+  <p class="guide-upgrade-kicker">Free worksheet · Get the JSON/YAML Eval Release Gate Template</p>
+  <h3>Get the JSON/YAML Eval Release Gate Template</h3>
+  <p>Copy-paste case files, graders, a held-out slice and a release threshold that blocks releases on severe failures instead of averages.</p>
+  <form class="signup-form" data-signup-form data-source="guide:small-eval-set-for-an-llm-feature" data-campaign="guide_small-eval-set-for-an-llm-feature" data-loading-label="Sending…" data-success-message="On its way. Check your inbox for the worksheet, and look for the Friday Signal Briefing." action="/form/subscribe" method="post" novalidate>
+      <div class="signup-field">
+        <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@company.com" aria-label="Work email" required>
+      </div>
+      <input class="signup-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="utm_source" value="signaltechnews">
+      <input type="hidden" name="utm_medium" value="guide_small-eval-set-for-an-llm-feature">
+      <input type="hidden" name="utm_campaign" value="guide_small-eval-set-for-an-llm-feature">
+      <button type="submit">Send the eval gate template</button>
+      <p class="signup-status" role="status" aria-live="polite"></p>
+    </form>
+  <p class="guide-upgrade-note">Free PDF delivered by Friday Signal Briefing · Signal Tech. No spam. Unsubscribe in one click.</p>
+</aside>
 <h2 id="guide-2-collect-cases-that-represent-the-work">2. Collect cases that represent the work <a class="guide-anchor" href="#guide-2-collect-cases-that-represent-the-work" aria-label="Link to 2. Collect cases that represent the work">#</a></h2>
 <p>Start with real inputs you can safely retain, or write realistic substitutes that preserve the important details. Include ordinary queries, close calls, awkward formatting and incomplete information. Use overlapping topics when they matter. A billing query with a delivery question may reveal a different routing error from a straightforward request. Keep the expected result and the reason it is correct with each case. Anthropic’s examples include irrelevant input, long input and questions where reviewers themselves may disagree. <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" rel="noopener">Claude evaluation guide</a></p>
 <p><strong>Illustrative template.</strong> Use these rows as categories for cases in the support router. They describe what to record before a run.</p>
@@ -238,16 +236,7 @@
           <a href="/engine"><strong>Signal Engine</strong><span>Model the cost of your workload &rarr;</span></a>
           <a href="/toolkit"><strong>Engineering Toolkit</strong><span>Download the decision checklists &rarr;</span></a>
         </section>
-        <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
-    <h2 id="newsletterTitle">Friday Signal Briefing + free checklists</h2>
-    <p class="newsletter-note">Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.</p>
-    <div class="newsletter-embed">
-      <iframe data-newsletter-embed src="https://embeds.beehiiv.com/272d8e40-805d-4008-b4c0-75c73e67d0ef?slim=true" data-test-id="beehiiv-embed" title="Get Signal Tech in your inbox" height="70" width="100%" frameborder="0" scrolling="no" loading="lazy"></iframe>
-      <span class="newsletter-subscribe" aria-hidden="true">Subscribe</span>
-    </div>
-    <p class="newsletter-success" id="newsletterThanks" role="status" hidden></p>
-    <p class="newsletter-alt"><a href="https://dailysignaltech.beehiiv.com/?utm_source=signaltechnews&amp;utm_medium=blog&amp;utm_campaign=small-eval-set-for-an-llm-feature" target="_blank" rel="noopener">Or subscribe on beehiiv &rarr;</a> · <a href="/toolkit">Explore the toolkit</a></p>
-  </section>
+        
         <nav class="page-actions issue-nav" aria-label="More guides">
           <a class="publication-link" rel="prev" href="/blog/prompt-caching-structure-prompts-for-cache-hits">&larr; Previous</a>
         <a class="publication-link" href="/blog">All guides</a>
@@ -264,35 +253,27 @@
   </main>
 
   <footer>
-    <p class="footer-contact">Contact: <a data-contact-email href="mailto:SignalTech.News@gmail.com">SignalTech.News@gmail.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
+    <p class="footer-contact">Contact: <a data-contact-email href="mailto:desk@signaltechnews.com">desk@signaltechnews.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
     <nav class="footer-legal" aria-label="Publication">
+      <a href="/feed">Live Feed</a>
       <a href="/issues">Newsletter archive</a>
-      <a href="/blog">Blog</a>
-      <a href="/engine">Engine</a>
+      <a href="/blog">Guides</a>
+      <a href="/engine">Signal Engine</a>
       <a href="/toolkit">Toolkit</a>
       <a href="/about">About</a>
       <a href="/editorial">Editorial</a>
       <a href="/methodology">How we select</a>
-      <a href="/advertise">Advertise</a>
       <a href="/contact">Contact</a>
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms of Service</a>
+      <a href="/advertise">Sponsorships</a>
     </nav>
-    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech. All rights reserved.</p>
+    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech · Friday Signal Briefing. All rights reserved.</p>
   </footer>
 </div>
 
-<div id="cookieBanner" class="cookie-banner" role="dialog" aria-labelledby="cookieBannerTitle" aria-describedby="cookieBannerText" hidden>
-  <div>
-    <p class="cookie-banner-title" id="cookieBannerTitle">Cookies on Signal Tech</p>
-    <p class="cookie-banner-copy" id="cookieBannerText">Essential storage remembers your settings on this device. Google Analytics runs only if you allow it. Read the <a href="/privacy">Privacy Policy</a>.</p>
-  </div>
-  <div class="cookie-banner-actions">
-    <button type="button" class="cookie-essential" id="cookieEssential">Essential Only</button>
-    <button type="button" class="cookie-accept" id="cookieAccept">Accept All</button>
-  </div>
-</div>
-<script src="/assets/site-chrome.js" defer></script>
+<script src="/assets/site-chrome.js?v=18dabebf4b1a" defer></script>
+<script src="/assets/signup.js?v=95d16ef81248" defer></script>
 
 </body>
 </html>

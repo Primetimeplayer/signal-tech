@@ -108,19 +108,21 @@ test('blog pages have one h1, canonical URLs, JSON-LD and the beehiiv box', () =
   const page = blogPostPage(chrome, post, [post]);
   for (const html of [index, page]) {
     assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
-    assert.match(html, /https:\/\/embeds\.beehiiv\.com\/272d8e40-805d-4008-b4c0-75c73e67d0ef\?slim=true/);
-    assert.match(html, /utm_source=signaltechnews&amp;utm_medium=blog/);
+    assert.match(html, /<form class="signup-form" data-signup-form/);
+    assert.match(html, /action="\/form\/subscribe"/);
+    assert.match(html, /class="signup-hp"[^>]*name="website"[^>]*tabindex="-1"[^>]*autocomplete="off"[^>]*aria-hidden="true"/);
+    assert.doesNotMatch(html, /href="https:\/\/dailysignaltech\.beehiiv\.com/);
     const json = html.match(/<script type="application\/ld\+json">\n([\s\S]*?)\n<\/script>/);
     assert.ok(json);
     JSON.parse(json[1]);
   }
   assert.match(index, /rel="canonical" href="https:\/\/signaltechnews\.com\/blog"/);
   assert.match(index, /CollectionPage/);
-  assert.match(index, /utm_campaign=signup_box/);
+  assert.match(index, /name="utm_campaign" value="signup_box"/);
   assert.match(page, /rel="canonical" href="https:\/\/signaltechnews\.com\/blog\/how-to-review-ai-agent-pull-requests"/);
-  assert.match(page, /"@type": "BlogPosting"/);
+  assert.match(page, /"@type": "Article"/);
   assert.match(page, /"@type": "BreadcrumbList"/);
-  assert.match(page, /utm_campaign=how-to-review-ai-agent-pull-requests/);
+  assert.match(page, /name="utm_campaign" value="how-to-review-ai-agent-pull-requests"/);
   assert.match(page, /class="issue-body blog-body"/);
   assert.match(page, /<aside class="builder-stack"/);
   assert.match(page, /Tools &amp; Infrastructure Compared/);
@@ -128,10 +130,14 @@ test('blog pages have one h1, canonical URLs, JSON-LD and the beehiiv box', () =
   assert.doesNotMatch(index, /<aside class="builder-stack"/);
   assert.match(page, /href="\/blog">All guides/);
 
+  assert.match(page, /class="newsletter-card/);
+  assert.match(page, /name="utm_source" value="signaltechnews"/);
   const same = newsletterBox(chrome, 'issue_page');
-  assert.match(same, /utm_medium=issue_page&amp;utm_campaign=signup_box/);
+  assert.match(same, /name="utm_medium" value="issue_page"/);
+  assert.match(same, /name="utm_campaign" value="signup_box"/);
   const custom = newsletterBox(chrome, 'blog', { campaign: 'custom-slug' });
-  assert.match(custom, /utm_medium=blog&amp;utm_campaign=custom-slug/);
+  assert.match(custom, /name="utm_medium" value="blog"/);
+  assert.match(custom, /name="utm_campaign" value="custom-slug"/);
 });
 
 test('Tools & Infrastructure Compared discloses affiliate links and matches tools by guide slug', () => {

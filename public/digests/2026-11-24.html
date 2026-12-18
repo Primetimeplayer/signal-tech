@@ -13,45 +13,27 @@
     document.documentElement.setAttribute('data-theme', theme);
   })();
 </script>
-<!-- Google tag (gtag.js). Loaded only after Accept All, including on later visits. -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  window.loadSignalAnalytics = function () {
-    if (window.__signalGaLoaded) return;
-    window.__signalGaLoaded = true;
-    var script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-X1DTQNYD9T';
-    document.head.appendChild(script);
-    gtag('js', new Date());
-    gtag('config', 'G-X1DTQNYD9T');
-  };
-  try {
-    if (localStorage.getItem('signal_tech_cookie_consent') === 'all') window.loadSignalAnalytics();
-  } catch (e) {}
-</script>
-<title>Signal Weekly — 17 Nov–24 Nov 2026 — Signal Tech</title>
+<title>Signal Weekly — 17 Nov–24 Nov 2026 — Friday Signal Briefing · Signal Tech</title>
 <script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;75d9d356b58a40e4b3f300a3970a1902&quot;,&quot;spa&quot;:false}"></script>
 <meta name="description" content="Claude Ship adds code review, fixes and approval to an agent workflow. A hardware study measures what verification misses in LLM-generated post-quantum designs.">
 <meta name="author" content="Innocent Ncube">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://signaltechnews.com/digests/2026-11-24">
-<link rel="alternate" type="application/rss+xml" title="Signal Tech: newsletter issues and weekly digests" href="https://signaltechnews.com/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Friday Signal Briefing · Signal Tech: issues, digests and guides" href="https://signaltechnews.com/feed.xml">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Signal Tech">
+<meta property="og:site_name" content="Friday Signal Briefing · Signal Tech">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Signal Weekly — 17 Nov–24 Nov 2026 — Signal Tech">
+<meta property="og:title" content="Signal Weekly — 17 Nov–24 Nov 2026 — Friday Signal Briefing · Signal Tech">
 <meta property="og:description" content="Claude Ship adds code review, fixes and approval to an agent workflow. A hardware study measures what verification misses in LLM-generated post-quantum designs.">
 <meta property="og:url" content="https://signaltechnews.com/digests/2026-11-24">
-<meta property="og:image" content="https://signaltechnews.com/assets/og-preview.png">
+<meta property="og:image" content="https://signaltechnews.com/assets/og-digest.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@SignalTechNews">
-<meta name="twitter:title" content="Signal Weekly — 17 Nov–24 Nov 2026 — Signal Tech">
+<meta name="twitter:title" content="Signal Weekly — 17 Nov–24 Nov 2026 — Friday Signal Briefing · Signal Tech">
 <meta name="twitter:description" content="Claude Ship adds code review, fixes and approval to an agent workflow. A hardware study measures what verification misses in LLM-generated post-quantum designs.">
-<meta name="twitter:image" content="https://signaltechnews.com/assets/og-preview.png">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/og-digest.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -79,8 +61,8 @@
     {
       "@type": "WebSite",
       "@id": "https://signaltechnews.com/#website",
-      "name": "Signal Tech",
-      "description": "Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.",
+      "name": "Friday Signal Briefing · Signal Tech",
+      "description": "Production AI engineering math, inference benchmarks and the 5-minute Friday briefing for engineers shipping AI systems.",
       "url": "https://signaltechnews.com",
       "publisher": {
         "@id": "https://innocentncube.pages.dev"
@@ -109,7 +91,7 @@
       "inLanguage": "en-GB",
       "url": "https://signaltechnews.com/digests/2026-11-24",
       "mainEntityOfPage": "https://signaltechnews.com/digests/2026-11-24",
-      "image": "https://signaltechnews.com/assets/og-preview.png",
+      "image": "https://signaltechnews.com/assets/og-digest.png",
       "author": {
         "@id": "https://innocentncube.pages.dev"
       },
@@ -135,8 +117,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/assets/home.css">
-<link rel="stylesheet" href="/assets/pages.css">
+<link rel="stylesheet" href="/assets/home.css?v=3">
+<link rel="stylesheet" href="/assets/pages.css?v=1">
+<link rel="stylesheet" href="/assets/signup.css?v=2">
+<link rel="stylesheet" href="/assets/signup.css?v=9da4733ea162">
 <link rel="stylesheet" href="/assets/publication.css?v=59077b2ddc54">
 </head>
 <body class="site-page digests-page publication-page">
@@ -150,21 +134,16 @@
         <span>Tech</span>
       </a>
       <div class="mast-right">
-        <a class="mast-link" href="/digests" aria-current="location">Digests</a>
-        <a class="mast-link" href="/blog">Blog</a>
-        <a class="mast-link" href="/engine">Engine</a>
+        <a class="mast-link" href="/feed">Live Feed</a>
+        <a class="mast-link" href="/blog">Guides</a>
+        <a class="mast-link" href="/engine">Signal Engine</a>
+        <a class="mast-link" href="/digests" aria-current="location">Newsletter</a>
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
-        <button type="button" class="mast-account" id="accountBtn" data-account-btn aria-label="Log in to sync saved stories" title="Sign in with Google">
-          <span class="account-pill">
-            <svg class="account-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
-            <span class="account-label">Log in</span>
-          </span>
-        </button>
       </div>
     </div>
-    <p class="tagline">Curated briefing on AI engineering, chips, and dev tools for tech leaders. Updated every 3 hours.</p>
+    <p class="tagline">Friday Signal Briefing · Signal Tech — production AI engineering math, inference benchmarks and dev-tool headlines.</p>
   </div>
 </div>
 
@@ -265,35 +244,27 @@
   </main>
 
   <footer>
-    <p class="footer-contact">Contact: <a data-contact-email href="mailto:SignalTech.News@gmail.com">SignalTech.News@gmail.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
+    <p class="footer-contact">Contact: <a data-contact-email href="mailto:desk@signaltechnews.com">desk@signaltechnews.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
     <nav class="footer-legal" aria-label="Publication">
+      <a href="/feed">Live Feed</a>
       <a href="/issues">Newsletter archive</a>
-      <a href="/blog">Blog</a>
-      <a href="/engine">Engine</a>
+      <a href="/blog">Guides</a>
+      <a href="/engine">Signal Engine</a>
       <a href="/toolkit">Toolkit</a>
       <a href="/about">About</a>
       <a href="/editorial">Editorial</a>
       <a href="/methodology">How we select</a>
-      <a href="/advertise">Advertise</a>
       <a href="/contact">Contact</a>
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms of Service</a>
+      <a href="/advertise">Sponsorships</a>
     </nav>
-    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech. All rights reserved.</p>
+    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech · Friday Signal Briefing. All rights reserved.</p>
   </footer>
 </div>
 
-<div id="cookieBanner" class="cookie-banner" role="dialog" aria-labelledby="cookieBannerTitle" aria-describedby="cookieBannerText" hidden>
-  <div>
-    <p class="cookie-banner-title" id="cookieBannerTitle">Cookies on Signal Tech</p>
-    <p class="cookie-banner-copy" id="cookieBannerText">Essential storage remembers your settings on this device. Google Analytics runs only if you allow it. Read the <a href="/privacy">Privacy Policy</a>.</p>
-  </div>
-  <div class="cookie-banner-actions">
-    <button type="button" class="cookie-essential" id="cookieEssential">Essential Only</button>
-    <button type="button" class="cookie-accept" id="cookieAccept">Accept All</button>
-  </div>
-</div>
-<script src="/assets/site-chrome.js" defer></script>
-<script src="/assets/digests.js" defer></script>
+<script src="/assets/site-chrome.js?v=18dabebf4b1a" defer></script>
+<script src="/assets/signup.js?v=95d16ef81248" defer></script>
+<script src="/assets/digests.js?v=64d1891f3663" defer></script>
 </body>
 </html>

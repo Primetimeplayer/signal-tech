@@ -128,7 +128,7 @@ test('Google News filters coupons and sale headlines before applying its item li
 
 test('header region and language options match the feed locale list', async () => {
   const html = [
-    await readFile(new URL('../public/index.html', import.meta.url), 'utf8'),
+    await readFile(new URL('../public/feed.html', import.meta.url), 'utf8'),
     await readFile(new URL('../public/assets/home.js', import.meta.url), 'utf8'),
   ].join('\n');
   const regionBlock = html.split('id="regionSelect"')[1].split('</select>')[0];
@@ -148,7 +148,7 @@ test('worker serves news from KV only and the update job pushes the feeds', asyn
   const push = await readFile(new URL('../scripts/push-news-locales.js', import.meta.url), 'utf8');
   const workflow = await readFile(new URL('../.github/workflows/update-data.yml', import.meta.url), 'utf8');
   const html = [
-    await readFile(new URL('../public/index.html', import.meta.url), 'utf8'),
+    await readFile(new URL('../public/feed.html', import.meta.url), 'utf8'),
     await readFile(new URL('../public/assets/home.js', import.meta.url), 'utf8'),
   ].join('\n');
   assert.doesNotMatch(worker, /news\.google\.com/);

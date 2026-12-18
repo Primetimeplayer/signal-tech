@@ -69,6 +69,8 @@ test('shared query restores controls and live edits update totals, recommendatio
   assert.ok(rows(doc).some((row) => row.dataset.mode === 'hosted'));
   assert.ok(rows(doc).some((row) => row.dataset.mode === 'serverless'));
   assert.ok(rows(doc).some((row) => row.dataset.mode === 'dedicated'));
+  assert.ok(doc.getElementById('engineChart').querySelector('#engineChartHosted'));
+  assert.ok(doc.getElementById('engineChart').querySelector('#engineChartDedicated'));
 
   changeField(win, 'out', '0');
   assert.equal(doc.getElementById('engineOutputTokens').textContent, '0');
@@ -163,15 +165,51 @@ test('share and markdown actions export the exact scenario using the canonical U
   doc.getElementById('engineCopyLink').click();
   await setImmediate();
   assert.equal(writes[0], share);
-  assert.equal(doc.getElementById('engineCopyStatus').textContent, 'Share link copied.');
+  assert.equal(doc.getElementById('engineCopyStatus').textContent, 'Scenario link copied.');
+  assert.equal(doc.getElementById('engineCopyLink').textContent, 'Copy Scenario Link');
+  assert.ok(doc.getElementById('engineChart').querySelectorAll('polyline').length >= 2, 'break-even chart renders both curves');
+  assert.equal(doc.getElementById('engineChart').dataset.breakEven !== '', true, 'chart marks the break-even point');
 
+  const downloads = [];
+  win.URL.createObjectURL = (blob) => {
+    downloads.push(blob);
+    return 'blob:signal-engine';
+  };
+  win.URL.revokeObjectURL = () => {};
+  const clicks = [];
+  win.HTMLAnchorElement.prototype.click = function click() {
+    clicks.push({ download: this.download, href: this.href });
+  };
   doc.getElementById('engineCopyMarkdown').click();
   await setImmediate();
-  assert.match(writes[1], /\| Provider \| Deployment \| Est\. monthly spend \(USD\) \|/);
-  assert.match(writes[1], /\|.+ \| Hosted API \| \$\d/);
-  assert.match(writes[1], /\|.+ \| Dedicated GPU \| \$\d/);
-  assert.ok(writes[1].endsWith(`[Open this scenario in Signal Engine](${share})`));
-  assert.equal(doc.getElementById('engineCopyStatus').textContent, 'Markdown summary copied.');
+  assert.equal(clicks.length, 1);
+  assert.match(clicks[0].download, /^signal-engine-workload-\d{4}-\d{2}-\d{2}\.md$/);
+  assert.equal(clicks[0].href, 'blob:signal-engine');
+  assert.equal(downloads.length, 1);
+  const markdown = await new Promise((resolve, reject) => {
+    const reader = new win.FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = reject;
+    reader.readAsText(downloads[0]);
+  });
+  assert.match(markdown, /## Signal Engine estimate/);
+  assert.match(markdown, /\| Provider \| Deployment \| Est\. monthly spend \(USD\) \|/);
+  assert.match(markdown, /\|.+ \| Hosted API \| \$\d/);
+  assert.match(markdown, /\|.+ \| Dedicated GPU \| \$\d/);
+  assert.ok(markdown.trimEnd().endsWith(`[Open this scenario in Signal Engine](${share})`));
+  assert.equal(doc.getElementById('engineCopyStatus').textContent, 'Markdown breakdown downloaded.');
+
+  const summary = doc.getElementById('engineReportSummary').value;
+  assert.match(summary, /RAG/);
+  assert.match(summary, /1,200 req\/day/);
+  assert.match(summary, /break-even/);
+  const reportForm = doc.getElementById('engineReportForm');
+  assert.equal(reportForm.dataset.source, 'signal-engine');
+  assert.equal(reportForm.getAttribute('action'), '/form/subscribe');
+  assert.equal(reportForm.getAttribute('method'), 'post');
+  assert.ok(reportForm.querySelector('input.signup-hp[name="website"][tabindex="-1"][autocomplete="off"][aria-hidden="true"]'),
+    'engine report form has the hidden honeypot');
+  assert.match(doc.getElementById('engineReportTitle').textContent, /GPU & Inference Selection Worksheet \(PDF\)/);
 });
 
 test('clipboard denial exposes selectable export text', async (t) => {

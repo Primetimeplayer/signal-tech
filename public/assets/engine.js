@@ -171,6 +171,106 @@ function markdownCell(value) {
   return value.replaceAll('\\', '\\\\').replaceAll('|', '\\|').replace(/\r?\n/g, ' ');
 }
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const AXIS_USD = (value) => value >= 1e6 ? `$${Math.round(value / 1e6)}M` : value >= 1e3 ? `$${Math.round(value / 1e3)}k` : `$${Math.round(value)}`;
+const AXIS_REQ = (value) => value >= 1e6 ? `${Math.round(value / 1e6)}M` : value >= 1e3 ? `${Math.round(value / 1e3)}k` : `${Math.round(value)}`;
+
+function svgEl(doc, name, attrs = {}, text) {
+  const node = doc.createElementNS(SVG_NS, name);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function chartModel(config, result) {
+  const { daysPerMonth } = config.assumptions;
+  const hosted = result.breakEven?.hosted || result.hosted.find((row) => row.monthlyCost !== null);
+  const dedicated = result.gpu.find((row) => row.mode === 'dedicated' && row.monthlyCost !== null) || result.breakEven?.dedicated;
+  if (!hosted || !dedicated || !result.monthlyTotalTokens) return { hosted, dedicated, series: null, xMin: 1, xMax: 10 };
+  const anchor = result.breakEven?.dailyRequests || result.inputs.reqs || 1000;
+  const xMin = 10 ** Math.max(0, Math.floor(Math.log10(Math.max(1, anchor / 100))));
+  const xMax = Math.min(INPUT_LIMITS.reqs.max, 10 ** Math.min(8, Math.ceil(Math.log10(Math.max(10, anchor * 20)))));
+  const hostedAt = (reqs) => reqs * daysPerMonth * hosted.costPerRequest;
+  const replicasAt = (reqs) => Math.ceil(reqs / dedicated.capacityPerReplicaPerDay);
+  const dedicatedAt = (reqs) => replicasAt(reqs) * dedicated.monthlyReplicaCost;
+  const steps = [];
+  const maxReplicas = Math.max(1, replicasAt(xMax));
+  const cap = dedicated.capacityPerReplicaPerDay;
+  for (let k = 1; k <= maxReplicas && steps.length < 400; k += 1) {
+    const start = Math.max(xMin, (k - 1) * cap);
+    const end = Math.min(xMax, k * cap);
+    if (end <= xMin || start >= xMax) continue;
+    steps.push({ reqs: Math.max(start, xMin), replicas: k }, { reqs: Math.max(end, xMin), replicas: k });
+  }
+  if (!steps.length) steps.push({ reqs: xMin, replicas: 1 }, { reqs: xMax, replicas: 1 });
+  const values = [hostedAt(xMin), hostedAt(xMax), dedicatedAt(xMin), dedicatedAt(xMax)].filter((v) => v > 0);
+  const yMin = 10 ** Math.floor(Math.log10(Math.min(...values) * 0.8));
+  const yMax = 10 ** Math.ceil(Math.log10(Math.max(...values) * 1.1));
+  return { hosted, dedicated, series: { hostedAt, dedicatedAt, replicasAt, steps, xMin, xMax, yMin, yMax }, xMin, xMax };
+}
+
+export function renderChart(doc, config, result) {
+  const svg = doc.getElementById('engineChart');
+  if (!svg) return;
+  const width = 640;
+  const height = 300;
+  const pad = { left: 62, right: 18, top: 18, bottom: 42 };
+  const plotW = width - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+  const model = chartModel(config, result);
+  const { series } = model;
+  svg.replaceChildren();
+  if (!series) {
+    svg.append(svgEl(doc, 'text', { x: width / 2, y: height / 2, 'text-anchor': 'middle', fill: 'currentColor', 'font-size': 14 },
+      'No eligible hosted and dedicated offers to plot for this scenario.'));
+    svg.dataset.breakEven = '';
+    svg.setAttribute('aria-label', 'No break-even curve is available for this scenario.');
+    return;
+  }
+  const { hosted, dedicated, series: { hostedAt, dedicatedAt, steps, xMin, xMax, yMin, yMax } } = model;
+  const xPix = (reqs) => pad.left + (Math.log10(reqs) - Math.log10(xMin)) / (Math.log10(xMax) - Math.log10(xMin)) * plotW;
+  const yPix = (cost) => pad.top + plotH - (Math.log10(cost) - Math.log10(yMin)) / (Math.log10(yMax) - Math.log10(yMin)) * plotH;
+  const grid = svgEl(doc, 'g', { 'aria-hidden': 'true' });
+  for (let value = yMin; value <= yMax * 1.0001; value *= 10) {
+    const y = yPix(value);
+    grid.append(svgEl(doc, 'line', { x1: pad.left, x2: width - pad.right, y1: y, y2: y, stroke: 'currentColor', 'stroke-opacity': 0.14, 'stroke-width': 1 }));
+    grid.append(svgEl(doc, 'text', { x: pad.left - 8, y: y + 4, 'text-anchor': 'end', fill: 'currentColor', 'fill-opacity': 0.68, 'font-size': 11 }, AXIS_USD(value)));
+  }
+  for (let value = xMin; value <= xMax * 1.0001; value *= 10) {
+    const x = xPix(value);
+    grid.append(svgEl(doc, 'line', { x1: x, x2: x, y1: pad.top, y2: pad.top + plotH, stroke: 'currentColor', 'stroke-opacity': 0.1, 'stroke-width': 1 }));
+    grid.append(svgEl(doc, 'text', { x, y: height - pad.bottom + 17, 'text-anchor': 'middle', fill: 'currentColor', 'fill-opacity': 0.68, 'font-size': 11 }, AXIS_REQ(value)));
+  }
+  grid.append(svgEl(doc, 'text', { x: pad.left + plotW / 2, y: height - 6, 'text-anchor': 'middle', fill: 'currentColor', 'fill-opacity': 0.72, 'font-size': 11 }, 'Daily requests (log scale)'));
+  grid.append(svgEl(doc, 'text', { x: 12, y: pad.top + plotH / 2, 'text-anchor': 'middle', fill: 'currentColor', 'fill-opacity': 0.72, 'font-size': 11, transform: `rotate(-90 12 ${pad.top + plotH / 2})` }, 'Monthly cost (USD, log)'));
+  svg.append(grid);
+
+  const hostedPoints = [xMin, xMax].map((reqs) => `${xPix(reqs).toFixed(1)},${yPix(Math.max(hostedAt(reqs), yMin)).toFixed(1)}`).join(' ');
+  svg.append(svgEl(doc, 'polyline', { id: 'engineChartHosted', points: hostedPoints, fill: 'none', stroke: '#3b82f6', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
+  const dedicatedPoints = steps.map(({ reqs, replicas }) =>
+    `${xPix(Math.min(Math.max(reqs, xMin), xMax)).toFixed(1)},${yPix(Math.max(replicas * dedicated.monthlyReplicaCost, yMin)).toFixed(1)}`,
+  ).join(' ');
+  svg.append(svgEl(doc, 'polyline', { id: 'engineChartDedicated', points: dedicatedPoints, fill: 'none', stroke: '#f59e0b', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+
+  const point = result.breakEven;
+  if (point && point.dailyRequests >= xMin && point.dailyRequests <= xMax) {
+    const bx = xPix(point.dailyRequests);
+    const by = yPix(point.dedicatedMonthlyCost);
+    svg.append(svgEl(doc, 'line', { x1: bx, x2: bx, y1: pad.top, y2: pad.top + plotH, stroke: '#22c55e', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }));
+    svg.append(svgEl(doc, 'circle', { id: 'engineChartBreakEven', cx: bx, cy: by, r: 5, fill: '#22c55e', stroke: '#ffffff', 'stroke-width': 2 }));
+    svg.append(svgEl(doc, 'text', {
+      x: Math.min(Math.max(bx, pad.left + 60), width - pad.right - 70),
+      y: Math.max(by - 10, pad.top + 12),
+      'text-anchor': 'middle', fill: '#22c55e', 'font-size': 11, 'font-weight': 700,
+    }, `Break-even ${NUMBER.format(point.dailyRequests)}/day`));
+    svg.dataset.breakEven = String(point.dailyRequests);
+    svg.setAttribute('aria-label', `Monthly cost curve. Hosted API ${hosted.provider} ${hosted.model} crosses dedicated GPU ${dedicated.provider} ${dedicated.model} at ${NUMBER.format(point.dailyRequests)} requests per day.`);
+  } else {
+    svg.dataset.breakEven = '';
+    svg.setAttribute('aria-label', `Monthly cost curve comparing hosted API ${hosted.provider} and dedicated GPU ${dedicated.provider}. No break-even inside the plotted range.`);
+  }
+}
+
 function markdownSummary(result, link) {
   const { inputs, monthlyTotalTokens, monthlyInputTokens, monthlyOutputTokens } = result;
   const rows = [...result.hosted, ...result.gpu].map((offer) =>
@@ -209,7 +309,34 @@ export function mountEngine(doc, config) {
   const stackGuide = byId('engineStackGuide');
   const affiliates = JSON.parse(byId('engineAffiliates').textContent);
   const setText = (id, value) => { byId(id).textContent = value; };
+  const reportForm = byId('engineReportForm');
+  const reportSummary = byId('engineReportSummary');
   let result;
+  let lastLink = `${root.dataset.engineUrl}`;
+
+  function scenarioLink(inputs) {
+    return `${root.dataset.engineUrl}?${serializeEngineQuery(inputs)}`;
+  }
+
+  function downloadMarkdown() {
+    if (!result || !win.URL || typeof win.URL.createObjectURL !== 'function') return false;
+    const text = markdownSummary(result, lastLink);
+    const blob = new win.Blob([text + '\n'], { type: 'text/markdown;charset=utf-8' });
+    const url = win.URL.createObjectURL(blob);
+    const link = doc.createElement('a');
+    link.href = url;
+    link.download = `signal-engine-workload-${new Date().toISOString().slice(0, 10)}.md`;
+    link.hidden = true;
+    doc.body.append(link);
+    link.click();
+    link.remove();
+    win.setTimeout(() => win.URL.revokeObjectURL(url), 1000);
+    return true;
+  }
+
+  if (reportForm) {
+    reportForm.addEventListener('signal:signup', () => { downloadMarkdown(); });
+  }
 
   function writeControls(inputs) {
     for (const [key, value] of Object.entries(inputs)) form.elements.namedItem(key).value = value;
@@ -230,6 +357,21 @@ export function mountEngine(doc, config) {
     table.hidden = rows.length === 0;
     byId('engineDisclosure').hidden = !table.querySelector('a');
     setText('engineComparisonNote', rows.length ? comparisonNote(result) : `No matching offers. ${comparisonNote(result)}`);
+
+    renderChart(doc, config, result);
+    lastLink = scenarioLink(result.inputs);
+    if (reportSummary) {
+      const point = result.breakEven;
+      reportSummary.value = [
+        WORKLOADS[result.inputs.workload].label,
+        `${TIERS[result.inputs.tier]}`,
+        `${PRIVACY[result.inputs.privacy]}`,
+        `${NUMBER.format(result.inputs.reqs)} req/day`,
+        `${NUMBER.format(result.inputs.in)} in / ${NUMBER.format(result.inputs.out)} out tokens`,
+        `${NUMBER.format(result.monthlyTotalTokens)} tokens/month`,
+        point ? `break-even ${NUMBER.format(point.dailyRequests)} req/day` : 'no break-even in range',
+      ].join(' | ').slice(0, 250);
+    }
 
     const stack = recommendation(result.inputs);
     setText('engineStack', stack.stack);
@@ -277,12 +419,12 @@ export function mountEngine(doc, config) {
   }
 
   async function copy(format) {
-    const link = `${root.dataset.engineUrl}?${serializeEngineQuery(result.inputs)}`;
+    const link = scenarioLink(result.inputs);
     const text = format === 'markdown' ? markdownSummary(result, link) : link;
     try {
       await win.navigator.clipboard.writeText(text);
       fallback.hidden = true;
-      status.textContent = format === 'markdown' ? 'Markdown summary copied.' : 'Share link copied.';
+      status.textContent = format === 'markdown' ? 'Markdown breakdown copied.' : 'Scenario link copied.';
     } catch {
       fallback.value = text;
       fallback.hidden = false;
@@ -298,7 +440,14 @@ export function mountEngine(doc, config) {
   form.addEventListener('change', applyInput);
   win.addEventListener('popstate', updateFromUrl);
   byId('engineCopyLink').addEventListener('click', () => copy('link'));
-  byId('engineCopyMarkdown').addEventListener('click', () => copy('markdown'));
+  byId('engineCopyMarkdown').addEventListener('click', () => {
+    if (downloadMarkdown()) {
+      fallback.hidden = true;
+      status.textContent = 'Markdown breakdown downloaded.';
+    } else {
+      copy('markdown');
+    }
+  });
   byId('engineInputs').disabled = false;
   byId('engineLoad').hidden = true;
   results.hidden = false;

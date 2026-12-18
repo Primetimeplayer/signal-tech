@@ -58,14 +58,19 @@ test('feed and sitemap are valid-looking and deterministic', () => {
   assert.match(map, /<loc>https:\/\/signaltechnews\.com\/<\/loc>\n {4}<lastmod>2026-01-05<\/lastmod>/);
 });
 
-test('newsletterBox adds the Friday copy and a UTM-tagged beehiiv link', () => {
+test('newsletterBox adds the Friday copy and an inline beehiiv capture form', () => {
   const chrome = readChrome(fs.readFileSync(new URL('../public/digests.html', import.meta.url), 'utf8'));
   const box = newsletterBox(chrome, 'issue_page');
-  assert.match(box, /<h2 id="newsletterTitle">Get Signal Tech every Friday<\/h2>/);
-  assert.match(box, /One big story, quick hits and a Tool of the Week\. Free, 5-minute read\./);
-  assert.match(box, /embeds\.beehiiv\.com/);
-  assert.match(box, /href="https:\/\/dailysignaltech\.beehiiv\.com\/\?utm_source=signaltechnews&amp;utm_medium=issue_page&amp;utm_campaign=signup_box"/);
-  assert.match(box, /<\/p>\n  <\/section>$/);
+  assert.match(box, /<h2 id="newsletterTitle">Friday Signal Briefing · Signal Tech<\/h2>/);
+  assert.match(box, /One deep engineering breakdown, three production signals and a Tool of the Week\. Free, 5-minute read\./);
+  assert.match(box, /<form class="signup-form" data-signup-form/);
+  assert.match(box, /action="\/form\/subscribe"/);
+  assert.match(box, /class="signup-hp"[^>]*name="website"[^>]*tabindex="-1"[^>]*autocomplete="off"[^>]*aria-hidden="true"/);
+  assert.match(box, /name="utm_source" value="signaltechnews"/);
+  assert.match(box, /name="utm_medium" value="issue_page"/);
+  assert.match(box, /name="utm_campaign" value="signup_box"/);
+  assert.match(box, /<input[^>]+type="email"/);
+  assert.doesNotMatch(box, /dailysignaltech\.beehiiv\.com/);
 });
 
 test('newsletter copy uses the current format everywhere', () => {
@@ -73,7 +78,10 @@ test('newsletter copy uses the current format everywhere', () => {
     const text = fs.readFileSync(new URL(file, import.meta.url), 'utf8');
     assert.doesNotMatch(text, /sourced stories|practical takeaway/i, file);
   }
-  assert.match(fs.readFileSync(new URL('../public/index.html', import.meta.url), 'utf8'), /one big story, quick hits and a Tool of the Week/);
+  const home = fs.readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  assert.match(home, /Production AI engineering math, inference benchmarks, and the/);
+  assert.match(home, /AI Engineering Decision Checklists/);
+  assert.match(fs.readFileSync(new URL('../public/digests.html', import.meta.url), 'utf8'), /One deep engineering breakdown, three production signals and a Tool of the Week/);
 });
 
 test('issue pages use the site URL, name the curator, and keep every source', () => {
@@ -81,7 +89,8 @@ test('issue pages use the site URL, name the curator, and keep every source', ()
   const issue = archive.issues.find((item) => item.date === '2026-11-06');
   const html = prepareIssueHtml(issue.html);
   assert.match(html, /This week at a glance/);
-  assert.match(html, /Big Signal\./);
+  assert.match(html, /The Core Engineering Breakdown/);
+  assert.match(html, /Three Production Signals/);
   assert.match(html, /QuartusIQ/);
   assert.match(html, /Agilex 2X/);
   assert.match(html, /Innocent Ncube/);
@@ -95,7 +104,7 @@ test('issue pages use the site URL, name the curator, and keep every source', ()
   assert.match(page, /Also on beehiiv/);
   assert.doesNotMatch(page, /View this issue on beehiiv|Read on beehiiv/);
   assert.match(page, /AI Engineering Decision Checklists/);
-  assert.match(page, /href="\/toolkit">Explore the toolkit/);
+  assert.ok(page.includes('href="/toolkit"'));
 });
 
 test('sponsorSlot renders only valid placements and labels them Sponsored', () => {
@@ -108,6 +117,21 @@ test('sponsorSlot renders only valid placements and labels them Sponsored', () =
   assert.match(filled, /class="sponsor-label">Sponsored</);
   assert.match(filled, /Acme &amp; Co/);
   assert.match(filled, /&lt;Tools&gt;/);
+});
+
+test('scheduled data build updates hand-authored pages in place and never stages the homepage', () => {
+  const workflow = fs.readFileSync(new URL('../.github/workflows/update-data.yml', import.meta.url), 'utf8');
+  const addBlock = /git add ([\s\S]*?)\n\s*git diff --staged/.exec(workflow)?.[1] || '';
+  assert.ok(addBlock.includes('public/sw.js'));
+  assert.ok(addBlock.includes('public/feed.xml'));
+  assert.doesNotMatch(addBlock, /public\/index\.html/);
+  assert.doesNotMatch(addBlock, /(?:^|\s)public\/\s/);
+  const home = fs.readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  const feed = fs.readFileSync(new URL('../public/feed.html', import.meta.url), 'utf8');
+  assert.match(home, /<!-- publication:schema -->/);
+  for (const marker of ['publication:schema', 'publication:story-cards', 'monetization:home-sponsors', 'monetization:signal-brief']) {
+    assert.ok(feed.includes(`<!-- ${marker} -->`), marker);
+  }
 });
 
 test('the Cloudflare beacon requires a token and measures document loads', () => {
@@ -149,9 +173,8 @@ test('static bylines and the publication graph agree on the curator', () => {
     assert.deepEqual(node('NewsMediaOrganization').founder, { '@id': hub }, file);
     assert.deepEqual(node('WebSite').publisher, { '@id': hub }, file);
     if (file === 'index.html') {
-      const strip = html.match(/<section class="signal-strip"[^>]*>[\s\S]*?<\/section>/)[0];
-      assert.ok(strip.includes('Curated by <a href="/about">Innocent Ncube</a>'));
-      assert.ok(strip.includes(`<a href="${hub}" rel="author"`), file);
+      assert.ok(html.includes(`<a href="${hub}" rel="author">Innocent Ncube</a>`), file);
+      assert.ok(html.includes('Curated by'), file);
     } else if (file === 'about.html' || file === 'methodology.html') {
       const backlink = `<a href="${hub}">More about Innocent Ncube</a>`;
       assert.equal(html.split(backlink).length - 1, 1, file);

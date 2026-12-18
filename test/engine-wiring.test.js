@@ -19,7 +19,8 @@ test('Engine is linked from shared navigation, the mobile homepage and original 
     assert.ok(document.querySelector('.mast a[href="/engine"]'), file);
     assert.ok(document.querySelector('footer a[href="/engine"]'), file);
   }
-  assert.ok(html('index.html').querySelector('#filters a[href="/engine"]'));
+  assert.ok(html('feed.html').querySelector('#filters a[href="/engine"]'));
+  assert.ok(html('index.html').querySelector('main a[href="/engine"]'));
   assert.ok(html('engine.html').querySelector('.mast a[href="/engine"][aria-current="page"]'));
   assert.ok(html('toolkit.html').querySelector('main a[href="/engine"]'));
   for (const slug of ['inference-engine-decision-framework', 'ai-accelerator-portability-checklist', 'ai-api-rewrite-parity-checklist']) {
@@ -41,9 +42,13 @@ test('Pages allows the Cloudflare Web Analytics script and collection endpoint',
   const directives = policies[0][1].split(';').map(rule => rule.trim().split(/\s+/));
   const sources = name => directives.find(([directive]) => directive === name);
   const scriptOrigin = 'https://static.cloudflareinsights.com';
+  for (const name of ['script-src', 'connect-src', 'form-action']) {
+    assert.ok(sources(name).includes("'self'"), `${name} must allow 'self'`);
+  }
   assert.ok(sources('script-src').includes(scriptOrigin));
   if (sources('script-src-elem')) assert.ok(sources('script-src-elem').includes(scriptOrigin));
   assert.ok(sources('connect-src').includes('https://cloudflareinsights.com'));
+  assert.ok(sources('connect-src').includes(scriptOrigin));
 });
 
 test('built landing pages use the configured Cloudflare token exactly once', () => {
@@ -133,11 +138,11 @@ test('service worker precaches all guides and reuses a single cache key for Engi
       async skipWaiting() {}, clients: { async claim() {} },
     },
   });
-  async function dispatch(type, path) {
+  async function dispatch(type, path, init) {
     const jobs = [];
     let response;
     listeners.get(type)({
-      request: path && new Request(new URL(path, scope)),
+      request: path && new Request(new URL(path, scope), init),
       respondWith(promise) { response = promise; },
       waitUntil(promise) { jobs.push(promise); },
     });
@@ -149,7 +154,17 @@ test('service worker precaches all guides and reuses a single cache key for Engi
   await dispatch('install');
   await dispatch('activate');
   assert.equal(stores.has(oldVersion), false);
+  // Non-GET requests, /api/* (signal-sync Worker) and /form/* (signup Function)
+  // never enter the service worker or its caches.
+  const cachedBeforeApi = JSON.stringify([...stores.values()].map((entries) => [...entries.keys()]));
+  assert.equal(await dispatch('fetch', '/form/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"email":"a@example.com"}' }), undefined);
+  assert.equal(await dispatch('fetch', '/form/subscribe?x=1'), undefined);
+  assert.equal(await dispatch('fetch', '/form/other'), undefined);
+  assert.equal(await dispatch('fetch', '/api/anything'), undefined);
+  assert.equal(await dispatch('fetch', '/api/anything', { method: 'PUT', body: 'x' }), undefined);
   offline = true;
+  assert.equal(await dispatch('fetch', '/form/subscribe', { method: 'POST', body: '{}' }), undefined);
+  assert.equal(JSON.stringify([...stores.values()].map((entries) => [...entries.keys()])), cachedBeforeApi);
   assert.equal(await dispatch('fetch', '/engine?reqs=123'), 'initial /engine.html');
   assert.equal(await dispatch('fetch', '/data/engine-pricing.json'), 'initial /data/engine-pricing.json');
   assert.equal(await dispatch('fetch', '/assets/engine-math.js'), 'initial /assets/engine-math.js');

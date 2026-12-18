@@ -5,7 +5,7 @@
    with a 308 to /page, so redirects are passed through to the browser and
    cached copies are stored without the redirected flag. */
 // BEGIN GENERATED GUIDE PRECACHE
-const GUIDE_REVISION = 'fac135d9edfd';
+const GUIDE_REVISION = '5a127d85e40d';
 const GUIDE_PAGES = [
   "./blog/8b-vs-70b-open-weights-production.html",
   "./blog/ai-accelerator-portability-checklist.html",
@@ -40,10 +40,11 @@ const DIGEST_PAGES = [
 const PUBLICATION_ASSETS = [
   "./assets/publication.css?v=59077b2ddc54",
   "./assets/story-cards.css?v=26b02110de58",
-  "./assets/blog.js?v=cd4c8e5539e5"
+  "./assets/blog.js?v=cd4c8e5539e5",
+  "./assets/signup.css?v=9da4733ea162"
 ];
 // END GENERATED GUIDE PRECACHE
-const VERSION = 'signal-tech-v56-' + GUIDE_REVISION;
+const VERSION = 'signal-tech-v59-' + GUIDE_REVISION;
 const CACHE = VERSION;
 const IMAGE_CACHE = VERSION + '-images';
 const IMAGE_LIMIT = 60;
@@ -54,6 +55,13 @@ const ENGINE_ASSETS = ['./assets/engine.js', './assets/engine-math.js', './asset
 const SHELL = [
   './',
   './index.html',
+  './feed.html',
+  './assets/homepage.css',
+  './assets/homepage.css?v=1',
+  './assets/signup.css',
+  './assets/signup.css?v=2',
+  './assets/signup.js',
+  './assets/signup.js?v=3',
   './about.html',
   './methodology.html',
   './advertise.html',
@@ -158,9 +166,6 @@ function pageKeys(url) {
 function isSkipped(url) {
   const host = url.hostname;
   if (host === 'beehiiv.com' || host.endsWith('.beehiiv.com')) return true;
-  if (host === 'google-analytics.com' || host.endsWith('.google-analytics.com')) return true;
-  if (host === 'googletagmanager.com' || host.endsWith('.googletagmanager.com')) return true;
-  if (host === 'analytics.google.com' || host.endsWith('.analytics.google.com')) return true;
   if (host === 'cloudflareinsights.com' || host.endsWith('.cloudflareinsights.com')) return true;
   if (host === 'doubleclick.net' || host.endsWith('.doubleclick.net')) return true;
   if (host === 'px-cloud.net' || host.endsWith('.px-cloud.net')) return true;
@@ -347,6 +352,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+  // API and signup calls always go straight to the network. The standalone
+  // signal-sync Worker owns /api/*; the Pages signup Function lives at /form/*.
+  if (
+    url.pathname === '/api' || url.pathname.startsWith('/api/') || /\/api\//.test(url.pathname) ||
+    url.pathname === '/form' || url.pathname.startsWith('/form/') || /\/form\//.test(url.pathname)
+  ) return;
   if (isSkipped(url)) return;
 
   if (isHtml(request, url)) {

@@ -25,7 +25,8 @@ test('methodology page lists configured sources and the real score', () => {
   for (const code of CATEGORIES) assert.ok(html.includes(code), code);
   for (const sub of SUBREDDITS) assert.ok(html.includes(`r/${sub}`), sub);
   assert.equal(html.includes('Hacker News'), false);
-  assert.match(html, /embeds\.beehiiv\.com\/272d8e40-805d-4008-b4c0-75c73e67d0ef/);
+  assert.match(html, /action="\/form\/subscribe"/);
+  assert.doesNotMatch(html, /embeds\.beehiiv\.com\/[^"\s]*\/subscribe/);
 });
 
 test('advertise page counts the configured feeds, paper categories and communities', () => {

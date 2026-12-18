@@ -4,7 +4,7 @@ This is the step-by-step transfer for the buyer of Signal Tech. Complete the ste
 
 Current production URL: `https://primetimeplayer.github.io/signal-tech/`
 
-GA4 measurement ID: `G-X1DTQNYD9T`
+Analytics: cookieless Cloudflare Web Analytics (no Google Analytics, no cookie banner).
 
 No custom domain is attached today. Ad slots use placeholder IDs. Newsletter addresses are stored in each visitor’s browser.
 
@@ -45,33 +45,9 @@ Until that worker is moved or redeployed, live edition switching and cross-devic
 
 Committed files in `public/data/` keep the dashboard populated even when the worker is offline. The 3-hour Actions job does not need the worker.
 
-## 2. Google Analytics 4 property admin transfer
+## 2. Analytics (Cloudflare Web Analytics)
 
-The measurement ID in the site is `G-X1DTQNYD9T`. Transferring admin access, or moving the property, keeps that ID. Creating a new property or a new web stream would require a new ID in both HTML files.
-
-Analytics loads only after the visitor clicks **Accept All** on the cookie banner (`localStorage` key `signal_tech_cookie_consent` = `all`). A Realtime test on a fresh browser stays empty until that choice is made.
-
-### Grant the buyer Administrator
-
-1. Seller: open [analytics.google.com](https://analytics.google.com) and select the property whose web stream ID is `G-X1DTQNYD9T`.
-2. **Admin** (gear) → **Property access management**.
-3. **+** → **Add users**. Enter the buyer’s Google account email.
-4. Select the **Administrator** role and notify the user.
-5. Buyer: accept the email and open the property. Under **Admin → Data streams**, confirm the web stream URL and the ID `G-X1DTQNYD9T`.
-
-This shares the property. It still lives in the seller’s Google Analytics account until it is moved.
-
-### Move the property into the buyer’s account
-
-Do this when the buyer should own billing, access, and deletion rights outright.
-
-1. Buyer: create a Google Analytics account if they do not already have one, and confirm they are an Administrator of that destination account.
-2. Seller: **Admin → Property settings**. At the bottom, choose **Move property**.
-3. Select the buyer’s destination account and complete the prompts. Historical data and the measurement ID stay with the property.
-4. Buyer: open **Admin → Data streams →** the web stream. If the public URL changes (repository transfer or custom domain), edit the stream URL to the new origin.
-5. Buyer: load the site, choose **Accept All**, then confirm a hit in **Reports → Realtime**.
-
-After the move, the seller removes any remaining personal access they do not need. The HTML snippets do not need to change while the ID remains `G-X1DTQNYD9T`.
+The site runs no Google Analytics and sets no tracking cookies. Cookieless Cloudflare Web Analytics is configured from `data/monetization.json` (`analytics.cloudflareBeaconToken`) and is enabled in the Cloudflare dashboard under the `signaltechnews.com` zone. No analytics property admin transfer is required. If the buyer uses a different Cloudflare account, they can keep automatic beacon injection or set their own token in `data/monetization.json` and rebuild.
 
 ## 3. Custom domain mapping
 
@@ -140,8 +116,7 @@ When both the apex and `www` point at Pages, GitHub redirects one to the hostnam
 1. Wait for propagation. GitHub documents up to 24 hours.
 2. In **Settings → Pages**, turn on **Enforce HTTPS** once the certificate action is available.
 3. Update canonicals, sitemap, robots, Open Graph image URLs, and JSON-LD to the new origin, then push to `main` so Pages redeploys.
-4. In GA4, set the web stream URL to the new origin (section 2). The measurement ID stays `G-X1DTQNYD9T`.
-5. Reload the site on the new hostname and confirm the certificate, the feed, and one Analytics hit after Accept All.
+4. Reload the site on the new hostname and confirm the certificate, the feed, and the cookieless Cloudflare Web Analytics beacon.
 
 ## 4. AdSense and sponsorship slots
 
@@ -218,8 +193,7 @@ Local testing of the card does not require a provider. `npm run serve` and a val
 - [ ] Pages source is GitHub Actions and the new URL loads.
 - [ ] Actions secrets were verified and rotated, or intentionally left unset.
 - [ ] Cloudflare Worker ownership is decided, and `AUTH_BASE` matches the worker the buyer controls.
-- [ ] Buyer is Administrator on GA4 property `G-X1DTQNYD9T`, and the property has been moved if full ownership was agreed.
-- [ ] Realtime shows a hit after Accept All.
+- [ ] Cloudflare Web Analytics is enabled for the site, with one cookieless beacon per page and no Google Analytics.
 - [ ] Custom domain DNS matches GitHub’s current A / AAAA / CNAME table, HTTPS is enforced, and canonicals, sitemap, robots, and social image URLs use that host.
 - [ ] Ad client and slot IDs are real, or still placeholders on purpose. Privacy copy matches that choice.
 - [ ] `data-webhook` points at the buyer’s list, or the card still stores addresses only in the browser. Both parties understand there is no historical list to export.
