@@ -35,10 +35,7 @@
   const filtersEl = document.getElementById('filters');
   const searchEl = document.getElementById('search');
   const searchToggleEl = document.getElementById('searchToggle');
-  const searchOverlayEl = document.getElementById('searchOverlay');
-  const searchOverlayBarEl = document.getElementById('searchOverlayBar');
-  const searchRowEl = document.querySelector('.mast .search-row');
-  const searchAnchorEl = document.querySelector('.mast-right');
+  const searchRowEl = document.getElementById('feedSearch');
   const sourceFilterEl = document.getElementById('sourceFilter');
   const dateFilterEl = document.getElementById('dateFilter');
   const themeToggleEl = document.getElementById('themeToggle');
@@ -49,7 +46,6 @@
   const errorBannerEl = document.getElementById('errorBanner');
   const loadMoreWrapEl = document.getElementById('loadMoreWrap');
   const loadMoreBtnEl = document.getElementById('loadMoreBtn');
-  const searchHintEl = document.getElementById('searchHint');
   const searchClearEl = document.getElementById('searchClear');
   const searchSuggestEl = document.getElementById('searchSuggest');
   const clearFiltersEl = document.getElementById('clearFilters');
@@ -1213,13 +1209,8 @@ initAuth();
   }
 
   function syncFilterChrome() {
-    const active = hasActiveFilters();
-    const row = document.getElementById('feedFilters');
-    const status = document.getElementById('filtersStatus');
-    if (status) {
-      status.hidden = !active;
-      status.textContent = active ? t('filtersActive') : '';
-    }
+    const active = activeSource !== 'all' || activeDate !== 'all' || !!searchTerm.trim();
+    resultCountEl.parentElement.hidden = !active;
     if (sourceFilterEl) sourceFilterEl.classList.toggle('is-active', activeSource !== 'all');
     if (dateFilterEl) dateFilterEl.classList.toggle('is-active', activeDate !== 'all');
     if (clearFiltersEl) clearFiltersEl.hidden = !active;
@@ -1565,7 +1556,7 @@ initAuth();
     if (sourceFilterEl) sourceFilterEl.value = 'all';
     if (dateFilterEl) dateFilterEl.value = 'all';
     searchEl.value = '';
-    syncSearchChrome();
+    setSearchOpen(false);
     document.querySelectorAll('.filter[data-cat], .top-nav-item[data-cat]').forEach((b) => {
       b.setAttribute('aria-pressed', b.dataset.cat === activeFilter ? 'true' : 'false');
     });
@@ -1647,7 +1638,7 @@ initAuth();
     const items = sortItems(getFilteredItems());
     visibleCount = Math.min(visibleCount, items.length || PAGE_SIZE);
 
-    resultCountEl.textContent = t('resultCount', { n: items.length, m: allItems.length });
+    resultCountEl.textContent = t(items.length === 1 ? 'oneResult' : 'resultCount', { n: items.length });
 
     renderErrorBanner();
 
@@ -2887,9 +2878,7 @@ initAuth();
   const menuToggleEl = document.getElementById('menuToggle');
   const sidebarBackdropEl = document.getElementById('sidebarBackdrop');
   const sidebarCloseEl = document.getElementById('sidebarClose');
-  // The search bar lives in the masthead, so it is listed alongside the
-  // toolbar row: everything the drawer covers must stop taking input.
-  const sidebarBehindTargets = Array.from(document.querySelectorAll('.skip-link, #feedIntro, .topic-wrap, .controls > .row2, .mast .search-row, .locale-controls, #topicBar .search-row, main, footer'));
+  const sidebarBehindTargets = Array.from(document.querySelectorAll('.skip-link, #feedIntro, .topic-wrap, .feed-toolbar, .locale-controls, main, footer'));
   let sidebarInertSnapshot = null;
 
   function setSidebarOpen(open) {
@@ -2927,17 +2916,11 @@ initAuth();
     if (isSearchSuggestOpen()) {
       e.preventDefault();
       closeSearchSuggest();
-      if (document.body.classList.contains('search-open')) {
-        setSearchOpen(false);
-        if (searchToggleEl) searchToggleEl.focus();
-      } else if (searchEl) {
-        searchEl.blur();
-      }
       return;
     }
-    if (document.body.classList.contains('search-open')) {
-      setSearchOpen(false);
-      if (searchToggleEl) searchToggleEl.focus();
+    if (!searchRowEl.hidden && (searchRowEl.contains(e.target) || e.target === searchToggleEl)) {
+      e.preventDefault();
+      clearAndCloseSearch();
       return;
     }
     if (document.querySelector('.locale-menu:not([hidden])')) {
@@ -3140,51 +3123,35 @@ initAuth();
     });
   }
 
-  function parkSearchRow() {
-    if (!searchRowEl || !searchAnchorEl) return;
-    if (searchRowEl.parentElement !== searchAnchorEl.parentElement) {
-      searchAnchorEl.parentElement.insertBefore(searchRowEl, searchAnchorEl);
-    }
-  }
-
   function setSearchOpen(open) {
-    const narrow = window.matchMedia('(max-width: 767px)').matches;
-    const show = Boolean(open) && narrow;
-    document.body.classList.toggle('search-open', show);
-    if (searchToggleEl) searchToggleEl.setAttribute('aria-expanded', show ? 'true' : 'false');
-    if (searchOverlayEl) searchOverlayEl.hidden = !show;
-    if (show && searchOverlayBarEl && searchRowEl) {
-      searchOverlayBarEl.appendChild(searchRowEl);
-      searchEl.focus();
-    } else {
-      parkSearchRow();
-      closeSearchSuggest();
+    searchToggleEl.setAttribute('aria-expanded', String(open));
+    searchRowEl.hidden = !open;
+    if (open) searchEl.focus();
+    else closeSearchSuggest();
+  }
+
+  function clearAndCloseSearch() {
+    const filtered = !!searchTerm;
+    clearTimeout(searchTimer);
+    searchEl.value = '';
+    searchTerm = '';
+    setSearchOpen(false);
+    searchToggleEl.focus();
+    if (filtered) {
+      visibleCount = PAGE_SIZE;
+      render();
     }
   }
 
-  function bindMobileSearch() {
-    if (searchToggleEl) {
-      searchToggleEl.addEventListener('click', () => {
-        setSearchOpen(!document.body.classList.contains('search-open'));
-      });
-    }
-    if (searchOverlayEl) {
-      searchOverlayEl.addEventListener('click', (e) => {
-        if (e.target === searchOverlayEl) setSearchOpen(false);
-      });
-    }
-    const narrowQuery = window.matchMedia('(max-width: 767px)');
-    const onNarrowChange = () => {
-      if (!narrowQuery.matches) setSearchOpen(false);
-    };
-    if (narrowQuery.addEventListener) narrowQuery.addEventListener('change', onNarrowChange);
-    else if (narrowQuery.addListener) narrowQuery.addListener(onNarrowChange);
-  }
+  searchToggleEl.addEventListener('click', () => {
+    if (searchRowEl.hidden) setSearchOpen(true);
+    else clearAndCloseSearch();
+  });
+  searchClearEl.addEventListener('click', clearAndCloseSearch);
 
   bindLocaleMenus();
   bindFilterMenus();
   syncFilterMenus();
-  bindMobileSearch();
   if (sourceFilterEl) sourceFilterEl.addEventListener('change', (e) => { activeSource = e.target.value; visibleCount = PAGE_SIZE; render(); });
   if (dateFilterEl) dateFilterEl.addEventListener('change', (e) => {
     const value = e.target.value;
@@ -3196,7 +3163,7 @@ initAuth();
   clearFiltersEl.addEventListener('click', () => {
     resetFilters();
     // The button hides itself once nothing is filtered, so hand focus to the
-    // first filter instead of opening the search box or the phone overlay.
+    // first filter.
     const first = document.getElementById('sourceTrigger');
     if (first) first.focus();
   });
@@ -3239,13 +3206,6 @@ initAuth();
     writeRecentSearches(next);
   }
 
-  function syncSearchChrome() {
-    const hasValue = !!(searchEl && searchEl.value);
-    if (searchRowEl) searchRowEl.classList.toggle('has-value', hasValue);
-    if (searchClearEl) searchClearEl.hidden = !hasValue;
-    if (searchHintEl) searchHintEl.style.removeProperty('display');
-  }
-
   function isSearchSuggestOpen() {
     return !!(searchRowEl && searchRowEl.classList.contains('is-open') && searchSuggestEl && !searchSuggestEl.hidden);
   }
@@ -3284,7 +3244,6 @@ initAuth();
       searchEl.setAttribute('aria-expanded', 'false');
       searchEl.removeAttribute('aria-activedescendant');
     }
-    syncSearchChrome();
   }
 
   function openSearchSuggest() {
@@ -3293,7 +3252,6 @@ initAuth();
     searchSuggestEl.hidden = false;
     searchEl.setAttribute('aria-expanded', 'true');
     renderSearchSuggest();
-    syncSearchChrome();
   }
 
   function highlightQuery(text, query) {
@@ -3475,7 +3433,6 @@ initAuth();
       rememberSearch(value);
       clearTimeout(searchTimer);
       visibleCount = PAGE_SIZE;
-      syncSearchChrome();
       render();
       closeSearchSuggest();
       return;
@@ -3512,19 +3469,6 @@ initAuth();
       const option = e.target.closest('[role="option"]');
       if (option) activateSuggestOption(option);
     });
-    if (searchClearEl) {
-      searchClearEl.addEventListener('mousedown', (e) => e.preventDefault());
-      searchClearEl.addEventListener('click', () => {
-        searchEl.value = '';
-        searchTerm = '';
-        clearTimeout(searchTimer);
-        visibleCount = PAGE_SIZE;
-        render();
-        syncSearchChrome();
-        if (document.activeElement === searchEl) openSearchSuggest();
-        else searchEl.focus();
-      });
-    }
     document.addEventListener('mousedown', (e) => {
       if (!searchRowEl.contains(e.target)) closeSearchSuggest();
     });
@@ -3533,7 +3477,7 @@ initAuth();
   // Debounced search. The feed waits 150ms; the suggestion list updates immediately.
   searchEl.addEventListener('input', (e) => {
     searchTerm = e.target.value;
-    syncSearchChrome();
+    if (searchTerm && searchRowEl.hidden) setSearchOpen(true);
     if (document.activeElement === searchEl) openSearchSuggest();
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => { visibleCount = PAGE_SIZE; render(); }, SEARCH_DEBOUNCE_MS);
@@ -3552,16 +3496,13 @@ initAuth();
     if (target && target.matches && target.matches('input, textarea, select')) return;
 
     e.preventDefault();
-    if (window.matchMedia('(max-width: 767px)').matches) setSearchOpen(true);
-    else searchEl.focus();
+    setSearchOpen(true);
   });
   searchEl.addEventListener('focus', () => {
-    syncSearchChrome();
     openSearchSuggest();
   });
   searchEl.addEventListener('blur', () => {
     if (searchRowEl) searchRowEl.classList.remove('search-pointer');
-    syncSearchChrome();
     setTimeout(() => {
       if (searchRowEl && !searchRowEl.contains(document.activeElement)) closeSearchSuggest();
     }, 0);

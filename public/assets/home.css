@@ -98,7 +98,7 @@
 
   .wrap { max-width: 1200px; margin: 0 auto; padding-left: 1.75rem; padding-right: 1.75rem; }
 
-/* The feed keeps its search and locale controls alongside the shared links. */
+/* The feed keeps its locale controls alongside the shared links. */
 .mast-row {
   display: flex;
   align-items: center;
@@ -114,7 +114,7 @@
 }
 .mast-right .mast-link { padding-inline: 5px; }
 @media (max-width: 939px) {
-  /* Leave room for search before the links move into the phone drawer. */
+  /* Leave room for the locale controls before the links move into the phone drawer. */
   .mast-right .status { display: none; }
 }
 @media (max-width: 360px) {
@@ -2867,19 +2867,6 @@ body.sidebar-open #filters {
 }
 
 
-/* MODERN LATEST HEADER */
-.latest-wrap {
-  padding-top: 10px !important;
-  padding-bottom: 4px !important;
-}
-
-
-/* CONTINUOUS NEWS STREAM */
-.latest-wrap {
-  padding-top: 4px !important;
-  padding-bottom: 0 !important;
-}
-
 /* Bring the main feed immediately below Latest */
 .section-heading {
   margin-top: 0 !important;
@@ -3039,11 +3026,14 @@ body.sidebar-open #filters {
 }
 /*__SHEET_BREAK__*/
 
-/* Make Latest Stories visually consistent with the main dashboard */
-.latest-wrap {
-  margin-top: 10px !important;
-  margin-bottom: 12px !important;
+/* The issue card supplies its own top gap below the toolbar. */
+.wrap.latest-wrap {
+  margin-block: 0 12px !important;
+  padding-block: 0 !important;
 }
+.wrap.latest-wrap:has(#signalStrip:is([hidden], .is-filtered-out)) { display: none; }
+.controls:has(.feed-toolbar) { padding-bottom: 0; }
+.controls + .latest-wrap + .section-heading { margin-top: 8px !important; }
 /*__SHEET_BREAK__*/
 
 /*__SHEET_BREAK__*/
@@ -3318,17 +3308,6 @@ body.sidebar-open #filters {
 }
 
 /* ---------- Feed pulled up under the masthead ---------- */
-
-/* With the source/time/search controls gone, .row2 stays empty until a
-   filter is actually reset — it must not leave a band of dead space
-   between the header and the first row of content. */
-.row2 {
-  margin-top: 0 !important;
-}
-
-.result-count {
-  margin-top: 8px !important;
-}
 
 /* Mobile: .wrap already insets the page by 16px, so these extra inner
    paddings only pushed the count, the reset pill, the section heading and
@@ -4990,10 +4969,6 @@ footer,
     display: none !important;
   }
 
-  .mast .search-row {
-    display: none !important;
-  }
-
   #filters .drawer-categories {
     display: flex !important;
     flex-direction: column !important;
@@ -5006,72 +4981,6 @@ footer,
   }
 }
 /*__SHEET_BREAK__*/
-
-/* Phones keep a compact search icon beside the item count. The same #search
-   field stays in the mast on wider screens and opens as a full-width overlay
-   below 768px. Region and language keep their native <select> values and
-   show a floating card menu instead of the browser list. */
-.result-meta {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 8px !important;
-  min-width: 0 !important;
-  margin-top: 8px !important;
-}
-
-.result-meta .result-count {
-  margin: 0 !important;
-  width: auto !important;
-  flex: 0 1 auto !important;
-}
-
-.search-toggle {
-  display: none;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  margin: 0;
-  padding: 0;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  background: #ffffff;
-  color: #202124;
-  cursor: pointer;
-}
-
-.search-toggle svg {
-  width: 16px;
-  height: 16px;
-  display: block;
-}
-
-.search-toggle[aria-expanded="true"] {
-  background-color: #e0e7ff;
-  border-color: #6366f1;
-  color: #4338ca;
-}
-
-.search-overlay[hidden] {
-  display: none !important;
-}
-
-.search-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 240;
-  background: rgba(15, 23, 42, 0.45);
-}
-
-.search-overlay-bar {
-  background: #ffffff;
-  border-bottom: 1px solid #e5e7eb;
-  padding: 10px 16px;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-}
-
 
 .locale-field {
   width: auto !important;
@@ -5188,24 +5097,12 @@ footer,
   font-weight: 700;
 }
 
-:root[data-theme="dark"] .search-toggle {
-  background: var(--panel, #292a2d);
-  border-color: var(--line, #3c4043);
-  color: var(--text, #e8eaed);
-}
-
-:root[data-theme="dark"] .search-toggle[aria-expanded="true"],
 :root[data-theme="dark"] .locale-trigger {
   background-color: #312e81 !important;
   border-color: #818cf8 !important;
   color: #e0e7ff !important;
 }
 
-:root[data-theme="dark"] .search-overlay {
-  background: rgba(0, 0, 0, 0.55);
-}
-
-:root[data-theme="dark"] .search-overlay-bar,
 :root[data-theme="dark"] .locale-menu {
   background: #292a2d;
   border-color: #3c4043;
@@ -5235,18 +5132,6 @@ footer,
   color: #c7d2fe;
 }
 
-@media (max-width: 767px) {
-  .search-toggle {
-    display: inline-flex !important;
-  }
-}
-
-@media (min-width: 768px) {
-  .search-toggle,
-  .search-overlay {
-    display: none !important;
-  }
-}
 /*__SHEET_BREAK__*/
 
 .error-banner.visible {
@@ -6619,10 +6504,7 @@ main .grid,
 
 /* =========================================================
    SEARCH BAR
-   Resting pill, Google News focus, and the suggestions panel.
-   This is the only block that paints .search-row / #search.
-   The phone rule that hides .mast .search-row stays earlier;
-   it is more specific, so the field still collapses under 768px.
+   Inline Live Feed search and suggestions.
    ========================================================= */
 
 .search-row {
@@ -6631,9 +6513,9 @@ main .grid,
   align-items: center !important;
   align-self: center !important;
   flex: 1 1 auto !important;
-  width: auto !important;
+  width: 100% !important;
   max-width: none !important;
-  min-width: 240px !important;
+  min-width: 0 !important;
   height: 40px !important;
   min-height: 40px !important;
   margin: 0 !important;
@@ -6643,8 +6525,8 @@ main .grid,
   overflow: visible !important;
   background: #f1f3f4 !important;
   color: #202124 !important;
-  border: 0 !important;
-  border-radius: 20px !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 12px !important;
   box-shadow: none !important;
   outline: none !important;
   z-index: 1;
@@ -6676,7 +6558,7 @@ main .grid,
   box-shadow: none !important;
   color: #202124 !important;
   font-family: var(--font-sans), 'Space Grotesk', sans-serif !important;
-  font-size: 14px !important;
+  font-size: 16px !important;
   font-weight: 400 !important;
   line-height: 1.3 !important;
   -webkit-appearance: none;
@@ -6697,33 +6579,13 @@ main .grid,
   display: none;
 }
 
-.search-hint {
-  flex: 0 0 auto;
-  margin: 0 !important;
-  padding: 0 6px !important;
-  border: 1px solid #80868b !important;
-  border-radius: 4px !important;
-  background: transparent !important;
-  color: #3c4043 !important;
-  font-family: var(--font-sans), 'Space Grotesk', sans-serif !important;
-  font-size: 11px !important;
-  font-weight: 600 !important;
-  line-height: 18px !important;
-  white-space: nowrap;
-}
-
-.search-row:focus-within .search-hint,
-.search-row.has-value .search-hint {
-  display: none !important;
-}
-
 .search-clear {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   margin: 0;
   padding: 0;
   border: 0;
@@ -6744,12 +6606,11 @@ main .grid,
 .search-row:focus-within,
 .search-row.is-open {
   background: #fff !important;
-  border: 0 !important;
   box-shadow: 0 1px 3px rgba(60, 64, 67, 0.3), 0 4px 8px 3px rgba(60, 64, 67, 0.15) !important;
 }
 
 .search-row.is-open {
-  border-radius: 20px 20px 0 0 !important;
+  border-radius: 12px 20px 0 0 !important;
   z-index: 5 !important;
 }
 
@@ -6780,7 +6641,7 @@ main .grid,
   background: #fff;
   color: #202124;
   border: 0;
-  border-radius: 0 0 20px 20px;
+  border-radius: 0 0 12px 12px;
   box-shadow: 0 1px 3px rgba(60, 64, 67, 0.3), 0 4px 8px 3px rgba(60, 64, 67, 0.15);
   max-height: min(420px, 70vh);
   overflow-x: hidden;
@@ -6956,26 +6817,6 @@ main .grid,
   font-size: 14px;
 }
 
-@media (max-width: 800px) {
-  .mast .search-row {
-    min-width: 64px !important;
-  }
-}
-
-.search-overlay .search-row {
-  display: flex !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: none !important;
-  height: 40px !important;
-  min-height: 40px !important;
-  margin: 0 !important;
-}
-
-.search-overlay #search {
-  font-size: 16px !important;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .search-row,
   .search-suggest,
@@ -7006,17 +6847,12 @@ main .grid,
 }
 
 :root[data-theme="dark"] #search::placeholder,
-:root[data-theme="dark"] .search-hint,
 :root[data-theme="dark"] .search-suggest-label,
 :root[data-theme="dark"] .search-suggest-head,
 :root[data-theme="dark"] .search-hit-snippet,
 :root[data-theme="dark"] .search-hit-meta,
 :root[data-theme="dark"] .search-suggest-empty {
   color: #e8eaed !important;
-}
-
-:root[data-theme="dark"] .search-hint {
-  border-color: #9aa0a6 !important;
 }
 
 :root[data-theme="dark"] .search-row:focus-within,
@@ -7878,13 +7714,6 @@ html:has(.signal-brief[open]) { overflow: hidden; }
     display: none !important;
   }
 }
-/* Keep search and the header controls on the same row at narrow desktop widths. */
-@media (min-width: 801px) and (max-width: 1099px) {
-  .mast .search-row {
-    min-width: clamp(112px, calc(100vw - 690px), 196px) !important;
-  }
-}
-
 /* Publisher domain and read time sit on the source line, which is already
    one 16px row, so adding them cannot change a card's height. */
 #feed .source-line .source-name {
@@ -7934,34 +7763,35 @@ html:has(.signal-brief[open]) { overflow: hidden; }
 }
 #main:focus { outline: none; }
 
-/* Source and date filters.
-   Drawn as the same pill as the header search (.search-row): 40px tall,
-   20px radius, no border, 18px grey icon, 14px Inter, and the same white
-   lift + shadow while focused or open. The pill fill is one step off the
-   surface it sits on, as the search pill is on the masthead. The native
-   selects stay in the DOM, visually hidden, as the state holders. */
-.controls .row2.feed-filters {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: wrap !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
+/* The toolbar shares the outer .wrap with the issue card. */
+.controls .row2.feed-toolbar {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px !important;
+  width: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
   background: transparent !important;
   border: 0 !important;
-  border-radius: 0 !important;
   box-shadow: none !important;
+}
+.feed-toolbar > [hidden] { display: none !important; }
+.feed-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 .feed-filters .filter-field {
   position: relative;
-  display: block;
-  flex: 0 0 auto;
+  flex: 1 1 0;
   min-width: 0;
 }
-.feed-filters .filter-field[data-filter="source"] { width: 248px; }
-.feed-filters .filter-field[data-filter="date"] { width: 168px; }
+.feed-filters .search-toggle {
+  flex: none;
+  width: 36px;
+  padding: 0;
+  justify-content: center;
+}
 .feed-filters select.filter-native {
   position: absolute !important;
   width: 1px !important;
@@ -7981,24 +7811,24 @@ html:has(.signal-brief[open]) { overflow: hidden; }
 .filter-trigger {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   width: 100%;
-  height: 40px;
+  height: 36px;
   margin: 0;
-  padding: 0 10px 0 14px;
-  border: 0;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
   border-radius: 20px;
   background: #ffffff;
   color: #202124;
-  font: 400 14px/1 var(--font-sans, Inter, ui-sans-serif, system-ui, sans-serif);
+  font: 400 13px/1 var(--font-sans, Inter, ui-sans-serif, system-ui, sans-serif);
   letter-spacing: 0;
   text-align: left;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  box-shadow: 0 0 0 1px rgba(60, 64, 67, 0.12);
   transition: background-color 150ms ease, box-shadow 150ms ease, color 150ms ease;
 }
-.filter-trigger:hover { box-shadow: 0 1px 2px rgba(60, 64, 67, 0.22), 0 0 0 1px rgba(60, 64, 67, 0.12); }
+.filter-trigger:hover { box-shadow: 0 1px 2px rgba(60, 64, 67, 0.22); }
 .filter-trigger:focus { outline: none; }
 .filter-trigger:focus-visible {
   outline: 2px solid var(--focus) !important;
@@ -8010,9 +7840,9 @@ html:has(.signal-brief[open]) { overflow: hidden; }
   box-shadow: 0 1px 3px rgba(60, 64, 67, 0.3), 0 4px 8px 3px rgba(60, 64, 67, 0.15);
 }
 .filter-icon {
-  flex: 0 0 18px;
-  width: 18px;
-  height: 18px;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
   color: #5f6368;
 }
 .filter-value {
@@ -8023,9 +7853,9 @@ html:has(.signal-brief[open]) { overflow: hidden; }
   text-overflow: ellipsis;
 }
 .filter-chevron {
-  flex: 0 0 18px;
-  width: 18px;
-  height: 18px;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
   color: #5f6368;
   transition: transform 150ms ease;
 }
@@ -8033,6 +7863,7 @@ html:has(.signal-brief[open]) { overflow: hidden; }
 
 /* A filter that is narrowing the feed takes the same blue as the selected
    topic, so it is clear at a glance without an extra status line. */
+.search-toggle[aria-expanded="true"],
 .filter-trigger.is-active,
 .filter-field.is-open .filter-trigger.is-active {
   background: #e8f0fe;
@@ -8108,27 +7939,28 @@ html:has(.signal-brief[open]) { overflow: hidden; }
 .filter-option.is-selected { color: #174ea6; font-weight: 500; }
 .filter-option.is-empty .filter-option-label { color: #5f6368; }
 
-/* Clear: a quiet text pill, only shown while a filter is on. */
-.feed-filters .clear-filters {
-  display: inline-flex;
+.result-meta {
+  display: flex;
   align-items: center;
-  gap: 6px;
-  width: auto !important;
-  max-width: none !important;
-  height: 40px;
-  min-height: 40px;
-  padding: 0 14px 0 10px !important;
-  border: 0 !important;
-  border-radius: 20px;
-  background: transparent;
-  color: #5f6368;
-  font: 500 14px/1 var(--font-sans, Inter, ui-sans-serif, system-ui, sans-serif) !important;
-  cursor: pointer;
-  transition: background-color 150ms ease, color 150ms ease;
+  gap: 12px;
 }
-.feed-filters .clear-filters svg { flex: 0 0 18px; width: 18px; height: 18px; }
-.feed-filters .clear-filters:hover { background: rgba(60, 64, 67, 0.08); color: #202124; }
-.feed-filters .clear-filters[hidden] { display: none !important; }
+.result-meta .result-count {
+  width: auto !important;
+  margin: 0 !important;
+  font: 500 13px/1.4 var(--font-sans);
+  color: var(--text-muted);
+}
+.result-meta .clear-filters {
+  padding: 0;
+  min-height: 28px;
+  border: 0;
+  background: none;
+  color: #185abc;
+  font: 600 13px/1.4 var(--font-sans);
+  cursor: pointer;
+}
+.result-meta .clear-filters:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-theme="dark"] .result-meta .clear-filters { color: #8ab4f8; }
 
 :root[data-theme="dark"] .filter-trigger {
   background: #3c4043;
@@ -8143,6 +7975,7 @@ html:has(.signal-brief[open]) { overflow: hidden; }
 }
 :root[data-theme="dark"] .filter-icon,
 :root[data-theme="dark"] .filter-chevron { color: #e8eaed; }
+:root[data-theme="dark"] .search-toggle[aria-expanded="true"],
 :root[data-theme="dark"] .filter-trigger.is-active,
 :root[data-theme="dark"] .filter-field.is-open .filter-trigger.is-active {
   background: #394457;
@@ -8161,18 +7994,19 @@ html:has(.signal-brief[open]) { overflow: hidden; }
 :root[data-theme="dark"] .filter-option-count,
 :root[data-theme="dark"] .filter-option.is-empty .filter-option-label { color: #bdc1c6; }
 :root[data-theme="dark"] .filter-option.is-selected { color: #a8c7fa; }
-:root[data-theme="dark"] .feed-filters .clear-filters { color: #bdc1c6; }
-:root[data-theme="dark"] .feed-filters .clear-filters:hover { background: rgba(232, 234, 237, 0.08); color: #e8eaed; }
 
-/* Phones: both pills share one row; Clear drops below when it shows. */
+@media (max-width: 380px) {
+  .filter-field .filter-trigger { padding-inline: 8px; gap: 4px; }
+}
+@media (max-width: 350px) {
+  .filter-field .filter-icon { display: none; }
+}
 @media (max-width: 560px) {
-  .feed-filters .filter-field[data-filter="source"] { flex: 1 1 150px; width: auto; }
-  .feed-filters .filter-field[data-filter="date"] { flex: 0 0 auto; width: 140px; }
   .feed-filters .filter-field[data-filter="date"] .filter-menu { left: auto; right: 0; }
   .feed-filters .filter-field[data-filter="source"] .filter-menu { width: min(300px, calc(100vw - 32px)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .filter-trigger, .filter-chevron, .feed-filters .clear-filters { transition: none; }
+  .filter-trigger, .filter-chevron { transition: none; }
 }
 
 .empty { max-width: 42rem; }

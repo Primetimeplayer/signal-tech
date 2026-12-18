@@ -128,7 +128,6 @@
   #main:focus{outline:none}
   .wrap{box-sizing:border-box;width:100%;padding:0 24px}
   .mast .tagline{margin:6px 0 2px;font-size:14px;line-height:1.45}
-  .mast .search-row{display:flex;align-items:center;flex:1 1 auto;height:40px;min-height:40px;min-width:0}
   .locale-controls select.locale-native{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);border:0}
   .menu-toggle,.sidebar-backdrop,#filters{display:none}
   #heroSignup{box-sizing:border-box;min-height:118px;background:#14294b;border-bottom:1px solid #31476b;font-family:Inter,ui-sans-serif,system-ui,sans-serif}
@@ -183,7 +182,6 @@
     .skeleton-card:first-child{grid-column:auto;min-height:220px}
   }
   @media (max-width:767px){
-    .mast .search-row{display:none}
     #topicBar .top-nav-item:not(#digestsNav){display:none}
   }
   @media (max-width:640px){
@@ -206,9 +204,6 @@
    .controls{display:flex;flex-direction:column;box-sizing:border-box}
    #topicBar{display:flex;align-items:center;box-sizing:border-box;padding:3px 0}
    #topicBar .filter{display:flex;align-items:center;justify-content:center;box-sizing:border-box;margin:0;padding:7.2px 15.2px;border:0;border-radius:999px;background:transparent;color:inherit;font-size:13.12px;font-weight:500;line-height:15.744px;text-decoration:none}
-   .result-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:17px;margin-top:8px}
-   .result-count{margin:0;font-size:13px;line-height:17px;white-space:nowrap}
-   .search-toggle{display:none}
    #signalStrip{position:relative}
    #signalStrip .signal-main{display:flex;flex-direction:column;justify-content:center;gap:2px}
    #signalStrip .signal-kicker{display:flex;align-items:baseline;flex-wrap:nowrap;gap:8px;overflow:hidden;font-size:11px;line-height:13.2px}
@@ -231,7 +226,7 @@
    #signalStories:empty{min-height:47.25px}
    @media (max-width:800px){
      .mast-account{display:none}
-     .controls{gap:.8rem;padding-bottom:4px}
+     .controls{gap:0;padding-bottom:0}
      body.home-page .wrap:not(.latest-wrap){padding-inline:8px}
      body.home-page .wrap.latest-wrap{margin-inline:0;padding-inline:0}
      #topicBar{display:block}
@@ -244,7 +239,6 @@
    @media (max-width:767px){
      #topicBar{display:flex;flex-wrap:wrap;align-items:normal;padding:0}
      #topicBar .top-nav,#topicBar .top-nav-section{flex:0 0 auto}
-     .search-toggle{display:flex;align-items:center;justify-content:center;flex:0 0 auto;box-sizing:border-box;width:40px;height:40px;margin:0;padding:0;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit}
    }
    @media (min-width:641px) and (max-width:1023px){
      #signalStories{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -261,7 +255,7 @@
      #signalStories:empty{min-height:96px}
    }
  </style>
-<link rel="stylesheet" href="/assets/home.css?v=5">
+<link rel="stylesheet" href="/assets/home.css?v=6">
 <link rel="stylesheet" href="/assets/masthead.css?v=2">
 <link rel="stylesheet" href="/assets/signup.css?v=2">
 <!-- publication:story-cards -->
@@ -399,16 +393,6 @@
           <circle cx="24" cy="7" r="2.25" fill="#10B981"/>
         </svg>
       </a>
-      <div class="search-row">
-        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <label for="search" class="visually-hidden" data-i18n="searchLabel">Search headlines and summaries</label>
-        <input id="search" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="searchSuggest" data-i18n-placeholder="searchPlaceholder" placeholder="Search headlines" autocomplete="off">
-        <button type="button" class="search-clear" id="searchClear" hidden data-i18n-aria="clearSearch" aria-label="Clear search">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-        <span class="search-hint" id="searchHint" aria-hidden="true">/</span>
-        <div id="searchSuggest" class="search-suggest" role="listbox" aria-label="Search suggestions" hidden></div>
-      </div>
       <div class="mast-right">
         <button type="button" class="menu-toggle" id="menuToggle" data-i18n-aria="openMenu" aria-label="Open navigation menu" aria-controls="filters" aria-expanded="false" aria-haspopup="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -530,10 +514,6 @@
   </div>
 </div>
 
-<div id="searchOverlay" class="search-overlay" hidden>
-  <div class="search-overlay-bar" id="searchOverlayBar"></div>
-</div>
-
 <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" data-i18n-aria="closeMenu" tabindex="-1" aria-label="Close navigation menu"></button>
 
 <div class="wrap">
@@ -586,43 +566,52 @@
     </div>
   </nav>
   </div>
-    <div class="row2 feed-filters" id="feedFilters" role="group" data-i18n-aria="storyFilters" aria-label="Filter stories">
-      <div class="filter-field" data-filter="source">
-        <span class="visually-hidden" id="sourceFilterLabel" data-i18n="filterBySource">Filter by source</span>
-        <select id="sourceFilter" class="filter-native" name="source" tabindex="-1" aria-hidden="true">
-          <option value="all" data-i18n="allSources">All sources</option>
-        </select>
-        <button type="button" class="filter-trigger" id="sourceTrigger" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="sourceMenu" aria-labelledby="sourceFilterLabel sourceValue">
-          <svg class="filter-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 9h3v8a2 2 0 0 1-2 2h-1"/><path d="M8 9h5M8 13h5"/></svg>
-          <span class="filter-value" id="sourceValue">All sources</span>
-          <svg class="filter-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+    <div class="row2 feed-toolbar">
+      <div class="feed-filters" id="feedFilters" role="group" data-i18n-aria="storyFilters" aria-label="Filter stories">
+        <div class="filter-field" data-filter="source">
+          <span class="visually-hidden" id="sourceFilterLabel" data-i18n="filterBySource">Filter by source</span>
+          <select id="sourceFilter" class="filter-native" name="source" tabindex="-1" aria-hidden="true">
+            <option value="all" data-i18n="allSources">All sources</option>
+          </select>
+          <button type="button" class="filter-trigger" id="sourceTrigger" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="sourceMenu" aria-labelledby="sourceFilterLabel sourceValue">
+            <svg class="filter-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 9h3v8a2 2 0 0 1-2 2h-1"/><path d="M8 9h5M8 13h5"/></svg>
+            <span class="filter-value" id="sourceValue">All sources</span>
+            <svg class="filter-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="filter-menu" id="sourceMenu" role="listbox" aria-labelledby="sourceFilterLabel" hidden></div>
+        </div>
+        <div class="filter-field" data-filter="date">
+          <span class="visually-hidden" id="dateFilterLabel" data-i18n="filterByDate">Filter by date</span>
+          <select id="dateFilter" class="filter-native" name="date" tabindex="-1" aria-hidden="true">
+            <option value="all" data-i18n="anyTime">Any time</option>
+            <option value="today" data-i18n="today">Today</option>
+            <option value="week" data-i18n="thisWeek">This week</option>
+          </select>
+          <button type="button" class="filter-trigger" id="dateTrigger" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="dateMenu" aria-labelledby="dateFilterLabel dateValue">
+            <svg class="filter-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+            <span class="filter-value" id="dateValue">Any time</span>
+            <svg class="filter-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="filter-menu" id="dateMenu" role="listbox" aria-labelledby="dateFilterLabel" hidden></div>
+        </div>
+        <button type="button" class="filter-trigger search-toggle" id="searchToggle" aria-expanded="false" aria-controls="feedSearch" data-i18n-aria="searchLabel" data-i18n-title="searchLabel" aria-label="Search headlines and summaries" title="Search headlines and summaries">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </button>
-        <div class="filter-menu" id="sourceMenu" role="listbox" aria-labelledby="sourceFilterLabel" hidden></div>
       </div>
-      <div class="filter-field" data-filter="date">
-        <span class="visually-hidden" id="dateFilterLabel" data-i18n="filterByDate">Filter by date</span>
-        <select id="dateFilter" class="filter-native" name="date" tabindex="-1" aria-hidden="true">
-          <option value="all" data-i18n="anyTime">Any time</option>
-          <option value="today" data-i18n="today">Today</option>
-          <option value="week" data-i18n="thisWeek">This week</option>
-        </select>
-        <button type="button" class="filter-trigger" id="dateTrigger" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="dateMenu" aria-labelledby="dateFilterLabel dateValue">
-          <svg class="filter-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
-          <span class="filter-value" id="dateValue">Any time</span>
-          <svg class="filter-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+      <div class="search-row" id="feedSearch" hidden>
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <label for="search" class="visually-hidden" data-i18n="searchLabel">Search headlines and summaries</label>
+        <input id="search" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="searchSuggest" data-i18n-placeholder="searchPlaceholder" placeholder="Search headlines" autocomplete="off">
+        <button type="button" class="search-clear" id="searchClear" data-i18n-aria="clearSearch" aria-label="Clear search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
-        <div class="filter-menu" id="dateMenu" role="listbox" aria-labelledby="dateFilterLabel" hidden></div>
+        <div id="searchSuggest" class="search-suggest" role="listbox" aria-label="Search suggestions" hidden></div>
       </div>
-      <p class="filters-status visually-hidden" id="filtersStatus" role="status" aria-live="polite" hidden></p>
-      <button type="button" id="clearFilters" class="clear-filters" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-i18n="clearFilters">Clear filters</span></button>
+      <div class="result-meta" hidden>
+        <p class="result-count" id="resultCount" role="status" aria-live="polite" aria-atomic="true"></p>
+        <button type="button" id="clearFilters" class="clear-filters" data-i18n="clearFilters" hidden>Clear filters</button>
+      </div>
     </div>
-  </div>
-
-  <div class="result-meta">
-    <p class="result-count" id="resultCount" role="status" aria-live="polite" aria-atomic="true"></p>
-    <button type="button" class="search-toggle" id="searchToggle" aria-expanded="false" aria-controls="searchOverlay" data-i18n-aria="searchLabel" data-i18n-title="searchLabel" aria-label="Search headlines and summaries" title="Search headlines and summaries">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    </button>
   </div>
 
 <div class="wrap latest-wrap">
@@ -703,7 +692,7 @@
 <!-- /monetization:signal-brief -->
 <script src="/ui-i18n.js" defer></script>
 <script src="/feed-cache.js" defer></script>
-<script src="/assets/home.js?v=5" defer></script>
+<script src="/assets/home.js?v=6" defer></script>
 <script src="/recent-items.js" defer></script>
 <script src="/assets/signup.js?v=3" defer></script>
 

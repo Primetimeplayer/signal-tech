@@ -298,7 +298,7 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
   // 1. Start temporary static server
   const serverInfo = await startHttpServer();
   httpServer = serverInfo.server;
-  testUrl = `http://127.0.0.1:${serverInfo.port}/index.html`;
+  testUrl = `http://127.0.0.1:${serverInfo.port}/feed.html`;
 
   // 2. Start geckodriver
   const geckoPort = await getFreePort();
@@ -453,6 +453,7 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
     assert.ok(initialCount > 1, 'Search needs multiple feed cards to narrow the results');
     const query = initialTitles[0];
 
+    await driver.click(await driver.findElement('#searchToggle'));
     await driver.sendKeys(searchEl, query);
     await sleep(400); // 150ms debounce
 
@@ -630,7 +631,7 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
     assert.match(empty.message, /Nothing matches/i, 'Zero results must reuse the existing empty state');
     assert.equal(empty.messageVisible, true, 'The empty state must actually be shown');
     assert.equal(empty.clearHidden, false, 'Clear filters must be offered when a filter yields nothing');
-    assert.match(empty.count, /^0 of /, 'Result count must report zero matches');
+    assert.match(empty.count, /^0 results/, 'Result count must report zero matches');
 
     const clearEl = await driver.findElement('#clearFilters');
     await driver.click(clearEl);
@@ -831,6 +832,7 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
       await driver.executeScript(`document.documentElement.setAttribute('data-theme', arguments[0]);`, [theme]);
 
       const searchEl = await driver.findElement('#search');
+      await driver.executeScript("if (document.getElementById('feedSearch').hidden) document.getElementById('searchToggle').click();");
       await driver.sendKeys(searchEl, '');
       await sleep(60);
       // The search paints its ring on the whole rounded field, not on the
@@ -1995,80 +1997,30 @@ test('browser regression suite (headless Firefox + direct WebDriver)', { timeout
     assert.equal(swiped.backdrop, 'none', 'Backdrop must be removed after the swipe');
   });
 
-  await t.test('search placeholder stays whole and readable on narrow screens', async () => {
-    await driver.setWindowRect(390, 844);
-    await sleep(350);
-
-    const placement = await driver.executeScript(`
-      const toggle = document.getElementById('searchToggle');
-      const count = document.getElementById('resultCount');
-      const meta = document.querySelector('.result-meta');
-      const toggleRect = toggle.getBoundingClientRect();
-      const countRect = count.getBoundingClientRect();
-      return {
-        grouped: !!(meta && meta.contains(toggle) && meta.contains(count)),
-        toggleShown: getComputedStyle(toggle).display !== 'none',
-        mastSearchHidden: getComputedStyle(document.querySelector('.mast .search-row')).display === 'none',
-        sameRow: Math.abs((toggleRect.top + toggleRect.height / 2) - (countRect.top + countRect.height / 2)) < 20,
-        gap: Math.round(toggleRect.left - countRect.right)
-      };
-    `);
-    assert.equal(placement.grouped, true, 'Search icon must sit in the result-count row');
-    assert.equal(placement.toggleShown, true, 'Search icon must be visible on a phone');
-    assert.equal(placement.mastSearchHidden, true, 'Mast search field must be collapsed on a phone');
-    assert.equal(placement.sameRow, true, 'Search icon must share a row with the item count');
-    assert.ok(placement.gap >= -1 && placement.gap < 40, `Search icon must sit directly beside the count (gap ${placement.gap}px)`);
-
-    await driver.executeScript(`document.getElementById('searchToggle').click();`);
-    await sleep(200);
-
-    const narrow = await driver.executeScript(`
-      const el = document.getElementById('search');
-      if (document.activeElement === el) el.blur();
-      const cs = getComputedStyle(el);
-      const ctx = document.createElement('canvas').getContext('2d');
-      ctx.font = (cs.fontWeight || '400') + ' ' + cs.fontSize + ' ' + (cs.fontFamily || 'sans-serif');
-      const usable = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      const overlay = document.getElementById('searchOverlay');
-      const bar = overlay.getBoundingClientRect();
-      return {
-        placeholder: el.placeholder,
-        fontSize: parseFloat(cs.fontSize),
-        measured: Math.ceil(ctx.measureText(el.placeholder).width),
-        usable: Math.round(usable),
-        overlayOpen: !overlay.hidden && document.body.classList.contains('search-open'),
-        fullWidth: bar.width >= document.documentElement.clientWidth - 2
-      };
-    `);
-
-    const placeholderText = 'Search headlines';
-    assert.equal(narrow.overlayOpen, true, 'Search icon must open the overlay');
-    assert.equal(narrow.fullWidth, true, 'Phone search overlay must span the viewport');
-    assert.equal(narrow.placeholder, placeholderText, 'Narrow screens use the Search headlines placeholder');
-    assert.ok(narrow.fontSize >= 12, `Placeholder must stay readable (font-size ${narrow.fontSize}px)`);
-    assert.ok(
-      narrow.measured <= narrow.usable + 4,
-      `Placeholder must fit without truncation (needs ${narrow.measured}px, has ${narrow.usable}px)`
-    );
-
-    await driver.executeScript(`document.getElementById('searchToggle').click();`);
-    await driver.setWindowRect(1280, 900);
-    await sleep(350);
-    const wide = await driver.executeScript(`
-      const row = document.querySelector('.mast .search-row');
-      return {
-        placeholder: document.getElementById('search').placeholder,
-        fontSize: parseFloat(getComputedStyle(document.getElementById('search')).fontSize),
-        inMast: !!(row && row.contains(document.getElementById('search'))),
-        toggleHidden: getComputedStyle(document.getElementById('searchToggle')).display === 'none',
-        overlayHidden: document.getElementById('searchOverlay').hidden
-      };
-    `);
-    assert.equal(wide.placeholder, placeholderText, 'Desktop uses the Search headlines placeholder');
-    assert.ok(wide.fontSize >= 14, `Desktop search typography must be unchanged (font-size ${wide.fontSize}px)`);
-    assert.equal(wide.inMast, true, 'Desktop search must stay in the mast');
-    assert.equal(wide.toggleHidden, true, 'Desktop must hide the row-2 search icon');
-    assert.equal(wide.overlayHidden, true, 'Desktop search overlay must stay closed');
+  await t.test('filters and search share one row with a full-width inline search field', async () => {
+    for (const width of [360, 390, 1280]) {
+      await driver.setWindowRect(width, 844);
+      const layout = await driver.executeScript(`
+        const toggle = document.getElementById('searchToggle');
+        const field = document.getElementById('feedSearch');
+        const row = document.getElementById('feedFilters').getBoundingClientRect();
+        const buttons = [...document.querySelectorAll('#feedFilters button')];
+        const sameRow = buttons.every(el => {
+          const rect = el.getBoundingClientRect();
+          return rect.top === row.top && rect.height === 36 && rect.right <= row.right;
+        });
+        const compact = field.hidden && document.querySelector('.result-meta').hidden;
+        toggle.click();
+        const bar = field.getBoundingClientRect();
+        const focused = document.activeElement.id === 'search';
+        document.getElementById('searchClear').click();
+        return {
+          sameRow, compact, focused, closed: field.hidden,
+          inline: bar.top > row.bottom && bar.width === row.width && bar.height === 40
+        };
+      `);
+      assert.deepEqual(layout, { sameRow: true, compact: true, focused: true, closed: true, inline: true });
+    }
   });
 
   await t.test('renders responsive layouts without horizontal overflow', async () => {

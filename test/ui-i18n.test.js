@@ -26,7 +26,7 @@ test('every language translates the same dashboard labels', async () => {
   assert.equal(translate('ja', 'showMoreRemaining', { n: 4 }), 'さらに表示（残り 4 件）');
   assert.equal(translate('de', 'updated'), 'aktualisiert');
   assert.equal(translate('nope', 'save'), 'Save');
-  assert.equal(translate('fr', 'resultCount', { n: 2, m: 9 }), '2 sur 9 éléments');
+  assert.equal(translate('fr', 'resultCount', { n: 2 }), '2 résultats');
   assert.equal(translate('es-419', 'copyright'), '© 2026 Signal Tech. Todos los derechos reservados.');
   assert.equal(Object.prototype.hasOwnProperty.call(STRINGS['en-US'], 'footer'), false);
 });
@@ -45,10 +45,9 @@ test('language changes translate the page without putting locale into the timest
   assert.doesNotMatch(html, /statusEl\.textContent = `[^`]*region/);
   assert.doesNotMatch(html, /statusEl\.textContent = `[^`]*language/);
   assert.match(html, /@media \(max-width: 767px\)[\s\S]*#topicBar \{\s*display: none !important;/);
-  assert.match(html, /@media \(max-width: 767px\)[\s\S]*\.mast \.search-row \{\s*display: none !important;/);
-  assert.match(html, /id="searchToggle"/);
-  assert.match(html, /id="searchOverlay"/);
-  assert.match(html, /class="result-meta"/);
+  assert.match(html, /id="searchToggle"[^>]+aria-controls="feedSearch"/);
+  assert.match(html, /id="feedSearch" hidden/);
+  assert.match(html, /class="result-meta" hidden/);
   assert.match(html, /id="regionMenu"/);
   assert.match(html, /id="languageMenu"/);
   assert.match(html, /class="locale-trigger is-set"/);
