@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T12:58:55.894Z",
+  "updated": "2026-12-18T19:49:55.423Z",
   "count": 20,
   "items": [
     {
@@ -22,7 +22,7 @@
     },
     {
       "title": "Self-Sparsifying Representations in Joint-Embedding Predictive Architectures",
-      "summary": "The paper studies how enforcing extreme sparsity in joint-embedding predictive models hurts performance mainly due to optimization issues, not representational limits.",
+      "summary": "The paper studies how enforcing sparsity in joint-embedding predictive architectures affects performance, finding that extreme sparsity hurts mainly due to optimization issues.",
       "link": "http://arxiv.org/abs/2612.29447v1",
       "published": "2026-12-17T18:59:58Z",
       "authors": [
@@ -36,7 +36,7 @@
         "cs.CV",
         "cs.LG"
       ],
-      "whyItMatters": "Tech readers should know sparsity can stall training, affecting model efficiency and feature quality."
+      "whyItMatters": "Tech readers care because it informs how to balance sparsity and training stability in self-supervised models."
     },
     {
       "title": "Accelerating Video World Models at the Edge via Defect-Adaptive Reanchoring",
@@ -58,7 +58,7 @@
     },
     {
       "title": "Joint Discrete Diffusion",
-      "summary": "Joint Discrete Diffusion adds a CRF head to a frozen diffusion backbone to model joint token distributions, improving quality at low step counts.",
+      "summary": "Joint Discrete Diffusion (JoDD) enhances parallel token generation by modeling token dependencies with a linear-chain CRF head, improving quality at low step counts.",
       "link": "http://arxiv.org/abs/2612.29437v1",
       "published": "2026-12-17T18:59:35Z",
       "authors": [
@@ -70,7 +70,7 @@
         "cs.AI",
         "cs.CL"
       ],
-      "whyItMatters": "It enables faster, higher-quality text generation for tech developers seeking efficient diffusion models."
+      "whyItMatters": "It boosts efficiency and output quality for large-scale language models, appealing to developers seeking faster, higher-fidelity generation."
     },
     {
       "title": "Inside a Visual Token: Modeling Bit Dependencies with Walsh Amplitudes",
@@ -88,7 +88,7 @@
     },
     {
       "title": "Hybrid Analytic Differentiability for Physics Simulation",
-      "summary": "The article discusses hybrid analytic differentiability for physics simulation, improving gradient stability without altering forward dynamics.",
+      "summary": "The article discusses hybrid analytic differentiability in physics simulations, highlighting challenges of stable gradients and the need for smoothing in GPU-batched simulators.",
       "link": "http://arxiv.org/abs/2612.29429v1",
       "published": "2026-12-17T18:58:36Z",
       "authors": [
@@ -100,7 +100,7 @@
         "cs.RO",
         "cs.LG"
       ],
-      "whyItMatters": "Tech-savvy readers care for more accurate, efficient differentiable physics in AI and robotics."
+      "whyItMatters": "Tech-savvy readers care because it improves accuracy and efficiency of differentiable physics engines used in robotics and ML."
     },
     {
       "title": "FrontierCutBench: Benchmarking AI Agents for Professional Video Editing and Creation",
@@ -151,7 +151,7 @@
         "cs.AI",
         "cs.CL"
       ],
-      "whyItMatters": "It improves self‑supervised 3D representation learning by focusing computation on informative regions."
+      "whyItMatters": "It improves self‑supervised 3D representation learning, benefiting applications like autonomous driving and robotics."
     },
     {
       "title": "Executable annotations of SAE features",
@@ -169,7 +169,7 @@
     },
     {
       "title": "DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models",
-      "summary": "The article examines how full‑duplex speech models grow KV cache memory over time and analyzes cache contents in MiniCPM‑o 4.5 and Raon‑SpeechChat.",
+      "summary": "The article examines how full-duplex speech models grow KV cache memory over time and analyzes cache content in MiniCPM-o 4.5 and Raon-SpeechChat.",
       "link": "http://arxiv.org/abs/2612.29415v1",
       "published": "2026-12-17T18:56:48Z",
       "authors": [
@@ -183,7 +183,7 @@
         "cs.LG",
         "cs.SD"
       ],
-      "whyItMatters": "Understanding KV eviction helps optimize real‑time dialogue systems for memory efficiency and better user experience."
+      "whyItMatters": "Understanding KV cache eviction helps optimize memory usage and performance in real-time conversational AI."
     },
     {
       "title": "What Your Policy Cannot See: Robot Data Curation via Observability Estimation",
@@ -217,7 +217,7 @@
         "cs.CL",
         "cs.AI"
       ],
-      "whyItMatters": "Tech‑savvy readers care because it improves QA system reliability and trustworthiness."
+      "whyItMatters": "It improves QA reliability, helping developers build more trustworthy AI systems."
     },
     {
       "title": "Minimal Front-Door Adjustment Sets: Fast Algorithms for a Generalized Complete Criterion",
