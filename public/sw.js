@@ -5,22 +5,34 @@
    with a 308 to /page, so redirects are passed through to the browser and
    cached copies are stored without the redirected flag. */
 // BEGIN GENERATED GUIDE PRECACHE
-const GUIDE_REVISION = 'fa009108bde1';
+const GUIDE_REVISION = 'a1f57706b02e';
 const GUIDE_PAGES = [
   "./blog/8b-vs-70b-open-weights-production.html",
   "./blog/ai-accelerator-portability-checklist.html",
   "./blog/ai-api-rewrite-parity-checklist.html",
+  "./blog/cascading-model-router-escalation.html",
   "./blog/dependency-cooldowns-cargo-npm-python.html",
   "./blog/harden-github-actions-workflows.html",
   "./blog/hosted-llm-apis-vs-dedicated-gpus.html",
   "./blog/how-to-review-ai-agent-pull-requests.html",
+  "./blog/incremental-embedding-pipeline-tombstones.html",
   "./blog/inference-engine-decision-framework.html",
+  "./blog/llm-gateway-tpm-rpm-admission.html",
   "./blog/local-vs-cloud-ai-coding-assistants.html",
+  "./blog/multi-step-agent-token-budget.html",
   "./blog/production-rag-cost-traps.html",
   "./blog/prompt-caching-structure-prompts-for-cache-hits.html",
+  "./blog/rag-abstention-evidence-threshold.html",
+  "./blog/rag-table-extraction-units-provenance.html",
   "./blog/retries-timeouts-backoff-llm-api-calls.html",
   "./blog/sandboxing-ai-coding-agents-mcp.html",
-  "./blog/small-eval-set-for-an-llm-feature.html"
+  "./blog/serverless-gpu-cold-start-warm-replica.html",
+  "./blog/small-eval-set-for-an-llm-feature.html",
+  "./blog/speculative-decoding-draft-models.html",
+  "./blog/structured-outputs-tool-schema-overhead.html",
+  "./blog/tensor-parallel-gpu-interconnect.html",
+  "./blog/vector-index-ram-hnsw-diskann.html",
+  "./blog/vllm-chunked-prefill-queue-limits.html"
 ];
 const DIGEST_PAGES = [
   "./digests/2026-09-28.html",

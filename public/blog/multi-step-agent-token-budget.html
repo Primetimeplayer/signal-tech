@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>
+  // Apply the saved theme before first paint (same key and default as home).
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('signal-theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<title>How a Six-Step Agent Spends 50,000 Tokens — Friday Signal Briefing · Signal Tech</title>
+<script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;75d9d356b58a40e4b3f300a3970a1902&quot;,&quot;spa&quot;:false}"></script>
+<meta name="description" content="Trace the same tool output through six model calls and put a hard spend limit in front of the next call, including parallel branches.">
+<meta name="author" content="Signal Tech">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://signaltechnews.com/blog/multi-step-agent-token-budget">
+<link rel="alternate" type="application/rss+xml" title="Friday Signal Briefing · Signal Tech: issues, digests and guides" href="https://signaltechnews.com/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Friday Signal Briefing · Signal Tech">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="How a Six-Step Agent Spends 50,000 Tokens — Friday Signal Briefing · Signal Tech">
+<meta property="og:description" content="Trace the same tool output through six model calls and put a hard spend limit in front of the next call, including parallel branches.">
+<meta property="og:url" content="https://signaltechnews.com/blog/multi-step-agent-token-budget">
+<meta property="og:image" content="https://signaltechnews.com/assets/og-blog.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SignalTechNews">
+<meta name="twitter:title" content="How a Six-Step Agent Spends 50,000 Tokens — Friday Signal Briefing · Signal Tech">
+<meta name="twitter:description" content="Trace the same tool output through six model calls and put a hard spend limit in front of the next call, including parallel branches.">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/og-blog.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://signaltechnews.com/#organization",
+      "name": "Signal Tech",
+      "url": "https://signaltechnews.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://signaltechnews.com/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://x.com/SignalTechNews",
+        "https://www.linkedin.com/company/signaltechnews",
+        "https://dailysignaltech.beehiiv.com"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://signaltechnews.com/blog/multi-step-agent-token-budget#article",
+      "headline": "How a Six-Step Agent Spends 50,000 Tokens",
+      "description": "Trace the same tool output through six model calls and put a hard spend limit in front of the next call, including parallel branches.",
+      "datePublished": "2026-06-09",
+      "dateModified": "2026-06-09",
+      "inLanguage": "en-GB",
+      "url": "https://signaltechnews.com/blog/multi-step-agent-token-budget",
+      "image": "https://signaltechnews.com/assets/og-blog.png",
+      "articleSection": "AI Agents & APIs",
+      "keywords": "ai, agents, token budgets, orchestration, developers",
+      "author": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://signaltechnews.com/blog#page",
+        "url": "https://signaltechnews.com/blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://signaltechnews.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://signaltechnews.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How a Six-Step Agent Spends 50,000 Tokens",
+          "item": "https://signaltechnews.com/blog/multi-step-agent-token-budget"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/assets/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=3">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<link rel="manifest" href="/site.webmanifest?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/home.css?v=5">
+<link rel="stylesheet" href="/assets/pages.css?v=2">
+<link rel="stylesheet" href="/assets/masthead.css?v=3">
+<link rel="stylesheet" href="/assets/signup.css?v=2">
+<link rel="stylesheet" href="/assets/signup.css?v=9da4733ea162">
+<link rel="stylesheet" href="/assets/story-cards.css?v=26b02110de58">
+<link rel="stylesheet" href="/assets/publication.css?v=0c8f8b1af9b4">
+</head>
+<body class="site-page blog-post publication-page">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="mast site-mast">
+  <div class="mast-inner">
+    <a href="/" class="wordmark" aria-label="Signal Tech home">
+      <svg class="wordmark-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Signal Tech">
+        <rect x="3" y="15" width="4" height="9" rx="2" fill="currentColor" fill-opacity="0.45"/>
+        <rect x="9.5" y="10" width="4" height="14" rx="2" fill="currentColor" fill-opacity="0.75"/>
+        <rect x="16" y="5" width="4" height="19" rx="2" fill="currentColor"/>
+        <circle cx="24" cy="7" r="2.25" fill="#10B981"/>
+      </svg>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="mast-link" href="/feed">Live Feed</a>
+      <a class="mast-link" href="/blog" aria-current="location">Guides</a>
+      <a class="mast-link" href="/engine">Signal Engine</a>
+      <a class="mast-link" href="/digests">Newsletter</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap page-wrap">
+  <main class="page-main" id="main" tabindex="-1">
+<article class="guide-article">
+    <header class="publication-mast guide-article-mast">
+      <a class="publication-link" href="/blog">&larr; Engineering guides</a>
+      <h1 class="page-title">How a Six-Step Agent Spends 50,000 Tokens</h1>
+      <div class="guide-byline">
+        <span>Innocent Ncube, based in Poland</span>
+        <div class="guide-meta">
+    <span class="guide-topic">AI Agents &amp; APIs</span>
+    <time datetime="2026-06-09">Jun 9, 2026</time>
+    <span class="guide-read-time">3 min read</span>
+  </div>
+      </div>
+    </header>
+    <div class="guide-reading-layout">
+      <div class="guide-reading">
+        <details class="guide-toc guide-toc-mobile"><summary>On this page</summary><nav aria-label="On this page"><ul><li class="guide-toc-level-2"><a href="#guide-1-reconstruct-the-ledger-from-the-trace">1. Reconstruct the ledger from the trace</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-cut-the-result-that-travels-furthest">2. Cut the result that travels furthest</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-reserve-the-next-call-before-sending-it">3. Reserve the next call before sending it</a></li>
+<li class="guide-toc-level-2"><a href="#guide-stop-condition-checklist">Stop-condition checklist</a></li></ul></nav></details>
+        <aside class="guide-takeaway" aria-labelledby="guide-takeaway-title">
+          <h2 id="guide-takeaway-title">Key takeaway</h2>
+          <p>Trace the same tool output through six model calls and put a hard spend limit in front of the next call, including parallel branches.</p>
+        </aside>
+        <div class="issue-body blog-body">
+<p>An agent reads a ticket, looks up the account, pulls events, checks a policy, drafts a reply and reviews it. The final answer contains 180 tokens. Finance sees a charge for more than 50,000. Which part of the trace should you shorten?</p>
+<p>Look at the first event dump. Anything the agent keeps near the start of the transcript can appear on almost every subsequent invoice.</p>
+<h2 id="guide-1-reconstruct-the-ledger-from-the-trace">1. Reconstruct the ledger from the trace <a class="guide-anchor" href="#guide-1-reconstruct-the-ledger-from-the-trace" aria-label="Link to 1. Reconstruct the ledger from the trace">#</a></h2>
+<p>Suppose every call includes a 2,000-token base of instructions, tool definitions and ticket details. Each completed step adds 500 model tokens and a 2,000-token tool result to the next request. The last call produces 500 tokens including the short customer reply and internal fields. Assume no discounts.</p>
+<div class="blog-table">
+<table>
+<thead>
+<tr><th>Call</th><th>Input</th><th>Output</th><th>Running total</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>2,000</td><td>500</td><td>2,500</td></tr>
+<tr><td>2</td><td>4,500</td><td>500</td><td>7,500</td></tr>
+<tr><td>3</td><td>7,000</td><td>500</td><td>15,000</td></tr>
+<tr><td>4</td><td>9,500</td><td>500</td><td>25,000</td></tr>
+<tr><td>5</td><td>12,000</td><td>500</td><td>37,500</td></tr>
+<tr><td>6</td><td>14,500</td><td>500</td><td>52,500</td></tr>
+</tbody>
+</table>
+</div>
+<p>The six base prompts cost 12,000 tokens. The five retained additions contribute 2,500 × (5 + 4 + 3 + 2 + 1) = 37,500 input tokens. Add 3,000 output tokens. A 16,000-token context window fits each individual request, yet the run consumes more than three windows in aggregate.</p>
+<h2 id="guide-2-cut-the-result-that-travels-furthest">2. Cut the result that travels furthest <a class="guide-anchor" href="#guide-2-cut-the-result-that-travels-furthest" aria-label="Link to 2. Cut the result that travels furthest">#</a></h2>
+<p>Replace the first 2,000-token lookup with 300 tokens of selected fields and a reference to the original. You avoid 1,700 tokens on each of five later calls, saving 8,500. Making the same cut to the fifth result saves only 1,700.</p>
+<p>Keep the record ID, version, units and any exception that changes the decision. Have the tool return an explicit missing value for unavailable fields. If the agent has to fetch the full record again, include that extra turn in the comparison.</p>
+<p>At $3 per million input tokens and $12 per million output tokens the original run costs $0.1845. The first cut saves $0.0255, taking the run to $0.159. A $0.16 cap now leaves one tenth of a cent for surprises.</p>
+<h2 id="guide-3-reserve-the-next-call-before-sending-it">3. Reserve the next call before sending it <a class="guide-anchor" href="#guide-3-reserve-the-next-call-before-sending-it" aria-label="Link to 3. Reserve the next call before sending it">#</a></h2>
+<p>After five original calls you have paid for 35,000 input and 2,500 output tokens, or $0.135. Call six needs another $0.0435 for input alone. The gateway should decline it before sending the transcript.</p>
+<p>For each proposed call reserve the counted input at the highest applicable rate plus the enforced output ceiling. Include separately billed reasoning, search and tool charges. If a variable charge has no enforceable ceiling, the agent cannot promise a hard cap on that route.</p>
+<p>Use an atomic reservation against a run ID. Two parallel branches seeing $0.025 left can each decide a $0.02 call fits. Only one reservation should succeed. Reconcile against the provider receipt and hold uncertain charges until the ledger catches up.</p>
+<h2 id="guide-stop-condition-checklist">Stop-condition checklist <a class="guide-anchor" href="#guide-stop-condition-checklist" aria-label="Link to Stop-condition checklist">#</a></h2>
+<ul>
+<li><strong>Reserve an ending.</strong> Set aside a final-response allowance before starting optional research. Provide a deterministic handoff if even that allowance runs out.</li>
+<li><strong>Limit work.</strong> Cap model calls, tool calls and elapsed time independently. Stop a repeated lookup with identical arguments and unchanged evidence.</li>
+<li><strong>Test contention.</strong> Run two workers against the last few cents and interrupt one after dispatch. Confirm a restart cannot spend the reservation again.</li>
+<li><strong>Review weekly.</strong> Sort runs by dollars per resolved ticket. Label the earliest large result in each expensive trace before trimming the final answer.</li>
+</ul>
+        </div>
+
+        <section class="guide-resources" aria-label="Engineering resources">
+          <a href="/engine"><strong>Signal Engine</strong><span>Model the cost of your workload &rarr;</span></a>
+          <a href="/toolkit"><strong>Engineering Toolkit</strong><span>Download the decision checklists &rarr;</span></a>
+        </section>
+        <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
+    <h2 id="newsletterTitle">Friday Signal Briefing + free checklists</h2>
+    <p class="newsletter-note">Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.</p>
+    <form class="signup-form" data-signup-form data-source="newsletter_card" data-medium="blog" data-campaign="multi-step-agent-token-budget" data-loading-label="Sending…" data-success-message="You are in. Check your inbox to confirm the Friday Signal Briefing." action="/form/subscribe" method="post" novalidate>
+      <div class="signup-field">
+        <label class="visually-hidden" for="newsletterEmail">Work email</label>
+        <input id="newsletterEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required>
+      </div>
+      <input class="signup-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="utm_source" value="signaltechnews">
+      <input type="hidden" name="utm_medium" value="blog">
+      <input type="hidden" name="utm_campaign" value="multi-step-agent-token-budget">
+      <button type="submit">Subscribe free</button>
+      <p class="signup-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+        <nav class="page-actions issue-nav" aria-label="More guides">
+          <a class="publication-link" rel="prev" href="/blog/speculative-decoding-draft-models">&larr; Previous</a>
+        <a class="publication-link" href="/blog">All guides</a>
+        <a class="publication-link" rel="next" href="/blog/vector-index-ram-hnsw-diskann">Next &rarr;</a>
+        </nav>
+      </div>
+      <nav class="guide-toc guide-toc-desktop" aria-label="On this page"><p class="publication-kicker">On this page</p><ul><li class="guide-toc-level-2"><a href="#guide-1-reconstruct-the-ledger-from-the-trace">1. Reconstruct the ledger from the trace</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-cut-the-result-that-travels-furthest">2. Cut the result that travels furthest</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-reserve-the-next-call-before-sending-it">3. Reserve the next call before sending it</a></li>
+<li class="guide-toc-level-2"><a href="#guide-stop-condition-checklist">Stop-condition checklist</a></li></ul></nav>
+    </div>
+  </article>
+  </main>
+
+  <footer>
+    <p class="footer-contact">Contact: <a data-contact-email href="mailto:desk@signaltechnews.com">desk@signaltechnews.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
+    <nav class="footer-legal" aria-label="Publication">
+      <a href="/feed">Live Feed</a>
+      <a href="/issues">Newsletter archive</a>
+      <a href="/blog">Guides</a>
+      <a href="/engine">Signal Engine</a>
+      <a href="/toolkit">Toolkit</a>
+      <a href="/about">About</a>
+      <a href="/editorial">Editorial</a>
+      <a href="/methodology">How we select</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/advertise">Sponsorships</a>
+    </nav>
+    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech · Friday Signal Briefing. All rights reserved.</p>
+  </footer>
+</div>
+
+<script src="/assets/site-chrome.js?v=18dabebf4b1a" defer></script>
+<script src="/assets/signup.js?v=95d16ef81248" defer></script>
+
+</body>
+</html>

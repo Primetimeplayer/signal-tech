@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>
+  // Apply the saved theme before first paint (same key and default as home).
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('signal-theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<title>Speculative Decoding: How Many Draft Tokens Have to Survive? — Friday Signal Briefing · Signal Tech</title>
+<script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;75d9d356b58a40e4b3f300a3970a1902&quot;,&quot;spa&quot;:false}"></script>
+<meta name="description" content="Calculate the useful tokens per verification pass, include the draft model’s cost and find the batch size where ordinary decoding catches up.">
+<meta name="author" content="Signal Tech">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://signaltechnews.com/blog/speculative-decoding-draft-models">
+<link rel="alternate" type="application/rss+xml" title="Friday Signal Briefing · Signal Tech: issues, digests and guides" href="https://signaltechnews.com/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Friday Signal Briefing · Signal Tech">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Speculative Decoding: How Many Draft Tokens Have to Survive? — Friday Signal Briefing · Signal Tech">
+<meta property="og:description" content="Calculate the useful tokens per verification pass, include the draft model’s cost and find the batch size where ordinary decoding catches up.">
+<meta property="og:url" content="https://signaltechnews.com/blog/speculative-decoding-draft-models">
+<meta property="og:image" content="https://signaltechnews.com/assets/og-blog.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SignalTechNews">
+<meta name="twitter:title" content="Speculative Decoding: How Many Draft Tokens Have to Survive? — Friday Signal Briefing · Signal Tech">
+<meta name="twitter:description" content="Calculate the useful tokens per verification pass, include the draft model’s cost and find the batch size where ordinary decoding catches up.">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/og-blog.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://signaltechnews.com/#organization",
+      "name": "Signal Tech",
+      "url": "https://signaltechnews.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://signaltechnews.com/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://x.com/SignalTechNews",
+        "https://www.linkedin.com/company/signaltechnews",
+        "https://dailysignaltech.beehiiv.com"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://signaltechnews.com/blog/speculative-decoding-draft-models#article",
+      "headline": "Speculative Decoding: How Many Draft Tokens Have to Survive?",
+      "description": "Calculate the useful tokens per verification pass, include the draft model’s cost and find the batch size where ordinary decoding catches up.",
+      "datePublished": "2026-05-07",
+      "dateModified": "2026-05-07",
+      "inLanguage": "en-GB",
+      "url": "https://signaltechnews.com/blog/speculative-decoding-draft-models",
+      "image": "https://signaltechnews.com/assets/og-blog.png",
+      "articleSection": "Inference & GPUs",
+      "keywords": "ai, inference, speculative decoding, latency, developers",
+      "author": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://signaltechnews.com/blog#page",
+        "url": "https://signaltechnews.com/blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://signaltechnews.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://signaltechnews.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Speculative Decoding: How Many Draft Tokens Have to Survive?",
+          "item": "https://signaltechnews.com/blog/speculative-decoding-draft-models"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/assets/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=3">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<link rel="manifest" href="/site.webmanifest?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/home.css?v=5">
+<link rel="stylesheet" href="/assets/pages.css?v=2">
+<link rel="stylesheet" href="/assets/masthead.css?v=3">
+<link rel="stylesheet" href="/assets/signup.css?v=2">
+<link rel="stylesheet" href="/assets/signup.css?v=9da4733ea162">
+<link rel="stylesheet" href="/assets/story-cards.css?v=26b02110de58">
+<link rel="stylesheet" href="/assets/publication.css?v=0c8f8b1af9b4">
+</head>
+<body class="site-page blog-post publication-page">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="mast site-mast">
+  <div class="mast-inner">
+    <a href="/" class="wordmark" aria-label="Signal Tech home">
+      <svg class="wordmark-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Signal Tech">
+        <rect x="3" y="15" width="4" height="9" rx="2" fill="currentColor" fill-opacity="0.45"/>
+        <rect x="9.5" y="10" width="4" height="14" rx="2" fill="currentColor" fill-opacity="0.75"/>
+        <rect x="16" y="5" width="4" height="19" rx="2" fill="currentColor"/>
+        <circle cx="24" cy="7" r="2.25" fill="#10B981"/>
+      </svg>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="mast-link" href="/feed">Live Feed</a>
+      <a class="mast-link" href="/blog" aria-current="location">Guides</a>
+      <a class="mast-link" href="/engine">Signal Engine</a>
+      <a class="mast-link" href="/digests">Newsletter</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap page-wrap">
+  <main class="page-main" id="main" tabindex="-1">
+<article class="guide-article">
+    <header class="publication-mast guide-article-mast">
+      <a class="publication-link" href="/blog">&larr; Engineering guides</a>
+      <h1 class="page-title">Speculative Decoding: How Many Draft Tokens Have to Survive?</h1>
+      <div class="guide-byline">
+        <span>Innocent Ncube, based in Poland</span>
+        <div class="guide-meta">
+    <span class="guide-topic">Inference &amp; GPUs</span>
+    <time datetime="2026-05-07">May 7, 2026</time>
+    <span class="guide-read-time">3 min read</span>
+  </div>
+      </div>
+    </header>
+    <div class="guide-reading-layout">
+      <div class="guide-reading">
+        <details class="guide-toc guide-toc-mobile"><summary>On this page</summary><nav aria-label="On this page"><ul><li class="guide-toc-level-2"><a href="#guide-1-count-the-prefix-you-can-actually-use">1. Count the prefix you can actually use</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-price-a-round-at-two-batch-sizes">2. Price a round at two batch sizes</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-decide-whether-to-propose-a-fifth-token">3. Decide whether to propose a fifth token</a></li>
+<li class="guide-toc-level-2"><a href="#guide-deployment-checklist">Deployment checklist</a></li></ul></nav></details>
+        <aside class="guide-takeaway" aria-labelledby="guide-takeaway-title">
+          <h2 id="guide-takeaway-title">Key takeaway</h2>
+          <p>Calculate the useful tokens per verification pass, include the draft model’s cost and find the batch size where ordinary decoding catches up.</p>
+        </aside>
+        <div class="issue-body blog-body">
+<p>Autocomplete feels quicker with a draft model on a developer laptop. On the shared endpoint, the accelerator spends more time busy and the completion arrives later. Both observations can be right. The draft model has to earn back its time on every round, including the rounds where its first suggestion is wrong.</p>
+<p>Use one traffic class at a time. Repetitive configuration files and open-ended explanations can have very different acceptance patterns even with the same target model.</p>
+<h2 id="guide-1-count-the-prefix-you-can-actually-use">1. Count the prefix you can actually use <a class="guide-anchor" href="#guide-1-count-the-prefix-you-can-actually-use" aria-label="Link to 1. Count the prefix you can actually use">#</a></h2>
+<p>Suppose a small model proposes four tokens. The target checks the block in one pass. On the first rejection the sampler emits a replacement and discards the rest of the draft. If all four pass, it emits a fifth token from the target. Ignore end-of-sequence and output caps for the moment.</p>
+<p>A round therefore delivers at least one token. A second requires one acceptance, a third requires two consecutive acceptances, and so on. With a constant conditional acceptance probability of 0.75, the expected progress is:</p>
+<p><code>1 + 0.75 + 0.75² + 0.75³ + 0.75⁴ = 3.051 tokens</code></p>
+<p>Four times 75% plus one would predict four tokens. That overstates progress by nearly a third. A plausible word in position four earns nothing when position two was rejected.</p>
+<p>For a live measurement, count how many rounds reached each prefix length. Out of 1,000 rounds, suppose 810 accepted at least one token, 590 reached two, 400 reached three and 260 reached four. That gives 3,060 output tokens including the initial 1,000. Use actual emitted counts for short completions that end inside a block.</p>
+<h2 id="guide-2-price-a-round-at-two-batch-sizes">2. Price a round at two batch sizes <a class="guide-anchor" href="#guide-2-price-a-round-at-two-batch-sizes" aria-label="Link to 2. Price a round at two batch sizes">#</a></h2>
+<p>These are illustrative timings for the same four-token proposal. The draft column includes four sequential calls. Verification includes sampling and cache bookkeeping.</p>
+<div class="blog-table">
+<table>
+<thead>
+<tr><th>Active sequences</th><th>Normal step</th><th>Draft</th><th>Verify</th><th>Tokens needed to break even</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>12 ms</td><td>5 ms</td><td>15 ms</td><td>1.67</td></tr>
+<tr><td>32</td><td>18 ms</td><td>14 ms</td><td>46 ms</td><td>3.33</td></tr>
+</tbody>
+</table>
+</div>
+<p>For one sequence, ordinary decoding needs about 36.6 ms to make 3.05 tokens of progress. The speculative round takes 20 ms, a 1.83× speedup. At batch 32 the same progress takes 54.9 ms normally and 60 ms with the draft. The larger batch already uses much of the target’s compute capacity. Verifying extra positions now has a visible cost.</p>
+<h2 id="guide-3-decide-whether-to-propose-a-fifth-token">3. Decide whether to propose a fifth token <a class="guide-anchor" href="#guide-3-decide-whether-to-propose-a-fifth-token" aria-label="Link to 3. Decide whether to propose a fifth token">#</a></h2>
+<p>At 75% conditional acceptance, a fifth proposal adds just 0.75⁵, or 0.237 expected tokens. The single-sequence setup currently spends 20 / 3.051 = 6.56 ms per output token. The extra proposal must add less than 1.56 ms to the round to improve that rate. Measure the incremental verification cost too.</p>
+<p>The <a href="https://arxiv.org/abs/2211.17192" rel="noopener">original speculative decoding paper</a> describes the sampling correction that preserves the target distribution. A shortcut that accepts the draft whenever its top choice looks close changes what you are testing.</p>
+<h2 id="guide-deployment-checklist">Deployment checklist <a class="guide-anchor" href="#guide-deployment-checklist" aria-label="Link to Deployment checklist">#</a></h2>
+<ul>
+<li><strong>Separate traffic.</strong> Record accepted prefix lengths by task, sampling settings and active batch. Report first-token latency separately from generation speed.</li>
+<li><strong>Account for memory.</strong> Include draft weights and both caches. Replay peak demand with the reduced number of target cache blocks.</li>
+<li><strong>Set the cutoff.</strong> Test proposal lengths of two and four against ordinary decoding. Disable drafting in the first sustained load band where completed work per second falls.</li>
+<li><strong>Check the stream.</strong> Measure the longest gap users see between bursts. Five tokens delivered together can still feel slower than five evenly spaced tokens.</li>
+</ul>
+        </div>
+
+        <section class="guide-resources" aria-label="Engineering resources">
+          <a href="/engine"><strong>Signal Engine</strong><span>Model the cost of your workload &rarr;</span></a>
+          <a href="/toolkit"><strong>Engineering Toolkit</strong><span>Download the decision checklists &rarr;</span></a>
+        </section>
+        <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
+    <h2 id="newsletterTitle">Friday Signal Briefing + free checklists</h2>
+    <p class="newsletter-note">Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.</p>
+    <form class="signup-form" data-signup-form data-source="newsletter_card" data-medium="blog" data-campaign="speculative-decoding-draft-models" data-loading-label="Sending…" data-success-message="You are in. Check your inbox to confirm the Friday Signal Briefing." action="/form/subscribe" method="post" novalidate>
+      <div class="signup-field">
+        <label class="visually-hidden" for="newsletterEmail">Work email</label>
+        <input id="newsletterEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required>
+      </div>
+      <input class="signup-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="utm_source" value="signaltechnews">
+      <input type="hidden" name="utm_medium" value="blog">
+      <input type="hidden" name="utm_campaign" value="speculative-decoding-draft-models">
+      <button type="submit">Subscribe free</button>
+      <p class="signup-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+        <nav class="page-actions issue-nav" aria-label="More guides">
+          <a class="publication-link" rel="prev" href="/blog/rag-abstention-evidence-threshold">&larr; Previous</a>
+        <a class="publication-link" href="/blog">All guides</a>
+        <a class="publication-link" rel="next" href="/blog/multi-step-agent-token-budget">Next &rarr;</a>
+        </nav>
+      </div>
+      <nav class="guide-toc guide-toc-desktop" aria-label="On this page"><p class="publication-kicker">On this page</p><ul><li class="guide-toc-level-2"><a href="#guide-1-count-the-prefix-you-can-actually-use">1. Count the prefix you can actually use</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-price-a-round-at-two-batch-sizes">2. Price a round at two batch sizes</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-decide-whether-to-propose-a-fifth-token">3. Decide whether to propose a fifth token</a></li>
+<li class="guide-toc-level-2"><a href="#guide-deployment-checklist">Deployment checklist</a></li></ul></nav>
+    </div>
+  </article>
+  </main>
+
+  <footer>
+    <p class="footer-contact">Contact: <a data-contact-email href="mailto:desk@signaltechnews.com">desk@signaltechnews.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
+    <nav class="footer-legal" aria-label="Publication">
+      <a href="/feed">Live Feed</a>
+      <a href="/issues">Newsletter archive</a>
+      <a href="/blog">Guides</a>
+      <a href="/engine">Signal Engine</a>
+      <a href="/toolkit">Toolkit</a>
+      <a href="/about">About</a>
+      <a href="/editorial">Editorial</a>
+      <a href="/methodology">How we select</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/advertise">Sponsorships</a>
+    </nav>
+    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech · Friday Signal Briefing. All rights reserved.</p>
+  </footer>
+</div>
+
+<script src="/assets/site-chrome.js?v=18dabebf4b1a" defer></script>
+<script src="/assets/signup.js?v=95d16ef81248" defer></script>
+
+</body>
+</html>

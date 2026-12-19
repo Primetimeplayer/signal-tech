@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>
+  // Apply the saved theme before first paint (same key and default as home).
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('signal-theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<title>TPM vs. RPM: How to Divide an LLM Gateway Between Teams — Friday Signal Briefing · Signal Tech</title>
+<script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;75d9d356b58a40e4b3f300a3970a1902&quot;,&quot;spa&quot;:false}"></script>
+<meta name="description" content="Build a two-limit admission policy for interactive and batch traffic. Calculate how many document jobs fit without taking the capacity reserved for live users.">
+<meta name="author" content="Signal Tech">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://signaltechnews.com/blog/llm-gateway-tpm-rpm-admission">
+<link rel="alternate" type="application/rss+xml" title="Friday Signal Briefing · Signal Tech: issues, digests and guides" href="https://signaltechnews.com/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Friday Signal Briefing · Signal Tech">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="TPM vs. RPM: How to Divide an LLM Gateway Between Teams — Friday Signal Briefing · Signal Tech">
+<meta property="og:description" content="Build a two-limit admission policy for interactive and batch traffic. Calculate how many document jobs fit without taking the capacity reserved for live users.">
+<meta property="og:url" content="https://signaltechnews.com/blog/llm-gateway-tpm-rpm-admission">
+<meta property="og:image" content="https://signaltechnews.com/assets/og-blog.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SignalTechNews">
+<meta name="twitter:title" content="TPM vs. RPM: How to Divide an LLM Gateway Between Teams — Friday Signal Briefing · Signal Tech">
+<meta name="twitter:description" content="Build a two-limit admission policy for interactive and batch traffic. Calculate how many document jobs fit without taking the capacity reserved for live users.">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/og-blog.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://signaltechnews.com/#organization",
+      "name": "Signal Tech",
+      "url": "https://signaltechnews.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://signaltechnews.com/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://x.com/SignalTechNews",
+        "https://www.linkedin.com/company/signaltechnews",
+        "https://dailysignaltech.beehiiv.com"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://signaltechnews.com/blog/llm-gateway-tpm-rpm-admission#article",
+      "headline": "TPM vs. RPM: How to Divide an LLM Gateway Between Teams",
+      "description": "Build a two-limit admission policy for interactive and batch traffic. Calculate how many document jobs fit without taking the capacity reserved for live users.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en-GB",
+      "url": "https://signaltechnews.com/blog/llm-gateway-tpm-rpm-admission",
+      "image": "https://signaltechnews.com/assets/og-blog.png",
+      "articleSection": "AI Agents & APIs",
+      "keywords": "ai, agents, api quotas, gateways, developers",
+      "author": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://signaltechnews.com/blog#page",
+        "url": "https://signaltechnews.com/blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://signaltechnews.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://signaltechnews.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "TPM vs. RPM: How to Divide an LLM Gateway Between Teams",
+          "item": "https://signaltechnews.com/blog/llm-gateway-tpm-rpm-admission"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/assets/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=3">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<link rel="manifest" href="/site.webmanifest?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/home.css?v=5">
+<link rel="stylesheet" href="/assets/pages.css?v=2">
+<link rel="stylesheet" href="/assets/masthead.css?v=3">
+<link rel="stylesheet" href="/assets/signup.css?v=2">
+<link rel="stylesheet" href="/assets/signup.css?v=9da4733ea162">
+<link rel="stylesheet" href="/assets/story-cards.css?v=26b02110de58">
+<link rel="stylesheet" href="/assets/publication.css?v=0c8f8b1af9b4">
+</head>
+<body class="site-page blog-post publication-page">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="mast site-mast">
+  <div class="mast-inner">
+    <a href="/" class="wordmark" aria-label="Signal Tech home">
+      <svg class="wordmark-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Signal Tech">
+        <rect x="3" y="15" width="4" height="9" rx="2" fill="currentColor" fill-opacity="0.45"/>
+        <rect x="9.5" y="10" width="4" height="14" rx="2" fill="currentColor" fill-opacity="0.75"/>
+        <rect x="16" y="5" width="4" height="19" rx="2" fill="currentColor"/>
+        <circle cx="24" cy="7" r="2.25" fill="#10B981"/>
+      </svg>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="mast-link" href="/feed">Live Feed</a>
+      <a class="mast-link" href="/blog" aria-current="location">Guides</a>
+      <a class="mast-link" href="/engine">Signal Engine</a>
+      <a class="mast-link" href="/digests">Newsletter</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap page-wrap">
+  <main class="page-main" id="main" tabindex="-1">
+<article class="guide-article">
+    <header class="publication-mast guide-article-mast">
+      <a class="publication-link" href="/blog">&larr; Engineering guides</a>
+      <h1 class="page-title">TPM vs. RPM: How to Divide an LLM Gateway Between Teams</h1>
+      <div class="guide-byline">
+        <span>Innocent Ncube, based in Poland</span>
+        <div class="guide-meta">
+    <span class="guide-topic">AI Agents &amp; APIs</span>
+    <time datetime="2026-12-16">Dec 16, 2026</time>
+    <span class="guide-read-time">3 min read</span>
+  </div>
+      </div>
+    </header>
+    <div class="guide-reading-layout">
+      <div class="guide-reading">
+        <details class="guide-toc guide-toc-mobile"><summary>On this page</summary><nav aria-label="On this page"><ul><li class="guide-toc-level-2"><a href="#guide-1-find-the-binding-limit">1. Find the binding limit</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-reserve-interactive-capacity-first">2. Reserve interactive capacity first</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-pace-starts-across-workers">3. Pace starts across workers</a></li>
+<li class="guide-toc-level-2"><a href="#guide-gateway-checklist">Gateway checklist</a></li></ul></nav></details>
+        <aside class="guide-takeaway" aria-labelledby="guide-takeaway-title">
+          <h2 id="guide-takeaway-title">Key takeaway</h2>
+          <p>Build a two-limit admission policy for interactive and batch traffic. Calculate how many document jobs fit without taking the capacity reserved for live users.</p>
+        </aside>
+        <div class="issue-body blog-body">
+<p>A gateway reports 34% utilisation. The support team still gets throttled every time finance starts a document run. The dashboard tracks requests per minute. The provider also limits tokens per minute, and a single finance request uses as much of that allowance as 20 support messages.</p>
+<p>How many document jobs can you start while keeping the chat route responsive? Treat the two quotas as separate balances and reserve both before dispatch.</p>
+<h2 id="guide-1-find-the-binding-limit">1. Find the binding limit <a class="guide-anchor" href="#guide-1-find-the-binding-limit" aria-label="Link to 1. Find the binding limit">#</a></h2>
+<p>Assume one deployment allows 600 requests per minute (RPM) and 600,000 tokens per minute (TPM). Leave 10% of each for differences between your accounting and the provider’s enforcement. Your working limits are 540 calls and 540,000 tokens.</p>
+<p>For this example the provider charges the prompt plus the requested output ceiling at admission. Confirm the rule for your actual deployment. Some providers split input and output limits or enforce smaller windows. The <a href="https://platform.openai.com/docs/guides/rate-limits" rel="noopener">OpenAI rate limit guide</a> describes the different units and response headers.</p>
+<div class="blog-table">
+<table>
+<thead>
+<tr><th>Route</th><th>Input</th><th>Output reserve</th><th>Total per call</th></tr>
+</thead>
+<tbody>
+<tr><td>Ticket classification</td><td>400</td><td>200</td><td>600</td></tr>
+<tr><td>Document extraction</td><td>10,000</td><td>2,000</td><td>12,000</td></tr>
+</tbody>
+</table>
+</div>
+<p>At 600 tokens per call, ticket traffic can exhaust RPM while leaving 216,000 tokens unused. With extraction alone the token budget runs out at 45 calls. The crossover is 540,000 / 540 = 1,000 tokens per call. Watch the rolling mix around that point.</p>
+<h2 id="guide-2-reserve-interactive-capacity-first">2. Reserve interactive capacity first <a class="guide-anchor" href="#guide-2-reserve-interactive-capacity-first" aria-label="Link to 2. Reserve interactive capacity first">#</a></h2>
+<p>The support team needs 300 ticket calls per minute during its busiest staffed hour. Set aside 300 requests and 180,000 tokens. Finance can spend at most 240 requests and 360,000 tokens. The smaller of 240 and floor(360,000 / 12,000) is 30 document jobs per minute.</p>
+<p>A 900-document run now takes at least 30 minutes. To finish in 20 minutes, finance needs 45 jobs per minute at 8,000 reserved tokens each. Lowering the output ceiling to zero would still leave a 10,000-token prompt. Reduce the input, move the job outside the peak or purchase more capacity.</p>
+<p>If support uses only half its allocation, lending the balance looks attractive. A document already admitted can tie up tokens for the rest of the window. Permit borrowing only if the support owner accepts that recovery delay.</p>
+<h2 id="guide-3-pace-starts-across-workers">3. Pace starts across workers <a class="guide-anchor" href="#guide-3-pace-starts-across-workers" aria-label="Link to 3. Pace starts across workers">#</a></h2>
+<p>Thirty jobs per minute suggests one dispatch every two seconds. Three workers each enforcing that rate locally would submit 90. Use one shared decision per quota scope and debit request and token balances together. If either check fails, leave both balances untouched and return the job to its queue.</p>
+<p>With a rolling window, track when each reservation expires. With a provider that also enforces a one-second limit, add a short-window check. A full minute of credits at the top of the hour gives no guarantee that the provider will accept a burst of 30 jobs.</p>
+<h2 id="guide-gateway-checklist">Gateway checklist <a class="guide-anchor" href="#guide-gateway-checklist" aria-label="Link to Gateway checklist">#</a></h2>
+<ul>
+<li><strong>Map the scope.</strong> Identify which keys, models and regions share limits. Group traffic by the provider’s actual quota boundary.</li>
+<li><strong>Test both extremes.</strong> Flood the gateway with small tickets, then switch to long documents. Confirm the recorded limiting dimension changes.</li>
+<li><strong>Bound the queue.</strong> At 30 jobs per minute, 150 waiting jobs imply five minutes before a new job starts. Reject or reschedule work that will miss its deadline.</li>
+<li><strong>Verify the reserve.</strong> Replay the staffed-hour peak during the batch run. Compare provider limit headers with your ledger before reducing the safety margin.</li>
+</ul>
+        </div>
+
+        <section class="guide-resources" aria-label="Engineering resources">
+          <a href="/engine"><strong>Signal Engine</strong><span>Model the cost of your workload &rarr;</span></a>
+          <a href="/toolkit"><strong>Engineering Toolkit</strong><span>Download the decision checklists &rarr;</span></a>
+        </section>
+        <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
+    <h2 id="newsletterTitle">Friday Signal Briefing + free checklists</h2>
+    <p class="newsletter-note">Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.</p>
+    <form class="signup-form" data-signup-form data-source="newsletter_card" data-medium="blog" data-campaign="llm-gateway-tpm-rpm-admission" data-loading-label="Sending…" data-success-message="You are in. Check your inbox to confirm the Friday Signal Briefing." action="/form/subscribe" method="post" novalidate>
+      <div class="signup-field">
+        <label class="visually-hidden" for="newsletterEmail">Work email</label>
+        <input id="newsletterEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required>
+      </div>
+      <input class="signup-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="utm_source" value="signaltechnews">
+      <input type="hidden" name="utm_medium" value="blog">
+      <input type="hidden" name="utm_campaign" value="llm-gateway-tpm-rpm-admission">
+      <button type="submit">Subscribe free</button>
+      <p class="signup-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+        <nav class="page-actions issue-nav" aria-label="More guides">
+          <a class="publication-link" rel="prev" href="/blog/dependency-cooldowns-cargo-npm-python">&larr; Previous</a>
+        <a class="publication-link" href="/blog">All guides</a>
+        <a class="publication-link" rel="next" href="/blog/harden-github-actions-workflows">Next &rarr;</a>
+        </nav>
+      </div>
+      <nav class="guide-toc guide-toc-desktop" aria-label="On this page"><p class="publication-kicker">On this page</p><ul><li class="guide-toc-level-2"><a href="#guide-1-find-the-binding-limit">1. Find the binding limit</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-reserve-interactive-capacity-first">2. Reserve interactive capacity first</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-pace-starts-across-workers">3. Pace starts across workers</a></li>
+<li class="guide-toc-level-2"><a href="#guide-gateway-checklist">Gateway checklist</a></li></ul></nav>
+    </div>
+  </article>
+  </main>
+
+  <footer>
+    <p class="footer-contact">Contact: <a data-contact-email href="mailto:desk@signaltechnews.com">desk@signaltechnews.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
+    <nav class="footer-legal" aria-label="Publication">
+      <a href="/feed">Live Feed</a>
+      <a href="/issues">Newsletter archive</a>
+      <a href="/blog">Guides</a>
+      <a href="/engine">Signal Engine</a>
+      <a href="/toolkit">Toolkit</a>
+      <a href="/about">About</a>
+      <a href="/editorial">Editorial</a>
+      <a href="/methodology">How we select</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/advertise">Sponsorships</a>
+    </nav>
+    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech · Friday Signal Briefing. All rights reserved.</p>
+  </footer>
+</div>
+
+<script src="/assets/site-chrome.js?v=18dabebf4b1a" defer></script>
+<script src="/assets/signup.js?v=95d16ef81248" defer></script>
+
+</body>
+</html>

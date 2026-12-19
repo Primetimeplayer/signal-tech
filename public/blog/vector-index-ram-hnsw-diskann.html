@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>
+  // Apply the saved theme before first paint (same key and default as home).
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('signal-theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<title>How Much RAM Do 10 Million Vectors Need? HNSW, Quantization and DiskANN — Friday Signal Briefing · Signal Tech</title>
+<script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;75d9d356b58a40e4b3f300a3970a1902&quot;,&quot;spa&quot;:false}"></script>
+<meta name="description" content="Build a per-replica memory budget for float32, int8 and binary vectors. Compare an in-memory graph with an SSD-backed index under a 32 GiB limit.">
+<meta name="author" content="Signal Tech">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://signaltechnews.com/blog/vector-index-ram-hnsw-diskann">
+<link rel="alternate" type="application/rss+xml" title="Friday Signal Briefing · Signal Tech: issues, digests and guides" href="https://signaltechnews.com/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Friday Signal Briefing · Signal Tech">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="How Much RAM Do 10 Million Vectors Need? HNSW, Quantization and DiskANN — Friday Signal Briefing · Signal Tech">
+<meta property="og:description" content="Build a per-replica memory budget for float32, int8 and binary vectors. Compare an in-memory graph with an SSD-backed index under a 32 GiB limit.">
+<meta property="og:url" content="https://signaltechnews.com/blog/vector-index-ram-hnsw-diskann">
+<meta property="og:image" content="https://signaltechnews.com/assets/og-blog.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SignalTechNews">
+<meta name="twitter:title" content="How Much RAM Do 10 Million Vectors Need? HNSW, Quantization and DiskANN — Friday Signal Briefing · Signal Tech">
+<meta name="twitter:description" content="Build a per-replica memory budget for float32, int8 and binary vectors. Compare an in-memory graph with an SSD-backed index under a 32 GiB limit.">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/og-blog.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://signaltechnews.com/#organization",
+      "name": "Signal Tech",
+      "url": "https://signaltechnews.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://signaltechnews.com/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://x.com/SignalTechNews",
+        "https://www.linkedin.com/company/signaltechnews",
+        "https://dailysignaltech.beehiiv.com"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://signaltechnews.com/blog/vector-index-ram-hnsw-diskann#article",
+      "headline": "How Much RAM Do 10 Million Vectors Need? HNSW, Quantization and DiskANN",
+      "description": "Build a per-replica memory budget for float32, int8 and binary vectors. Compare an in-memory graph with an SSD-backed index under a 32 GiB limit.",
+      "datePublished": "2026-07-14",
+      "dateModified": "2026-07-14",
+      "inLanguage": "en-GB",
+      "url": "https://signaltechnews.com/blog/vector-index-ram-hnsw-diskann",
+      "image": "https://signaltechnews.com/assets/og-blog.png",
+      "articleSection": "RAG & Data",
+      "keywords": "ai, rag, vector databases, hnsw, diskann, developers",
+      "author": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://signaltechnews.com/blog#page",
+        "url": "https://signaltechnews.com/blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://signaltechnews.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://signaltechnews.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How Much RAM Do 10 Million Vectors Need? HNSW, Quantization and DiskANN",
+          "item": "https://signaltechnews.com/blog/vector-index-ram-hnsw-diskann"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/assets/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=3">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<link rel="manifest" href="/site.webmanifest?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/home.css?v=5">
+<link rel="stylesheet" href="/assets/pages.css?v=2">
+<link rel="stylesheet" href="/assets/masthead.css?v=3">
+<link rel="stylesheet" href="/assets/signup.css?v=2">
+<link rel="stylesheet" href="/assets/signup.css?v=9da4733ea162">
+<link rel="stylesheet" href="/assets/story-cards.css?v=26b02110de58">
+<link rel="stylesheet" href="/assets/publication.css?v=0c8f8b1af9b4">
+</head>
+<body class="site-page blog-post publication-page">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="mast site-mast">
+  <div class="mast-inner">
+    <a href="/" class="wordmark" aria-label="Signal Tech home">
+      <svg class="wordmark-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Signal Tech">
+        <rect x="3" y="15" width="4" height="9" rx="2" fill="currentColor" fill-opacity="0.45"/>
+        <rect x="9.5" y="10" width="4" height="14" rx="2" fill="currentColor" fill-opacity="0.75"/>
+        <rect x="16" y="5" width="4" height="19" rx="2" fill="currentColor"/>
+        <circle cx="24" cy="7" r="2.25" fill="#10B981"/>
+      </svg>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="mast-link" href="/feed">Live Feed</a>
+      <a class="mast-link" href="/blog" aria-current="location">Guides</a>
+      <a class="mast-link" href="/engine">Signal Engine</a>
+      <a class="mast-link" href="/digests">Newsletter</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap page-wrap">
+  <main class="page-main" id="main" tabindex="-1">
+<article class="guide-article">
+    <header class="publication-mast guide-article-mast">
+      <a class="publication-link" href="/blog">&larr; Engineering guides</a>
+      <h1 class="page-title">How Much RAM Do 10 Million Vectors Need? HNSW, Quantization and DiskANN</h1>
+      <div class="guide-byline">
+        <span>Innocent Ncube, based in Poland</span>
+        <div class="guide-meta">
+    <span class="guide-topic">RAG &amp; Data</span>
+    <time datetime="2026-07-14">Jul 14, 2026</time>
+    <span class="guide-read-time">3 min read</span>
+  </div>
+      </div>
+    </header>
+    <div class="guide-reading-layout">
+      <div class="guide-reading">
+        <details class="guide-toc guide-toc-mobile"><summary>On this page</summary><nav aria-label="On this page"><ul><li class="guide-toc-level-2"><a href="#guide-1-separate-the-vector-from-the-graph">1. Separate the vector from the graph</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-test-the-rebuild-against-the-host-limit">2. Test the rebuild against the host limit</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-compare-a-disk-backed-layout">3. Compare a disk-backed layout</a></li>
+<li class="guide-toc-level-2"><a href="#guide-capacity-checklist">Capacity checklist</a></li></ul></nav></details>
+        <aside class="guide-takeaway" aria-labelledby="guide-takeaway-title">
+          <h2 id="guide-takeaway-title">Key takeaway</h2>
+          <p>Build a per-replica memory budget for float32, int8 and binary vectors. Compare an in-memory graph with an SSD-backed index under a 32 GiB limit.</p>
+        </aside>
+        <div class="issue-body blog-body">
+<p>An index fits comfortably on a developer machine with one million rows. The production plan calls for ten million rows, two replicas and a rolling rebuild. The spreadsheet has a single line for vector memory. It misses the graph, the reranking copies and the hour when two versions have to coexist.</p>
+<p>Start with a per-host budget. A replica on a second machine improves availability, but its spare RAM cannot help the first machine load an oversized index.</p>
+<h2 id="guide-1-separate-the-vector-from-the-graph">1. Separate the vector from the graph <a class="guide-anchor" href="#guide-1-separate-the-vector-from-the-graph" aria-label="Link to 1. Separate the vector from the graph">#</a></h2>
+<p>Assume 10 million vectors, 768 dimensions and one complete copy per serving host. Use GiB throughout, dividing bytes by 1,073,741,824. A float32 row takes 3,072 bytes. An int8 row takes 768 bytes before scales. A one-bit code takes 96 bytes if packed.</p>
+<p>For an illustrative HNSW configuration with M = 32, allow 64 neighbour slots on the lowest layer at four bytes each. Budget another 64 bytes per row for upper levels, offsets and labels. That gives 320 bytes per row, or 2.98 GiB across the graph. The <a href="https://github.com/nmslib/hnswlib/blob/master/ALGO_PARAMS.md" rel="noopener">hnswlib parameter guide</a> gives a useful cross-check on link overhead. Inspect the actual implementation’s ID width and allocation strategy.</p>
+<div class="blog-table">
+<table>
+<thead>
+<tr><th>Representation</th><th>Vector GiB</th><th>Graph GiB</th><th>Combined GiB</th></tr>
+</thead>
+<tbody>
+<tr><td>Float32</td><td>28.61</td><td>2.98</td><td>31.59</td></tr>
+<tr><td>Int8</td><td>7.15</td><td>2.98</td><td>10.13</td></tr>
+<tr><td>Binary</td><td>0.89</td><td>2.98</td><td>3.87</td></tr>
+</tbody>
+</table>
+</div>
+<p>The binary row shrinks the raw vectors by 32×. The combined index shrinks by about 8.2×. Once codes get small, another 32 graph links per row would cost more than the entire binary payload.</p>
+<h2 id="guide-2-test-the-rebuild-against-the-host-limit">2. Test the rebuild against the host limit <a class="guide-anchor" href="#guide-2-test-the-rebuild-against-the-host-limit" aria-label="Link to 2. Test the rebuild against the host limit">#</a></h2>
+<p>On a 32 GiB host, reserve 6 GiB for the operating system, query buffers, filters and other services. Require the index to stay below 80% of the remaining 26 GiB, or 20.8 GiB.</p>
+<p>Float32 fails before traffic starts. Two copies of the int8 estimate consume 20.26 GiB. That leaves about 0.54 GiB for scales, allocation overhead and construction scratch space. One four-byte scale per row alone adds about 38 MiB per copy. Build on a separate host unless a measured peak fits.</p>
+<p>Keeping full-precision originals in memory for rescoring adds 28.61 GiB to either compressed configuration. If originals live on SSD, include the reads in your latency test.</p>
+<h2 id="guide-3-compare-a-disk-backed-layout">3. Compare a disk-backed layout <a class="guide-anchor" href="#guide-3-compare-a-disk-backed-layout" aria-label="Link to 3. Compare a disk-backed layout">#</a></h2>
+<p>For a <a href="https://github.com/microsoft/DiskANN" rel="noopener">DiskANN</a> deployment, sketch a different layout. Assume a 64-byte product-quantization code per point in RAM, a 4 GiB hot-node cache and 1 GiB of routing and lookup structures. That is roughly 5.60 GiB resident before working buffers. The full graph and vectors still need disk space.</p>
+<p>Suppose a cold query needs 40 independent 4 KiB reads. At 500 queries per second that is 20,000 reads per second, about 78 MiB/s. A drive can meet the bandwidth figure and still miss the deadline when reads depend on earlier graph hops. Measure queue depth and p99 with a cold cache.</p>
+<h2 id="guide-capacity-checklist">Capacity checklist <a class="guide-anchor" href="#guide-capacity-checklist" aria-label="Link to Capacity checklist">#</a></h2>
+<ul>
+<li><strong>Check recall.</strong> Compare recall at ten against exact neighbours for a held-out sample. Reject a smaller index if it misses the agreed floor after rescoring.</li>
+<li><strong>Measure process memory.</strong> Capture resident and file-backed pages after warm-up, during writes and at cutover. Avoid counting shared pages twice.</li>
+<li><strong>Size the failure case.</strong> Replay all traffic on one replica and repeat with a cold disk cache. Include metadata filters that force extra graph visits.</li>
+<li><strong>Plan the swap.</strong> Keep the old index available until the new one passes both memory and latency checks. Budget separately for build hosts and serving hosts.</li>
+</ul>
+        </div>
+
+        <section class="guide-resources" aria-label="Engineering resources">
+          <a href="/engine"><strong>Signal Engine</strong><span>Model the cost of your workload &rarr;</span></a>
+          <a href="/toolkit"><strong>Engineering Toolkit</strong><span>Download the decision checklists &rarr;</span></a>
+        </section>
+        <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
+    <h2 id="newsletterTitle">Friday Signal Briefing + free checklists</h2>
+    <p class="newsletter-note">Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.</p>
+    <form class="signup-form" data-signup-form data-source="newsletter_card" data-medium="blog" data-campaign="vector-index-ram-hnsw-diskann" data-loading-label="Sending…" data-success-message="You are in. Check your inbox to confirm the Friday Signal Briefing." action="/form/subscribe" method="post" novalidate>
+      <div class="signup-field">
+        <label class="visually-hidden" for="newsletterEmail">Work email</label>
+        <input id="newsletterEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required>
+      </div>
+      <input class="signup-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="utm_source" value="signaltechnews">
+      <input type="hidden" name="utm_medium" value="blog">
+      <input type="hidden" name="utm_campaign" value="vector-index-ram-hnsw-diskann">
+      <button type="submit">Subscribe free</button>
+      <p class="signup-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+        <nav class="page-actions issue-nav" aria-label="More guides">
+          <a class="publication-link" rel="prev" href="/blog/multi-step-agent-token-budget">&larr; Previous</a>
+        <a class="publication-link" href="/blog">All guides</a>
+        <a class="publication-link" rel="next" href="/blog/vllm-chunked-prefill-queue-limits">Next &rarr;</a>
+        </nav>
+      </div>
+      <nav class="guide-toc guide-toc-desktop" aria-label="On this page"><p class="publication-kicker">On this page</p><ul><li class="guide-toc-level-2"><a href="#guide-1-separate-the-vector-from-the-graph">1. Separate the vector from the graph</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-test-the-rebuild-against-the-host-limit">2. Test the rebuild against the host limit</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-compare-a-disk-backed-layout">3. Compare a disk-backed layout</a></li>
+<li class="guide-toc-level-2"><a href="#guide-capacity-checklist">Capacity checklist</a></li></ul></nav>
+    </div>
+  </article>
+  </main>
+
+  <footer>
+    <p class="footer-contact">Contact: <a data-contact-email href="mailto:desk@signaltechnews.com">desk@signaltechnews.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
+    <nav class="footer-legal" aria-label="Publication">
+      <a href="/feed">Live Feed</a>
+      <a href="/issues">Newsletter archive</a>
+      <a href="/blog">Guides</a>
+      <a href="/engine">Signal Engine</a>
+      <a href="/toolkit">Toolkit</a>
+      <a href="/about">About</a>
+      <a href="/editorial">Editorial</a>
+      <a href="/methodology">How we select</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/advertise">Sponsorships</a>
+    </nav>
+    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech · Friday Signal Briefing. All rights reserved.</p>
+  </footer>
+</div>
+
+<script src="/assets/site-chrome.js?v=18dabebf4b1a" defer></script>
+<script src="/assets/signup.js?v=95d16ef81248" defer></script>
+
+</body>
+</html>

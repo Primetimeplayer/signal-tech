@@ -73,6 +73,12 @@
         },
         {
           "@type": "BlogPosting",
+          "headline": "TPM vs. RPM: How to Divide an LLM Gateway Between Teams",
+          "url": "https://signaltechnews.com/blog/llm-gateway-tpm-rpm-admission",
+          "datePublished": "2026-12-16"
+        },
+        {
+          "@type": "BlogPosting",
           "headline": "Dependency Cooldowns: Wait a Few Days Before Adopting New Package Versions",
           "url": "https://signaltechnews.com/blog/dependency-cooldowns-cargo-npm-python",
           "datePublished": "2026-12-14"
@@ -139,6 +145,12 @@
         },
         {
           "@type": "BlogPosting",
+          "headline": "Serverless GPU Cold Starts: When to Keep One Replica Warm",
+          "url": "https://signaltechnews.com/blog/serverless-gpu-cold-start-warm-replica",
+          "datePublished": "2026-11-09"
+        },
+        {
+          "@type": "BlogPosting",
           "headline": "How to review AI agent pull requests without becoming the bottleneck",
           "url": "https://signaltechnews.com/blog/how-to-review-ai-agent-pull-requests",
           "datePublished": "2026-11-05"
@@ -148,6 +160,66 @@
           "headline": "Local vs cloud AI coding assistants: when to keep code on your machine",
           "url": "https://signaltechnews.com/blog/local-vs-cloud-ai-coding-assistants",
           "datePublished": "2026-11-05"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Incremental Embeddings: Update Changed Documents Without Rebuilding the Index",
+          "url": "https://signaltechnews.com/blog/incremental-embedding-pipeline-tombstones",
+          "datePublished": "2026-10-29"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Cascading Model Routers: How Much Traffic Can the Small Model Keep?",
+          "url": "https://signaltechnews.com/blog/cascading-model-router-escalation",
+          "datePublished": "2026-09-03"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Continuous Batching in vLLM: Fit Prefill Between Streaming Tokens",
+          "url": "https://signaltechnews.com/blog/vllm-chunked-prefill-queue-limits",
+          "datePublished": "2026-08-18"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "How Much RAM Do 10 Million Vectors Need? HNSW, Quantization and DiskANN",
+          "url": "https://signaltechnews.com/blog/vector-index-ram-hnsw-diskann",
+          "datePublished": "2026-07-14"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "How a Six-Step Agent Spends 50,000 Tokens",
+          "url": "https://signaltechnews.com/blog/multi-step-agent-token-budget",
+          "datePublished": "2026-06-09"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Speculative Decoding: How Many Draft Tokens Have to Survive?",
+          "url": "https://signaltechnews.com/blog/speculative-decoding-draft-models",
+          "datePublished": "2026-05-07"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "When Should a RAG Assistant Say It Cannot Answer?",
+          "url": "https://signaltechnews.com/blog/rag-abstention-evidence-threshold",
+          "datePublished": "2026-04-23"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "How Much Do Tool Schemas Add to an API Call?",
+          "url": "https://signaltechnews.com/blog/structured-outputs-tool-schema-overhead",
+          "datePublished": "2026-03-19"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Tensor Parallelism Across GPUs: When the Link Eats the Speedup",
+          "url": "https://signaltechnews.com/blog/tensor-parallel-gpu-interconnect",
+          "datePublished": "2026-02-12"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "When RAG Reads a Table Wrong: Keep the Units, Headers and Footnotes",
+          "url": "https://signaltechnews.com/blog/rag-table-extraction-units-provenance",
+          "datePublished": "2026-01-27"
         }
       ]
     }
@@ -205,7 +277,7 @@
       <h1 class="page-title">Engineering guides</h1>
       <p class="publication-dek">Worked examples and decision checklists for engineers running AI systems, infrastructure and developer tools.</p>
     </div>
-    <p class="guide-library-count"><strong>14</strong> published guides</p>
+    <p class="guide-library-count"><strong>26</strong> published guides</p>
   </header>
   <div class="guide-filters" data-guide-filters>
     <div class="guide-topics publication-pills" role="group" aria-label="Guide topics">
@@ -253,6 +325,16 @@
       <h2><a href="/blog/harden-github-actions-workflows">Hardening GitHub Actions Workflows: Pin Actions, Cut Token Permissions, Guard Secrets</a></h2>
       <p>Limit what CI jobs can write, verify the actions they run and keep untrusted event data and sensitive credentials out of generated scripts and logs.</p>
       <a class="publication-link guide-read" aria-label="Read Hardening GitHub Actions Workflows: Pin Actions, Cut Token Permissions, Guard Secrets" href="/blog/harden-github-actions-workflows">Read guide <span aria-hidden="true">&rarr;</span></a>
+    </article>
+<article class="guide-card" data-guide-topic="agents" data-guide-search="TPM vs. RPM: How to Divide an LLM Gateway Between Teams Build a two-limit admission policy for interactive and batch traffic. Calculate how many document jobs fit without taking the capacity reserved for live users. AI Agents &amp; APIs ai agents api quotas gateways developers">
+      <div class="guide-meta">
+    <span class="guide-topic">AI Agents &amp; APIs</span>
+    <time datetime="2026-12-16">Dec 16, 2026</time>
+    <span class="guide-read-time">3 min read</span>
+  </div>
+      <h2><a href="/blog/llm-gateway-tpm-rpm-admission">TPM vs. RPM: How to Divide an LLM Gateway Between Teams</a></h2>
+      <p>Build a two-limit admission policy for interactive and batch traffic. Calculate how many document jobs fit without taking the capacity reserved for live users.</p>
+      <a class="publication-link guide-read" aria-label="Read TPM vs. RPM: How to Divide an LLM Gateway Between Teams" href="/blog/llm-gateway-tpm-rpm-admission">Read guide <span aria-hidden="true">&rarr;</span></a>
     </article>
 <article class="guide-card" data-guide-topic="agents" data-guide-search="Dependency Cooldowns: Wait a Few Days Before Adopting New Package Versions Set a minimum release age for Cargo, Dependabot, pnpm and uv, keep an escape hatch for urgent fixes and review what each cooldown holds back. AI Agents &amp; APIs security supply-chain dependencies developers">
       <div class="guide-meta">
@@ -354,6 +436,16 @@
       <p>A practical checklist for tech leads to keep AI training and serving portable across NVIDIA GPUs, AMD GPUs, Google TPUs and AWS Trainium.</p>
       <a class="publication-link guide-read" aria-label="Read How to keep your AI stack portable across GPUs and TPUs: a practical checklist" href="/blog/ai-accelerator-portability-checklist">Read guide <span aria-hidden="true">&rarr;</span></a>
     </article>
+<article class="guide-card" data-guide-topic="compute" data-guide-search="Serverless GPU Cold Starts: When to Keep One Replica Warm Estimate the time to load 24 GB of weights, then use idle gaps and the cost of a late response to decide whether to pay for a warm GPU. Inference &amp; GPUs ai gpu serverless capacity developers">
+      <div class="guide-meta">
+    <span class="guide-topic">Inference &amp; GPUs</span>
+    <time datetime="2026-11-09">Nov 9, 2026</time>
+    <span class="guide-read-time">3 min read</span>
+  </div>
+      <h2><a href="/blog/serverless-gpu-cold-start-warm-replica">Serverless GPU Cold Starts: When to Keep One Replica Warm</a></h2>
+      <p>Estimate the time to load 24 GB of weights, then use idle gaps and the cost of a late response to decide whether to pay for a warm GPU.</p>
+      <a class="publication-link guide-read" aria-label="Read Serverless GPU Cold Starts: When to Keep One Replica Warm" href="/blog/serverless-gpu-cold-start-warm-replica">Read guide <span aria-hidden="true">&rarr;</span></a>
+    </article>
 <article class="guide-card" data-guide-topic="agents" data-guide-search="How to review AI agent pull requests without becoming the bottleneck Practical review for AI coding agent pull requests: a ten-minute first pass, the deeper checks worth your time, and which calls only a human should sign. AI Agents &amp; APIs ai agents code-review pull-requests developers">
       <div class="guide-meta">
     <span class="guide-topic">AI Agents &amp; APIs</span>
@@ -373,6 +465,106 @@
       <h2><a href="/blog/local-vs-cloud-ai-coding-assistants">Local vs cloud AI coding assistants: when to keep code on your machine</a></h2>
       <p>When a local AI coding assistant should keep code on your machine, and when a cloud assistant is still the better call for solo builders and small teams.</p>
       <a class="publication-link guide-read" aria-label="Read Local vs cloud AI coding assistants: when to keep code on your machine" href="/blog/local-vs-cloud-ai-coding-assistants">Read guide <span aria-hidden="true">&rarr;</span></a>
+    </article>
+<article class="guide-card" data-guide-topic="data" data-guide-search="Incremental Embeddings: Update Changed Documents Without Rebuilding the Index Use a content manifest to distinguish edits, moves and deletions. Calculate the embedding work avoided and set a cleanup threshold for obsolete vectors. RAG &amp; Data ai rag data pipelines embeddings developers">
+      <div class="guide-meta">
+    <span class="guide-topic">RAG &amp; Data</span>
+    <time datetime="2026-10-29">Oct 29, 2026</time>
+    <span class="guide-read-time">3 min read</span>
+  </div>
+      <h2><a href="/blog/incremental-embedding-pipeline-tombstones">Incremental Embeddings: Update Changed Documents Without Rebuilding the Index</a></h2>
+      <p>Use a content manifest to distinguish edits, moves and deletions. Calculate the embedding work avoided and set a cleanup threshold for obsolete vectors.</p>
+      <a class="publication-link guide-read" aria-label="Read Incremental Embeddings: Update Changed Documents Without Rebuilding the Index" href="/blog/incremental-embedding-pipeline-tombstones">Read guide <span aria-hidden="true">&rarr;</span></a>
+    </article>
+<article class="guide-card" data-guide-topic="agents" data-guide-search="Cascading Model Routers: How Much Traffic Can the Small Model Keep? Route 80% of easy cases to a cheaper model, then check the expensive mistakes, slow escalations and worst customer queues before expanding coverage. AI Agents &amp; APIs ai agents routing evaluation developers">
+      <div class="guide-meta">
+    <span class="guide-topic">AI Agents &amp; APIs</span>
+    <time datetime="2026-09-03">Sep 3, 2026</time>
+    <span class="guide-read-time">3 min read</span>
+  </div>
+      <h2><a href="/blog/cascading-model-router-escalation">Cascading Model Routers: How Much Traffic Can the Small Model Keep?</a></h2>
+      <p>Route 80% of easy cases to a cheaper model, then check the expensive mistakes, slow escalations and worst customer queues before expanding coverage.</p>
+      <a class="publication-link guide-read" aria-label="Read Cascading Model Routers: How Much Traffic Can the Small Model Keep?" href="/blog/cascading-model-router-escalation">Read guide <span aria-hidden="true">&rarr;</span></a>
+    </article>
+<article class="guide-card" data-guide-topic="compute" data-guide-search="Continuous Batching in vLLM: Fit Prefill Between Streaming Tokens Turn a 600 ms first-token target and a 45 ms streaming gap into a prefill budget, a queue limit and a load test for long prompts. Inference &amp; GPUs ai inference vllm scheduling developers">
+      <div class="guide-meta">
+    <span class="guide-topic">Inference &amp; GPUs</span>
+    <time datetime="2026-08-18">Aug 18, 2026</time>
+    <span class="guide-read-time">3 min read</span>
+  </div>
+      <h2><a href="/blog/vllm-chunked-prefill-queue-limits">Continuous Batching in vLLM: Fit Prefill Between Streaming Tokens</a></h2>
+      <p>Turn a 600 ms first-token target and a 45 ms streaming gap into a prefill budget, a queue limit and a load test for long prompts.</p>
+      <a class="publication-link guide-read" aria-label="Read Continuous Batching in vLLM: Fit Prefill Between Streaming Tokens" href="/blog/vllm-chunked-prefill-queue-limits">Read guide <span aria-hidden="true">&rarr;</span></a>
+    </article>
+<article class="guide-card" data-guide-topic="data" data-guide-search="How Much RAM Do 10 Million Vectors Need? HNSW, Quantization and DiskANN Build a per-replica memory budget for float32, int8 and binary vectors. Compare an in-memory graph with an SSD-backed index under a 32 GiB limit. RAG &amp; Data ai rag vector databases hnsw diskann developers">
+      <div class="guide-meta">
+    <span class="guide-topic">RAG &amp; Data</span>
+    <time datetime="2026-07-14">Jul 14, 2026</time>
+    <span class="guide-read-time">3 min read</span>
+  </div>
+      <h2><a href="/blog/vector-index-ram-hnsw-diskann">How Much RAM Do 10 Million Vectors Need? HNSW, Quantization and DiskANN</a></h2>
+      <p>Build a per-replica memory budget for float32, int8 and binary vectors. Compare an in-memory graph with an SSD-backed index under a 32 GiB limit.</p>
+      <a class="publication-link guide-read" aria-label="Read How Much RAM Do 10 Million Vectors Need? HNSW, Quantization and DiskANN" href="/blog/vector-index-ram-hnsw-diskann">Read guide <span aria-hidden="true">&rarr;</span></a>
+    </article>
+<article class="guide-card" data-guide-topic="agents" data-guide-search="How a Six-Step Agent Spends 50,000 Tokens Trace the same tool output through six model calls and put a hard spend limit in front of the next call, including parallel branches. AI Agents &amp; APIs ai agents token budgets orchestration developers">
+      <div class="guide-meta">
+    <span class="guide-topic">AI Agents &amp; APIs</span>
+    <time datetime="2026-06-09">Jun 9, 2026</time>
+    <span class="guide-read-time">3 min read</span>
+  </div>
+      <h2><a href="/blog/multi-step-agent-token-budget">How a Six-Step Agent Spends 50,000 Tokens</a></h2>
+      <p>Trace the same tool output through six model calls and put a hard spend limit in front of the next call, including parallel branches.</p>
+      <a class="publication-link guide-read" aria-label="Read How a Six-Step Agent Spends 50,000 Tokens" href="/blog/multi-step-agent-token-budget">Read guide <span aria-hidden="true">&rarr;</span></a>
+    </article>
+<article class="guide-card" data-guide-topic="compute" data-guide-search="Speculative Decoding: How Many Draft Tokens Have to Survive? Calculate the useful tokens per verification pass, include the draft model’s cost and find the batch size where ordinary decoding catches up. Inference &amp; GPUs ai inference speculative decoding latency developers">
+      <div class="guide-meta">
+    <span class="guide-topic">Inference &amp; GPUs</span>
+    <time datetime="2026-05-07">May 7, 2026</time>
+    <span class="guide-read-time">3 min read</span>
+  </div>
+      <h2><a href="/blog/speculative-decoding-draft-models">Speculative Decoding: How Many Draft Tokens Have to Survive?</a></h2>
+      <p>Calculate the useful tokens per verification pass, include the draft model’s cost and find the batch size where ordinary decoding catches up.</p>
+      <a class="publication-link guide-read" aria-label="Read Speculative Decoding: How Many Draft Tokens Have to Survive?" href="/blog/speculative-decoding-draft-models">Read guide <span aria-hidden="true">&rarr;</span></a>
+    </article>
+<article class="guide-card" data-guide-topic="data" data-guide-search="When Should a RAG Assistant Say It Cannot Answer? Choose an evidence threshold using the cost of a wrong answer and a handoff. Measure coverage, false answers and the cases hidden by a good average. RAG &amp; Data ai rag evidence calibration developers">
+      <div class="guide-meta">
+    <span class="guide-topic">RAG &amp; Data</span>
+    <time datetime="2026-04-23">Apr 23, 2026</time>
+    <span class="guide-read-time">3 min read</span>
+  </div>
+      <h2><a href="/blog/rag-abstention-evidence-threshold">When Should a RAG Assistant Say It Cannot Answer?</a></h2>
+      <p>Choose an evidence threshold using the cost of a wrong answer and a handoff. Measure coverage, false answers and the cases hidden by a good average.</p>
+      <a class="publication-link guide-read" aria-label="Read When Should a RAG Assistant Say It Cannot Answer?" href="/blog/rag-abstention-evidence-threshold">Read guide <span aria-hidden="true">&rarr;</span></a>
+    </article>
+<article class="guide-card" data-guide-topic="agents" data-guide-search="How Much Do Tool Schemas Add to an API Call? Measure the input cost of a large tool catalogue, separate grammar setup from decoding time and set a minimum recall target for tool selection. AI Agents &amp; APIs ai agents structured outputs tools developers">
+      <div class="guide-meta">
+    <span class="guide-topic">AI Agents &amp; APIs</span>
+    <time datetime="2026-03-19">Mar 19, 2026</time>
+    <span class="guide-read-time">3 min read</span>
+  </div>
+      <h2><a href="/blog/structured-outputs-tool-schema-overhead">How Much Do Tool Schemas Add to an API Call?</a></h2>
+      <p>Measure the input cost of a large tool catalogue, separate grammar setup from decoding time and set a minimum recall target for tool selection.</p>
+      <a class="publication-link guide-read" aria-label="Read How Much Do Tool Schemas Add to an API Call?" href="/blog/structured-outputs-tool-schema-overhead">Read guide <span aria-hidden="true">&rarr;</span></a>
+    </article>
+<article class="guide-card" data-guide-topic="compute" data-guide-search="Tensor Parallelism Across GPUs: When the Link Eats the Speedup Work out how much time a two-GPU decoder can spend exchanging activations before a single GPU wins. Then price the alternative of two independent replicas. Inference &amp; GPUs ai gpu tensor parallelism networking developers">
+      <div class="guide-meta">
+    <span class="guide-topic">Inference &amp; GPUs</span>
+    <time datetime="2026-02-12">Feb 12, 2026</time>
+    <span class="guide-read-time">3 min read</span>
+  </div>
+      <h2><a href="/blog/tensor-parallel-gpu-interconnect">Tensor Parallelism Across GPUs: When the Link Eats the Speedup</a></h2>
+      <p>Work out how much time a two-GPU decoder can spend exchanging activations before a single GPU wins. Then price the alternative of two independent replicas.</p>
+      <a class="publication-link guide-read" aria-label="Read Tensor Parallelism Across GPUs: When the Link Eats the Speedup" href="/blog/tensor-parallel-gpu-interconnect">Read guide <span aria-hidden="true">&rarr;</span></a>
+    </article>
+<article class="guide-card" data-guide-topic="data" data-guide-search="When RAG Reads a Table Wrong: Keep the Units, Headers and Footnotes Turn a multi-page pricing table into evidence a model can quote. Test the joins that turn a correct number into a wrong invoice. RAG &amp; Data ai rag tables document extraction developers">
+      <div class="guide-meta">
+    <span class="guide-topic">RAG &amp; Data</span>
+    <time datetime="2026-01-27">Jan 27, 2026</time>
+    <span class="guide-read-time">3 min read</span>
+  </div>
+      <h2><a href="/blog/rag-table-extraction-units-provenance">When RAG Reads a Table Wrong: Keep the Units, Headers and Footnotes</a></h2>
+      <p>Turn a multi-page pricing table into evidence a model can quote. Test the joins that turn a correct number into a wrong invoice.</p>
+      <a class="publication-link guide-read" aria-label="Read When RAG Reads a Table Wrong: Keep the Units, Headers and Footnotes" href="/blog/rag-table-extraction-units-provenance">Read guide <span aria-hidden="true">&rarr;</span></a>
     </article>
   </section>
   <p class="guide-empty" data-guide-empty hidden>No guides match your search.</p>

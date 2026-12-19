@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>
+  // Apply the saved theme before first paint (same key and default as home).
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('signal-theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<title>Tensor Parallelism Across GPUs: When the Link Eats the Speedup — Friday Signal Briefing · Signal Tech</title>
+<script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;75d9d356b58a40e4b3f300a3970a1902&quot;,&quot;spa&quot;:false}"></script>
+<meta name="description" content="Work out how much time a two-GPU decoder can spend exchanging activations before a single GPU wins. Then price the alternative of two independent replicas.">
+<meta name="author" content="Signal Tech">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://signaltechnews.com/blog/tensor-parallel-gpu-interconnect">
+<link rel="alternate" type="application/rss+xml" title="Friday Signal Briefing · Signal Tech: issues, digests and guides" href="https://signaltechnews.com/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Friday Signal Briefing · Signal Tech">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Tensor Parallelism Across GPUs: When the Link Eats the Speedup — Friday Signal Briefing · Signal Tech">
+<meta property="og:description" content="Work out how much time a two-GPU decoder can spend exchanging activations before a single GPU wins. Then price the alternative of two independent replicas.">
+<meta property="og:url" content="https://signaltechnews.com/blog/tensor-parallel-gpu-interconnect">
+<meta property="og:image" content="https://signaltechnews.com/assets/og-blog.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SignalTechNews">
+<meta name="twitter:title" content="Tensor Parallelism Across GPUs: When the Link Eats the Speedup — Friday Signal Briefing · Signal Tech">
+<meta name="twitter:description" content="Work out how much time a two-GPU decoder can spend exchanging activations before a single GPU wins. Then price the alternative of two independent replicas.">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/og-blog.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://signaltechnews.com/#organization",
+      "name": "Signal Tech",
+      "url": "https://signaltechnews.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://signaltechnews.com/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://x.com/SignalTechNews",
+        "https://www.linkedin.com/company/signaltechnews",
+        "https://dailysignaltech.beehiiv.com"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://signaltechnews.com/blog/tensor-parallel-gpu-interconnect#article",
+      "headline": "Tensor Parallelism Across GPUs: When the Link Eats the Speedup",
+      "description": "Work out how much time a two-GPU decoder can spend exchanging activations before a single GPU wins. Then price the alternative of two independent replicas.",
+      "datePublished": "2026-02-12",
+      "dateModified": "2026-02-12",
+      "inLanguage": "en-GB",
+      "url": "https://signaltechnews.com/blog/tensor-parallel-gpu-interconnect",
+      "image": "https://signaltechnews.com/assets/og-blog.png",
+      "articleSection": "Inference & GPUs",
+      "keywords": "ai, gpu, tensor parallelism, networking, developers",
+      "author": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://signaltechnews.com/blog#page",
+        "url": "https://signaltechnews.com/blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://signaltechnews.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://signaltechnews.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tensor Parallelism Across GPUs: When the Link Eats the Speedup",
+          "item": "https://signaltechnews.com/blog/tensor-parallel-gpu-interconnect"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/assets/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=3">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<link rel="manifest" href="/site.webmanifest?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/home.css?v=5">
+<link rel="stylesheet" href="/assets/pages.css?v=2">
+<link rel="stylesheet" href="/assets/masthead.css?v=3">
+<link rel="stylesheet" href="/assets/signup.css?v=2">
+<link rel="stylesheet" href="/assets/signup.css?v=9da4733ea162">
+<link rel="stylesheet" href="/assets/story-cards.css?v=26b02110de58">
+<link rel="stylesheet" href="/assets/publication.css?v=0c8f8b1af9b4">
+</head>
+<body class="site-page blog-post publication-page">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="mast site-mast">
+  <div class="mast-inner">
+    <a href="/" class="wordmark" aria-label="Signal Tech home">
+      <svg class="wordmark-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Signal Tech">
+        <rect x="3" y="15" width="4" height="9" rx="2" fill="currentColor" fill-opacity="0.45"/>
+        <rect x="9.5" y="10" width="4" height="14" rx="2" fill="currentColor" fill-opacity="0.75"/>
+        <rect x="16" y="5" width="4" height="19" rx="2" fill="currentColor"/>
+        <circle cx="24" cy="7" r="2.25" fill="#10B981"/>
+      </svg>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="mast-link" href="/feed">Live Feed</a>
+      <a class="mast-link" href="/blog" aria-current="location">Guides</a>
+      <a class="mast-link" href="/engine">Signal Engine</a>
+      <a class="mast-link" href="/digests">Newsletter</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap page-wrap">
+  <main class="page-main" id="main" tabindex="-1">
+<article class="guide-article">
+    <header class="publication-mast guide-article-mast">
+      <a class="publication-link" href="/blog">&larr; Engineering guides</a>
+      <h1 class="page-title">Tensor Parallelism Across GPUs: When the Link Eats the Speedup</h1>
+      <div class="guide-byline">
+        <span>Innocent Ncube, based in Poland</span>
+        <div class="guide-meta">
+    <span class="guide-topic">Inference &amp; GPUs</span>
+    <time datetime="2026-02-12">Feb 12, 2026</time>
+    <span class="guide-read-time">3 min read</span>
+  </div>
+      </div>
+    </header>
+    <div class="guide-reading-layout">
+      <div class="guide-reading">
+        <details class="guide-toc guide-toc-mobile"><summary>On this page</summary><nav aria-label="On this page"><ul><li class="guide-toc-level-2"><a href="#guide-1-count-the-exchanges-in-one-decoding-step">1. Count the exchanges in one decoding step</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-find-the-slowest-link-you-can-afford">2. Find the slowest link you can afford</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-compare-the-work-you-could-have-done-separately">3. Compare the work you could have done separately</a></li>
+<li class="guide-toc-level-2"><a href="#guide-placement-checklist">Placement checklist</a></li></ul></nav></details>
+        <aside class="guide-takeaway" aria-labelledby="guide-takeaway-title">
+          <h2 id="guide-takeaway-title">Key takeaway</h2>
+          <p>Work out how much time a two-GPU decoder can spend exchanging activations before a single GPU wins. Then price the alternative of two independent replicas.</p>
+        </aside>
+        <div class="issue-body blog-body">
+<p>A team moves a decoder from one GPU to two. The matrix multiplies finish earlier. The next token still arrives late. On the trace, a short collective appears between almost every pair of compute kernels. There are enough of them to use up the entire saving.</p>
+<p>Should you split the model across both devices or put a copy on each? Start with a checkpoint that fits on one device at your target context length. If it only fits when split, the useful comparison is between two different placements of the same pair.</p>
+<h2 id="guide-1-count-the-exchanges-in-one-decoding-step">1. Count the exchanges in one decoding step <a class="guide-anchor" href="#guide-1-count-the-exchanges-in-one-decoding-step" aria-label="Link to 1. Count the exchanges in one decoding step">#</a></h2>
+<p>Take a 48-layer transformer with a hidden width of 6,144. Assume the runtime uses two all-reduces per layer, one after attention and one after the feed-forward block. That gives you 96 collective calls per step. Check that count in a trace. Fused kernels and different partitioning schemes can change it.</p>
+<p>With 16 active sequences each producing one token, the activation tensor for one call contains 16 × 6,144 values. At two bytes per value that is 196,608 bytes, or 192 KiB.</p>
+<p>For a two-rank ring all-reduce, each rank sends half a tensor during reduce-scatter and half during all-gather. Each GPU sends 18 MiB across the 96 calls and receives the same amount. Use measured one-way throughput for the send calculation if both directions operate at once. The <a href="https://github.com/NVIDIA/nccl-tests/blob/master/doc/PERFORMANCE.md" rel="noopener">NCCL tests bandwidth notes</a> explain the distinction between algorithm and bus bandwidth.</p>
+<h2 id="guide-2-find-the-slowest-link-you-can-afford">2. Find the slowest link you can afford <a class="guide-anchor" href="#guide-2-find-the-slowest-link-you-can-afford" aria-label="Link to 2. Find the slowest link you can afford">#</a></h2>
+<p>Suppose a single GPU takes 8.4 ms per step. With two GPUs, the compute portion takes 5.9 ms. You have 2.5 ms left for communication before the pair loses its advantage.</p>
+<p>For a first estimate assume no overlap and 12 microseconds of fixed overhead per collective, including both phases. That costs 1.152 ms before the payload moves. The remaining 1.348 ms has to carry 18,874,368 bytes. You need about 14 GB/s of effective payload bandwidth.</p>
+<div class="blog-table">
+<table>
+<thead>
+<tr><th>Effective rate</th><th>Payload time</th><th>Total step</th></tr>
+</thead>
+<tbody>
+<tr><td>10 GB/s</td><td>1.89 ms</td><td>8.94 ms</td></tr>
+<tr><td>25 GB/s</td><td>0.75 ms</td><td>7.81 ms</td></tr>
+<tr><td>100 GB/s</td><td>0.19 ms</td><td>7.24 ms</td></tr>
+</tbody>
+</table>
+</div>
+<p>At 25 GB/s you save about 0.59 ms. A placement that adds just 7 microseconds of startup per call costs another 0.672 ms. Two hosts with the same device names can land on opposite sides of the decision.</p>
+<h2 id="guide-3-compare-the-work-you-could-have-done-separately">3. Compare the work you could have done separately <a class="guide-anchor" href="#guide-3-compare-the-work-you-could-have-done-separately" aria-label="Link to 3. Compare the work you could have done separately">#</a></h2>
+<p>At 16 sequences per replica the single GPU produces roughly 1,905 tokens per second. Two busy replicas give about 3,810. The split pair at the same batch size delivers about 2,049. It buys a shorter step for one batch at a substantial cost in aggregate capacity.</p>
+<p>That comparison changes if the split frees enough memory to run a larger batch. Repeat the trace at the new batch size. Doubling the batch also doubles the payload in this example. Keep the same arrival trace and output lengths when comparing completed requests.</p>
+<h2 id="guide-placement-checklist">Placement checklist <a class="guide-anchor" href="#guide-placement-checklist" aria-label="Link to Placement checklist">#</a></h2>
+<ul>
+<li><strong>Topology.</strong> Record device IDs, peer access and the actual path between the allocated GPUs. Repeat after rescheduling the job.</li>
+<li><strong>Small messages.</strong> Measure startup and payload separately at the message sizes in the trace. A large-buffer bandwidth result misses most of the calls that matter here.</li>
+<li><strong>Overlap.</strong> Count only the communication that delays the next dependent kernel. Avoid charging twice for time already included in the compute measurement.</li>
+<li><strong>Release.</strong> Keep two replicas if both meet the token deadline and they finish more requests per paid hour. Reserve the faster link for the route that needs it.</li>
+</ul>
+        </div>
+
+        <section class="guide-resources" aria-label="Engineering resources">
+          <a href="/engine"><strong>Signal Engine</strong><span>Model the cost of your workload &rarr;</span></a>
+          <a href="/toolkit"><strong>Engineering Toolkit</strong><span>Download the decision checklists &rarr;</span></a>
+        </section>
+        <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
+    <h2 id="newsletterTitle">Friday Signal Briefing + free checklists</h2>
+    <p class="newsletter-note">Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.</p>
+    <form class="signup-form" data-signup-form data-source="newsletter_card" data-medium="blog" data-campaign="tensor-parallel-gpu-interconnect" data-loading-label="Sending…" data-success-message="You are in. Check your inbox to confirm the Friday Signal Briefing." action="/form/subscribe" method="post" novalidate>
+      <div class="signup-field">
+        <label class="visually-hidden" for="newsletterEmail">Work email</label>
+        <input id="newsletterEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required>
+      </div>
+      <input class="signup-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="utm_source" value="signaltechnews">
+      <input type="hidden" name="utm_medium" value="blog">
+      <input type="hidden" name="utm_campaign" value="tensor-parallel-gpu-interconnect">
+      <button type="submit">Subscribe free</button>
+      <p class="signup-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+        <nav class="page-actions issue-nav" aria-label="More guides">
+          <a class="publication-link" rel="prev" href="/blog/rag-table-extraction-units-provenance">&larr; Previous</a>
+        <a class="publication-link" href="/blog">All guides</a>
+        <a class="publication-link" rel="next" href="/blog/structured-outputs-tool-schema-overhead">Next &rarr;</a>
+        </nav>
+      </div>
+      <nav class="guide-toc guide-toc-desktop" aria-label="On this page"><p class="publication-kicker">On this page</p><ul><li class="guide-toc-level-2"><a href="#guide-1-count-the-exchanges-in-one-decoding-step">1. Count the exchanges in one decoding step</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-find-the-slowest-link-you-can-afford">2. Find the slowest link you can afford</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-compare-the-work-you-could-have-done-separately">3. Compare the work you could have done separately</a></li>
+<li class="guide-toc-level-2"><a href="#guide-placement-checklist">Placement checklist</a></li></ul></nav>
+    </div>
+  </article>
+  </main>
+
+  <footer>
+    <p class="footer-contact">Contact: <a data-contact-email href="mailto:desk@signaltechnews.com">desk@signaltechnews.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
+    <nav class="footer-legal" aria-label="Publication">
+      <a href="/feed">Live Feed</a>
+      <a href="/issues">Newsletter archive</a>
+      <a href="/blog">Guides</a>
+      <a href="/engine">Signal Engine</a>
+      <a href="/toolkit">Toolkit</a>
+      <a href="/about">About</a>
+      <a href="/editorial">Editorial</a>
+      <a href="/methodology">How we select</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/advertise">Sponsorships</a>
+    </nav>
+    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech · Friday Signal Briefing. All rights reserved.</p>
+  </footer>
+</div>
+
+<script src="/assets/site-chrome.js?v=18dabebf4b1a" defer></script>
+<script src="/assets/signup.js?v=95d16ef81248" defer></script>
+
+</body>
+</html>

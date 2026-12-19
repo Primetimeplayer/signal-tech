@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>
+  // Apply the saved theme before first paint (same key and default as home).
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('signal-theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<title>When Should a RAG Assistant Say It Cannot Answer? — Friday Signal Briefing · Signal Tech</title>
+<script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;75d9d356b58a40e4b3f300a3970a1902&quot;,&quot;spa&quot;:false}"></script>
+<meta name="description" content="Choose an evidence threshold using the cost of a wrong answer and a handoff. Measure coverage, false answers and the cases hidden by a good average.">
+<meta name="author" content="Signal Tech">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://signaltechnews.com/blog/rag-abstention-evidence-threshold">
+<link rel="alternate" type="application/rss+xml" title="Friday Signal Briefing · Signal Tech: issues, digests and guides" href="https://signaltechnews.com/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Friday Signal Briefing · Signal Tech">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="When Should a RAG Assistant Say It Cannot Answer? — Friday Signal Briefing · Signal Tech">
+<meta property="og:description" content="Choose an evidence threshold using the cost of a wrong answer and a handoff. Measure coverage, false answers and the cases hidden by a good average.">
+<meta property="og:url" content="https://signaltechnews.com/blog/rag-abstention-evidence-threshold">
+<meta property="og:image" content="https://signaltechnews.com/assets/og-blog.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SignalTechNews">
+<meta name="twitter:title" content="When Should a RAG Assistant Say It Cannot Answer? — Friday Signal Briefing · Signal Tech">
+<meta name="twitter:description" content="Choose an evidence threshold using the cost of a wrong answer and a handoff. Measure coverage, false answers and the cases hidden by a good average.">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/og-blog.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://signaltechnews.com/#organization",
+      "name": "Signal Tech",
+      "url": "https://signaltechnews.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://signaltechnews.com/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://x.com/SignalTechNews",
+        "https://www.linkedin.com/company/signaltechnews",
+        "https://dailysignaltech.beehiiv.com"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://signaltechnews.com/blog/rag-abstention-evidence-threshold#article",
+      "headline": "When Should a RAG Assistant Say It Cannot Answer?",
+      "description": "Choose an evidence threshold using the cost of a wrong answer and a handoff. Measure coverage, false answers and the cases hidden by a good average.",
+      "datePublished": "2026-04-23",
+      "dateModified": "2026-04-23",
+      "inLanguage": "en-GB",
+      "url": "https://signaltechnews.com/blog/rag-abstention-evidence-threshold",
+      "image": "https://signaltechnews.com/assets/og-blog.png",
+      "articleSection": "RAG & Data",
+      "keywords": "ai, rag, evidence, calibration, developers",
+      "author": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://signaltechnews.com/blog#page",
+        "url": "https://signaltechnews.com/blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://signaltechnews.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://signaltechnews.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "When Should a RAG Assistant Say It Cannot Answer?",
+          "item": "https://signaltechnews.com/blog/rag-abstention-evidence-threshold"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/assets/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=3">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<link rel="manifest" href="/site.webmanifest?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/home.css?v=5">
+<link rel="stylesheet" href="/assets/pages.css?v=2">
+<link rel="stylesheet" href="/assets/masthead.css?v=3">
+<link rel="stylesheet" href="/assets/signup.css?v=2">
+<link rel="stylesheet" href="/assets/signup.css?v=9da4733ea162">
+<link rel="stylesheet" href="/assets/story-cards.css?v=26b02110de58">
+<link rel="stylesheet" href="/assets/publication.css?v=0c8f8b1af9b4">
+</head>
+<body class="site-page blog-post publication-page">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="mast site-mast">
+  <div class="mast-inner">
+    <a href="/" class="wordmark" aria-label="Signal Tech home">
+      <svg class="wordmark-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Signal Tech">
+        <rect x="3" y="15" width="4" height="9" rx="2" fill="currentColor" fill-opacity="0.45"/>
+        <rect x="9.5" y="10" width="4" height="14" rx="2" fill="currentColor" fill-opacity="0.75"/>
+        <rect x="16" y="5" width="4" height="19" rx="2" fill="currentColor"/>
+        <circle cx="24" cy="7" r="2.25" fill="#10B981"/>
+      </svg>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="mast-link" href="/feed">Live Feed</a>
+      <a class="mast-link" href="/blog" aria-current="location">Guides</a>
+      <a class="mast-link" href="/engine">Signal Engine</a>
+      <a class="mast-link" href="/digests">Newsletter</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap page-wrap">
+  <main class="page-main" id="main" tabindex="-1">
+<article class="guide-article">
+    <header class="publication-mast guide-article-mast">
+      <a class="publication-link" href="/blog">&larr; Engineering guides</a>
+      <h1 class="page-title">When Should a RAG Assistant Say It Cannot Answer?</h1>
+      <div class="guide-byline">
+        <span>Innocent Ncube, based in Poland</span>
+        <div class="guide-meta">
+    <span class="guide-topic">RAG &amp; Data</span>
+    <time datetime="2026-04-23">Apr 23, 2026</time>
+    <span class="guide-read-time">3 min read</span>
+  </div>
+      </div>
+    </header>
+    <div class="guide-reading-layout">
+      <div class="guide-reading">
+        <details class="guide-toc guide-toc-mobile"><summary>On this page</summary><nav aria-label="On this page"><ul><li class="guide-toc-level-2"><a href="#guide-1-label-the-evidence-before-scoring-the-answer">1. Label the evidence before scoring the answer</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-price-three-cutoffs-on-the-same-questions">2. Price three cutoffs on the same questions</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-test-what-changes-the-decision">3. Test what changes the decision</a></li>
+<li class="guide-toc-level-2"><a href="#guide-rollout-checklist">Rollout checklist</a></li></ul></nav></details>
+        <aside class="guide-takeaway" aria-labelledby="guide-takeaway-title">
+          <h2 id="guide-takeaway-title">Key takeaway</h2>
+          <p>Choose an evidence threshold using the cost of a wrong answer and a handoff. Measure coverage, false answers and the cases hidden by a good average.</p>
+        </aside>
+        <div class="issue-body blog-body">
+<p>A support bot can always find a cancellation policy. The hard question is whether it found the policy that applies to this customer’s plan on the date they signed. The nearest page might be accurate, current and completely irrelevant to a grandfathered contract.</p>
+<p>Give the system three possible actions. It can answer from evidence, ask for a missing fact or pass the case to a person. Each action needs its own success measure.</p>
+<h2 id="guide-1-label-the-evidence-before-scoring-the-answer">1. Label the evidence before scoring the answer <a class="guide-anchor" href="#guide-1-label-the-evidence-before-scoring-the-answer" aria-label="Link to 1. Label the evidence before scoring the answer">#</a></h2>
+<p>Take 1,000 representative questions and freeze the document revisions available at the time of each question. Have reviewers mark which source and passage would justify an answer. Include cases where the right outcome is “no applicable policy”.</p>
+<p>Separate missing customer details from missing documentation. If the customer can supply a plan name, a clarification may resolve the case. Asking for a plan name again will achieve nothing when the contract itself is absent.</p>
+<p>For the worked example, assume all useful clarifications have already been collected. A verifier scores how well the evidence supports the proposed answer. The score orders candidates. A score of 0.8 carries no promise of an 80% chance of being right.</p>
+<h2 id="guide-2-price-three-cutoffs-on-the-same-questions">2. Price three cutoffs on the same questions <a class="guide-anchor" href="#guide-2-price-three-cutoffs-on-the-same-questions" aria-label="Link to 2. Price three cutoffs on the same questions">#</a></h2>
+<p>Suppose a handoff costs $4 and a wrong automated answer costs $80 including follow-up work. Correct automated answers have negligible incremental cost here. Charge every answered question with unsupported material as a failure, even if the answer happens to be true.</p>
+<div class="blog-table">
+<table>
+<thead>
+<tr><th>Minimum score</th><th>Answered</th><th>Wrong</th><th>Handed off</th><th>Total loss</th></tr>
+</thead>
+<tbody>
+<tr><td>0.60</td><td>900</td><td>45</td><td>100</td><td>$4,000</td></tr>
+<tr><td>0.75</td><td>780</td><td>12</td><td>220</td><td>$1,840</td></tr>
+<tr><td>0.90</td><td>600</td><td>3</td><td>400</td><td>$1,840</td></tr>
+</tbody>
+</table>
+</div>
+<p>The last two rows tie. Moving from 0.90 to 0.75 saves 180 handoffs worth $720 and adds nine errors worth $720. That band has a 5% error rate, exactly the break-even point of $4 / $80.</p>
+<p>Now apply a separate reliability requirement. If fewer than 1% of automated answers may be wrong, the middle row fails at 12 / 780 = 1.54%. The strict row comes in at 0.5%, with only three observed failures. Its approximate 95% Wilson upper bound is 1.46%. Collect more evidence before treating the sample result as a guarantee.</p>
+<h2 id="guide-3-test-what-changes-the-decision">3. Test what changes the decision <a class="guide-anchor" href="#guide-3-test-what-changes-the-decision" aria-label="Link to 3. Test what changes the decision">#</a></h2>
+<p>If a refund mistake costs $400, the economic limit falls to 1%. A documentation lookup with a $20 correction cost can tolerate a higher error rate on cost grounds. Set explicit policy limits for each route before optimising coverage.</p>
+<p>Some evidence should fail regardless of score. A policy from the wrong jurisdiction or a page published after the requested effective date cannot authorise the answer. Check those fields before invoking the verifier. Save the reason for each refusal so the documentation team can distinguish missing pages from a scoring problem.</p>
+<h2 id="guide-rollout-checklist">Rollout checklist <a class="guide-anchor" href="#guide-rollout-checklist" aria-label="Link to Rollout checklist">#</a></h2>
+<ul>
+<li><strong>Hold out a later week.</strong> Choose the threshold on the earlier sample and freeze it. Recheck after a corpus or verifier change.</li>
+<li><strong>Inspect both denominators.</strong> Report errors per automated answer and the fraction of all questions answered. A bot can improve the first number by refusing almost everything.</li>
+<li><strong>Audit the boundary.</strong> Sample accepted and rejected cases just either side of the cutoff. Look for an entire product family missing from the evidence.</li>
+<li><strong>Check staffing.</strong> The strict policy sends 400 cases per thousand to a person. Confirm the queue can absorb them before switching traffic.</li>
+</ul>
+        </div>
+
+        <section class="guide-resources" aria-label="Engineering resources">
+          <a href="/engine"><strong>Signal Engine</strong><span>Model the cost of your workload &rarr;</span></a>
+          <a href="/toolkit"><strong>Engineering Toolkit</strong><span>Download the decision checklists &rarr;</span></a>
+        </section>
+        <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
+    <h2 id="newsletterTitle">Friday Signal Briefing + free checklists</h2>
+    <p class="newsletter-note">Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.</p>
+    <form class="signup-form" data-signup-form data-source="newsletter_card" data-medium="blog" data-campaign="rag-abstention-evidence-threshold" data-loading-label="Sending…" data-success-message="You are in. Check your inbox to confirm the Friday Signal Briefing." action="/form/subscribe" method="post" novalidate>
+      <div class="signup-field">
+        <label class="visually-hidden" for="newsletterEmail">Work email</label>
+        <input id="newsletterEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required>
+      </div>
+      <input class="signup-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="utm_source" value="signaltechnews">
+      <input type="hidden" name="utm_medium" value="blog">
+      <input type="hidden" name="utm_campaign" value="rag-abstention-evidence-threshold">
+      <button type="submit">Subscribe free</button>
+      <p class="signup-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+        <nav class="page-actions issue-nav" aria-label="More guides">
+          <a class="publication-link" rel="prev" href="/blog/structured-outputs-tool-schema-overhead">&larr; Previous</a>
+        <a class="publication-link" href="/blog">All guides</a>
+        <a class="publication-link" rel="next" href="/blog/speculative-decoding-draft-models">Next &rarr;</a>
+        </nav>
+      </div>
+      <nav class="guide-toc guide-toc-desktop" aria-label="On this page"><p class="publication-kicker">On this page</p><ul><li class="guide-toc-level-2"><a href="#guide-1-label-the-evidence-before-scoring-the-answer">1. Label the evidence before scoring the answer</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-price-three-cutoffs-on-the-same-questions">2. Price three cutoffs on the same questions</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-test-what-changes-the-decision">3. Test what changes the decision</a></li>
+<li class="guide-toc-level-2"><a href="#guide-rollout-checklist">Rollout checklist</a></li></ul></nav>
+    </div>
+  </article>
+  </main>
+
+  <footer>
+    <p class="footer-contact">Contact: <a data-contact-email href="mailto:desk@signaltechnews.com">desk@signaltechnews.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
+    <nav class="footer-legal" aria-label="Publication">
+      <a href="/feed">Live Feed</a>
+      <a href="/issues">Newsletter archive</a>
+      <a href="/blog">Guides</a>
+      <a href="/engine">Signal Engine</a>
+      <a href="/toolkit">Toolkit</a>
+      <a href="/about">About</a>
+      <a href="/editorial">Editorial</a>
+      <a href="/methodology">How we select</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/advertise">Sponsorships</a>
+    </nav>
+    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech · Friday Signal Briefing. All rights reserved.</p>
+  </footer>
+</div>
+
+<script src="/assets/site-chrome.js?v=18dabebf4b1a" defer></script>
+<script src="/assets/signup.js?v=95d16ef81248" defer></script>
+
+</body>
+</html>

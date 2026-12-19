@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>
+  // Apply the saved theme before first paint (same key and default as home).
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('signal-theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<title>When RAG Reads a Table Wrong: Keep the Units, Headers and Footnotes — Friday Signal Briefing · Signal Tech</title>
+<script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;75d9d356b58a40e4b3f300a3970a1902&quot;,&quot;spa&quot;:false}"></script>
+<meta name="description" content="Turn a multi-page pricing table into evidence a model can quote. Test the joins that turn a correct number into a wrong invoice.">
+<meta name="author" content="Signal Tech">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://signaltechnews.com/blog/rag-table-extraction-units-provenance">
+<link rel="alternate" type="application/rss+xml" title="Friday Signal Briefing · Signal Tech: issues, digests and guides" href="https://signaltechnews.com/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Friday Signal Briefing · Signal Tech">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="When RAG Reads a Table Wrong: Keep the Units, Headers and Footnotes — Friday Signal Briefing · Signal Tech">
+<meta property="og:description" content="Turn a multi-page pricing table into evidence a model can quote. Test the joins that turn a correct number into a wrong invoice.">
+<meta property="og:url" content="https://signaltechnews.com/blog/rag-table-extraction-units-provenance">
+<meta property="og:image" content="https://signaltechnews.com/assets/og-blog.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SignalTechNews">
+<meta name="twitter:title" content="When RAG Reads a Table Wrong: Keep the Units, Headers and Footnotes — Friday Signal Briefing · Signal Tech">
+<meta name="twitter:description" content="Turn a multi-page pricing table into evidence a model can quote. Test the joins that turn a correct number into a wrong invoice.">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/og-blog.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://signaltechnews.com/#organization",
+      "name": "Signal Tech",
+      "url": "https://signaltechnews.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://signaltechnews.com/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://x.com/SignalTechNews",
+        "https://www.linkedin.com/company/signaltechnews",
+        "https://dailysignaltech.beehiiv.com"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://signaltechnews.com/blog/rag-table-extraction-units-provenance#article",
+      "headline": "When RAG Reads a Table Wrong: Keep the Units, Headers and Footnotes",
+      "description": "Turn a multi-page pricing table into evidence a model can quote. Test the joins that turn a correct number into a wrong invoice.",
+      "datePublished": "2026-01-27",
+      "dateModified": "2026-01-27",
+      "inLanguage": "en-GB",
+      "url": "https://signaltechnews.com/blog/rag-table-extraction-units-provenance",
+      "image": "https://signaltechnews.com/assets/og-blog.png",
+      "articleSection": "RAG & Data",
+      "keywords": "ai, rag, tables, document extraction, developers",
+      "author": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://signaltechnews.com/blog#page",
+        "url": "https://signaltechnews.com/blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://signaltechnews.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://signaltechnews.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "When RAG Reads a Table Wrong: Keep the Units, Headers and Footnotes",
+          "item": "https://signaltechnews.com/blog/rag-table-extraction-units-provenance"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/assets/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=3">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<link rel="manifest" href="/site.webmanifest?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/home.css?v=5">
+<link rel="stylesheet" href="/assets/pages.css?v=2">
+<link rel="stylesheet" href="/assets/masthead.css?v=3">
+<link rel="stylesheet" href="/assets/signup.css?v=2">
+<link rel="stylesheet" href="/assets/signup.css?v=9da4733ea162">
+<link rel="stylesheet" href="/assets/story-cards.css?v=26b02110de58">
+<link rel="stylesheet" href="/assets/publication.css?v=0c8f8b1af9b4">
+</head>
+<body class="site-page blog-post publication-page">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="mast site-mast">
+  <div class="mast-inner">
+    <a href="/" class="wordmark" aria-label="Signal Tech home">
+      <svg class="wordmark-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Signal Tech">
+        <rect x="3" y="15" width="4" height="9" rx="2" fill="currentColor" fill-opacity="0.45"/>
+        <rect x="9.5" y="10" width="4" height="14" rx="2" fill="currentColor" fill-opacity="0.75"/>
+        <rect x="16" y="5" width="4" height="19" rx="2" fill="currentColor"/>
+        <circle cx="24" cy="7" r="2.25" fill="#10B981"/>
+      </svg>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="mast-link" href="/feed">Live Feed</a>
+      <a class="mast-link" href="/blog" aria-current="location">Guides</a>
+      <a class="mast-link" href="/engine">Signal Engine</a>
+      <a class="mast-link" href="/digests">Newsletter</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap page-wrap">
+  <main class="page-main" id="main" tabindex="-1">
+<article class="guide-article">
+    <header class="publication-mast guide-article-mast">
+      <a class="publication-link" href="/blog">&larr; Engineering guides</a>
+      <h1 class="page-title">When RAG Reads a Table Wrong: Keep the Units, Headers and Footnotes</h1>
+      <div class="guide-byline">
+        <span>Innocent Ncube, based in Poland</span>
+        <div class="guide-meta">
+    <span class="guide-topic">RAG &amp; Data</span>
+    <time datetime="2026-01-27">Jan 27, 2026</time>
+    <span class="guide-read-time">3 min read</span>
+  </div>
+      </div>
+    </header>
+    <div class="guide-reading-layout">
+      <div class="guide-reading">
+        <details class="guide-toc guide-toc-mobile"><summary>On this page</summary><nav aria-label="On this page"><ul><li class="guide-toc-level-2"><a href="#guide-1-write-down-what-makes-a-cell-meaningful">1. Write down what makes a cell meaningful</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-carry-the-relationships-through-extraction">2. Carry the relationships through extraction</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-decide-which-tables-need-review">3. Decide which tables need review</a></li>
+<li class="guide-toc-level-2"><a href="#guide-extraction-checklist">Extraction checklist</a></li></ul></nav></details>
+        <aside class="guide-takeaway" aria-labelledby="guide-takeaway-title">
+          <h2 id="guide-takeaway-title">Key takeaway</h2>
+          <p>Turn a multi-page pricing table into evidence a model can quote. Test the joins that turn a correct number into a wrong invoice.</p>
+        </aside>
+        <div class="issue-body blog-body">
+<p>A customer asks what 250,000 operations cost in the European region. The assistant finds the right PDF, cites the right page and quotes the right cell. Its estimate is still a thousand times too high.</p>
+<p>The cell says $0.08. The words “per 1,000 operations” sit in a merged header on the previous page. The parser extracted the amount and lost the denominator. A better search result would deliver exactly the same mistake.</p>
+<h2 id="guide-1-write-down-what-makes-a-cell-meaningful">1. Write down what makes a cell meaningful <a class="guide-anchor" href="#guide-1-write-down-what-makes-a-cell-meaningful" aria-label="Link to 1. Write down what makes a cell meaningful">#</a></h2>
+<p>Take a fictional price sheet. The first page groups two columns under “USD per 1,000 operations”. Page two repeats the region names and rates. A note below the table says the first 50,000 operations each month are free across all regions.</p>
+<div class="blog-table">
+<table>
+<thead>
+<tr><th>Region</th><th>Standard</th><th>Priority</th></tr>
+</thead>
+<tbody>
+<tr><td>Europe</td><td>0.08</td><td>0.12</td></tr>
+<tr><td>US</td><td>0.06</td><td>0.10</td></tr>
+</tbody>
+</table>
+</div>
+<p>For an account with its entire allowance left, the standard European charge is (250,000 − 50,000) / 1,000 × $0.08 = $16. If the account already used the allowance in the US, it owes $20. Lose the denominator on the first calculation and the estimate jumps to $16,000.</p>
+<p>The right answer depends on account state as well as document structure. If that state is unavailable, quote both cases and ask for the remaining allowance. Never let the generator silently assign the full allowance to each region.</p>
+<h2 id="guide-2-carry-the-relationships-through-extraction">2. Carry the relationships through extraction <a class="guide-anchor" href="#guide-2-carry-the-relationships-through-extraction" aria-label="Link to 2. Carry the relationships through extraction">#</a></h2>
+<p>Start with the table ID, document revision and page number. For each value, preserve the complete column path, row label, unit, currency, billing interval and applicable note IDs. Store the printed string alongside the parsed number. A dash, an empty cell and a zero can mean three different things.</p>
+<p>Use a rule for continuation pages. Require the same table identifier, compatible column positions and matching subheaders before inheriting a unit from the preceding page. If a new caption appears or the columns change order, stop and flag the table. The <a href="https://docs.aws.amazon.com/textract/latest/dg/how-it-works-tables.html" rel="noopener">Amazon Textract table model</a> shows how a parser can expose merged cells, titles and footers.</p>
+<p>For the European row, return a short evidence record containing the rate and denominator. Attach page coordinates for the cell, the header and the allowance note. A reviewer should be able to reproduce the calculation without scrolling through the full PDF.</p>
+<h2 id="guide-3-decide-which-tables-need-review">3. Decide which tables need review <a class="guide-anchor" href="#guide-3-decide-which-tables-need-review" aria-label="Link to 3. Decide which tables need review">#</a></h2>
+<p>Suppose 400 tables arrive each month. Reviewing one costs four minutes at $45 an hour, or $3. An incorrect published rate costs an average of $150 to investigate and correct. If review catches 80% of those mistakes, it pays for itself above a predicted error rate of 3 / (150 × 0.8) = 2.5%.</p>
+<p>In a labelled sample, 9 of 100 split tables fail and 2 of 300 single-page tables fail. Start by reviewing split tables and sampling the rest. Treat a missing unit as a hard stop even when the average error rate looks low.</p>
+<h2 id="guide-extraction-checklist">Extraction checklist <a class="guide-anchor" href="#guide-extraction-checklist" aria-label="Link to Extraction checklist">#</a></h2>
+<ul>
+<li><strong>Make fixtures.</strong> Include a repeated header, a reordered column, a footnote spanning two pages and a decimal comma.</li>
+<li><strong>Test the calculation.</strong> Assert the rate, unit and final invoice for both allowance states. A citation match alone cannot pass this test.</li>
+<li><strong>Trace the answer.</strong> Open every evidence link against the exact document revision and verify the highlighted cell and note.</li>
+<li><strong>Gate publication.</strong> Quarantine ambiguous rows. Keep the last verified revision visible with its effective date until a reviewer resolves the change.</li>
+</ul>
+        </div>
+
+        <section class="guide-resources" aria-label="Engineering resources">
+          <a href="/engine"><strong>Signal Engine</strong><span>Model the cost of your workload &rarr;</span></a>
+          <a href="/toolkit"><strong>Engineering Toolkit</strong><span>Download the decision checklists &rarr;</span></a>
+        </section>
+        <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
+    <h2 id="newsletterTitle">Friday Signal Briefing + free checklists</h2>
+    <p class="newsletter-note">Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.</p>
+    <form class="signup-form" data-signup-form data-source="newsletter_card" data-medium="blog" data-campaign="rag-table-extraction-units-provenance" data-loading-label="Sending…" data-success-message="You are in. Check your inbox to confirm the Friday Signal Briefing." action="/form/subscribe" method="post" novalidate>
+      <div class="signup-field">
+        <label class="visually-hidden" for="newsletterEmail">Work email</label>
+        <input id="newsletterEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required>
+      </div>
+      <input class="signup-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="utm_source" value="signaltechnews">
+      <input type="hidden" name="utm_medium" value="blog">
+      <input type="hidden" name="utm_campaign" value="rag-table-extraction-units-provenance">
+      <button type="submit">Subscribe free</button>
+      <p class="signup-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+        <nav class="page-actions issue-nav" aria-label="More guides">
+          <a class="publication-link" href="/blog">All guides</a>
+        <a class="publication-link" rel="next" href="/blog/tensor-parallel-gpu-interconnect">Next &rarr;</a>
+        </nav>
+      </div>
+      <nav class="guide-toc guide-toc-desktop" aria-label="On this page"><p class="publication-kicker">On this page</p><ul><li class="guide-toc-level-2"><a href="#guide-1-write-down-what-makes-a-cell-meaningful">1. Write down what makes a cell meaningful</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-carry-the-relationships-through-extraction">2. Carry the relationships through extraction</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-decide-which-tables-need-review">3. Decide which tables need review</a></li>
+<li class="guide-toc-level-2"><a href="#guide-extraction-checklist">Extraction checklist</a></li></ul></nav>
+    </div>
+  </article>
+  </main>
+
+  <footer>
+    <p class="footer-contact">Contact: <a data-contact-email href="mailto:desk@signaltechnews.com">desk@signaltechnews.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
+    <nav class="footer-legal" aria-label="Publication">
+      <a href="/feed">Live Feed</a>
+      <a href="/issues">Newsletter archive</a>
+      <a href="/blog">Guides</a>
+      <a href="/engine">Signal Engine</a>
+      <a href="/toolkit">Toolkit</a>
+      <a href="/about">About</a>
+      <a href="/editorial">Editorial</a>
+      <a href="/methodology">How we select</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/advertise">Sponsorships</a>
+    </nav>
+    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech · Friday Signal Briefing. All rights reserved.</p>
+  </footer>
+</div>
+
+<script src="/assets/site-chrome.js?v=18dabebf4b1a" defer></script>
+<script src="/assets/signup.js?v=95d16ef81248" defer></script>
+
+</body>
+</html>

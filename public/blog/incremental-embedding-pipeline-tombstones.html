@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>
+  // Apply the saved theme before first paint (same key and default as home).
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('signal-theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<title>Incremental Embeddings: Update Changed Documents Without Rebuilding the Index — Friday Signal Briefing · Signal Tech</title>
+<script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;75d9d356b58a40e4b3f300a3970a1902&quot;,&quot;spa&quot;:false}"></script>
+<meta name="description" content="Use a content manifest to distinguish edits, moves and deletions. Calculate the embedding work avoided and set a cleanup threshold for obsolete vectors.">
+<meta name="author" content="Signal Tech">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://signaltechnews.com/blog/incremental-embedding-pipeline-tombstones">
+<link rel="alternate" type="application/rss+xml" title="Friday Signal Briefing · Signal Tech: issues, digests and guides" href="https://signaltechnews.com/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Friday Signal Briefing · Signal Tech">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Incremental Embeddings: Update Changed Documents Without Rebuilding the Index — Friday Signal Briefing · Signal Tech">
+<meta property="og:description" content="Use a content manifest to distinguish edits, moves and deletions. Calculate the embedding work avoided and set a cleanup threshold for obsolete vectors.">
+<meta property="og:url" content="https://signaltechnews.com/blog/incremental-embedding-pipeline-tombstones">
+<meta property="og:image" content="https://signaltechnews.com/assets/og-blog.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SignalTechNews">
+<meta name="twitter:title" content="Incremental Embeddings: Update Changed Documents Without Rebuilding the Index — Friday Signal Briefing · Signal Tech">
+<meta name="twitter:description" content="Use a content manifest to distinguish edits, moves and deletions. Calculate the embedding work avoided and set a cleanup threshold for obsolete vectors.">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/og-blog.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://signaltechnews.com/#organization",
+      "name": "Signal Tech",
+      "url": "https://signaltechnews.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://signaltechnews.com/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://x.com/SignalTechNews",
+        "https://www.linkedin.com/company/signaltechnews",
+        "https://dailysignaltech.beehiiv.com"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://signaltechnews.com/blog/incremental-embedding-pipeline-tombstones#article",
+      "headline": "Incremental Embeddings: Update Changed Documents Without Rebuilding the Index",
+      "description": "Use a content manifest to distinguish edits, moves and deletions. Calculate the embedding work avoided and set a cleanup threshold for obsolete vectors.",
+      "datePublished": "2026-10-29",
+      "dateModified": "2026-10-29",
+      "inLanguage": "en-GB",
+      "url": "https://signaltechnews.com/blog/incremental-embedding-pipeline-tombstones",
+      "image": "https://signaltechnews.com/assets/og-blog.png",
+      "articleSection": "RAG & Data",
+      "keywords": "ai, rag, data pipelines, embeddings, developers",
+      "author": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://signaltechnews.com/blog#page",
+        "url": "https://signaltechnews.com/blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://signaltechnews.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://signaltechnews.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Incremental Embeddings: Update Changed Documents Without Rebuilding the Index",
+          "item": "https://signaltechnews.com/blog/incremental-embedding-pipeline-tombstones"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/assets/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=3">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<link rel="manifest" href="/site.webmanifest?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/home.css?v=5">
+<link rel="stylesheet" href="/assets/pages.css?v=2">
+<link rel="stylesheet" href="/assets/masthead.css?v=3">
+<link rel="stylesheet" href="/assets/signup.css?v=2">
+<link rel="stylesheet" href="/assets/signup.css?v=9da4733ea162">
+<link rel="stylesheet" href="/assets/story-cards.css?v=26b02110de58">
+<link rel="stylesheet" href="/assets/publication.css?v=0c8f8b1af9b4">
+</head>
+<body class="site-page blog-post publication-page">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="mast site-mast">
+  <div class="mast-inner">
+    <a href="/" class="wordmark" aria-label="Signal Tech home">
+      <svg class="wordmark-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Signal Tech">
+        <rect x="3" y="15" width="4" height="9" rx="2" fill="currentColor" fill-opacity="0.45"/>
+        <rect x="9.5" y="10" width="4" height="14" rx="2" fill="currentColor" fill-opacity="0.75"/>
+        <rect x="16" y="5" width="4" height="19" rx="2" fill="currentColor"/>
+        <circle cx="24" cy="7" r="2.25" fill="#10B981"/>
+      </svg>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="mast-link" href="/feed">Live Feed</a>
+      <a class="mast-link" href="/blog" aria-current="location">Guides</a>
+      <a class="mast-link" href="/engine">Signal Engine</a>
+      <a class="mast-link" href="/digests">Newsletter</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap page-wrap">
+  <main class="page-main" id="main" tabindex="-1">
+<article class="guide-article">
+    <header class="publication-mast guide-article-mast">
+      <a class="publication-link" href="/blog">&larr; Engineering guides</a>
+      <h1 class="page-title">Incremental Embeddings: Update Changed Documents Without Rebuilding the Index</h1>
+      <div class="guide-byline">
+        <span>Innocent Ncube, based in Poland</span>
+        <div class="guide-meta">
+    <span class="guide-topic">RAG &amp; Data</span>
+    <time datetime="2026-10-29">Oct 29, 2026</time>
+    <span class="guide-read-time">3 min read</span>
+  </div>
+      </div>
+    </header>
+    <div class="guide-reading-layout">
+      <div class="guide-reading">
+        <details class="guide-toc guide-toc-mobile"><summary>On this page</summary><nav aria-label="On this page"><ul><li class="guide-toc-level-2"><a href="#guide-1-give-identity-and-content-different-jobs">1. Give identity and content different jobs</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-price-a-day-of-changes">2. Price a day of changes</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-publish-changes-without-reviving-old-text">3. Publish changes without reviving old text</a></li>
+<li class="guide-toc-level-2"><a href="#guide-pipeline-checklist">Pipeline checklist</a></li></ul></nav></details>
+        <aside class="guide-takeaway" aria-labelledby="guide-takeaway-title">
+          <h2 id="guide-takeaway-title">Key takeaway</h2>
+          <p>Use a content manifest to distinguish edits, moves and deletions. Calculate the embedding work avoided and set a cleanup threshold for obsolete vectors.</p>
+        </aside>
+        <div class="issue-body blog-body">
+<p>A documentation export rewrites every file’s modification time each night. A job that trusts timestamps embeds the whole site again. A job that skips everything it has seen before keeps serving the page the legal team removed on Monday.</p>
+<p>The useful unit of work is a change between two complete source snapshots. Keep a manifest that explains which piece of text each live vector represents and which readers can see it.</p>
+<h2 id="guide-1-give-identity-and-content-different-jobs">1. Give identity and content different jobs <a class="guide-anchor" href="#guide-1-give-identity-and-content-different-jobs" aria-label="Link to 1. Give identity and content different jobs">#</a></h2>
+<p>Use a stable source ID and a section identifier for the logical record. Store the current revision, access policy, location and the fingerprint of the exact text sent to the embedding model. Include the model revision and preprocessing version in the embedding key.</p>
+<p>A page move can change the citation URL without changing the model input. A title edit changes the input if you prepend the title to every passage. A permission change may require an immediate visibility update with zero embedding calls.</p>
+<p>For example, the installation section of document 847 moves from one path to another. Its source ID and text stay the same. Update the URL in the manifest and verify the citation. If a heading changes above the section, compare the rendered embedding input before deciding to reuse the vector.</p>
+<h2 id="guide-2-price-a-day-of-changes">2. Price a day of changes <a class="guide-anchor" href="#guide-2-price-a-day-of-changes" aria-label="Link to 2. Price a day of changes">#</a></h2>
+<p>Suppose the index contains two million passages averaging 400 tokens each. A full pass embeds 800 million tokens. A complete nightly comparison produces these mutually exclusive changes.</p>
+<div class="blog-table">
+<table>
+<thead>
+<tr><th>Change</th><th>Passages</th><th>New embeddings</th></tr>
+</thead>
+<tbody>
+<tr><td>Text edited</td><td>24,000</td><td>24,000</td></tr>
+<tr><td>Added</td><td>8,000</td><td>8,000</td></tr>
+<tr><td>Moved or relabelled</td><td>15,000</td><td>0</td></tr>
+<tr><td>Deleted</td><td>6,000</td><td>0</td></tr>
+</tbody>
+</table>
+</div>
+<p>The new embedding workload is 32,000 × 400 = 12.8 million tokens, or 1.6% of a full pass. At an illustrative $0.10 per million tokens, the embedding charge falls from $80 to $1.28 per run. At 20,000 tokens per second, the model stage takes about 10 minutes 40 seconds instead of 11 hours 7 minutes. Snapshot reads, parsing and writes still take time.</p>
+<h2 id="guide-3-publish-changes-without-reviving-old-text">3. Publish changes without reviving old text <a class="guide-anchor" href="#guide-3-publish-changes-without-reviving-old-text" aria-label="Link to 3. Publish changes without reviving old text">#</a></h2>
+<p>Write replacements under a new generation ID. Validate the expected record count and sample retrieval before switching the active manifest. A delayed worker must check the generation before publishing. Otherwise an old import can overwrite a newer correction.</p>
+<p>Record a tombstone for a retired vector and exclude it from serving immediately. Physical removal may happen later. Apply revocations independently of the generation switch so a rollback cannot restore access to a withdrawn document.</p>
+<p>The example retires 24,000 old versions and 6,000 deletions per day. With no cleanup, after eight days there are 240,000 retired slots out of 2,256,000 allocated, or 10.6%. At seven days the fraction is about 9.4%. If a load test shows p95 deteriorating above 10%, schedule cleanup before day eight. Use actual slot counts if the engine reuses deleted space.</p>
+<h2 id="guide-pipeline-checklist">Pipeline checklist <a class="guide-anchor" href="#guide-pipeline-checklist" aria-label="Link to Pipeline checklist">#</a></h2>
+<ul>
+<li><strong>Check completeness.</strong> Require the source snapshot’s completion marker before inferring deletions. A failed page of an export must never become a mass removal.</li>
+<li><strong>Replay a batch.</strong> Run the same generation twice. Confirm the second pass creates no additional vectors and leaves the active count unchanged.</li>
+<li><strong>Test removal.</strong> Delete a known page and query it before compaction, after compaction and after a rollback. Check cached answers as well as direct search.</li>
+<li><strong>Track lag.</strong> Alert on the oldest unapplied change and the retired fraction. A model revision needs a separate migration budget even when every source document is unchanged.</li>
+</ul>
+        </div>
+
+        <section class="guide-resources" aria-label="Engineering resources">
+          <a href="/engine"><strong>Signal Engine</strong><span>Model the cost of your workload &rarr;</span></a>
+          <a href="/toolkit"><strong>Engineering Toolkit</strong><span>Download the decision checklists &rarr;</span></a>
+        </section>
+        <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
+    <h2 id="newsletterTitle">Friday Signal Briefing + free checklists</h2>
+    <p class="newsletter-note">Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.</p>
+    <form class="signup-form" data-signup-form data-source="newsletter_card" data-medium="blog" data-campaign="incremental-embedding-pipeline-tombstones" data-loading-label="Sending…" data-success-message="You are in. Check your inbox to confirm the Friday Signal Briefing." action="/form/subscribe" method="post" novalidate>
+      <div class="signup-field">
+        <label class="visually-hidden" for="newsletterEmail">Work email</label>
+        <input id="newsletterEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required>
+      </div>
+      <input class="signup-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="utm_source" value="signaltechnews">
+      <input type="hidden" name="utm_medium" value="blog">
+      <input type="hidden" name="utm_campaign" value="incremental-embedding-pipeline-tombstones">
+      <button type="submit">Subscribe free</button>
+      <p class="signup-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+        <nav class="page-actions issue-nav" aria-label="More guides">
+          <a class="publication-link" rel="prev" href="/blog/cascading-model-router-escalation">&larr; Previous</a>
+        <a class="publication-link" href="/blog">All guides</a>
+        <a class="publication-link" rel="next" href="/blog/local-vs-cloud-ai-coding-assistants">Next &rarr;</a>
+        </nav>
+      </div>
+      <nav class="guide-toc guide-toc-desktop" aria-label="On this page"><p class="publication-kicker">On this page</p><ul><li class="guide-toc-level-2"><a href="#guide-1-give-identity-and-content-different-jobs">1. Give identity and content different jobs</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-price-a-day-of-changes">2. Price a day of changes</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-publish-changes-without-reviving-old-text">3. Publish changes without reviving old text</a></li>
+<li class="guide-toc-level-2"><a href="#guide-pipeline-checklist">Pipeline checklist</a></li></ul></nav>
+    </div>
+  </article>
+  </main>
+
+  <footer>
+    <p class="footer-contact">Contact: <a data-contact-email href="mailto:desk@signaltechnews.com">desk@signaltechnews.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
+    <nav class="footer-legal" aria-label="Publication">
+      <a href="/feed">Live Feed</a>
+      <a href="/issues">Newsletter archive</a>
+      <a href="/blog">Guides</a>
+      <a href="/engine">Signal Engine</a>
+      <a href="/toolkit">Toolkit</a>
+      <a href="/about">About</a>
+      <a href="/editorial">Editorial</a>
+      <a href="/methodology">How we select</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/advertise">Sponsorships</a>
+    </nav>
+    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech · Friday Signal Briefing. All rights reserved.</p>
+  </footer>
+</div>
+
+<script src="/assets/site-chrome.js?v=18dabebf4b1a" defer></script>
+<script src="/assets/signup.js?v=95d16ef81248" defer></script>
+
+</body>
+</html>

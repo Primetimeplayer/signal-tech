@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>
+  // Apply the saved theme before first paint (same key and default as home).
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('signal-theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<title>How Much Do Tool Schemas Add to an API Call? — Friday Signal Briefing · Signal Tech</title>
+<script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;75d9d356b58a40e4b3f300a3970a1902&quot;,&quot;spa&quot;:false}"></script>
+<meta name="description" content="Measure the input cost of a large tool catalogue, separate grammar setup from decoding time and set a minimum recall target for tool selection.">
+<meta name="author" content="Signal Tech">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://signaltechnews.com/blog/structured-outputs-tool-schema-overhead">
+<link rel="alternate" type="application/rss+xml" title="Friday Signal Briefing · Signal Tech: issues, digests and guides" href="https://signaltechnews.com/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Friday Signal Briefing · Signal Tech">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="How Much Do Tool Schemas Add to an API Call? — Friday Signal Briefing · Signal Tech">
+<meta property="og:description" content="Measure the input cost of a large tool catalogue, separate grammar setup from decoding time and set a minimum recall target for tool selection.">
+<meta property="og:url" content="https://signaltechnews.com/blog/structured-outputs-tool-schema-overhead">
+<meta property="og:image" content="https://signaltechnews.com/assets/og-blog.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SignalTechNews">
+<meta name="twitter:title" content="How Much Do Tool Schemas Add to an API Call? — Friday Signal Briefing · Signal Tech">
+<meta name="twitter:description" content="Measure the input cost of a large tool catalogue, separate grammar setup from decoding time and set a minimum recall target for tool selection.">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/og-blog.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://signaltechnews.com/#organization",
+      "name": "Signal Tech",
+      "url": "https://signaltechnews.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://signaltechnews.com/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://x.com/SignalTechNews",
+        "https://www.linkedin.com/company/signaltechnews",
+        "https://dailysignaltech.beehiiv.com"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://signaltechnews.com/blog/structured-outputs-tool-schema-overhead#article",
+      "headline": "How Much Do Tool Schemas Add to an API Call?",
+      "description": "Measure the input cost of a large tool catalogue, separate grammar setup from decoding time and set a minimum recall target for tool selection.",
+      "datePublished": "2026-03-19",
+      "dateModified": "2026-03-19",
+      "inLanguage": "en-GB",
+      "url": "https://signaltechnews.com/blog/structured-outputs-tool-schema-overhead",
+      "image": "https://signaltechnews.com/assets/og-blog.png",
+      "articleSection": "AI Agents & APIs",
+      "keywords": "ai, agents, structured outputs, tools, developers",
+      "author": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://signaltechnews.com/blog#page",
+        "url": "https://signaltechnews.com/blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://signaltechnews.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://signaltechnews.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How Much Do Tool Schemas Add to an API Call?",
+          "item": "https://signaltechnews.com/blog/structured-outputs-tool-schema-overhead"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/assets/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=3">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<link rel="manifest" href="/site.webmanifest?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/home.css?v=5">
+<link rel="stylesheet" href="/assets/pages.css?v=2">
+<link rel="stylesheet" href="/assets/masthead.css?v=3">
+<link rel="stylesheet" href="/assets/signup.css?v=2">
+<link rel="stylesheet" href="/assets/signup.css?v=9da4733ea162">
+<link rel="stylesheet" href="/assets/story-cards.css?v=26b02110de58">
+<link rel="stylesheet" href="/assets/publication.css?v=0c8f8b1af9b4">
+</head>
+<body class="site-page blog-post publication-page">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="mast site-mast">
+  <div class="mast-inner">
+    <a href="/" class="wordmark" aria-label="Signal Tech home">
+      <svg class="wordmark-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Signal Tech">
+        <rect x="3" y="15" width="4" height="9" rx="2" fill="currentColor" fill-opacity="0.45"/>
+        <rect x="9.5" y="10" width="4" height="14" rx="2" fill="currentColor" fill-opacity="0.75"/>
+        <rect x="16" y="5" width="4" height="19" rx="2" fill="currentColor"/>
+        <circle cx="24" cy="7" r="2.25" fill="#10B981"/>
+      </svg>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="mast-link" href="/feed">Live Feed</a>
+      <a class="mast-link" href="/blog" aria-current="location">Guides</a>
+      <a class="mast-link" href="/engine">Signal Engine</a>
+      <a class="mast-link" href="/digests">Newsletter</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap page-wrap">
+  <main class="page-main" id="main" tabindex="-1">
+<article class="guide-article">
+    <header class="publication-mast guide-article-mast">
+      <a class="publication-link" href="/blog">&larr; Engineering guides</a>
+      <h1 class="page-title">How Much Do Tool Schemas Add to an API Call?</h1>
+      <div class="guide-byline">
+        <span>Innocent Ncube, based in Poland</span>
+        <div class="guide-meta">
+    <span class="guide-topic">AI Agents &amp; APIs</span>
+    <time datetime="2026-03-19">Mar 19, 2026</time>
+    <span class="guide-read-time">3 min read</span>
+  </div>
+      </div>
+    </header>
+    <div class="guide-reading-layout">
+      <div class="guide-reading">
+        <details class="guide-toc guide-toc-mobile"><summary>On this page</summary><nav aria-label="On this page"><ul><li class="guide-toc-level-2"><a href="#guide-1-measure-the-billable-difference">1. Measure the billable difference</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-split-the-latency-measurement-in-two">2. Split the latency measurement in two</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-put-a-price-on-a-missing-tool">3. Put a price on a missing tool</a></li>
+<li class="guide-toc-level-2"><a href="#guide-schema-review-checklist">Schema review checklist</a></li></ul></nav></details>
+        <aside class="guide-takeaway" aria-labelledby="guide-takeaway-title">
+          <h2 id="guide-takeaway-title">Key takeaway</h2>
+          <p>Measure the input cost of a large tool catalogue, separate grammar setup from decoding time and set a minimum recall target for tool selection.</p>
+        </aside>
+        <div class="issue-body blog-body">
+<p>The support assistant needs an order number and a delivery date. Before it can ask for either, it receives the definitions of 32 tools, including several for invoicing and inventory. The customer typed nine words. The request meter says several thousand tokens.</p>
+<p>A schema has two separate costs. The model may have to read it on each call. The serving system may also have to prepare a grammar and enforce it while generating arguments. Reducing one cost can make the other worse.</p>
+<h2 id="guide-1-measure-the-billable-difference">1. Measure the billable difference <a class="guide-anchor" href="#guide-1-measure-the-billable-difference" aria-label="Link to 1. Measure the billable difference">#</a></h2>
+<p>Send a fixed conversation to a test endpoint with tool execution disabled. Record input usage with no tools, then with the full catalogue. Keep system instructions, output format and model version identical. Use provider-reported usage because a local count of the JSON misses wrappers the service adds.</p>
+<p>Suppose the base request is 1,180 tokens. Adding 32 definitions raises it to 6,300. The catalogue costs 5,120 tokens, or 160 per tool on average. A route-specific set of five brings the total down to 1,980.</p>
+<div class="blog-table">
+<table>
+<thead>
+<tr><th>Configuration</th><th>Added tokens per call</th><th>Added tokens per 100,000 calls</th></tr>
+</thead>
+<tbody>
+<tr><td>Full catalogue</td><td>5,120</td><td>512 million</td></tr>
+<tr><td>Five selected tools</td><td>800</td><td>80 million</td></tr>
+<tr><td>Five tools plus a 250-token selector input</td><td>1,050</td><td>105 million</td></tr>
+</tbody>
+</table>
+</div>
+<p>At an illustrative $2 per million uncached input tokens, the five-tool version saves $864 per 100,000 calls. A separate selector at the same input rate consumes $50 of that saving before its output or hosting cost. Check cached and uncached usage separately if your provider discounts a stable prefix.</p>
+<h2 id="guide-2-split-the-latency-measurement-in-two">2. Split the latency measurement in two <a class="guide-anchor" href="#guide-2-split-the-latency-measurement-in-two" aria-label="Link to 2. Split the latency measurement in two">#</a></h2>
+<p>Take a 60-token argument object. Suppose unconstrained generation takes 12 ms per token and constrained generation takes 14 ms. At equal length the decoding premium is 120 ms. A first-use grammar setup of 180 ms brings the cold premium to 300 ms.</p>
+<p>If 8% of requests encounter a cold grammar, the average premium is 134.4 ms. That average hides a cold path large enough to reach the slowest 5%. Compare cold and repeat requests with the same schema identity. Record first-token time and completion time separately.</p>
+<p>Building a unique schema for each customer can turn every request into a first use. Put customer-specific choices in request data where possible. Keep a small number of stable schemas per task and measure whether the provider reuses them. Check the <a href="https://platform.openai.com/docs/guides/structured-outputs" rel="noopener">Structured Outputs documentation</a> for supported schema features.</p>
+<h2 id="guide-3-put-a-price-on-a-missing-tool">3. Put a price on a missing tool <a class="guide-anchor" href="#guide-3-put-a-price-on-a-missing-tool" aria-label="Link to 3. Put a price on a missing tool">#</a></h2>
+<p>The smaller set saves $0.00864 per call before selection costs. If a missing tool sends a case to a human at $3, the affordable increase in escalations is 0.00864 / 3 = 0.288 percentage points. On 10,000 calls, 29 extra escalations erase the saving.</p>
+<p>Inspect the costly misses. A short description that drops the difference between dispatch date and delivery date may still produce perfectly formed arguments. Check the intended operation and values against the expected result.</p>
+<h2 id="guide-schema-review-checklist">Schema review checklist <a class="guide-anchor" href="#guide-schema-review-checklist" aria-label="Link to Schema review checklist">#</a></h2>
+<ul>
+<li><strong>Inventory.</strong> Record the incremental input tokens for each definition. Remove repeated examples and fields the application supplies itself.</li>
+<li><strong>Selection.</strong> Replay ambiguous requests that need two departments. Count whether every required tool appears in the shortlist.</li>
+<li><strong>Constraint cost.</strong> Compare first and repeat calls with a fixed output length. Include refusals and incomplete responses in the outcome totals.</li>
+<li><strong>Rollout.</strong> Start with a read-only route. Restore the broader catalogue if escalation cost exceeds the measured saving or a required operation disappears.</li>
+</ul>
+        </div>
+
+        <section class="guide-resources" aria-label="Engineering resources">
+          <a href="/engine"><strong>Signal Engine</strong><span>Model the cost of your workload &rarr;</span></a>
+          <a href="/toolkit"><strong>Engineering Toolkit</strong><span>Download the decision checklists &rarr;</span></a>
+        </section>
+        <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
+    <h2 id="newsletterTitle">Friday Signal Briefing + free checklists</h2>
+    <p class="newsletter-note">Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.</p>
+    <form class="signup-form" data-signup-form data-source="newsletter_card" data-medium="blog" data-campaign="structured-outputs-tool-schema-overhead" data-loading-label="Sending…" data-success-message="You are in. Check your inbox to confirm the Friday Signal Briefing." action="/form/subscribe" method="post" novalidate>
+      <div class="signup-field">
+        <label class="visually-hidden" for="newsletterEmail">Work email</label>
+        <input id="newsletterEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required>
+      </div>
+      <input class="signup-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="utm_source" value="signaltechnews">
+      <input type="hidden" name="utm_medium" value="blog">
+      <input type="hidden" name="utm_campaign" value="structured-outputs-tool-schema-overhead">
+      <button type="submit">Subscribe free</button>
+      <p class="signup-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+        <nav class="page-actions issue-nav" aria-label="More guides">
+          <a class="publication-link" rel="prev" href="/blog/tensor-parallel-gpu-interconnect">&larr; Previous</a>
+        <a class="publication-link" href="/blog">All guides</a>
+        <a class="publication-link" rel="next" href="/blog/rag-abstention-evidence-threshold">Next &rarr;</a>
+        </nav>
+      </div>
+      <nav class="guide-toc guide-toc-desktop" aria-label="On this page"><p class="publication-kicker">On this page</p><ul><li class="guide-toc-level-2"><a href="#guide-1-measure-the-billable-difference">1. Measure the billable difference</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-split-the-latency-measurement-in-two">2. Split the latency measurement in two</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-put-a-price-on-a-missing-tool">3. Put a price on a missing tool</a></li>
+<li class="guide-toc-level-2"><a href="#guide-schema-review-checklist">Schema review checklist</a></li></ul></nav>
+    </div>
+  </article>
+  </main>
+
+  <footer>
+    <p class="footer-contact">Contact: <a data-contact-email href="mailto:desk@signaltechnews.com">desk@signaltechnews.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
+    <nav class="footer-legal" aria-label="Publication">
+      <a href="/feed">Live Feed</a>
+      <a href="/issues">Newsletter archive</a>
+      <a href="/blog">Guides</a>
+      <a href="/engine">Signal Engine</a>
+      <a href="/toolkit">Toolkit</a>
+      <a href="/about">About</a>
+      <a href="/editorial">Editorial</a>
+      <a href="/methodology">How we select</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/advertise">Sponsorships</a>
+    </nav>
+    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech · Friday Signal Briefing. All rights reserved.</p>
+  </footer>
+</div>
+
+<script src="/assets/site-chrome.js?v=18dabebf4b1a" defer></script>
+<script src="/assets/signup.js?v=95d16ef81248" defer></script>
+
+</body>
+</html>
