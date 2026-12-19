@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T13:35:56.889Z",
+  "updated": "2026-12-19T17:11:06.046Z",
   "count": 20,
   "items": [
     {
@@ -22,7 +22,7 @@
     },
     {
       "title": "Self-Sparsifying Representations in Joint-Embedding Predictive Architectures",
-      "summary": "Rectified LpJEPA lets users tune sparsity in joint-embedding predictive models, but extreme sparsity hurts performance mainly due to optimization issues, not inherent limits.",
+      "summary": "The paper studies how enforcing sparsity in joint-embedding predictive models affects performance, showing degradation mainly due to optimization issues rather than inherent limits.",
       "link": "http://arxiv.org/abs/2612.29447v1",
       "published": "2026-12-17T18:59:58Z",
       "authors": [
@@ -36,7 +36,7 @@
         "cs.CV",
         "cs.LG"
       ],
-      "whyItMatters": "Tech readers care because it informs how to balance sparsity and training stability in self-supervised learning."
+      "whyItMatters": "Understanding sparsity trade‑offs helps build more efficient, interpretable self‑supervised models."
     },
     {
       "title": "Accelerating Video World Models at the Edge via Defect-Adaptive Reanchoring",
@@ -100,7 +100,7 @@
         "cs.RO",
         "cs.LG"
       ],
-      "whyItMatters": "Tech-savvy readers care because it offers more accurate, stable gradients for simulation-based machine learning without altering forward dynamics."
+      "whyItMatters": "Tech-savvy readers care because it enables more accurate, stable gradients for simulation-based machine learning without altering forward dynamics."
     },
     {
       "title": "FrontierCutBench: Benchmarking AI Agents for Professional Video Editing and Creation",
@@ -138,7 +138,7 @@
     },
     {
       "title": "Tokens Where it Matters: Surprise-Driven Adaptive Tokenization for 3D Masked Autoencoding",
-      "summary": "The paper examines how tokenization choices influence self‑supervised 3D point‑cloud learning and introduces ATOM, an adaptive tokenization method driven by surprise.",
+      "summary": "The paper introduces ATOM, a surprise-driven adaptive tokenization method for 3D masked autoencoding that tailors token counts to scene complexity.",
       "link": "http://arxiv.org/abs/2612.29421v1",
       "published": "2026-12-17T18:57:40Z",
       "authors": [
@@ -151,7 +151,7 @@
         "cs.AI",
         "cs.CL"
       ],
-      "whyItMatters": "Adaptive tokens can improve representation quality and efficiency for 3D AI tasks."
+      "whyItMatters": "It promises more efficient, content-aware 3D representation learning, potentially improving performance in autonomous driving and robotics."
     },
     {
       "title": "Executable annotations of SAE features",
@@ -169,7 +169,7 @@
     },
     {
       "title": "DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models",
-      "summary": "The article examines how full-duplex speech models grow KV cache memory with time, analyzing cache content and token loss costs in MiniCPM-o 4.5 and Raon-SpeechChat.",
+      "summary": "The article examines how full-duplex speech models grow KV cache memory with every audio frame, even during silence, and analyzes cache content in MiniCPM‑o 4.5 and Raon‑SpeechChat.",
       "link": "http://arxiv.org/abs/2612.29415v1",
       "published": "2026-12-17T18:56:48Z",
       "authors": [
@@ -183,7 +183,7 @@
         "cs.LG",
         "cs.SD"
       ],
-      "whyItMatters": "Understanding KV cache behavior helps optimize memory usage and performance in real-time conversational AI."
+      "whyItMatters": "Understanding cache eviction helps optimize memory usage and performance in real‑time dual‑talk AI systems."
     },
     {
       "title": "What Your Policy Cannot See: Robot Data Curation via Observability Estimation",
@@ -206,7 +206,7 @@
     },
     {
       "title": "Ask Twice: Bidirectional Cross-Encoder Scoring for Faithfulness Evaluation",
-      "summary": "The paper proposes a bidirectional cross‑encoder scoring method to assess whether LLM‑generated QA responses are fully supported by cited evidence.",
+      "summary": "The paper introduces a bidirectional cross‑encoder scoring method to assess if generated QA claims are fully supported by cited evidence.",
       "link": "http://arxiv.org/abs/2612.29410v1",
       "published": "2026-12-17T18:55:38Z",
       "authors": [
@@ -217,7 +217,7 @@
         "cs.CL",
         "cs.AI"
       ],
-      "whyItMatters": "It offers a more reliable faithfulness metric for developers building trustworthy AI assistants."
+      "whyItMatters": "Improves trustworthiness of LLM answers by better detecting unsupported claims."
     },
     {
       "title": "Minimal Front-Door Adjustment Sets: Fast Algorithms for a Generalized Complete Criterion",
