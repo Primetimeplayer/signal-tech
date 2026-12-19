@@ -61,6 +61,7 @@ const STORY_CARD_STYLE = versionedAsset('story-cards.css');
 const SIGNUP_STYLE = versionedAsset('signup.css');
 const SIGNUP_SCRIPT = versionedAsset('signup.js');
 const SITE_CHROME_SCRIPT = versionedAsset('site-chrome.js');
+const BOOKMARK_SCRIPT = versionedAsset('bookmarks.js');
 const GUIDE_FILTER_SCRIPT = versionedAsset('blog.js');
 const monetization = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'monetization.json'), 'utf8'));
 export const SITE = 'https://signaltechnews.com';
@@ -1172,6 +1173,7 @@ export function blogIndexPage(chrome, posts) {
     <div class="guide-topics publication-pills" role="group" aria-label="Guide topics">
       <button type="button" aria-pressed="true" data-topic-filter="all" disabled>All Guides</button>
       ${GUIDE_TOPICS.map(({ id, label }) => `<button type="button" aria-pressed="false" data-topic-filter="${id}" disabled>${esc(label)}</button>`).join('\n')}
+      <button type="button" aria-pressed="false" data-topic-filter="saved" disabled>Saved (0)</button>
     </div>
     <div class="guide-search">
       <label class="visually-hidden" for="guideSearch">Search guides</label>
@@ -1209,7 +1211,7 @@ export function blogIndexPage(chrome, posts) {
   return page(chrome, {
     title: `Engineering guides — ${SITE_NAME}`,
     description: 'Worked examples and decision checklists for engineers running AI systems, infrastructure and developer tools.',
-    url, ogType: 'website', graph, bodyClass: 'blog-page publication-page', main, styles: [STORY_CARD_STYLE, PUBLICATION_STYLE], scripts: [GUIDE_FILTER_SCRIPT], image: `${SITE}/assets/${OG.blog}`,
+    url, ogType: 'website', graph, bodyClass: 'blog-page publication-page', main, styles: [STORY_CARD_STYLE, PUBLICATION_STYLE], scripts: [BOOKMARK_SCRIPT, GUIDE_FILTER_SCRIPT], image: `${SITE}/assets/${OG.blog}`,
   });
 }
 
@@ -1221,6 +1223,11 @@ export function blogPostPage(chrome, post, posts) {
   const image = postImage(post.image) || `${SITE}/assets/${ogForGuide(post.slug)}`;
   const topic = guideTopic(post);
   const headings = [];
+  const related = posts.filter(other => other.slug !== post.slug && guideTopic(other) === topic)
+    .sort((a, b) => sharedTags(b) - sharedTags(a)).slice(0, 2);
+  function sharedTags(other) {
+    return (other.tags || []).filter(tag => post.tags?.includes(tag)).length;
+  }
   const upgrade = guideUpgradeBox(post.slug);
   const body = insertMidArticle(mdToHtml(post.body, { headings }), upgrade);
   const links = headings.map(({ id, label, level }) =>
@@ -1254,9 +1261,15 @@ ${body}
         </div>
 ${builderStack(post.slug)}
         <section class="guide-resources" aria-label="Engineering resources">
-          <a href="/engine"><strong>Signal Engine</strong><span>Model the cost of your workload &rarr;</span></a>
+          <a href="/engine"><strong>Signal Engine</strong><span>Plug your own numbers into Signal Engine &rarr;</span></a>
           <a href="/toolkit"><strong>Engineering Toolkit</strong><span>Download the decision checklists &rarr;</span></a>
         </section>
+        ${related.length ? `<section class="guide-related" aria-labelledby="related-guides">
+          <h2 id="related-guides">Related Guides</h2>
+          <div class="guide-resources">
+            ${related.map(other => `<a href="/blog/${esc(other.slug)}"><strong>${esc(other.title)}</strong><span>Read guide &rarr;</span></a>`).join('\n            ')}
+          </div>
+        </section>` : ''}
         ${upgrade ? '' : newsletterBox(chrome, 'blog', { campaign: post.slug, checklists: true })}
         <nav class="page-actions issue-nav" aria-label="More guides">
           ${nav}
@@ -1618,7 +1631,7 @@ function updatePublicationPrecache(worker, posts, digests, readPage) {
   const guides = posts.map((post) => `./blog/${post.slug}.html`).sort();
   const editions = digests.map((entry) => `./digests/${entry.id}.html`).sort();
   const pages = ['./blog.html', './digests.html', ...guides, ...editions];
-  const assets = [PUBLICATION_STYLE, STORY_CARD_STYLE, GUIDE_FILTER_SCRIPT, SIGNUP_STYLE].map((asset) => '.' + asset);
+  const assets = [PUBLICATION_STYLE, STORY_CARD_STYLE, BOOKMARK_SCRIPT, GUIDE_FILTER_SCRIPT, SIGNUP_STYLE].map((asset) => '.' + asset);
   const revision = createHash('sha256');
   for (const page of pages) revision.update(page).update('\0').update(readPage(page)).update('\0');
   const markup = /^\/\/ BEGIN GENERATED GUIDE PRECACHE\n[\s\S]*?^\/\/ END GENERATED GUIDE PRECACHE$/m;
@@ -1712,7 +1725,8 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
     return sponsor ? '<template id="sponsor-' + placement + '-template">' + sponsor + '</template>' : '';
   }).filter(Boolean).join('\n');
   const feed = replaceBlock(htmlFile('feed.html'), 'home-sponsors', sponsorTemplates);
-  const feedStyles = replaceBlock(feed, 'story-cards', `<link rel="stylesheet" href="${STORY_CARD_STYLE}">`, 'publication');
+  const feedScripts = replaceBlock(feed, 'bookmarks', `<script src="${BOOKMARK_SCRIPT}" defer></script>`, 'publication');
+  const feedStyles = replaceBlock(feedScripts, 'story-cards', `<link rel="stylesheet" href="${STORY_CARD_STYLE}">`, 'publication');
   const briefOffers = `<template id="signalBriefOffers" data-subscribe-url="${esc(subscribeUrl('signal_brief'))}" data-toolkit-url="/toolkit" data-toolkit-price="${esc(monetization.toolkit.price)}"></template>`;
   put('feed.html', withPublicationGraph(replaceBlock(feedStyles, 'signal-brief', briefOffers), {
     '@type': 'CollectionPage',

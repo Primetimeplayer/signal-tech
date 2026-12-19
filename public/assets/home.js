@@ -41,7 +41,7 @@
   const themeToggleEl = document.getElementById('themeToggle');
   const themeIconEl = document.getElementById('themeIcon');
   const resultCountEl = document.getElementById('resultCount');
-  const hwToggleEl = document.getElementById('hwToggle');
+  const savedCountEl = document.getElementById('savedCount');
   const savedToggleEl = document.getElementById('savedToggle');
   const errorBannerEl = document.getElementById('errorBanner');
   const loadMoreWrapEl = document.getElementById('loadMoreWrap');
@@ -60,12 +60,11 @@
 
   const SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
   const MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-  const BOOKMARK_SVG = '<svg class="save-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4z" fill="FILL" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
 
   const VERTICALS = {
-    software: ['software', 'developer', 'programming', 'github', 'linux', 'windows', 'open source', 'open-source', 'javascript', 'python'],
-    chips: ['chip', 'chips', 'silicon', 'semiconductor', 'nvidia', 'amd', 'intel', 'tsmc', 'gpu', 'cpu', 'qualcomm', 'wafer'],
-    security: ['security', 'cybersecurity', 'ransomware', 'vulnerability', 'malware', 'breach', 'encrypt', 'encryption'],
+    software: ['dev tools', 'developer tools', 'developers', 'developer', 'programming', 'github', 'gitlab', 'linux', 'open source', 'open-source', 'javascript', 'python', 'rust', 'typescript', 'sdk', 'api', 'apis', 'cli', 'compiler', 'ide', 'docker', 'kubernetes', 'coding', 'npm', 'vscode', 'vs code'],
+    chips: ['gpus', 'cpus', 'tpu', 'chipset', 'semiconductors', 'processors', 'processor', 'hbm', 'cuda', 'chip', 'chips', 'silicon', 'semiconductor', 'nvidia', 'amd', 'intel', 'tsmc', 'gpu', 'cpu', 'qualcomm', 'wafer'],
+    security: ['vulnerabilities', 'exploit', 'phishing', 'cve', 'hackers', 'password', 'security', 'cybersecurity', 'ransomware', 'vulnerability', 'malware', 'breach', 'encrypt', 'encryption'],
     gadgets: ['laptop', 'smartphone', 'iphone', 'android', 'tablet', 'macbook', 'ipad', 'headphone', 'wearable', 'gadget'],
     ai: ['ai', 'a.i.', 'artificial intelligence', 'machine learning', 'deep learning', 'neural network', 'llm', 'llms', 'large language model', 'language model', 'generative', 'genai', 'chatbot', 'chatgpt', 'gpt', 'openai', 'anthropic', 'claude', 'gemini', 'copilot', 'grok', 'xai', 'deepseek', 'mistral', 'llama', 'perplexity', 'hugging face', 'agentic', 'ai agent', 'ai agents', 'ai model', 'ai models', 'ai chip', 'ai chips'],
   };
@@ -159,21 +158,12 @@ try {
   authToken = '';
 }
 
-function loadSaved() {
-  try {
-    return JSON.parse(localStorage.getItem('signal-saved') || '{}');
-  } catch (e) {
-    return {};
-  }
-}
-
-function persistSaved(map) {
-  try {
-    localStorage.setItem('signal-saved', JSON.stringify(map));
-  } catch (e) {}
-}
-
-let savedMap = loadSaved();
+const feedBookmarks = useBookmarks('feed');
+let savedMap = feedBookmarks.read();
+feedBookmarks.subscribe(rows => {
+  savedMap = rows;
+  render();
+});
 
 function authHeaders(extra = {}) {
   const headers = { ...extra };
@@ -319,7 +309,7 @@ async function migrateLocalSavedToCloud() {
   }
 
   savedMap = { ...remoteMap, ...localMap };
-  persistSaved(savedMap);
+  feedBookmarks.write(savedMap);
 
   console.log(
     `Saved Stories synced: ${Object.keys(localMap).length} local, ${Object.keys(remoteMap).length} account`
@@ -460,7 +450,7 @@ async function toggleSave(link) {
     };
   }
 
-  persistSaved(savedMap);
+  feedBookmarks.write(savedMap);
   render();
   flashSaveButton(link, hadFocus);
 
@@ -481,7 +471,7 @@ async function toggleSave(link) {
       delete savedMap[link];
     }
 
-    persistSaved(savedMap);
+    feedBookmarks.write(savedMap);
     render();
     flashSaveButton(link, hadFocus);
   }
@@ -491,7 +481,7 @@ async function updateNote(link, text) {
   if (!savedMap[link]) return;
 
   savedMap[link].note = text;
-  persistSaved(savedMap);
+  feedBookmarks.write(savedMap);
 
   if (!authReady || !authState.authenticated) return;
 
@@ -586,8 +576,12 @@ initAuth();
     return HARDWARE_KEYWORDS.some((kw) => text.includes(kw));
   }
 
+  function topicText(item) {
+    return [item.category, item.tags, item.categories, item.title, item.summary].filter(Boolean).join(' ');
+  }
+
   function matchesKeywords(item, words) {
-    const text = `${item.title || ''} ${item.summary || ''}`.toLowerCase();
+    const text = topicText(item).toLowerCase();
     return words.some((word) => {
       const body = String(word).toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       return new RegExp(`(?:^|[^a-z0-9])${body}(?:[^a-z0-9]|$)`).test(text);
@@ -615,10 +609,9 @@ initAuth();
   function matchesVertical(item, filter) {
     if (!filter || filter === 'all') return true;
     if (filter === 'papers') {
-      // AI = every paper plus any news/review whose HEADLINE is about AI.
-      // Title only: summaries mention "AI" too loosely.
-      return item.category === 'papers' || (item.category !== 'reddit' && matchesKeywords({ title: item.title }, VERTICALS.ai));
+      return item.category === 'papers' || matchesKeywords(item, VERTICALS.ai);
     }
+    if (filter === 'software' && item.category === 'software') return true;
     if (filter === 'reviews') return storyKind(item) === 'review';
     if (filter === 'news') return item.category !== 'papers' && item.category !== 'reddit' && storyKind(item) !== 'review';
     if (filter === 'reddit') return item.category === 'reddit';
@@ -1034,14 +1027,36 @@ initAuth();
     return related;
   }
 
+  // Specific phrases only. A vendor name alone is too broad for a recommendation.
+  const guideMatches = [
+    [/\b(?:github actions|github workflows?)\b/i, 'harden-github-actions-workflows'],
+    [/\b(?:mcp servers?|model context protocol|coding agents?)\b/i, 'sandboxing-ai-coding-agents-mcp'],
+    [/\b(?:coding assistants?|github copilot|claude code)\b/i, 'local-vs-cloud-ai-coding-assistants'],
+    [/\b(?:speculative decoding|draft models?)\b/i, 'speculative-decoding-draft-models'],
+    [/\b(?:vllm|chunked prefill|continuous batching)\b/i, 'vllm-chunked-prefill-queue-limits'],
+    [/\b(?:gpu[- ]hours?|gpu rental|rent(?:ing)? (?:ai servers|gpus)|dedicated gpus?)\b/i, 'hosted-llm-apis-vs-dedicated-gpus'],
+    [/\b(?:open[- ]weight(?:s)? models?|llm quantization)\b/i, '8b-vs-70b-open-weights-production'],
+    [/\b(?:hnsw|diskann|vector index|text embeddings)\b/i, 'vector-index-ram-hnsw-diskann'],
+    [/\b(?:retrieval[- ]augmented generation|vector databases?)\b/i, 'production-rag-cost-traps'],
+    [/\b(?:prompt caching|cached prompts?)\b/i, 'prompt-caching-structure-prompts-for-cache-hits'],
+    [/\b(?:structured outputs?|tool calling)\b/i, 'structured-outputs-tool-schema-overhead'],
+  ];
+
+  function relatedGuide(item) {
+    const text = topicText(item);
+    const match = guideMatches.find(([pattern]) => pattern.test(text));
+    return match ? `<a class="related-guide" href="/blog/${match[1]}">Related guide &rarr;</a>` : '';
+  }
+
   function cardActions(item, saved, note) {
     const title = cleanTitle(item && item.title) || t('storyImage');
     const saveLabel = saved ? t('savedStory', { title }) : t('saveStory', { title });
     return `
           <div class="card-actions">
-            <button type="button" class="icon-btn save-btn${saved ? ' active' : ''}" data-link="${escapeAttr(item.link)}" aria-pressed="${saved ? 'true' : 'false'}" aria-label="${escapeAttr(saveLabel)}">${saved ? `${BOOKMARK_SVG.replace('FILL', 'currentColor')} ${escapeHtml(t('savedStar'))}` : `${BOOKMARK_SVG.replace('FILL', 'none')} ${escapeHtml(t('save'))}`}</button>
+            <button type="button" class="icon-btn save-btn${saved ? ' active' : ''}" data-link="${escapeAttr(item.link)}" aria-pressed="${saved ? 'true' : 'false'}" aria-label="${escapeAttr(saveLabel)}">${feedBookmarks.icon}</button>
             <button type="button" class="icon-btn share-btn" data-link="${escapeAttr(item.link)}" aria-label="${escapeAttr(t('shareStory', { title }))}">⇪ ${escapeHtml(t('share'))}</button>
             <button type="button" class="icon-btn brief-btn" data-link="${escapeHtml(item.link)}" aria-haspopup="dialog" aria-controls="signalBrief" aria-label="${escapeHtml(t('previewStory', { title }))}">${escapeHtml(t('preview'))}</button>
+            ${relatedGuide(item)}
           </div>
           ${saved ? `
           <div class="note-box">
@@ -1557,10 +1572,7 @@ initAuth();
     if (dateFilterEl) dateFilterEl.value = 'all';
     searchEl.value = '';
     setSearchOpen(false);
-    document.querySelectorAll('.filter[data-cat], .top-nav-item[data-cat]').forEach((b) => {
-      b.setAttribute('aria-pressed', b.dataset.cat === activeFilter ? 'true' : 'false');
-    });
-
+    syncCategoryPressed();
     render();
   }
 
@@ -1587,7 +1599,7 @@ initAuth();
   }
 
   function renderErrorBanner() {
-    if (feedFailed && !allItems.length) {
+    if (feedFailed && !allItems.length && !savedOnly) {
       paintErrorBanner(t('errorFeed'));
       return;
     }
@@ -1638,6 +1650,7 @@ initAuth();
     const items = sortItems(getFilteredItems());
     visibleCount = Math.min(visibleCount, items.length || PAGE_SIZE);
 
+    savedCountEl.textContent = Object.keys(savedMap).length;
     resultCountEl.textContent = t(items.length === 1 ? 'oneResult' : 'resultCount', { n: items.length });
 
     renderErrorBanner();
@@ -1650,7 +1663,7 @@ initAuth();
 
     // A failed load is not an empty filter result. Drop the skeleton and the
     // "loading feed…" line, and leave the retry banner as the status.
-    if (feedFailed && !allItems.length) {
+    if (feedFailed && !allItems.length && !savedOnly) {
       feedEl.style.display = 'none';
       setSkeletonVisible(false);
       loadMoreWrapEl.style.display = 'none';
@@ -2856,15 +2869,13 @@ initAuth();
   }
 
   // --- Event listeners ---
-  // Listen for filter clicks on both the mobile drawer (#filters) and the
-  // desktop horizontal nav (.top-nav).
+  // The toolbar and drawer select the same feed view.
   function handleFilterClick(e) {
-    const btn = e.target.closest('.filter[data-cat], .top-nav-item[data-cat]');
+    const btn = e.target.closest('button[data-cat]');
     if (!btn) return;
-    const container = btn.classList.contains('filter') ? filtersEl : document.getElementById('topNav');
-    container.querySelectorAll('.filter[data-cat], .top-nav-item[data-cat]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
-    btn.setAttribute('aria-pressed', 'true');
     activeFilter = btn.dataset.cat;
+    savedOnly = false;
+    hardwareOnly = false;
     visibleCount = PAGE_SIZE;
     syncCategoryPressed();
     render();
@@ -2878,7 +2889,7 @@ initAuth();
   const menuToggleEl = document.getElementById('menuToggle');
   const sidebarBackdropEl = document.getElementById('sidebarBackdrop');
   const sidebarCloseEl = document.getElementById('sidebarClose');
-  const sidebarBehindTargets = Array.from(document.querySelectorAll('.skip-link, #feedIntro, .topic-wrap, .feed-toolbar, .locale-controls, main, footer'));
+  const sidebarBehindTargets = Array.from(document.querySelectorAll('.skip-link, #feedIntro, .feed-toolbar, .locale-controls, main, footer'));
   let sidebarInertSnapshot = null;
 
   function setSidebarOpen(open) {
@@ -2957,11 +2968,13 @@ initAuth();
     if (!hw && !saved) return;
     if (hw) {
       hardwareOnly = !hardwareOnly;
-      document.querySelectorAll('.toggle-hw').forEach((el) => el.setAttribute('aria-pressed', String(hardwareOnly)));
+      savedOnly = false;
     } else {
       savedOnly = !savedOnly;
-      document.querySelectorAll('.toggle-saved').forEach((el) => el.setAttribute('aria-pressed', String(savedOnly)));
+      hardwareOnly = false;
     }
+    activeFilter = 'all';
+    syncCategoryPressed();
     visibleCount = PAGE_SIZE;
     render();
     if (document.body.classList.contains('sidebar-open')) setSidebarOpen(false);
@@ -3409,6 +3422,7 @@ initAuth();
   }
 
   function applySuggestTopic(cat) {
+    savedOnly = hardwareOnly = false;
     activeFilter = cat;
     visibleCount = PAGE_SIZE;
     syncCategoryPressed();
@@ -3557,8 +3571,8 @@ initAuth();
   };
 
   function syncCategoryPressed() {
-    document.querySelectorAll('.filter[data-cat], .top-nav-item[data-cat]').forEach((b) => {
-      b.setAttribute('aria-pressed', b.dataset.cat === activeFilter ? 'true' : 'false');
+    document.querySelectorAll('button[data-cat]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(!savedOnly && !hardwareOnly && b.dataset.cat === activeFilter));
     });
     document.querySelectorAll('.toggle-hw').forEach((el) => el.setAttribute('aria-pressed', String(hardwareOnly)));
     document.querySelectorAll('.toggle-saved').forEach((el) => el.setAttribute('aria-pressed', String(savedOnly)));
@@ -3567,15 +3581,11 @@ initAuth();
   function applyHash(renderNow) {
     const hash = (location.hash || '').replace(/^#/, '').toLowerCase();
     if (!hash) return;
-    if (hash === 'all' || hash === 'home') {
-      activeFilter = 'all';
-      hardwareOnly = false;
-      savedOnly = false;
-    } else if (HASH_FILTERS[hash]) {
-      activeFilter = HASH_FILTERS[hash];
+    if (HASH_FILTERS[hash] || ['all', 'home', 'hardware', 'saved'].includes(hash)) {
+      activeFilter = HASH_FILTERS[hash] || 'all';
+      hardwareOnly = hash === 'hardware';
+      savedOnly = hash === 'saved';
     }
-    if (hash === 'hardware') hardwareOnly = true;
-    if (hash === 'saved') savedOnly = true;
     visibleCount = PAGE_SIZE;
     syncCategoryPressed();
     if (renderNow) render();

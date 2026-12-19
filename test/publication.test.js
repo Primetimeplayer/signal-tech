@@ -121,12 +121,28 @@ test('guide filters preserve source links and expose working article anchors', (
     const article = new JSDOM(read('public' + href + '.html')).window.document;
     assert.equal(article.querySelector('.mast-link[aria-current="location"]').getAttribute('href'), '/blog');
     assert.ok(article.querySelector('.guide-takeaway'));
+    assert.ok(article.querySelector('.guide-resources a[href="/engine"]'));
+    const related = [...article.querySelectorAll('.guide-related a')].map(link => link.getAttribute('href'));
+    assert.equal(new Set(related).size, 2);
+    for (const url of related) {
+      assert.notEqual(url, href);
+      assert.ok(cards.some(other => other.dataset.guideTopic === card.dataset.guideTopic &&
+        other.querySelector('h2 a').getAttribute('href') === url), url);
+    }
     for (const link of article.querySelectorAll('.guide-toc a')) {
       assert.ok(article.getElementById(link.hash.slice(1)), href + ' ' + link.hash);
     }
     assert.ok(article.querySelector('#cloudflare-web-analytics'));
   }
+  window.eval(read('public/assets/bookmarks.js'));
   window.eval(read('public/assets/blog.js'));
+  cards[0].querySelector('.guide-bookmark').click();
+  const saved = document.querySelector('[data-topic-filter="saved"]');
+  assert.match(saved.textContent, /Saved\s*\(1\)/);
+  saved.click();
+  assert.deepEqual(visible(), [cards[0]]);
+  cards[0].querySelector('.guide-bookmark').click();
+  assert.equal(visible().length, 0);
   document.querySelector('[data-topic-filter="compute"]').click();
   assert.ok(visible().length > 0 && visible().every((card) => card.dataset.guideTopic === 'compute'));
   document.querySelector('[data-topic-filter="all"]').click();

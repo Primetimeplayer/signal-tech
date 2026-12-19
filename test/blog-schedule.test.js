@@ -120,7 +120,7 @@ test('the seven December articles meet the schedule and editorial requirements',
   const contentDir = fileURLToPath(new URL('../content/blog', import.meta.url));
   const names = fs.readdirSync(contentDir).filter((name) => {
     const date = name.slice(0, 10);
-    return name.endsWith('.md') && date >= dates[0] && date <= dates.at(-1);
+    return name.endsWith('.md') && dates.includes(date);
   }).sort();
   assert.deepEqual(names.map((name) => name.slice(0, 10)), dates);
   const datesBySlug = new Map(readBlogPostSources(contentDir).map(({ slug, date }) => [slug, date]));

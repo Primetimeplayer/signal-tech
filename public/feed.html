@@ -255,7 +255,7 @@
      #signalStories:empty{min-height:96px}
    }
  </style>
-<link rel="stylesheet" href="/assets/home.css?v=6">
+<link rel="stylesheet" href="/assets/home.css?v=7">
 <link rel="stylesheet" href="/assets/masthead.css?v=3">
 <link rel="stylesheet" href="/assets/signup.css?v=2">
 <!-- publication:story-cards -->
@@ -493,27 +493,6 @@
   </div>
 </section>
 
-<div class="wrap topic-wrap">
-  <div class="topic-bar" id="topicBar">
-    <nav class="top-nav" id="topNav" data-i18n-aria="topics" aria-label="Topics">
-      <div class="top-nav-section">
-        <button type="button" class="filter top-nav-item" data-cat="all" data-i18n="catAll" aria-pressed="true">All News</button>
-        <button type="button" class="filter top-nav-item" data-cat="software" data-i18n="catSoftware" aria-pressed="false">Software</button>
-        <button type="button" class="filter top-nav-item" data-cat="papers" data-i18n="catPapers" aria-pressed="false">AI</button>
-        <button type="button" class="filter top-nav-item" data-cat="chips" data-i18n="catChips" aria-pressed="false">Chips</button>
-        <button type="button" class="filter top-nav-item" data-cat="security" data-i18n="catSecurity" aria-pressed="false">Cybersecurity</button>
-        <button type="button" class="filter top-nav-item" data-cat="gadgets" data-i18n="catGadgets" aria-pressed="false">Gadgets</button>
-        <button type="button" class="filter top-nav-item" data-cat="news" data-i18n="catTechnology" aria-pressed="false">Technology</button>
-        <button type="button" class="filter top-nav-item" data-cat="reviews" data-i18n="catReviews" aria-pressed="false">Reviews</button>
-        <button type="button" class="filter top-nav-item" data-cat="reddit" data-i18n="catCommunity" aria-pressed="false">Community</button>
-        <button type="button" class="filter top-nav-item toggle-hw" id="hwToggle" data-i18n="hardware" aria-pressed="false">Hardware</button>
-        <button type="button" class="filter top-nav-item toggle-saved" id="savedToggle" data-i18n="saved" aria-pressed="false">Saved</button>
-        <a class="filter top-nav-item digests-nav" id="digestsNav" href="/digests" data-i18n="digests">Digests</a>
-      </div>
-    </nav>
-  </div>
-</div>
-
 <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" data-i18n-aria="closeMenu" tabindex="-1" aria-label="Close navigation menu"></button>
 
 <div class="wrap">
@@ -598,6 +577,14 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </button>
       </div>
+      <nav class="feed-topics" id="topNav" data-i18n-aria="topics" aria-label="Topics">
+        <button type="button" data-cat="all" aria-pressed="true">All</button>
+        <button type="button" data-cat="papers" aria-pressed="false">AI &amp; Models</button>
+        <button type="button" data-cat="chips" aria-pressed="false">Chips &amp; GPUs</button>
+        <button type="button" data-cat="software" aria-pressed="false">Dev Tools</button>
+        <button type="button" data-cat="security" aria-pressed="false">Security</button>
+        <button type="button" class="toggle-saved" id="savedToggle" aria-pressed="false"><span data-i18n="saved">Saved</span> (<span id="savedCount">0</span>)</button>
+      </nav>
       <div class="search-row" id="feedSearch" hidden>
         <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <label for="search" class="visually-hidden" data-i18n="searchLabel">Search headlines and summaries</label>
@@ -692,7 +679,10 @@
 <!-- /monetization:signal-brief -->
 <script src="/ui-i18n.js" defer></script>
 <script src="/feed-cache.js" defer></script>
-<script src="/assets/home.js?v=6" defer></script>
+<!-- publication:bookmarks -->
+<script src="/assets/bookmarks.js?v=3f01ed49d9e5" defer></script>
+<!-- /publication:bookmarks -->
+<script src="/assets/home.js?v=7" defer></script>
 <script src="/recent-items.js" defer></script>
 <script src="/assets/signup.js?v=3" defer></script>
 
