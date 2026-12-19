@@ -119,12 +119,16 @@ test('sponsorSlot renders only valid placements and labels them Sponsored', () =
   assert.match(filled, /&lt;Tools&gt;/);
 });
 
-test('scheduled data build updates hand-authored pages in place and never stages the homepage', () => {
+test('scheduled data build stages the homepage with the latest issue without staging the whole site', () => {
   const workflow = fs.readFileSync(new URL('../.github/workflows/update-data.yml', import.meta.url), 'utf8');
   const addBlock = /git add ([\s\S]*?)\n\s*git diff --staged/.exec(workflow)?.[1] || '';
   assert.ok(addBlock.includes('public/sw.js'));
   assert.ok(addBlock.includes('public/feed.xml'));
-  assert.doesNotMatch(addBlock, /public\/index\.html/);
+  assert.ok(addBlock.includes('public/index.html'));
+  for (const name of ['publish-issue-pages', 'generate-digest']) {
+    const publisher = fs.readFileSync(new URL('../.github/workflows/' + name + '.yml', import.meta.url), 'utf8');
+    assert.match(publisher, /git add [\s\S]*public\/index\.html/);
+  }
   assert.doesNotMatch(addBlock, /(?:^|\s)public\/\s/);
   const home = fs.readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   const feed = fs.readFileSync(new URL('../public/feed.html', import.meta.url), 'utf8');

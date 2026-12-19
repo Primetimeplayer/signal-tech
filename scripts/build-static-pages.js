@@ -803,6 +803,23 @@ ${body}
   });
 }
 
+export function withLatestIssue(html, issue) {
+  const href = issue ? `/issues/${esc(issue.date)}` : '/issues';
+  const link = `          <a href="${href}">${issue ? 'Read Latest Issue' : 'Issue archive'} &rarr;</a>`;
+  const headlines = (issue?.stories || []).map(story => story.headline).filter(Boolean);
+  const summary = headlines.slice(1).join(' · ') || headlines[0];
+  const card = issue ? `        <article class="issue-card">
+          <span class="kicker">Latest issue · #${esc(issue.issueNumber)} · <time datetime="${esc(issue.date)}">${esc(shortDate(issue.date))}</time></span>
+          <h3>${esc(issue.title)}</h3>${summary ? `\n          <p>${esc(summary)}</p>` : ''}
+          <div class="card-links">
+            <a href="${href}">Read issue #${esc(issue.issueNumber)} &rarr;</a>
+            <a href="/issues">All issues &rarr;</a>
+          </div>
+        </article>` : '';
+  const hero = replaceBlock(html, 'latest-link', link, 'publication');
+  return replaceBlock(hero, 'latest-card', card, 'publication');
+}
+
 export function issuesIndexPage(chrome, issues) {
   const url = `${SITE}/issues`;
   const cards = issues.map((issue) => {
@@ -1677,7 +1694,8 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
   }));
 
   // Homepage: static conversion funnel (hero, inline signup, featured guides, Engine).
-  put('index.html', withPublicationGraph(htmlFile('index.html'), {
+  const homepage = withLatestIssue(htmlFile('index.html'), issues[0]);
+  put('index.html', withPublicationGraph(homepage, {
     '@type': 'WebPage',
     '@id': `${SITE}/#webpage`,
     name: 'Production AI engineering math and the Friday Signal Briefing',

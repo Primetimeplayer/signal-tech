@@ -4,10 +4,12 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
+import { mergeArchive, withLatestIssue } from '../scripts/build-static-pages.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const read = (file) => fs.readFileSync(path.resolve(__dirname, '../public', file), 'utf8');
 const html = read('index.html');
+const archive = JSON.parse(read('data/issue-archive.json'));
 const feedHtml = read('feed.html');
 const clean = (value) => value.replace(/\s+/g, ' ').trim();
 
@@ -46,10 +48,24 @@ test('hero has a one-field inline signup form, secondary links and the checklist
   assert.equal(/Or subscribe on beehiiv/i.test(html), false);
 
   const links = [...hero.querySelectorAll('.hero-links a')];
-  assert.deepEqual(links.map((link) => link.getAttribute('href')), ['/engine', '/issues/2026-12-11']);
+  assert.deepEqual(links.map((link) => link.getAttribute('href')), ['/engine', `/issues/${archive.issues[0].date}`]);
   assert.match(links[0].textContent, /^Launch Signal Engine/);
   assert.match(links[1].textContent, /^Read Latest Issue/);
   assert.match(clean(document.body.textContent), /subscribing unlocks the free AI Engineering Decision Checklists/i);
+});
+
+test('the hero and briefing card follow the newest issue on publication', () => {
+  const next = { issueNumber: 99, date: '2099-01-02', title: 'Cost & capacity', stories: [{ headline: 'A new story' }] };
+  const [latest] = mergeArchive(archive, [next]).issues;
+  const updated = withLatestIssue(html, latest);
+  const { document } = new JSDOM(updated).window;
+  const card = document.querySelector('.issue-strip .issue-card');
+  assert.equal(document.querySelector('.hero-links a:last-child').getAttribute('href'), '/issues/2099-01-02');
+  assert.equal(card.querySelector('a').getAttribute('href'), '/issues/2099-01-02');
+  assert.equal(card.querySelector('h3').textContent, next.title);
+  assert.match(card.textContent, /#99/);
+  assert.equal(card.querySelector('time').dateTime, next.date);
+  assert.equal(withLatestIssue(updated, archive.issues[0]), html);
 });
 
 test('the news desk lives on /feed and stays out of the homepage hero', () => {
