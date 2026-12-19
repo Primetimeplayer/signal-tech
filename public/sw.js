@@ -5,7 +5,7 @@
    with a 308 to /page, so redirects are passed through to the browser and
    cached copies are stored without the redirected flag. */
 // BEGIN GENERATED GUIDE PRECACHE
-const GUIDE_REVISION = 'bc8d138b360d';
+const GUIDE_REVISION = '118ce290ae0e';
 const GUIDE_PAGES = [
   "./blog/8b-vs-70b-open-weights-production.html",
   "./blog/ai-accelerator-portability-checklist.html",
@@ -50,7 +50,9 @@ const DIGEST_PAGES = [
   "./digests/2026-12-15.html"
 ];
 const PUBLICATION_ASSETS = [
-  "./assets/publication.css?v=898fe4df7c5f",
+  "./assets/distribution.css?v=6625d1a78a0e",
+  "./assets/share.js?v=f8c54d27e141",
+  "./assets/publication.css?v=cc820daf4aa2",
   "./assets/story-cards.css?v=26b02110de58",
   "./assets/bookmarks.js?v=3f01ed49d9e5",
   "./assets/blog.js?v=dfaa414b6f05",
@@ -93,7 +95,7 @@ const SHELL = [
   './assets/home.css?v=7',
   './assets/home.css',
   './assets/home.js',
-  './assets/home.js?v=7',
+  './assets/home.js?v=8',
   './assets/pages.css',
   './assets/pages.css?v=2',
   ...PUBLICATION_ASSETS,

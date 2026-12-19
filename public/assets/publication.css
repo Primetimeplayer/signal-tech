@@ -288,7 +288,7 @@
   margin-bottom: var(--story-card-gap);
 }
 .guide-feature, .guide-feature-tool, .guide-card,
-.guide-article :is(.guide-takeaway, .guide-toc-mobile, .builder-stack, .guide-resources > a, .page-newsletter) {
+.guide-article :is(.guide-takeaway, .guide-toc-mobile, .builder-stack, .guide-resources a, .page-newsletter) {
   border: var(--story-card-border);
   border-radius: var(--story-card-radius);
   background: var(--story-card-background);
@@ -388,7 +388,6 @@
 .guide-empty { margin: 14px 0 26px; color: var(--pub-muted); }
 
 .guide-article-mast { gap: 8px; align-items: start; }
-.guide-article-mast > a { justify-self: start; }
 .guide-article-mast h1 { font-size: clamp(1.85rem, 4.2vw, 3.3rem); max-width: 25ch; }
 .guide-byline { margin-top: 7px; font-size: .85rem; }
 .guide-byline > span { font-weight: 650; color: var(--text); }

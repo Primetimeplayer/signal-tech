@@ -39,7 +39,7 @@ jobs:
           set -eu
           git config user.name "dashboard-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add public/blog.html public/blog/ public/feed.xml public/sitemap.xml public/sw.js public/advertise.html
+          git add public/blog.html public/blog/ public/feed.xml public/rss.xml public/assets/share/ public/assets/og-blog.png public/assets/og-issues.png public/sitemap.xml public/sw.js public/advertise.html
           if git diff --staged --quiet; then
             echo "No scheduled blog changes to commit."
             exit 0

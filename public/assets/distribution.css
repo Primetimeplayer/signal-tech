@@ -1,0 +1,96 @@
+:root {
+  --dist-text: #475569;
+  --dist-rule: #d7e0eb;
+  --dist-blue: #1d4ed8;
+}
+:root[data-theme="dark"] {
+  --dist-text: #c1ccdc;
+  --dist-rule: #39475c;
+  --dist-blue: #93c5fd;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --dist-text: #c1ccdc;
+    --dist-rule: #39475c;
+    --dist-blue: #93c5fd;
+  }
+}
+footer.signal-footer {
+  margin-top: 32px;
+  padding-block: 20px max(24px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--dist-rule);
+  color: var(--dist-text);
+  font: 500 13px/1.5 Inter, system-ui, sans-serif;
+  text-align: left;
+}
+.signal-footer .footer-inner { display: grid; gap: 6px; }
+.signal-footer :is(.footer-main, .footer-brand, nav, .footer-info, .footer-more) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+}
+.signal-footer .footer-main { justify-content: space-between; }
+.signal-footer .footer-brand { gap: 6px; font-weight: 650; }
+.signal-footer svg { color: var(--dist-blue); }
+.signal-footer a, .signal-footer summary {
+  color: var(--dist-text) !important;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  padding-block: 6px;
+}
+.signal-footer nav a { font-weight: 650; }
+.signal-footer :is(a, summary):is(:hover, :focus-visible) {
+  color: var(--dist-blue) !important;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.signal-footer .footer-info { font-size: 12px; }
+.signal-footer details[open] { flex-basis: 100%; }
+@media (max-width: 480px) {
+  .signal-footer nav { width: 100%; justify-content: space-between; gap: 0 6px; }
+  .signal-footer .footer-info { column-gap: 12px; }
+  .signal-footer .footer-note { order: 1; width: 100%; }
+}
+
+button.copy-link {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  color: var(--dist-text);
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button.copy-link:is(:hover, :focus-visible, :has(span:not(:empty))) {
+  background: color-mix(in srgb, var(--dist-blue) 10%, transparent);
+  color: var(--dist-blue);
+}
+button.copy-link span:not(:empty) {
+  position: absolute;
+  z-index: 2;
+  bottom: 100%;
+  right: 0;
+  padding: 5px 9px;
+  border-radius: 7px;
+  font: 600 12px/1.4 Inter, system-ui, sans-serif;
+  background: #1d4ed8;
+  color: white;
+  pointer-events: none;
+}
+.share-card { position: relative; display: grid; min-width: 0; }
+.share-card > .copy-link { position: absolute; bottom: 8px; right: 10px; }
+.share-card :is(.archive-read, .read) { padding-right: 40px; }
+.guide-related .share-card a { justify-content: space-between; padding-right: 50px; }
+.guide-related .copy-link { right: 5px; bottom: 4px; }
+.guide-actions .guide-read { margin-right: auto; }
+.issue-card .card-links, #signalStrip .signal-actions { align-items: center; }
+.issue-card .card-links .copy-link { margin-left: auto; }
+.guide-back-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }

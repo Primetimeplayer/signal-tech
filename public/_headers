@@ -38,6 +38,10 @@ https://:version.signal-tech.pages.dev/*
   Cache-Control: no-cache
   Service-Worker-Allowed: /
 
+/rss.xml
+  Content-Type: application/rss+xml; charset=utf-8
+  Cache-Control: public, max-age=300, must-revalidate
+
 # Refreshed every 3 hours by update-data.yml.
 /data/*
   Cache-Control: public, max-age=0, must-revalidate
@@ -51,9 +55,9 @@ https://:version.signal-tech.pages.dev/*
 /assets/*.js
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
-# Icons, OG cards, images and fonts change rarely and use new file names.
+# Preview images can change in place when an article or archive is updated.
 /assets/*.png
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=3600, must-revalidate
 
 /assets/*.svg
   Cache-Control: public, max-age=31536000, immutable

@@ -12,6 +12,7 @@
 //   public/toolkit.html             free and paid toolkit          -> /toolkit
 //   public/engine.html              inference cost calculator      -> /engine
 //   public/sw.js                   published guides in the offline precache
+//   public/rss.xml                  Guides and Friday issues only
 //   public/feed.xml                 RSS 2.0 for issues, digests and blog guides -> /feed.xml
 //   public/sitemap.xml              every public page, real lastmod dates
 //
@@ -31,6 +32,7 @@
 // Run by update-data.yml (every 3 hours) and generate-digest.yml (Mondays).
 
 import fs from 'node:fs';
+import { shareRenderer } from './lib/share-image.js';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -56,6 +58,8 @@ function versionedAsset(filename) {
   return `/assets/${filename}?v=${revision}`;
 }
 
+const DISTRIBUTION_STYLE = versionedAsset('distribution.css');
+const SHARE_SCRIPT = versionedAsset('share.js');
 const PUBLICATION_STYLE = versionedAsset('publication.css');
 const STORY_CARD_STYLE = versionedAsset('story-cards.css');
 const SIGNUP_STYLE = versionedAsset('signup.css');
@@ -76,7 +80,8 @@ const OG = {
   feed: 'og-feed.png',
   engine: 'og-engine.png',
   blog: 'og-blog.png',
-  issue: 'og-issue.png',
+  issue: date => `share/issue-${date}.png`,
+  guide: slug => `share/guide-${slug}.png`,
   issues: 'og-issues.png',
   digest: 'og-digest.png',
   toolkit: 'og-toolkit.png',
@@ -117,9 +122,16 @@ const GUIDE_UPGRADES = {
   },
 };
 
-function ogForGuide(slug) {
-  return slug in GUIDE_UPGRADES ? `og-${slug}.png` : OG.blog;
-}
+const GUIDE_STATS = {
+  'hosted-llm-apis-vs-dedicated-gpus': '134,154 req/day break-even',
+  'prompt-caching-structure-prompts-for-cache-hits': '£528 → £285 per month',
+  '8b-vs-70b-open-weights-production': '14.9 GiB vs 130.4 GiB',
+  'dependency-cooldowns-cargo-npm-python': '7-day adoption window',
+  'production-rag-cost-traps': '$600 → $408 per month',
+  'cascading-model-router-escalation': '80% of easy requests',
+  'multi-step-agent-token-budget': '6 model calls',
+  'serverless-gpu-cold-start-warm-replica': '24 GB of weights',
+};
 const USER_AGENT = 'signal-personal-dashboard/1.0 (+https://github.com/Primetimeplayer/signal-tech)';
 const DATE_ID = /^\d{4}-\d{2}-\d{2}$/;
 const METHODOLOGY_UPDATED = '2026-12-13';
@@ -217,10 +229,10 @@ function withPublicationGraph(html, ...nodes) {
 }
 
 function writeIfChanged(file, content) {
-  const old = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
-  if (old === content) return false;
+  const bytes = Buffer.isBuffer(content) ? content : Buffer.from(content);
+  if (fs.existsSync(file) && fs.readFileSync(file).equals(bytes)) return false;
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, content);
+  fs.writeFileSync(file, bytes);
   return true;
 }
 
@@ -539,7 +551,7 @@ function page(chrome, { title, description, url, ogType = 'article', graph, body
 <meta name="author" content="${graph.some((item) => item.author?.['@id'] === HUB) ? 'Innocent Ncube' : 'Signal Tech'}">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="${url}">
-<link rel="alternate" type="application/rss+xml" title="${SITE_NAME}: issues, digests and guides" href="${SITE}/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Signal Tech guides and Friday issues" href="${SITE}/rss.xml">
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="${SITE_NAME}">
 <meta property="og:locale" content="en_GB">
@@ -549,11 +561,13 @@ function page(chrome, { title, description, url, ogType = 'article', graph, body
 <meta property="og:image" content="${imageUrl}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${t}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@SignalTechNews">
 <meta name="twitter:title" content="${t}">
 <meta name="twitter:description" content="${d}">
 <meta name="twitter:image" content="${imageUrl}">
+<meta name="twitter:image:alt" content="${t}">
 ${jsonLd(graph)}
 ${chrome.assets}
 <link rel="stylesheet" href="${SIGNUP_STYLE}">
@@ -791,7 +805,7 @@ ${body}
       inLanguage: 'en-GB',
       url,
       mainEntityOfPage: url,
-      image: `${SITE}/assets/${OG.issue}`,
+      image: `${SITE}/assets/${OG.issue(issue.date)}`,
       author: CURATOR,
       publisher: { '@id': ORGANIZATION['@id'] },
       isPartOf: { '@type': 'CollectionPage', '@id': `${SITE}/issues#page`, url: `${SITE}/issues` },
@@ -800,7 +814,7 @@ ${body}
   return page(chrome, {
     title: `${issue.title} — ${SITE_NAME} #${issue.issueNumber}`,
     description: issueDescription(issue),
-    url, graph, bodyClass: 'issue-page', main, image: `${SITE}/assets/${OG.issue}`,
+    url, graph, bodyClass: 'issue-page', main, image: `${SITE}/assets/${OG.issue(issue.date)}`,
   });
 }
 
@@ -1089,6 +1103,7 @@ export function readBlogPostSources(contentDir) {
       image: String(meta.image || ''),
       byline: String(meta.byline || ''),
       updated: DATE_ID.test(meta.updated || '') && meta.updated > date ? meta.updated : '',
+      stat: String(meta.stat || ''),
       takeaway: String(meta.takeaway || ''),
       body,
     });
@@ -1220,7 +1235,7 @@ export function blogPostPage(chrome, post, posts) {
   const index = posts.findIndex((item) => item.slug === post.slug);
   const newer = index > 0 ? posts[index - 1] : null;
   const older = posts[index + 1];
-  const image = postImage(post.image) || `${SITE}/assets/${ogForGuide(post.slug)}`;
+  const image = postImage(post.image) || `${SITE}/assets/${OG.guide(post.slug)}`;
   const topic = guideTopic(post);
   const headings = [];
   const related = posts.filter(other => other.slug !== post.slug && guideTopic(other) === topic)
@@ -1242,7 +1257,7 @@ export function blogPostPage(chrome, post, posts) {
   ].filter(Boolean).join('\n        ');
   const main = `<article class="guide-article">
     <header class="publication-mast guide-article-mast">
-      <a class="publication-link" href="/blog">&larr; Engineering guides</a>
+      <div class="guide-back-row"><a class="publication-link" href="/blog">&larr; Engineering guides</a></div>
       <h1 class="page-title">${esc(post.title)}</h1>
       <div class="guide-byline">
         <span>${esc(post.byline || 'Innocent Ncube')}</span>
@@ -1547,7 +1562,11 @@ function rfc822(value) {
   return new Date(value).toUTCString();
 }
 
-export function buildFeed(issues, digests, posts = []) {
+export function buildFeed(issues, digests, posts = [], { guidesAndIssues = false } = {}) {
+  const feedPath = guidesAndIssues ? 'rss.xml' : 'feed.xml';
+  const description = guidesAndIssues
+    ? 'Original AI engineering guides and the Friday Signal Briefing.'
+    : 'Friday Signal Briefing · Signal Tech: one deep AI engineering breakdown, three production signals with cost impact, a Tool of the Week, weekly digests and original blog guides.';
   const items = [
     ...issues.map((i) => ({
       title: `Issue #${i.issueNumber}: ${i.title}`,
@@ -1556,7 +1575,7 @@ export function buildFeed(issues, digests, posts = []) {
       description: (i.stories || []).map((s) => `${s.headline}: ${s.whyItMatters || ''}`.trim()).join(' · ') || i.title,
       category: 'Newsletter',
     })),
-    ...digests.map((d) => ({
+    ...(guidesAndIssues ? [] : digests).map((d) => ({
       title: d.title,
       link: `${SITE}/digests/${d.id}`,
       date: d.generatedAt,
@@ -1570,17 +1589,17 @@ export function buildFeed(issues, digests, posts = []) {
       description: p.description || p.title,
       category: 'Blog',
     })),
-  ].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 50);
+  ].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, guidesAndIssues ? undefined : 50);
   const built = items.length ? rfc822(items[0].date) : rfc822('2026-01-01T00:00:00Z');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${SITE_NAME}</title>
     <link>${SITE}/</link>
-    <description>Friday Signal Briefing · Signal Tech: one deep AI engineering breakdown, three production signals with cost impact, a Tool of the Week, weekly digests and original blog guides.</description>
+    <description>${description}</description>
     <language>en-gb</language>
     <lastBuildDate>${built}</lastBuildDate>
-    <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="${SITE}/${feedPath}" rel="self" type="application/rss+xml"/>
     <image>
       <url>${SITE}/assets/icon-192.png</url>
       <title>${SITE_NAME}</title>
@@ -1631,7 +1650,7 @@ function updatePublicationPrecache(worker, posts, digests, readPage) {
   const guides = posts.map((post) => `./blog/${post.slug}.html`).sort();
   const editions = digests.map((entry) => `./digests/${entry.id}.html`).sort();
   const pages = ['./blog.html', './digests.html', ...guides, ...editions];
-  const assets = [PUBLICATION_STYLE, STORY_CARD_STYLE, BOOKMARK_SCRIPT, GUIDE_FILTER_SCRIPT, SIGNUP_STYLE].map((asset) => '.' + asset);
+  const assets = [DISTRIBUTION_STYLE, SHARE_SCRIPT, PUBLICATION_STYLE, STORY_CARD_STYLE, BOOKMARK_SCRIPT, GUIDE_FILTER_SCRIPT, SIGNUP_STYLE].map((asset) => '.' + asset);
   const revision = createHash('sha256');
   for (const page of pages) revision.update(page).update('\0').update(readPage(page)).update('\0');
   const markup = /^\/\/ BEGIN GENERATED GUIDE PRECACHE\n[\s\S]*?^\/\/ END GENERATED GUIDE PRECACHE$/m;
@@ -1669,8 +1688,22 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
   const issues = archive.issues;
   const beacon = cloudflareBeacon(monetization.analytics.cloudflareBeaconToken);
   const written = [];
+  const standalone = new Set(['index.html', 'offline.html', '404.html', 'contact.html', 'editorial.html', 'terms.html', 'about.html', 'privacy.html']);
+  function distribution(html, rel) {
+    // Standalone pages have no surrounding .wrap at the footer.
+    const footer = standalone.has(rel) ? chrome.footer.replace('class="footer-inner"', 'class="footer-inner wrap"') : chrome.footer;
+    const share = /^(index|feed|issues|blog)(\/[^/]+)?\.html$/.test(rel);
+    const start = html.lastIndexOf('<footer');
+    if (start < 0) throw new Error('Missing footer on ' + rel);
+    const updated = html.slice(0, start) + footer + html.slice(html.indexOf('</footer>', start) + '</footer>'.length);
+    return updated
+      .replace(/<link rel="stylesheet" href="\/assets\/distribution\.css[^"]*">\n?/g, '')
+      .replace('</head>', `<link rel="stylesheet" href="${DISTRIBUTION_STYLE}">\n</head>`)
+      .replace(/<script src="\/assets\/share\.js[^"]*" defer><\/script>\n?/g, '')
+      .replace('</body>', share ? `<script src="${SHARE_SCRIPT}" defer></script>\n</body>` : '</body>');
+  }
   const put = (rel, content) => {
-    const output = rel.endsWith('.html') ? applyMonetization(content, beacon) : content;
+    const output = rel.endsWith('.html') ? applyMonetization(distribution(content, rel), beacon) : content;
     if (writeIfChanged(path.join(PUBLIC, rel), output)) written.push(rel);
   };
 
@@ -1743,7 +1776,7 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
     ? '<p>Cloudflare Web Analytics is currently enabled on this site.</p>'
     : '<p>Cloudflare Web Analytics is currently disabled on this site.</p>';
   put('privacy.html', replaceBlock(htmlFile('privacy.html'), 'cloudflare-status', cloudflareStatus));
-  for (const file of ['404.html', 'contact.html', 'editorial.html', 'terms.html']) put(file, htmlFile(file));
+  for (const file of ['offline.html', '404.html', 'contact.html', 'editorial.html', 'terms.html']) put(file, htmlFile(file));
   put('about.html', withPublicationGraph(htmlFile('about.html'), {
     '@type': 'AboutPage',
     '@id': `${SITE}/about#page`,
@@ -1757,6 +1790,18 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
 
   const contentDir = path.join(ROOT, 'content', 'blog');
   const posts = loadBlogPosts(contentDir, { now });
+  const mark = chrome.mast.match(/<svg class="wordmark-mark"[^>]*>[\s\S]*?<\/svg>/)[0];
+  const render = await shareRenderer(mark);
+  const card = (file, title, stat) => put('assets/' + file, render(title, stat));
+  card(OG.home, 'Production AI engineering math & inference benchmarks', GUIDE_STATS['hosted-llm-apis-vs-dedicated-gpus']);
+  card(OG.feed, 'Live Feed — AI engineering, chips & dev tools', 'Updated every 3 hours');
+  card(OG.blog, 'Engineering Guides', `${posts.length} published guides`);
+  card(OG.issues, 'Friday Signal Briefing archive', issues.length ? `Latest issue #${issues[0].issueNumber}` : 'Every Friday');
+  for (const issue of issues) card(OG.issue(issue.date), issue.title, `Issue #${issue.issueNumber}`);
+  for (const post of posts) {
+    if (!postImage(post.image)) card(OG.guide(post.slug), post.title,
+      post.stat || GUIDE_STATS[post.slug] || `${guideTopic(post).label} · ${estimatedMinutes(post.body)} min read`);
+  }
   const publishedSlugs = new Set(posts.map(({ slug }) => slug));
   const removed = [];
   for (const { slug } of readBlogPostSources(contentDir)) {
@@ -1775,6 +1820,7 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
   put('data/engine-pricing.json', pricingSource);
 
   put('feed.xml', buildFeed(issues, builtDigests, posts));
+  put('rss.xml', buildFeed(issues, [], posts, { guidesAndIssues: true }));
 
   const prev = previousLastmods();
   const dataDay = maxDay(...['news', 'papers', 'reviews', 'signal-issues'].map((n) => day(readJson(path.join(PUBLIC, 'data', `${n}.json`), {}).updated)));

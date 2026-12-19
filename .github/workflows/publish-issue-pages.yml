@@ -85,7 +85,7 @@ jobs:
             public/issues/ \
             public/index.html \
             public/issues.html \
-            public/feed.xml \
+            public/feed.xml public/rss.xml public/assets/share/ public/assets/og-blog.png public/assets/og-issues.png \
             public/sitemap.xml \
             public/sw.js
           if git diff --staged --quiet; then

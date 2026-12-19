@@ -19,21 +19,23 @@
 <meta name="author" content="Signal Tech">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://signaltechnews.com/blog/production-rag-cost-traps">
-<link rel="alternate" type="application/rss+xml" title="Friday Signal Briefing · Signal Tech: issues, digests and guides" href="https://signaltechnews.com/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Signal Tech guides and Friday issues" href="https://signaltechnews.com/rss.xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Friday Signal Briefing · Signal Tech">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="Production RAG Cost Traps: Chunking, Reranking, and Vector DB Trade-Offs for Small Teams — Friday Signal Briefing · Signal Tech">
 <meta property="og:description" content="A practical guide to controlling production RAG costs with chunk overlap math, a reranking budget, and a Postgres versus vector database decision checklist.">
 <meta property="og:url" content="https://signaltechnews.com/blog/production-rag-cost-traps">
-<meta property="og:image" content="https://signaltechnews.com/assets/og-production-rag-cost-traps.png">
+<meta property="og:image" content="https://signaltechnews.com/assets/share/guide-production-rag-cost-traps.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Production RAG Cost Traps: Chunking, Reranking, and Vector DB Trade-Offs for Small Teams — Friday Signal Briefing · Signal Tech">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@SignalTechNews">
 <meta name="twitter:title" content="Production RAG Cost Traps: Chunking, Reranking, and Vector DB Trade-Offs for Small Teams — Friday Signal Briefing · Signal Tech">
 <meta name="twitter:description" content="A practical guide to controlling production RAG costs with chunk overlap math, a reranking budget, and a Postgres versus vector database decision checklist.">
-<meta name="twitter:image" content="https://signaltechnews.com/assets/og-production-rag-cost-traps.png">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/share/guide-production-rag-cost-traps.png">
+<meta name="twitter:image:alt" content="Production RAG Cost Traps: Chunking, Reranking, and Vector DB Trade-Offs for Small Teams — Friday Signal Briefing · Signal Tech">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -64,7 +66,7 @@
       "dateModified": "2026-12-02",
       "inLanguage": "en-GB",
       "url": "https://signaltechnews.com/blog/production-rag-cost-traps",
-      "image": "https://signaltechnews.com/assets/og-production-rag-cost-traps.png",
+      "image": "https://signaltechnews.com/assets/share/guide-production-rag-cost-traps.png",
       "articleSection": "RAG & Data",
       "keywords": "ai, rag, retrieval, developers",
       "author": {
@@ -119,9 +121,11 @@
 <link rel="stylesheet" href="/assets/pages.css?v=2">
 <link rel="stylesheet" href="/assets/masthead.css?v=3">
 <link rel="stylesheet" href="/assets/signup.css?v=2">
+
 <link rel="stylesheet" href="/assets/signup.css?v=9da4733ea162">
 <link rel="stylesheet" href="/assets/story-cards.css?v=26b02110de58">
-<link rel="stylesheet" href="/assets/publication.css?v=898fe4df7c5f">
+<link rel="stylesheet" href="/assets/publication.css?v=cc820daf4aa2">
+<link rel="stylesheet" href="/assets/distribution.css?v=6625d1a78a0e">
 </head>
 <body class="site-page blog-post publication-page">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -152,7 +156,7 @@
   <main class="page-main" id="main" tabindex="-1">
 <article class="guide-article">
     <header class="publication-mast guide-article-mast">
-      <a class="publication-link" href="/blog">&larr; Engineering guides</a>
+      <div class="guide-back-row"><a class="publication-link" href="/blog">&larr; Engineering guides</a></div>
       <h1 class="page-title">Production RAG Cost Traps: Chunking, Reranking, and Vector DB Trade-Offs for Small Teams</h1>
       <div class="guide-byline">
         <span>Innocent Ncube, based in Poland</span>
@@ -274,28 +278,51 @@
   </article>
   </main>
 
-  <footer>
-    <p class="footer-contact">Contact: <a data-contact-email href="mailto:desk@signaltechnews.com">desk@signaltechnews.com</a> · <a href="https://x.com/SignalTechNews" rel="me noopener">X</a> · <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a></p>
-    <nav class="footer-legal" aria-label="Publication">
-      <a href="/feed">Live Feed</a>
-      <a href="/issues">Newsletter archive</a>
-      <a href="/blog">Guides</a>
-      <a href="/engine">Signal Engine</a>
-      <a href="/toolkit">Toolkit</a>
-      <a href="/about">About</a>
-      <a href="/editorial">Editorial</a>
-      <a href="/methodology">How we select</a>
-      <a href="/contact">Contact</a>
-      <a href="/privacy">Privacy Policy</a>
-      <a href="/terms">Terms of Service</a>
-      <a href="/advertise">Sponsorships</a>
-    </nav>
-    <p class="footer-copy" data-i18n="copyright">© 2026 Signal Tech · Friday Signal Briefing. All rights reserved.</p>
+  <footer class="signal-footer">
+    <div class="footer-inner">
+      <div class="footer-main">
+        <div class="footer-brand"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Signal Tech">
+        <rect x="3" y="15" width="4" height="9" rx="2" fill="currentColor" fill-opacity="0.45"/>
+        <rect x="9.5" y="10" width="4" height="14" rx="2" fill="currentColor" fill-opacity="0.75"/>
+        <rect x="16" y="5" width="4" height="19" rx="2" fill="currentColor"/>
+        <circle cx="24" cy="7" r="2.25" fill="#10B981"/>
+      </svg>Built for software &amp; AI engineers</div>
+        <nav aria-label="Publication">
+          <a href="/feed">Live Feed</a>
+          <a href="/blog">Guides</a>
+          <a href="/engine">Signal Engine</a>
+          <a href="/issues">Archive</a>
+          <a href="/rss.xml">RSS</a>
+        </nav>
+      </div>
+      <div class="footer-info">
+        <a href="/methodology" title="How stories are selected and ranked">Methodology</a>
+        <a href="/privacy">Privacy</a>
+        <span class="footer-note">No spam · 1-click unsubscribe</span>
+        <a href="mailto:desk@signaltechnews.com?subject=Tool%20submission">Submit a tool</a>
+        <details>
+          <summary>More</summary>
+          <div class="footer-more">
+            <span>Curated by <a href="https://innocentncube.pages.dev" rel="author">Innocent Ncube</a></span>
+            <a href="/toolkit">Toolkit</a>
+            <a href="/about">About</a>
+            <a href="/editorial">Editorial</a>
+            <a href="/contact">Contact</a>
+            <a href="/terms">Terms</a>
+            <a href="/advertise">Sponsorships</a>
+            <a data-contact-email href="mailto:desk@signaltechnews.com">desk@signaltechnews.com</a>
+            <a href="https://x.com/SignalTechNews" rel="me noopener">X</a>
+            <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a>
+          </div>
+        </details>
+      </div>
+    </div>
   </footer>
 </div>
 
 <script src="/assets/site-chrome.js?v=18dabebf4b1a" defer></script>
 <script src="/assets/signup.js?v=95d16ef81248" defer></script>
 
+<script src="/assets/share.js?v=f8c54d27e141" defer></script>
 </body>
 </html>

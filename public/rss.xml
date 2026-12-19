@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Friday Signal Briefing · Signal Tech</title>
+    <link>https://signaltechnews.com/</link>
+    <description>Original AI engineering guides and the Friday Signal Briefing.</description>
+    <language>en-gb</language>
+    <lastBuildDate>Fri, 18 Dec 2026 07:00:00 GMT</lastBuildDate>
+    <atom:link href="https://signaltechnews.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <image>
+      <url>https://signaltechnews.com/assets/icon-192.png</url>
+      <title>Friday Signal Briefing · Signal Tech</title>
+      <link>https://signaltechnews.com/</link>
+    </image>
+    <item>
+      <title>Issue #10: Why AI waits on memory, not maths</title>
+      <link>https://signaltechnews.com/issues/2026-12-18</link>
+      <guid isPermaLink="true">https://signaltechnews.com/issues/2026-12-18</guid>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
+      <category>Newsletter</category>
+      <description>AI answers wait on memory, not maths: How fast a model writes its reply depends mostly on how quickly data reaches… · Python 3.15 arrived on 9 October: Python&#39;s October release adds faster start-up and saner text handling. · Tool of the week: uv: A free, very fast Python tool that handles packages…</description>
+    </item>
+    <item>
+      <title>Hardening GitHub Actions Workflows: Pin Actions, Cut Token Permissions, Guard Secrets</title>
+      <link>https://signaltechnews.com/blog/harden-github-actions-workflows</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/harden-github-actions-workflows</guid>
+      <pubDate>Thu, 17 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>Limit what CI jobs can write, verify the actions they run and keep untrusted event data and sensitive credentials out of generated scripts and logs.</description>
+    </item>
+    <item>
+      <title>TPM vs. RPM: How to Divide an LLM Gateway Between Teams</title>
+      <link>https://signaltechnews.com/blog/llm-gateway-tpm-rpm-admission</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/llm-gateway-tpm-rpm-admission</guid>
+      <pubDate>Wed, 16 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>Build a two-limit admission policy for interactive and batch traffic. Calculate how many document jobs fit without taking the capacity reserved for live users.</description>
+    </item>
+    <item>
+      <title>Dependency Cooldowns: Wait a Few Days Before Adopting New Package Versions</title>
+      <link>https://signaltechnews.com/blog/dependency-cooldowns-cargo-npm-python</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/dependency-cooldowns-cargo-npm-python</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>Set a minimum release age for Cargo, Dependabot, pnpm and uv, keep an escape hatch for urgent fixes and review what each cooldown holds back.</description>
+    </item>
+    <item>
+      <title>How to Build a Small Eval Set for an LLM Feature Before You Ship It</title>
+      <link>https://signaltechnews.com/blog/small-eval-set-for-an-llm-feature</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/small-eval-set-for-an-llm-feature</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>Build a small, repeatable eval set with measurable criteria, realistic and held-out cases, dependable graders and a release threshold your team agrees on.</description>
+    </item>
+    <item>
+      <title>Issue #9: Make your dependencies wait three days</title>
+      <link>https://signaltechnews.com/issues/2026-12-11</link>
+      <guid isPermaLink="true">https://signaltechnews.com/issues/2026-12-11</guid>
+      <pubDate>Fri, 11 Dec 2026 07:00:00 GMT</pubDate>
+      <category>Newsletter</category>
+      <description>Cargo can now make new packages wait: Rust&#39;s package manager can skip versions published in the last few days… · PostgreSQL 19 tackles maintenance pain: The latest major version of the open-source database was released on 19… · Tool of the week: Tachyon: A free profiler built into Python 3.15 that finds slow code in programs that…</description>
+    </item>
+    <item>
+      <title>Prompt Caching in Practice: Structure Your Prompts So the Cache Actually Hits</title>
+      <link>https://signaltechnews.com/blog/prompt-caching-structure-prompts-for-cache-hits</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/prompt-caching-structure-prompts-for-cache-hits</guid>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>Put stable prompt content first, read each provider’s cache usage fields and estimate whether a higher prefix hit rate will reduce your input costs.</description>
+    </item>
+    <item>
+      <title>Retries, Timeouts and Backoff for LLM API Calls: How to Fail Without Making Things Worse</title>
+      <link>https://signaltechnews.com/blog/retries-timeouts-backoff-llm-api-calls</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/retries-timeouts-backoff-llm-api-calls</guid>
+      <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>Set separate deadlines for LLM calls, classify rate limits and failures, and use jitter, idempotency and retry budgets to keep a brief outage from spreading.</description>
+    </item>
+    <item>
+      <title>Issue #8: Amazon opens up Ergo, a coding model</title>
+      <link>https://signaltechnews.com/issues/2026-12-04</link>
+      <guid isPermaLink="true">https://signaltechnews.com/issues/2026-12-04</guid>
+      <pubDate>Fri, 04 Dec 2026 07:00:00 GMT</pubDate>
+      <category>Newsletter</category>
+      <description>Amazon opens up Ergo, a model for coding agents: Amazon released a coding AI model whose weights anyone can download. · Google ships Gemini 4 Live and Live Translate: Google released faster AI models for live voice chat and translation. · Tool of the week: ty 1.0: A free, very fast Python type checker that its makers now call production-ready.</description>
+    </item>
+    <item>
+      <title>Running 8B vs. 70B Open-Weights Models in Production: Quantization, Latency, and Memory Math</title>
+      <link>https://signaltechnews.com/blog/8b-vs-70b-open-weights-production</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/8b-vs-70b-open-weights-production</guid>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>Size an 8B or 70B model for real traffic with worked weights and KV cache calculations, then compare quantization, latency, quality, and serving cost.</description>
+    </item>
+    <item>
+      <title>Hosted LLM APIs vs. Renting Dedicated GPUs: Where the Break-Even Line Actually Sits</title>
+      <link>https://signaltechnews.com/blog/hosted-llm-apis-vs-dedicated-gpus</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/hosted-llm-apis-vs-dedicated-gpus</guid>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>Calculate when a dedicated GPU can beat pay-per-token inference, then test how traffic bursts, spare capacity, caching and output quality move the line.</description>
+    </item>
+    <item>
+      <title>Production RAG Cost Traps: Chunking, Reranking, and Vector DB Trade-Offs for Small Teams</title>
+      <link>https://signaltechnews.com/blog/production-rag-cost-traps</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/production-rag-cost-traps</guid>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>A practical guide to controlling production RAG costs with chunk overlap math, a reranking budget, and a Postgres versus vector database decision checklist.</description>
+    </item>
+    <item>
+      <title>Sandboxing AI Coding Agents and MCP Tools in Production Without Slowing Down Engineers</title>
+      <link>https://signaltechnews.com/blog/sandboxing-ai-coding-agents-mcp</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/sandboxing-ai-coding-agents-mcp</guid>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>A deployment checklist for scoped agent workspaces, MCP tool permissions and approval gates, with a way to measure security costs in a real engineering queue.</description>
+    </item>
+    <item>
+      <title>Issue #7: Claude Ship wants to approve your PRs</title>
+      <link>https://signaltechnews.com/issues/2026-11-27</link>
+      <guid isPermaLink="true">https://signaltechnews.com/issues/2026-11-27</guid>
+      <pubDate>Fri, 27 Nov 2026 07:00:00 GMT</pubDate>
+      <category>Newsletter</category>
+      <description>Claude Ship lets AI approve your pull requests: Anthropic launched AI agents that review, fix and, if your rules allow… · Cognition releases SWE-2.1: The company behind the Devin coding agent released a much stronger model. · Tool of the week: Vite 8.4: A free update to the popular web build tool that makes its dev server harder to…</description>
+    </item>
+    <item>
+      <title>How to verify an AI API rewrite</title>
+      <link>https://signaltechnews.com/blog/ai-api-rewrite-parity-checklist</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/ai-api-rewrite-parity-checklist</guid>
+      <pubDate>Wed, 25 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>A checklist for testing an AI API rewrite with scripted model replies, shadow traffic and a canary before switching clients to the new service.</description>
+    </item>
+    <item>
+      <title>Issue #6: GPT-6.2 lands. Test before you switch</title>
+      <link>https://signaltechnews.com/issues/2026-11-20</link>
+      <guid isPermaLink="true">https://signaltechnews.com/issues/2026-11-20</guid>
+      <pubDate>Fri, 20 Nov 2026 07:00:00 GMT</pubDate>
+      <category>Newsletter</category>
+      <description>GPT-6.2 is cheaper, sharper… and divisive: OpenAI released two new models with lower costs per task. · Google ships Gemini 4 Neon: Google released a new mid-priced model aimed at coding and agent work. · Tool of the week: VS Code 1.147: A free VS Code update that lets a &quot;router&quot; pick the right AI model for each…</description>
+    </item>
+    <item>
+      <title>How to choose (and switch) an inference engine without locking your team in: a practical decision framework</title>
+      <link>https://signaltechnews.com/blog/inference-engine-decision-framework</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/inference-engine-decision-framework</guid>
+      <pubDate>Thu, 19 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>A practical guide to choosing an LLM inference engine, comparing cost and latency under load, and testing a switch before you need one.</description>
+    </item>
+    <item>
+      <title>Issue #5: Gemini 4 Hydrogen: frontier-ish, budget price</title>
+      <link>https://signaltechnews.com/issues/2026-11-13</link>
+      <guid isPermaLink="true">https://signaltechnews.com/issues/2026-11-13</guid>
+      <pubDate>Fri, 13 Nov 2026 07:00:00 GMT</pubDate>
+      <category>Newsletter</category>
+      <description>Gemini 4 Hydrogen makes fast cheap: Google released a fast, low-cost coding model that matches its flagship on a… · Google&#39;s TPU family gets 8tx and 8i Max: Google added two specialised TPUs, one for confidential AI and one for huge… · Tool of the week: Modern Web Guidance 1.0: A free skill pack that teaches your coding agent today&#39;s web best practices.</description>
+    </item>
+    <item>
+      <title>How to keep your AI stack portable across GPUs and TPUs: a practical checklist</title>
+      <link>https://signaltechnews.com/blog/ai-accelerator-portability-checklist</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/ai-accelerator-portability-checklist</guid>
+      <pubDate>Wed, 11 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>A practical checklist for tech leads to keep AI training and serving portable across NVIDIA GPUs, AMD GPUs, Google TPUs and AWS Trainium.</description>
+    </item>
+    <item>
+      <title>Serverless GPU Cold Starts: When to Keep One Replica Warm</title>
+      <link>https://signaltechnews.com/blog/serverless-gpu-cold-start-warm-replica</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/serverless-gpu-cold-start-warm-replica</guid>
+      <pubDate>Mon, 09 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>Estimate the time to load 24 GB of weights, then use idle gaps and the cost of a late response to decide whether to pay for a warm GPU.</description>
+    </item>
+    <item>
+      <title>Issue #4: Google&#39;s TPUs leave Google Cloud</title>
+      <link>https://signaltechnews.com/issues/2026-11-06</link>
+      <guid isPermaLink="true">https://signaltechnews.com/issues/2026-11-06</guid>
+      <pubDate>Fri, 06 Nov 2026 07:00:00 GMT</pubDate>
+      <category>Newsletter</category>
+      <description>Google’s TPUs land on a rival cloud: For the first time, you’ll be able to rent Google’s AI chips on a hyperscale… · CUDA 13.5 makes Vera Rubin generally available: NVIDIA’s next GPU architecture is now ready for production CUDA apps. · Tool of the week: QuartusIQ: An AI companion inside Altera’s FPGA tools that knows your project and helps…</description>
+    </item>
+    <item>
+      <title>How to review AI agent pull requests without becoming the bottleneck</title>
+      <link>https://signaltechnews.com/blog/how-to-review-ai-agent-pull-requests</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/how-to-review-ai-agent-pull-requests</guid>
+      <pubDate>Thu, 05 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>Practical review for AI coding agent pull requests: a ten-minute first pass, the deeper checks worth your time, and which calls only a human should sign.</description>
+    </item>
+    <item>
+      <title>Local vs cloud AI coding assistants: when to keep code on your machine</title>
+      <link>https://signaltechnews.com/blog/local-vs-cloud-ai-coding-assistants</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/local-vs-cloud-ai-coding-assistants</guid>
+      <pubDate>Thu, 05 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>When a local AI coding assistant should keep code on your machine, and when a cloud assistant is still the better call for solo builders and small teams.</description>
+    </item>
+    <item>
+      <title>Issue #3: GitHub bets big on AI agents</title>
+      <link>https://signaltechnews.com/issues/2026-10-30</link>
+      <guid isPermaLink="true">https://signaltechnews.com/issues/2026-10-30</guid>
+      <pubDate>Fri, 30 Oct 2026 07:00:00 GMT</pubDate>
+      <category>Newsletter</category>
+      <description>GitHub rebuilds itself around AI agents: GitHub launched a new Copilot app where AI agents do the work across your… · OpenAI&#39;s GPT-6.1 Terra halves the price: OpenAI released a fast, cheaper model that&#39;s good at using a computer for you. · Tool of the week: Local Code: A free, open-source AI assistant for the Mac that runs entirely on your own…</description>
+    </item>
+    <item>
+      <title>Incremental Embeddings: Update Changed Documents Without Rebuilding the Index</title>
+      <link>https://signaltechnews.com/blog/incremental-embedding-pipeline-tombstones</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/incremental-embedding-pipeline-tombstones</guid>
+      <pubDate>Thu, 29 Oct 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>Use a content manifest to distinguish edits, moves and deletions. Calculate the embedding work avoided and set a cleanup threshold for obsolete vectors.</description>
+    </item>
+    <item>
+      <title>Issue #2: AI found a PHP hole. Patch it today</title>
+      <link>https://signaltechnews.com/issues/2026-10-23</link>
+      <guid isPermaLink="true">https://signaltechnews.com/issues/2026-10-23</guid>
+      <pubDate>Fri, 23 Oct 2026 07:00:00 GMT</pubDate>
+      <category>Newsletter</category>
+      <description>AI finds critical PHP flaws, and everyone needs to patch: Two serious security holes in PHP are now fixed. · Claude Duet wants to be your proactive co-worker: Anthropic launched an assistant that messages you first. · Tool of the week: VegaLoad: A free, open-source tool that checks your app copes with heavy traffic.</description>
+    </item>
+    <item>
+      <title>Issue #1: Google&#39;s Argon lands (and your first Signal)</title>
+      <link>https://signaltechnews.com/issues/2026-10-16</link>
+      <guid isPermaLink="true">https://signaltechnews.com/issues/2026-10-16</guid>
+      <pubDate>Fri, 16 Oct 2026 07:00:00 GMT</pubDate>
+      <category>Newsletter</category>
+      <description>Google ships Gemini 4 Argon: Cheap for now: API prices double after 30 Nov, so do your sums first. · AI chip designers hit a wall: Agents pass ~40% of checks, but only ~10% hit power and area targets. · ML Drift goes open source: Old TFLite GPU delegate is frozen. Plan your move to LiteRT.</description>
+    </item>
+    <item>
+      <title>Cascading Model Routers: How Much Traffic Can the Small Model Keep?</title>
+      <link>https://signaltechnews.com/blog/cascading-model-router-escalation</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/cascading-model-router-escalation</guid>
+      <pubDate>Thu, 03 Sep 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>Route 80% of easy cases to a cheaper model, then check the expensive mistakes, slow escalations and worst customer queues before expanding coverage.</description>
+    </item>
+    <item>
+      <title>Continuous Batching in vLLM: Fit Prefill Between Streaming Tokens</title>
+      <link>https://signaltechnews.com/blog/vllm-chunked-prefill-queue-limits</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/vllm-chunked-prefill-queue-limits</guid>
+      <pubDate>Tue, 18 Aug 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>Turn a 600 ms first-token target and a 45 ms streaming gap into a prefill budget, a queue limit and a load test for long prompts.</description>
+    </item>
+    <item>
+      <title>How Much RAM Do 10 Million Vectors Need? HNSW, Quantization and DiskANN</title>
+      <link>https://signaltechnews.com/blog/vector-index-ram-hnsw-diskann</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/vector-index-ram-hnsw-diskann</guid>
+      <pubDate>Tue, 14 Jul 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>Build a per-replica memory budget for float32, int8 and binary vectors. Compare an in-memory graph with an SSD-backed index under a 32 GiB limit.</description>
+    </item>
+    <item>
+      <title>How a Six-Step Agent Spends 50,000 Tokens</title>
+      <link>https://signaltechnews.com/blog/multi-step-agent-token-budget</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/multi-step-agent-token-budget</guid>
+      <pubDate>Tue, 09 Jun 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>Trace the same tool output through six model calls and put a hard spend limit in front of the next call, including parallel branches.</description>
+    </item>
+    <item>
+      <title>Speculative Decoding: How Many Draft Tokens Have to Survive?</title>
+      <link>https://signaltechnews.com/blog/speculative-decoding-draft-models</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/speculative-decoding-draft-models</guid>
+      <pubDate>Thu, 07 May 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>Calculate the useful tokens per verification pass, include the draft model’s cost and find the batch size where ordinary decoding catches up.</description>
+    </item>
+    <item>
+      <title>When Should a RAG Assistant Say It Cannot Answer?</title>
+      <link>https://signaltechnews.com/blog/rag-abstention-evidence-threshold</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/rag-abstention-evidence-threshold</guid>
+      <pubDate>Thu, 23 Apr 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>Choose an evidence threshold using the cost of a wrong answer and a handoff. Measure coverage, false answers and the cases hidden by a good average.</description>
+    </item>
+    <item>
+      <title>How Much Do Tool Schemas Add to an API Call?</title>
+      <link>https://signaltechnews.com/blog/structured-outputs-tool-schema-overhead</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/structured-outputs-tool-schema-overhead</guid>
+      <pubDate>Thu, 19 Mar 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>Measure the input cost of a large tool catalogue, separate grammar setup from decoding time and set a minimum recall target for tool selection.</description>
+    </item>
+    <item>
+      <title>Tensor Parallelism Across GPUs: When the Link Eats the Speedup</title>
+      <link>https://signaltechnews.com/blog/tensor-parallel-gpu-interconnect</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/tensor-parallel-gpu-interconnect</guid>
+      <pubDate>Thu, 12 Feb 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>Work out how much time a two-GPU decoder can spend exchanging activations before a single GPU wins. Then price the alternative of two independent replicas.</description>
+    </item>
+    <item>
+      <title>When RAG Reads a Table Wrong: Keep the Units, Headers and Footnotes</title>
+      <link>https://signaltechnews.com/blog/rag-table-extraction-units-provenance</link>
+      <guid isPermaLink="true">https://signaltechnews.com/blog/rag-table-extraction-units-provenance</guid>
+      <pubDate>Tue, 27 Jan 2026 09:00:00 GMT</pubDate>
+      <category>Blog</category>
+      <description>Turn a multi-page pricing table into evidence a model can quote. Test the joins that turn a correct number into a wrong invoice.</description>
+    </item>
+  </channel>
+</rss>

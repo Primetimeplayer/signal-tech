@@ -3737,7 +3737,10 @@ initAuth();
     if (titleEl) titleEl.textContent = signalIssue.title;
     // The " · " separator before the label comes from CSS (.signal-kicker-meta::before).
     if (metaEl) metaEl.textContent = signalIssueLabel(signalIssue);
-    if (readEl) readEl.href = signalIssue.url;
+    if (readEl) {
+      readEl.href = signalIssue.url;
+      readEl.dataset.permalink = signalIssue.date ? '/issues/' + signalIssue.date : signalIssue.url;
+    }
     if (storiesEl) {
       storiesEl.replaceChildren();
       signalIssue.stories.forEach((story) => {
