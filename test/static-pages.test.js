@@ -145,13 +145,12 @@ test('the Cloudflare beacon requires a token and measures document loads', () =>
   assert.match(beacon, /data-cf-beacon="{&quot;token&quot;:&quot;test-token&quot;,&quot;spa&quot;:false}"/);
 });
 
-test('Gumroad checkout links set wanted=true and keep other query parameters', () => {
+test('Gumroad checkout links preserve the exact configured URL', () => {
   assert.equal(gumroadCheckoutUrl(''), '');
   assert.equal(gumroadCheckoutUrl('javascript:alert(1)'), '');
-  const url = new URL(gumroadCheckoutUrl('https://signal.gumroad.com/l/decision-pack?ref=guide&wanted=false'));
-  assert.equal(url.pathname, '/l/decision-pack');
-  assert.equal(url.searchParams.get('ref'), 'guide');
-  assert.deepEqual(url.searchParams.getAll('wanted'), ['true']);
+  const url = 'https://signaltechnews.gumroad.com/l/decision-pack';
+  assert.equal(gumroadCheckoutUrl(url), url);
+  assert.equal(gumroadCheckoutUrl(url + '?ref=guide'), url + '?ref=guide');
 });
 
 test('static bylines and the publication graph agree on the curator', () => {

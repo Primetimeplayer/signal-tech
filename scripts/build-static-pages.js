@@ -247,11 +247,7 @@ function httpsUrl(value) {
 }
 
 export function gumroadCheckoutUrl(value) {
-  const href = httpsUrl(value);
-  if (!href) return '';
-  const url = new URL(href);
-  url.searchParams.set('wanted', 'true');
-  return url.href;
+  return httpsUrl(value);
 }
 
 function subscribeUrl(medium, campaign = 'signup_box') {
