@@ -692,6 +692,7 @@ export function glanceItems(html = '') {
       if (title) items.push({ label: 'Production signal', title, soWhat: inShort(block.text) });
       continue;
     }
+    if (/^(?:what breaks in production|cost impact)\s*:/i.test(block.text)) continue;
     const strong = /^<strong>([\s\S]*?)<\/strong>/i.exec(block.html.trim());
     if (!strong) continue;
     const title = blockText(strong[1]).replace(/\.$/, '');
@@ -753,8 +754,15 @@ function issueDescription(issue) {
   return `Friday Signal Briefing · Signal Tech #${issue.issueNumber}: ${text}`.replace(/\s+/g, ' ').trim().slice(0, 200);
 }
 
+function issueOg(issue) {
+  const n = Number(issue?.issueNumber);
+  const specific = Number.isInteger(n) && n > 0 ? `og-issue-${n}.png` : '';
+  return specific && fs.existsSync(path.join(PUBLIC, 'assets', specific)) ? specific : OG.issue(issue.date);
+}
+
 export function issuePage(chrome, issue, older, newer) {
   const url = `${SITE}/issues/${issue.date}`;
+  const image = `${SITE}/assets/${issueOg(issue)}`;
   const beehiiv = /beehiiv\.com/i.test(String(issue.url || '')) ? String(issue.url) : '';
   const also = beehiiv ? ` <a href="${esc(beehiiv)}" rel="noopener">Also on beehiiv</a>.` : '';
   const body = issue.html
@@ -801,7 +809,7 @@ ${body}
       inLanguage: 'en-GB',
       url,
       mainEntityOfPage: url,
-      image: `${SITE}/assets/${OG.issue(issue.date)}`,
+      image,
       author: CURATOR,
       publisher: { '@id': ORGANIZATION['@id'] },
       isPartOf: { '@type': 'CollectionPage', '@id': `${SITE}/issues#page`, url: `${SITE}/issues` },
@@ -810,7 +818,7 @@ ${body}
   return page(chrome, {
     title: `${issue.title} — ${SITE_NAME} #${issue.issueNumber}`,
     description: issueDescription(issue),
-    url, graph, bodyClass: 'issue-page', main, image: `${SITE}/assets/${OG.issue(issue.date)}`,
+    url, graph, bodyClass: 'issue-page', main, image,
   });
 }
 
@@ -1131,12 +1139,12 @@ function guideDate(post) {
   return `<time datetime="${esc(date)}">${post.updated ? 'Updated ' : ''}${esc(shortDate(date))}</time>`;
 }
 
-function guideMeta(post, topic) {
-  return `<div class="guide-meta">
+function guideMeta(post, topic, tag = 'div') {
+  return `<${tag} class="guide-meta">
     <span class="guide-topic">${esc(topic.label)}</span>
     ${guideDate(post)}
     <span class="guide-read-time">${estimatedMinutes(post.body)} min read</span>
-  </div>`;
+  </${tag}>`;
 }
 
 function guideAttributes(post, topic) {
@@ -1255,10 +1263,10 @@ export function blogPostPage(chrome, post, posts) {
     <header class="publication-mast guide-article-mast">
       <div class="guide-back-row"><a class="publication-link" href="/blog">&larr; Engineering guides</a></div>
       <h1 class="page-title">${esc(post.title)}</h1>
-      <div class="guide-byline">
-        <span>${esc(post.byline || 'Innocent Ncube')}</span>
-        ${guideMeta(post, topic)}
-      </div>
+      <p class="guide-byline">
+        <span class="guide-author">${esc(post.byline || 'Innocent Ncube, based in Poland')}</span>
+        ${guideMeta(post, topic, 'span')}
+      </p>
     </header>
     <div class="guide-reading-layout">
       <div class="guide-reading">

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>
+  // Apply the saved theme before first paint (same key and default as home).
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('signal-theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<title>Why a 29% Utilization Miss Erases the Dedicated GPU Win Band — Friday Signal Briefing · Signal Tech #11</title>
+<script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;75d9d356b58a40e4b3f300a3970a1902&quot;,&quot;spa&quot;:false}"></script>
+<meta name="description" content="Friday Signal Briefing · Signal Tech #11: Why a 29% utilization miss erases the GPU win band. At 65% utilization, a 29% throughput miss pushes break-even out of reach.">
+<meta name="author" content="Innocent Ncube">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://signaltechnews.com/issues/2026-12-23">
+<link rel="alternate" type="application/rss+xml" title="Signal Tech guides and Friday issues" href="https://signaltechnews.com/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Friday Signal Briefing · Signal Tech">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Why a 29% Utilization Miss Erases the Dedicated GPU Win Band — Friday Signal Briefing · Signal Tech #11">
+<meta property="og:description" content="Friday Signal Briefing · Signal Tech #11: Why a 29% utilization miss erases the GPU win band. At 65% utilization, a 29% throughput miss pushes break-even out of reach.">
+<meta property="og:url" content="https://signaltechnews.com/issues/2026-12-23">
+<meta property="og:image" content="https://signaltechnews.com/assets/og-issue-11.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why a 29% Utilization Miss Erases the Dedicated GPU Win Band — Friday Signal Briefing · Signal Tech #11">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SignalTechNews">
+<meta name="twitter:title" content="Why a 29% Utilization Miss Erases the Dedicated GPU Win Band — Friday Signal Briefing · Signal Tech #11">
+<meta name="twitter:description" content="Friday Signal Briefing · Signal Tech #11: Why a 29% utilization miss erases the GPU win band. At 65% utilization, a 29% throughput miss pushes break-even out of reach.">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/og-issue-11.png">
+<meta name="twitter:image:alt" content="Why a 29% Utilization Miss Erases the Dedicated GPU Win Band — Friday Signal Briefing · Signal Tech #11">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://signaltechnews.com/#organization",
+      "name": "Signal Tech",
+      "url": "https://signaltechnews.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://signaltechnews.com/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://x.com/SignalTechNews",
+        "https://www.linkedin.com/company/signaltechnews",
+        "https://dailysignaltech.beehiiv.com"
+      ],
+      "founder": {
+        "@id": "https://innocentncube.pages.dev"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://signaltechnews.com/#website",
+      "name": "Friday Signal Briefing · Signal Tech",
+      "description": "Production AI engineering math, inference benchmarks and the 5-minute Friday briefing for engineers shipping AI systems.",
+      "url": "https://signaltechnews.com",
+      "publisher": {
+        "@id": "https://innocentncube.pages.dev"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://innocentncube.pages.dev",
+      "name": "Innocent Ncube",
+      "url": "https://innocentncube.pages.dev",
+      "sameAs": [
+        "https://www.linkedin.com/in/MrInnocentN",
+        "https://github.com/Primetimeplayer",
+        "https://x.com/MrInnocentN",
+        "https://innocentncube.pages.dev",
+        "https://loftandledge.com"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://signaltechnews.com/issues/2026-12-23#article",
+      "headline": "Why a 29% Utilization Miss Erases the Dedicated GPU Win Band",
+      "description": "Friday Signal Briefing · Signal Tech #11: Why a 29% utilization miss erases the GPU win band. At 65% utilization, a 29% throughput miss pushes break-even out of reach.",
+      "datePublished": "2026-12-23T08:00:00+01:00",
+      "dateModified": "2026-12-23T08:00:00+01:00",
+      "inLanguage": "en-GB",
+      "url": "https://signaltechnews.com/issues/2026-12-23",
+      "mainEntityOfPage": "https://signaltechnews.com/issues/2026-12-23",
+      "image": "https://signaltechnews.com/assets/og-issue-11.png",
+      "author": {
+        "@id": "https://innocentncube.pages.dev"
+      },
+      "publisher": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://signaltechnews.com/issues#page",
+        "url": "https://signaltechnews.com/issues"
+      }
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/assets/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=3">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<link rel="manifest" href="/site.webmanifest?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/home.css?v=5">
+<link rel="stylesheet" href="/assets/pages.css?v=2">
+<link rel="stylesheet" href="/assets/masthead.css?v=3">
+<link rel="stylesheet" href="/assets/signup.css?v=2">
+
+<link rel="stylesheet" href="/assets/signup.css?v=9da4733ea162">
+<link rel="stylesheet" href="/assets/distribution.css?v=6625d1a78a0e">
+</head>
+<body class="site-page issue-page">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="mast site-mast">
+  <div class="mast-inner">
+    <a href="/" class="wordmark" aria-label="Signal Tech home">
+      <svg class="wordmark-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Signal Tech">
+        <rect x="3" y="15" width="4" height="9" rx="2" fill="currentColor" fill-opacity="0.45"/>
+        <rect x="9.5" y="10" width="4" height="14" rx="2" fill="currentColor" fill-opacity="0.75"/>
+        <rect x="16" y="5" width="4" height="19" rx="2" fill="currentColor"/>
+        <circle cx="24" cy="7" r="2.25" fill="#10B981"/>
+      </svg>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="mast-link" href="/feed">Live Feed</a>
+      <a class="mast-link" href="/blog">Guides</a>
+      <a class="mast-link" href="/engine">Signal Engine</a>
+      <a class="mast-link" href="/digests">Newsletter</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap page-wrap">
+  <main class="page-main" id="main" tabindex="-1">
+    <article class="issue-article">
+      <header class="page-head">
+        <p class="page-kicker">Friday Signal Briefing · Issue #11</p>
+        <h1 class="page-title">Why a 29% Utilization Miss Erases the Dedicated GPU Win Band</h1>
+        <p class="page-sub"><time datetime="2026-12-23">Wednesday, 23 December 2026</time></p>
+        <p class="page-sub">By <a href="/about">Innocent Ncube</a> · Software Engineer &amp; Curator</p>
+        <div class="page-actions">
+          <a class="page-btn page-btn-primary" href="#newsletterCard">Subscribe free</a>
+          
+        </div>
+      </header>
+<div class="issue-body">
+<p>Early holiday edition — sending Wednesday, Dec 23 instead of Christmas Day.</p>
+<h2>This week at a glance</h2>
+<ul class="week-glance">
+<li><strong>Core breakdown.</strong> Why a 29% utilization miss erases the GPU win band — At a 65% utilization planning assumption, a 29% throughput miss pushes the break-even crossover out of reach and the single-replica GPU saving disappears.</li>
+<li><strong>Production signal.</strong> Google coughs up $1B payout after switching Gemini on for kids — Google&#39;s proposed $1B settlement follows a Gemini rollout to under-13 users that bypassed parental consent.</li>
+<li><strong>Production signal.</strong> How Anthropic is Eating IT Services and Niche AI Apps — Anthropic&#39;s AI tools are cutting corporate IT services budgets, with Zip data showing a 36% median spend reduction in the past year.</li>
+<li><strong>Production signal.</strong> Security Updates for All Five PHP Branches From 8.2 to 8.6 Fix Five Critical Vulnerabilities — The new PHP releases address 15 vulnerabilities, with a top CVSS score of 9.3, and PHP 8.2 support ends in December.</li>
+<li><strong>Tool of the Week.</strong> vLLM benchmark CLI — vLLM&#39;s benchmark CLI measures prompt and generation throughput on your own hardware before you trust a capacity estimate.</li>
+</ul>
+<h2>The Core Engineering Breakdown: Why a 29% utilization miss erases the GPU win band</h2>
+<p><em>In short: At a 65% utilization planning assumption, a 29% throughput miss pushes the break-even crossover out of reach and the single-replica GPU saving disappears.</em></p>
+<p>A support assistant that sends 1,000 input tokens and generates 300 output tokens per request costs <strong>$0.000195 per request</strong> on a hosted 8B API at $0.15 per million input and output tokens. One always-on L40S pod at $1.09 per hour × 720 hours costs <strong>$784.80 per month</strong>.</p>
+<ul>
+<li>Hosted 8B API (1,000 in / 300 out): <strong>$0.000195 per request</strong></li>
+<li>L40S pod ($1.09/hr × 720 hr): <strong>$784.80 per month</strong></li>
+<li>First break-even: <strong>134,154 requests per day</strong> ($784.8009 API vs. $784.80 for one replica)</li>
+<li>Capacity gate at 65% effective utilization: <strong>~188,070 requests per day</strong> (maximum gross saving <strong>~$315.41 per month</strong>)</li>
+<li>Second-replica cliff at 190,000 requests per day: <strong>$1,111.50</strong> on the API vs. <strong>$1,569.60</strong> for two replicas</li>
+</ul>
+<p>The first whole request count where one replica is cheaper is <code>floor(784.80 / (30 × 0.000195)) + 1 = 134,154 requests per day</code>. At the 65% capacity ceiling, the hosted API bill is about $1,100.21 against $784.80 for the pod, a maximum gross saving of roughly $315.41 per month before storage, egress and operations. At 190,000 requests per day, the same workload needs two replicas, so the hosted API wins again.</p>
+<p><strong>The sensitivity trap:</strong> The published API and GPU prices are firm inputs, but the 188,070 requests per day capacity at 65% effective utilization is a planning assumption. If real sustained throughput lands about 29% lower, at <strong>~134,000 requests per day</strong>, the first break-even crossover becomes unreachable and the single-replica dedicated GPU win band disappears completely.</p>
+<p><strong>The production pattern:</strong> Run a hybrid baseline on the dedicated pod and spill overflow to a per-token API instead of buying replica #2. Trigger spill on <strong>waiting-request queue depth plus p95 TTFT</strong>, not a static concurrency cap: a fixed cap trips too early on short prompts and too late on long contexts that saturate the KV cache. Use a brief cooldown or hysteresis window so traffic does not flap between backends, and watch prefix-cache locality when requests leave the baseline pod, because a cold prefix on the spillover path can erase the saving.</p>
+<p><a href="https://signaltechnews.com/engine?workload=chat&amp;reqs=150000&amp;in=1000&amp;out=300&amp;tier=small&amp;privacy=cloud&amp;utm_source=friday-signal&amp;utm_medium=email&amp;utm_campaign=issue-11" rel="noopener">Open the 150,000 req/day scenario in Signal Engine</a> · <a href="https://signaltechnews.com/blog/hosted-llm-apis-vs-dedicated-gpus?utm_source=friday-signal&amp;utm_medium=email&amp;utm_campaign=issue-11" rel="noopener">Read the full break-even guide</a></p>
+<h2>Three Production Signals</h2>
+<p><em>In short: Google&#39;s proposed $1B settlement follows a Gemini rollout to under-13 users that bypassed parental consent.</em></p>
+<p><strong>Google coughs up $1B payout after switching Gemini on for kids.</strong> FTC says under-13 rollout bypassed parental consent as proposed settlement promises chatbot-free Search option. <a href="https://www.theregister.com/legal/2026/12/17/google-coughs-up-1b-payout-after-switching-gemini-on-for-kids/5317278" rel="noopener">The Register</a></p>
+<p><strong>What breaks in production:</strong> Age gates and parental-consent checks fail when a model is enabled across a consumer surface without per-account enforcement. <strong>Cost impact:</strong> The proposed settlement is $1B, which can dwarf any inference savings from a broad rollout.</p>
+<p><em>In short: Anthropic&#39;s AI tools are cutting corporate IT services budgets, with Zip data showing a 36% median spend reduction in the past year.</em></p>
+<p><strong>How Anthropic is Eating IT Services and Niche AI Apps.</strong> Anthropic&#39;s AI tools are cutting corporate IT services budgets, with Zip data showing a 36% median spend reduction in the past year. <a href="https://www.theinformation.com/articles/anthropic-eating-services-niche-ai-apps" rel="noopener">The Information</a></p>
+<p><strong>What breaks in production:</strong> Seat-based service work and manual ticket triage get replaced by agents, so teams must track cost per completed task and keep a human review path. <strong>Cost impact:</strong> Zip&#39;s data shows a 36% median reduction in IT services spend over the past year; that saving moves into tokens, tooling and engineering time.</p>
+<p><em>In short: The new PHP releases address 15 vulnerabilities, with a top CVSS score of 9.3, and PHP 8.2 support ends in December.</em></p>
+<p><strong>Security Updates for All Five PHP Branches From 8.2 to 8.6 Fix Five Critical Vulnerabilities.</strong> The new PHP releases address 15 vulnerabilities, with a top CVSS score of 9.3. The fixes cover memory corruption in the JIT compiler and Apache module, as well as critical character-encoding issues. Official PHP 8.2 support ends December 31, 2026. <a href="https://joho-todai.com/en/php-8-2-8-6-security-update-5-vulnerabilities/" rel="noopener">Joho no Todai</a></p>
+<p><strong>What breaks in production:</strong> Unpatched PHP 8.2–8.6 services remain exposed to 15 flaws, including memory corruption in the JIT compiler and Apache module with a top CVSS score of 9.3. <strong>Cost impact:</strong> Emergency patching and regression testing hit the current sprint, and PHP 8.2&#39;s December end of support turns deferred work into a forced migration.</p>
+<h2>Tool of the Week: vLLM benchmark CLI</h2>
+<p><em>In short: vLLM&#39;s benchmark CLI measures prompt and generation throughput on your own hardware before you trust a capacity estimate.</em></p>
+<p>The vLLM benchmark CLI ships with vLLM and replays workloads against your serving endpoint, so you can measure real tokens per second at the context lengths and arrival pattern your support assistant sees. Run it at your target concurrency and p95 TTFT, then plug the measured sustained rate back into the break-even sheet instead of relying on the 65% planning assumption. <a href="https://docs.vllm.ai/en/latest/benchmarking/cli/" rel="noopener">vLLM benchmark documentation</a></p>
+<p>That&#39;s issue #11! What did you make of it? <strong>Just hit reply</strong>: I read every message, and I&#39;d love to know what you want more (or less) of.</p>
+<p>Saved you some scrolling? <strong>Forward it to a friend</strong> who&#39;d enjoy it.</p>
+<p><strong>Share Signal Tech:</strong> <a href="https://signaltechnews.com/?utm_source=friday-signal&amp;utm_medium=email&amp;utm_campaign=issue-11" rel="noopener">signaltechnews.com</a></p>
+<p>Until next Wednesday, <strong>Innocent Ncube</strong>, curator of Signal Tech</p>
+<p>The tech that matters, minus the noise.</p>
+</div>
+      <p class="issue-source">First sent by email on Wednesday, 23 December 2026. <a href="https://signaltechnews.com/issues/2026-12-23">View this issue</a>.</p>
+      <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
+    <h2 id="newsletterTitle">Friday Signal Briefing + free checklists</h2>
+    <p class="newsletter-note">Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.</p>
+    <form class="signup-form" data-signup-form data-source="newsletter_card" data-medium="issue_page" data-campaign="signup_box" data-loading-label="Sending…" data-success-message="You are in. Check your inbox to confirm the Friday Signal Briefing." action="/form/subscribe" method="post" novalidate>
+      <div class="signup-field">
+        <label class="visually-hidden" for="newsletterEmail">Work email</label>
+        <input id="newsletterEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required>
+      </div>
+      <input class="signup-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="utm_source" value="signaltechnews">
+      <input type="hidden" name="utm_medium" value="issue_page">
+      <input type="hidden" name="utm_campaign" value="signup_box">
+      <button type="submit">Subscribe free</button>
+      <p class="signup-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+      <nav class="page-actions issue-nav" aria-label="More issues">
+        <a class="page-btn" rel="prev" href="/issues/2026-12-18">&larr; Issue #10</a>
+        <a class="page-btn" href="/issues">All issues</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="signal-footer">
+    <div class="footer-inner">
+      <div class="footer-main">
+        <div class="footer-brand"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Signal Tech">
+        <rect x="3" y="15" width="4" height="9" rx="2" fill="currentColor" fill-opacity="0.45"/>
+        <rect x="9.5" y="10" width="4" height="14" rx="2" fill="currentColor" fill-opacity="0.75"/>
+        <rect x="16" y="5" width="4" height="19" rx="2" fill="currentColor"/>
+        <circle cx="24" cy="7" r="2.25" fill="#10B981"/>
+      </svg>Built for software &amp; AI engineers</div>
+        <nav aria-label="Publication">
+          <a href="/feed">Live Feed</a>
+          <a href="/blog">Guides</a>
+          <a href="/engine">Signal Engine</a>
+          <a href="/issues">Archive</a>
+          <a href="/rss.xml">RSS</a>
+        </nav>
+      </div>
+      <div class="footer-info">
+        <a href="/methodology" title="How stories are selected and ranked">Methodology</a>
+        <a href="/privacy">Privacy</a>
+        <span class="footer-note">No spam · 1-click unsubscribe</span>
+        <a href="mailto:desk@signaltechnews.com?subject=Tool%20submission">Submit a tool</a>
+        <details>
+          <summary>More</summary>
+          <div class="footer-more">
+            <span>Curated by <a href="https://innocentncube.pages.dev" rel="author">Innocent Ncube</a></span>
+            <a href="/toolkit">Toolkit</a>
+            <a href="/about">About</a>
+            <a href="/editorial">Editorial</a>
+            <a href="/contact">Contact</a>
+            <a href="/terms">Terms</a>
+            <a href="/advertise">Sponsorships</a>
+            <a data-contact-email href="mailto:desk@signaltechnews.com">desk@signaltechnews.com</a>
+            <a href="https://x.com/SignalTechNews" rel="me noopener">X</a>
+            <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="/assets/site-chrome.js?v=18dabebf4b1a" defer></script>
+<script src="/assets/signup.js?v=95d16ef81248" defer></script>
+
+<script src="/assets/share.js?v=f8c54d27e141" defer></script>
+</body>
+</html>

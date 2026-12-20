@@ -389,8 +389,8 @@
 
 .guide-article-mast { gap: 8px; align-items: start; }
 .guide-article-mast h1 { font-size: clamp(1.85rem, 4.2vw, 3.3rem); max-width: 25ch; }
-.guide-byline { margin-top: 7px; font-size: .85rem; }
-.guide-byline > span { font-weight: 650; color: var(--text); }
+.guide-byline { margin: 7px 0 0; font-size: .85rem; }
+.guide-byline > .guide-author { font-weight: 650; color: var(--text); }
 .guide-reading-layout {
   display: grid; grid-template-columns: minmax(0, 68ch) minmax(10rem, 15rem);
   gap: clamp(20px, 6vw, 65px); align-items: start;

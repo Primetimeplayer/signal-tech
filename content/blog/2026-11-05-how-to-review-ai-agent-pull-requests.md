@@ -2,6 +2,7 @@
 title: "How to review AI agent pull requests without becoming the bottleneck"
 description: "Practical review for AI coding agent pull requests: a ten-minute first pass, the deeper checks worth your time, and which calls only a human should sign."
 date: 2026-11-05
+byline: "Innocent Ncube, based in Poland"
 tags: [ai, agents, code-review, pull-requests, developers]
 draft: false
 image: ""

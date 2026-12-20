@@ -5,13 +5,21 @@
     <link>https://signaltechnews.com/</link>
     <description>Friday Signal Briefing · Signal Tech: one deep AI engineering breakdown, three production signals with cost impact, a Tool of the Week, weekly digests and original blog guides.</description>
     <language>en-gb</language>
-    <lastBuildDate>Mon, 21 Dec 2026 22:20:29 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 07:00:00 GMT</lastBuildDate>
     <atom:link href="https://signaltechnews.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://signaltechnews.com/assets/icon-192.png</url>
       <title>Friday Signal Briefing · Signal Tech</title>
       <link>https://signaltechnews.com/</link>
     </image>
+    <item>
+      <title>Issue #11: Why a 29% Utilization Miss Erases the Dedicated GPU Win Band</title>
+      <link>https://signaltechnews.com/issues/2026-12-23</link>
+      <guid isPermaLink="true">https://signaltechnews.com/issues/2026-12-23</guid>
+      <pubDate>Wed, 23 Dec 2026 07:00:00 GMT</pubDate>
+      <category>Newsletter</category>
+      <description>Why a 29% utilization miss erases the GPU win band: At 65% utilization, a 29% throughput miss pushes break-even out of reach. · Google coughs up $1B payout after switching Gemini on for kids: FTC says an under-13 Gemini rollout bypassed parental consent. · Tool of the week: vLLM benchmark CLI: Measure real serving throughput before trusting a capacity assumption.</description>
+    </item>
     <item>
       <title>Signal Weekly — 14 Dec–21 Dec 2026</title>
       <link>https://signaltechnews.com/digests/2026-12-21</link>
@@ -403,14 +411,6 @@
       <pubDate>Thu, 19 Mar 2026 09:00:00 GMT</pubDate>
       <category>Blog</category>
       <description>Measure the input cost of a large tool catalogue, separate grammar setup from decoding time and set a minimum recall target for tool selection.</description>
-    </item>
-    <item>
-      <title>Tensor Parallelism Across GPUs: When the Link Eats the Speedup</title>
-      <link>https://signaltechnews.com/blog/tensor-parallel-gpu-interconnect</link>
-      <guid isPermaLink="true">https://signaltechnews.com/blog/tensor-parallel-gpu-interconnect</guid>
-      <pubDate>Thu, 12 Feb 2026 09:00:00 GMT</pubDate>
-      <category>Blog</category>
-      <description>Work out how much time a two-GPU decoder can spend exchanging activations before a single GPU wins. Then price the alternative of two independent replicas.</description>
     </item>
   </channel>
 </rss>

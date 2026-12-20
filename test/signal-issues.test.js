@@ -29,6 +29,34 @@ test('signal issues: a post page becomes an issue with three stories', () => {
   assert.equal(issue.stories[0].whyItMatters, 'Phones get faster at the same battery life.');
 });
 
+test('signal issues: a hand-published issue is never duplicated by number, date, URL or slug', () => {
+  const existing = {
+    issueNumber: 11,
+    title: 'Why a 29% Utilization Miss Erases the Dedicated GPU Win Band',
+    date: '2026-12-23',
+    url: 'https://signaltechnews.com/issues/2026-12-23',
+    stories: [{ headline: 'hand-written', whyItMatters: 'kept' }],
+  };
+  const found = {
+    issueNumber: 11,
+    title: 'Why a 29% Utilization Miss Erases the Dedicated GPU Win Band',
+    date: '2026-12-23',
+    url: 'https://dailysignaltech.beehiiv.com/p/why-a-29-utilization-miss-erases-the-dedicated-gpu-win-band',
+    stories: [{ headline: 'beehiiv', whyItMatters: 'new' }],
+  };
+  const merged = mergeIssues([existing], [found]);
+  assert.equal(merged.length, 1);
+  assert.equal(merged[0], existing);
+  assert.equal(mergeIssues([existing], [{ ...found, date: '2026-12-24' }]).length, 1);
+  const bySlug = mergeIssues(
+    [{ ...existing, issueNumber: null, date: '2026-12-01' }],
+    [{ ...found, issueNumber: null, date: '2026-12-02' }],
+  );
+  assert.equal(bySlug.length, 1);
+  assert.equal(bySlug[0].url, existing.url);
+  assert.equal(bySlug[0].stories[0].headline, 'hand-written');
+});
+
 test('signal issues: existing entries are kept as they are and newest comes first', () => {
   const one = { issueNumber: 1, title: 'One', date: '2026-10-16', url: 'https://a/p/one', stories: [{ headline: 'h', whyItMatters: 'hand-written' }] };
   const merged = mergeIssues([one], [{ ...one, title: 'Changed' }, { issueNumber: null, title: 'Two', date: '2026-10-23', url: 'https://a/p/two', stories: [{ headline: 'x', whyItMatters: '' }] }]);
@@ -146,4 +174,35 @@ test('signal issues: story lines on file are short, and issue #2 reads in full',
   }));
   const two = data.issues.find((issue) => issue.url === 'https://dailysignaltech.beehiiv.com/p/ai-found-a-php-hole-patch-it-today');
   assert.equal(two.stories.find((s) => /Claude Duet/.test(s.headline)).whyItMatters, 'Anthropic launched an assistant that messages you first.');
+});
+
+test('signal issues: a beehiiv Issue #11 post leaves the hand-published issue file untouched', async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'signal-issues-11-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const out = path.join(dir, 'signal-issues.json');
+  const existing = {
+    issueNumber: 11,
+    title: 'Why a 29% Utilization Miss Erases the Dedicated GPU Win Band',
+    date: '2026-12-23',
+    url: 'https://signaltechnews.com/issues/2026-12-23',
+    stories: [{ headline: 'Hand-written Issue #11', whyItMatters: 'Keep this card exactly as written.' }],
+  };
+  const original = `${JSON.stringify({ updated: '2026-12-20T09:00:00.000Z', issues: [existing] }, null, 2)}\n`;
+  fs.writeFileSync(out, original);
+  const post11 = `<html><head>
+<script type="application/ld+json">{"@type":"Article","url":"https://dailysignaltech.beehiiv.com/p/why-a-29-utilization-miss-erases-the-dedicated-gpu-win-band","headline":"Why a 29% Utilization Miss Erases the Dedicated GPU Win Band","description":"d","datePublished":"2026-12-23T07:00:00.000Z"}</script>
+</head><body><div id="content-blocks">
+<h2>📡 The Big Signal: A 29% miss erases the GPU win band</h2><p>Why it matters: something.</p>
+<h2>🛠️ Tool of the Week: vLLM</h2><p>Tool text.</p>
+<p>That&#x27;s issue #11!</p>
+</div></body></html>`;
+  const pages = {
+    'https://dailysignaltech.beehiiv.com/sitemap.xml': '<urlset><url><loc>https://dailysignaltech.beehiiv.com/p/why-a-29-utilization-miss-erases-the-dedicated-gpu-win-band</loc></url></urlset>',
+    'https://dailysignaltech.beehiiv.com/p/why-a-29-utilization-miss-erases-the-dedicated-gpu-win-band': post11,
+  };
+  const request = async (url) => ({ ok: url in pages, status: url in pages ? 200 : 404, text: async () => pages[url] });
+  const issues = await runSignalIssues({ request, outputPath: out, now: () => new Date('2026-12-24T08:00:00Z') });
+  assert.equal(issues.length, 1);
+  assert.equal(issues[0].stories[0].headline, 'Hand-written Issue #11');
+  assert.equal(fs.readFileSync(out, 'utf8'), original);
 });

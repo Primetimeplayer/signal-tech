@@ -33,6 +33,8 @@ The Engine planning assumption for this GPU is 9,000 input tokens per second for
 | 150,000 | 5.85 billion | $877.50 | $784.80 for one replica |
 | 190,000 | 7.41 billion | $1,111.50 | $1,569.60 for two replicas |
 
+Unlike the published API and GPU prices, the **188,070 requests per day** capacity at 65% effective utilisation is a planning assumption. If real sustained throughput lands about 29% lower (**~134,000 requests per day**), the first break-even crossover becomes unreachable and the single-replica dedicated GPU win band disappears completely.
+
 Extra digits show which bill is lower at the first whole request count. At 150,000 requests per day, the gross saving is $92.70 per month before storage, egress, additional headroom or operations. A single always-on spare would erase it. [Open this workload in Signal Engine](/engine?workload=chat&reqs=150000&in=1000&out=300&tier=small&privacy=cloud)
 
 ## 3. Price the levers on both sides

@@ -124,7 +124,7 @@
 
 <link rel="stylesheet" href="/assets/signup.css?v=9da4733ea162">
 <link rel="stylesheet" href="/assets/story-cards.css?v=26b02110de58">
-<link rel="stylesheet" href="/assets/publication.css?v=cc820daf4aa2">
+<link rel="stylesheet" href="/assets/publication.css?v=494f8bd97ca2">
 <link rel="stylesheet" href="/assets/distribution.css?v=6625d1a78a0e">
 </head>
 <body class="site-page blog-post publication-page">
@@ -158,14 +158,14 @@
     <header class="publication-mast guide-article-mast">
       <div class="guide-back-row"><a class="publication-link" href="/blog">&larr; Engineering guides</a></div>
       <h1 class="page-title">Hosted LLM APIs vs. Renting Dedicated GPUs: Where the Break-Even Line Actually Sits</h1>
-      <div class="guide-byline">
-        <span>Innocent Ncube, based in Poland</span>
-        <div class="guide-meta">
+      <p class="guide-byline">
+        <span class="guide-author">Innocent Ncube, based in Poland</span>
+        <span class="guide-meta">
     <span class="guide-topic">Inference &amp; GPUs</span>
     <time datetime="2026-12-02">Dec 2, 2026</time>
     <span class="guide-read-time">4 min read</span>
-  </div>
-      </div>
+  </span>
+      </p>
     </header>
     <div class="guide-reading-layout">
       <div class="guide-reading">
@@ -217,6 +217,7 @@
 </tbody>
 </table>
 </div>
+<p>Unlike the published API and GPU prices, the <strong>188,070 requests per day</strong> capacity at 65% effective utilisation is a planning assumption. If real sustained throughput lands about 29% lower (<strong>~134,000 requests per day</strong>), the first break-even crossover becomes unreachable and the single-replica dedicated GPU win band disappears completely.</p>
 <p>Extra digits show which bill is lower at the first whole request count. At 150,000 requests per day, the gross saving is $92.70 per month before storage, egress, additional headroom or operations. A single always-on spare would erase it. <a href="/engine?workload=chat&amp;reqs=150000&amp;in=1000&amp;out=300&amp;tier=small&amp;privacy=cloud">Open this workload in Signal Engine</a></p>
 <h2 id="guide-3-price-the-levers-on-both-sides">3. Price the levers on both sides <a class="guide-anchor" href="#guide-3-price-the-levers-on-both-sides" aria-label="Link to 3. Price the levers on both sides">#</a></h2>
 <div class="blog-table">

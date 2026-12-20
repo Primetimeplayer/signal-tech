@@ -1,6 +1,26 @@
 {
-  "updated": "2026-12-18T10:33:43.551Z",
+  "updated": "2026-12-20T09:00:00.000Z",
   "issues": [
+    {
+      "issueNumber": 11,
+      "title": "Why a 29% Utilization Miss Erases the Dedicated GPU Win Band",
+      "date": "2026-12-23",
+      "url": "https://signaltechnews.com/issues/2026-12-23",
+      "stories": [
+        {
+          "headline": "Why a 29% utilization miss erases the GPU win band",
+          "whyItMatters": "At 65% utilization, a 29% throughput miss pushes break-even out of reach."
+        },
+        {
+          "headline": "Google coughs up $1B payout after switching Gemini on for kids",
+          "whyItMatters": "FTC says an under-13 Gemini rollout bypassed parental consent."
+        },
+        {
+          "headline": "Tool of the week: vLLM benchmark CLI",
+          "whyItMatters": "Measure real serving throughput before trusting a capacity assumption."
+        }
+      ]
+    },
     {
       "issueNumber": 10,
       "title": "Why AI waits on memory, not maths",

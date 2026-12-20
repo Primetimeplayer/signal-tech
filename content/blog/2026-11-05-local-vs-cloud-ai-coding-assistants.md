@@ -2,6 +2,7 @@
 title: "Local vs cloud AI coding assistants: when to keep code on your machine"
 description: "When a local AI coding assistant should keep code on your machine, and when a cloud assistant is still the better call for solo builders and small teams."
 date: 2026-11-05
+byline: "Innocent Ncube, based in Poland"
 tags: [ai, coding-assistants, local-llm, privacy, developers]
 draft: false
 image: ""

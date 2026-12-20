@@ -47,6 +47,9 @@ jobs:
       - name: Build static issue pages, archive, feed and sitemap
         run: node scripts/build-static-pages.js
 
+      - name: Verify issue pages and archive have no duplicates
+        run: node scripts/verify-issue-pages.js
+
       - name: Fail if today's Friday issue page is still missing
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -69,6 +72,27 @@ jobs:
             NEED=1
           fi
           if [ "$NEED" = "1" ]; then
+            # A special edition can send earlier in the week (for example,
+            # Wednesday 23 Dec instead of Christmas Day). Accept a recent
+            # issue page within three days for scheduled Friday runs.
+            if [ "$EVENT_NAME" = "schedule" ] && [ "$REQUIRE_TODAY" != "true" ]; then
+              RECENT="$(node -e "
+                const fs = require('fs');
+                const d = JSON.parse(fs.readFileSync('public/data/signal-issues.json', 'utf8'));
+                const today = Date.parse(process.argv[1]);
+                for (const i of d.issues || []) {
+                  const at = Date.parse(i.date);
+                  if (at <= today && (today - at) / 86400000 <= 3 && fs.existsSync('public/issues/' + i.date + '.html')) {
+                    console.log(i.date);
+                    break;
+                  }
+                }
+              " "$TODAY")"
+              if [ -n "$RECENT" ]; then
+                echo "Expected $PAGE, but found recent special-edition page public/issues/$RECENT.html. This run can proceed."
+                exit 0
+              fi
+            fi
             echo "Expected $PAGE after today's send. The beehiiv post may be delayed or the sitemap parse may have failed."
             exit 1
           fi

@@ -4,7 +4,9 @@
 // /p/ post that is not in the file yet it reads the post page and adds an
 // issue: number, title, date, link and up to three short stories.
 // Issues already in the file are never rewritten, so a hand-edited entry
-// (like issue #1) stays exactly as it is. Newest issue first.
+// (like issue #1 or a hand-published Issue #11) stays exactly as it is.
+// A beehiiv post that matches an existing issue by number, date, URL or
+// title/URL slug is ignored, so it cannot create a duplicate. Newest first.
 // A failed run leaves the file untouched and exits 0 by default. Pass
 // --strict to exit with an error when the run fails.
 
@@ -169,15 +171,35 @@ function readIssues(outputPath) {
 }
 
 const sameUrl = (a, b) => String(a || '').replace(/\/+$/, '') === String(b || '').replace(/\/+$/, '');
+const dateId = (issue) => String(issue?.date || '').slice(0, 10);
+const titleSlug = (text = '') => String(text).normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const postSlug = (url = '') => (/\/p\/([^/?#]+)/i.exec(String(url))?.[1] || '').toLowerCase();
+
+export function sameIssue(a, b) {
+  if (!a || !b) return false;
+  if (sameUrl(a.url, b.url)) return true;
+  const an = Number(a.issueNumber) || 0;
+  const bn = Number(b.issueNumber) || 0;
+  if (an > 0 && bn > 0 && an === bn) return true;
+  const ad = dateId(a);
+  const bd = dateId(b);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(ad) && ad === bd) return true;
+  const slugs = (issue) => [postSlug(issue.url), titleSlug(issue.title)].filter((slug) => slug.length >= 6);
+  const aSlugs = slugs(a);
+  const bSlugs = slugs(b);
+  return aSlugs.some((slug) => bSlugs.includes(slug));
+}
 
 export function mergeIssues(existing, found) {
   const issues = existing.slice();
   found
-    .filter((issue) => issue && !issues.some((old) => sameUrl(old.url, issue.url)))
+    .filter(Boolean)
     .sort((a, b) => String(a.date).localeCompare(String(b.date)))
     .forEach((issue) => {
+      if (issues.some((old) => sameIssue(old, issue))) return;
       const highest = issues.reduce((max, old) => Math.max(max, Number(old.issueNumber) || 0), 0);
-      const taken = issues.some((old) => Number(old.issueNumber) === issue.issueNumber);
+      const taken = issues.some((old) => Number(old.issueNumber) === Number(issue.issueNumber));
       issues.push({ ...issue, issueNumber: issue.issueNumber && !taken ? issue.issueNumber : highest + 1 });
     });
   return issues
@@ -203,14 +225,16 @@ export async function runSignalIssues({ request = fetch, outputPath = OUT_PATH, 
       console.error(`[signal-issues] Skipped ${url}: ${err.message}`);
     }
   }
-  if (!found.length) {
+  const issues = found.length ? mergeIssues(existing, found) : existing;
+  const changed = issues.length !== existing.length || issues.some((issue, index) => issue !== existing[index]);
+  if (!changed) {
     console.log(`[signal-issues] No new issues (${existing.length} on file).`);
     return existing;
   }
-  const issues = mergeIssues(existing, found);
+  const added = issues.filter((issue) => !existing.includes(issue)).length;
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   fs.writeFileSync(outputPath, `${JSON.stringify({ updated: now().toISOString(), issues }, null, 2)}\n`);
-  console.log(`[signal-issues] Added ${found.length} issue(s); ${issues.length} on file.`);
+  console.log(`[signal-issues] Added ${added} issue(s); ${issues.length} on file.`);
   return issues;
 }
 

@@ -159,6 +159,60 @@ test('Tools & Infrastructure Compared discloses affiliate links and matches tool
   assert.doesNotMatch(reference, /class="stack-affiliate"/);
 });
 
+test('guide pages keep the author byline in a paragraph below a title-only h1', () => {
+  const contentDir = fileURLToPath(new URL('../content/blog', import.meta.url));
+  const posts = loadBlogPosts(contentDir);
+  assert.ok(posts.length >= 10);
+  const clean = (value) => value.replace(/\s+/g, ' ').trim();
+  for (const post of posts) {
+    const html = fs.readFileSync(new URL(`../public/blog/${post.slug}.html`, import.meta.url), 'utf8');
+    const { document } = new JSDOM(html).window;
+    try {
+      const h1 = document.querySelector('h1.page-title');
+      assert.ok(h1, post.slug);
+      assert.equal(clean(h1.textContent), post.title, post.slug);
+      assert.doesNotMatch(h1.textContent, /Innocent Ncube|based in Poland/i, post.slug);
+      assert.equal(h1.querySelector('.guide-byline, .guide-meta, span, p'), null, post.slug);
+      const byline = h1.nextElementSibling;
+      assert.equal(byline.tagName, 'P', post.slug);
+      assert.ok(byline.classList.contains('guide-byline'), post.slug);
+      assert.match(byline.textContent, /Innocent Ncube, based in Poland/, post.slug);
+      assert.ok(byline.querySelector('.guide-meta'), post.slug);
+      assert.doesNotMatch(html, /<div class="guide-byline">/, post.slug);
+      const graph = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+      assert.equal(graph.find((item) => item['@type'] === 'Article').author['@id'], 'https://signaltechnews.com/#organization', post.slug);
+    } finally {
+      document.defaultView.close();
+    }
+  }
+  const post = posts.find(({ slug }) => slug === 'hosted-llm-apis-vs-dedicated-gpus');
+  const generated = new JSDOM(blogPostPage(chrome, post, posts)).window.document;
+  const h1 = generated.querySelector('h1.page-title');
+  const byline = h1.nextElementSibling;
+  assert.equal(clean(h1.textContent), post.title);
+  assert.equal(byline.tagName, 'P');
+  assert.ok(byline.classList.contains('guide-byline'));
+  assert.match(byline.textContent, /Innocent Ncube, based in Poland/);
+  generated.defaultView.close();
+});
+
+test('hosted GPU guide includes the 29% capacity sensitivity note directly after the table', () => {
+  const source = fs.readFileSync(new URL('../content/blog/2026-12-02-hosted-llm-apis-vs-dedicated-gpus.md', import.meta.url), 'utf8');
+  const rendered = fs.readFileSync(new URL('../public/blog/hosted-llm-apis-vs-dedicated-gpus.html', import.meta.url), 'utf8');
+  for (const text of [source, rendered]) {
+    assert.match(text, /188,070/);
+    assert.match(text, /29% lower/);
+    assert.match(text, /~134,000/);
+    assert.match(text, /break-even crossover becomes unreachable/);
+    assert.match(text, /single-replica dedicated GPU win band disappears completely/);
+  }
+  const start = source.indexOf('Unlike the published API and GPU prices');
+  const end = source.indexOf('Extra digits show');
+  assert.ok(start > source.indexOf('| 190,000 |') && end > start);
+  const note = source.slice(start, end).trim();
+  assert.equal((note.match(/[.!?](?=\s|$)/g) || []).length, 2, note);
+});
+
 test('new engineering guides publish with discoverable URLs, relevant tool links and worked-scenario CTAs', () => {
   const cases = [
     {

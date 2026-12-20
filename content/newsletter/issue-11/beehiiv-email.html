@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Why a 29% Utilization Miss Erases the Dedicated GPU Win Band</title>
+</head>
+<body style="margin:0;padding:0;background:#f3f4f6;color:#111827;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#f3f4f6;">The capacity assumption that erases the single-replica GPU saving, plus three production signals and vLLM's benchmark CLI.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f3f4f6;">
+  <tr>
+    <td align="center" style="padding:24px 12px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:640px;background:#ffffff;border:1px solid #e5e7eb;border-radius:8px;">
+        <tr>
+          <td style="padding:24px 24px 10px 24px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;">
+            <p style="margin:0 0 4px 0;font-size:13px;line-height:1.4;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#059669;">Friday Signal Briefing · Signal Tech</p>
+            <p style="margin:0 0 18px 0;font-size:13px;line-height:1.5;color:#6b7280;">Issue #11 · Wednesday, 23 December 2026</p>
+            <h1 style="margin:0 0 8px 0;font-size:28px;line-height:1.2;font-weight:800;color:#111827;">Why a 29% Utilization Miss Erases the Dedicated GPU Win Band</h1>
+            <p style="margin:0 0 20px 0;font-size:16px;line-height:1.5;color:#4b5563;">And why hybrid baseline + p95 TTFT spillover beats buying a second replica.</p>
+            <p style="margin:0 0 20px 0;padding:12px 14px;background:#ecfdf5;border-left:3px solid #059669;font-size:15px;line-height:1.5;color:#065f46;">Early holiday edition — sending Wednesday, Dec 23 instead of Christmas Day.</p>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:4px 24px 24px 24px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.62;color:#1f2937;">
+            <h2 style="margin:22px 0 10px 0;font-size:21px;line-height:1.3;font-weight:750;color:#111827;">The Core Engineering Breakdown: Why a 29% utilization miss erases the GPU win band</h2>
+            <p style="margin:0 0 14px 0;"><em>In short: At a 65% utilization planning assumption, a 29% throughput miss pushes the break-even crossover out of reach and the single-replica GPU saving disappears.</em></p>
+            <p style="margin:0 0 14px 0;">A support assistant that sends 1,000 input tokens and generates 300 output tokens per request costs <strong>$0.000195 per request</strong> on a hosted 8B API at $0.15 per million input and output tokens. One always-on L40S pod at $1.09 per hour × 720 hours costs <strong>$784.80 per month</strong>.</p>
+            <ul style="margin:0 0 14px 0;padding-left:22px;">
+              <li style="margin:0 0 6px 0;">Hosted 8B API (1,000 in / 300 out): <strong>$0.000195 per request</strong></li>
+              <li style="margin:0 0 6px 0;">L40S pod ($1.09/hr × 720 hr): <strong>$784.80 per month</strong></li>
+              <li style="margin:0 0 6px 0;">First break-even: <strong>134,154 requests per day</strong> ($784.8009 API vs. $784.80 for one replica)</li>
+              <li style="margin:0 0 6px 0;">Capacity gate at 65% effective utilization: <strong>~188,070 requests per day</strong> (maximum gross saving <strong>~$315.41 per month</strong>)</li>
+              <li style="margin:0 0 6px 0;">Second-replica cliff at 190,000 requests per day: <strong>$1,111.50</strong> on the API vs. <strong>$1,569.60</strong> for two replicas</li>
+            </ul>
+            <p style="margin:0 0 14px 0;">The first whole request count where one replica is cheaper is <code style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:#f3f4f6;padding:2px 4px;border-radius:3px;">floor(784.80 / (30 × 0.000195)) + 1 = 134,154 requests per day</code>. At the 65% capacity ceiling, the hosted API bill is about $1,100.21 against $784.80 for the pod, a maximum gross saving of roughly $315.41 per month before storage, egress and operations. At 190,000 requests per day, the same workload needs two replicas, so the hosted API wins again.</p>
+            <p style="margin:0 0 14px 0;"><strong>The sensitivity trap:</strong> The published API and GPU prices are firm inputs, but the 188,070 requests per day capacity at 65% effective utilization is a planning assumption. If real sustained throughput lands about 29% lower, at <strong>~134,000 requests per day</strong>, the first break-even crossover becomes unreachable and the single-replica dedicated GPU win band disappears completely.</p>
+            <p style="margin:0 0 14px 0;"><strong>The production pattern:</strong> Run a hybrid baseline on the dedicated pod and spill overflow to a per-token API instead of buying replica #2. Trigger spill on <strong>waiting-request queue depth plus p95 TTFT</strong>, not a static concurrency cap: a fixed cap trips too early on short prompts and too late on long contexts that saturate the KV cache. Use a brief cooldown or hysteresis window so traffic does not flap between backends, and watch prefix-cache locality when requests leave the baseline pod, because a cold prefix on the spillover path can erase the saving.</p>
+            <p style="margin:0 0 20px 0;"><a href="https://signaltechnews.com/engine?workload=chat&amp;reqs=150000&amp;in=1000&amp;out=300&amp;tier=small&amp;privacy=cloud&amp;utm_source=friday-signal&amp;utm_medium=email&amp;utm_campaign=issue-11" style="color:#047857;text-decoration:underline;">Open the 150,000 req/day scenario in Signal Engine</a> · <a href="https://signaltechnews.com/blog/hosted-llm-apis-vs-dedicated-gpus?utm_source=friday-signal&amp;utm_medium=email&amp;utm_campaign=issue-11" style="color:#047857;text-decoration:underline;">Read the full break-even guide</a></p>
+
+            <h2 style="margin:26px 0 10px 0;font-size:21px;line-height:1.3;font-weight:750;color:#111827;">Three Production Signals</h2>
+            <p style="margin:0 0 10px 0;"><em>In short: Google's proposed $1B settlement follows a Gemini rollout to under-13 users that bypassed parental consent.</em></p>
+            <p style="margin:0 0 10px 0;"><strong>Google coughs up $1B payout after switching Gemini on for kids.</strong> FTC says under-13 rollout bypassed parental consent as proposed settlement promises chatbot-free Search option. <a href="https://www.theregister.com/legal/2026/12/17/google-coughs-up-1b-payout-after-switching-gemini-on-for-kids/5317278" style="color:#047857;text-decoration:underline;">The Register</a></p>
+            <p style="margin:0 0 18px 0;"><strong>What breaks in production:</strong> Age gates and parental-consent checks fail when a model is enabled across a consumer surface without per-account enforcement. <strong>Cost impact:</strong> The proposed settlement is $1B, which can dwarf any inference savings from a broad rollout.</p>
+
+            <p style="margin:0 0 10px 0;"><em>In short: Anthropic's AI tools are cutting corporate IT services budgets, with Zip data showing a 36% median spend reduction in the past year.</em></p>
+            <p style="margin:0 0 10px 0;"><strong>How Anthropic is Eating IT Services and Niche AI Apps.</strong> Anthropic's AI tools are cutting corporate IT services budgets, with Zip data showing a 36% median spend reduction in the past year. <a href="https://www.theinformation.com/articles/anthropic-eating-services-niche-ai-apps" style="color:#047857;text-decoration:underline;">The Information</a></p>
+            <p style="margin:0 0 18px 0;"><strong>What breaks in production:</strong> Seat-based service work and manual ticket triage get replaced by agents, so teams must track cost per completed task and keep a human review path. <strong>Cost impact:</strong> Zip's data shows a 36% median reduction in IT services spend over the past year; that saving moves into tokens, tooling and engineering time.</p>
+
+            <p style="margin:0 0 10px 0;"><em>In short: The new PHP releases address 15 vulnerabilities, with a top CVSS score of 9.3, and PHP 8.2 support ends in December.</em></p>
+            <p style="margin:0 0 10px 0;"><strong>Security Updates for All Five PHP Branches From 8.2 to 8.6 Fix Five Critical Vulnerabilities.</strong> The new PHP releases address 15 vulnerabilities, with a top CVSS score of 9.3. The fixes cover memory corruption in the JIT compiler and Apache module, as well as critical character-encoding issues. Official PHP 8.2 support ends December 31, 2026. <a href="https://joho-todai.com/en/php-8-2-8-6-security-update-5-vulnerabilities/" style="color:#047857;text-decoration:underline;">Joho no Todai</a></p>
+            <p style="margin:0 0 18px 0;"><strong>What breaks in production:</strong> Unpatched PHP 8.2–8.6 services remain exposed to 15 flaws, including memory corruption in the JIT compiler and Apache module with a top CVSS score of 9.3. <strong>Cost impact:</strong> Emergency patching and regression testing hit the current sprint, and PHP 8.2's December end of support turns deferred work into a forced migration.</p>
+
+            <h2 style="margin:26px 0 10px 0;font-size:21px;line-height:1.3;font-weight:750;color:#111827;">Tool of the Week: vLLM benchmark CLI</h2>
+            <p style="margin:0 0 10px 0;"><em>In short: vLLM's benchmark CLI measures prompt and generation throughput on your own hardware before you trust a capacity estimate.</em></p>
+            <p style="margin:0 0 18px 0;">The vLLM benchmark CLI ships with vLLM and replays workloads against your serving endpoint, so you can measure real tokens per second at the context lengths and arrival pattern your support assistant sees. Run it at your target concurrency and p95 TTFT, then plug the measured sustained rate back into the break-even sheet instead of relying on the 65% planning assumption. <a href="https://docs.vllm.ai/en/latest/benchmarking/cli/" style="color:#047857;text-decoration:underline;">vLLM benchmark documentation</a></p>
+
+            <p style="margin:0 0 14px 0;">That's issue #11! What did you make of it? <strong>Just hit reply</strong>: I read every message, and I'd love to know what you want more (or less) of.</p>
+            <p style="margin:0 0 14px 0;">Saved you some scrolling? <strong>Forward it to a friend</strong> who'd enjoy it.</p>
+            <p style="margin:0 0 18px 0;"><strong>Share Signal Tech:</strong> <a href="https://signaltechnews.com/?utm_source=friday-signal&amp;utm_medium=email&amp;utm_campaign=issue-11" style="color:#047857;text-decoration:underline;">signaltechnews.com</a></p>
+            <p style="margin:0 0 6px 0;">Until next Wednesday,<br>
+<strong>Innocent Ncube</strong>, curator of Signal Tech</p>
+            <p style="margin:0;color:#6b7280;font-size:14px;"><em>The tech that matters, minus the noise.</em></p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>
