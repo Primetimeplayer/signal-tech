@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>
+  // Apply the saved theme before first paint (same key and default as home).
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('signal-theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<title>Why LLM Decoding Is Memory-Bound: A Back-of-the-Envelope Ceiling for Tokens per Second — Friday Signal Briefing · Signal Tech</title>
+<script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;75d9d356b58a40e4b3f300a3970a1902&quot;,&quot;spa&quot;:false}"></script>
+<meta name="description" content="Estimate a bandwidth ceiling for single-stream LLM decoding, then see how batching, quantisation and attention change what your server can deliver.">
+<meta name="author" content="Signal Tech">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://signaltechnews.com/blog/why-llm-decoding-is-memory-bound">
+<link rel="alternate" type="application/rss+xml" title="Signal Tech guides and Friday issues" href="https://signaltechnews.com/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Friday Signal Briefing · Signal Tech">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Why LLM Decoding Is Memory-Bound: A Back-of-the-Envelope Ceiling for Tokens per Second — Friday Signal Briefing · Signal Tech">
+<meta property="og:description" content="Estimate a bandwidth ceiling for single-stream LLM decoding, then see how batching, quantisation and attention change what your server can deliver.">
+<meta property="og:url" content="https://signaltechnews.com/blog/why-llm-decoding-is-memory-bound">
+<meta property="og:image" content="https://signaltechnews.com/assets/share/guide-why-llm-decoding-is-memory-bound.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why LLM Decoding Is Memory-Bound: A Back-of-the-Envelope Ceiling for Tokens per Second — Friday Signal Briefing · Signal Tech">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SignalTechNews">
+<meta name="twitter:title" content="Why LLM Decoding Is Memory-Bound: A Back-of-the-Envelope Ceiling for Tokens per Second — Friday Signal Briefing · Signal Tech">
+<meta name="twitter:description" content="Estimate a bandwidth ceiling for single-stream LLM decoding, then see how batching, quantisation and attention change what your server can deliver.">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/share/guide-why-llm-decoding-is-memory-bound.png">
+<meta name="twitter:image:alt" content="Why LLM Decoding Is Memory-Bound: A Back-of-the-Envelope Ceiling for Tokens per Second — Friday Signal Briefing · Signal Tech">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://signaltechnews.com/#organization",
+      "name": "Signal Tech",
+      "url": "https://signaltechnews.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://signaltechnews.com/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://x.com/SignalTechNews",
+        "https://www.linkedin.com/company/signaltechnews",
+        "https://dailysignaltech.beehiiv.com"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://signaltechnews.com/blog/why-llm-decoding-is-memory-bound#article",
+      "headline": "Why LLM Decoding Is Memory-Bound: A Back-of-the-Envelope Ceiling for Tokens per Second",
+      "description": "Estimate a bandwidth ceiling for single-stream LLM decoding, then see how batching, quantisation and attention change what your server can deliver.",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "inLanguage": "en-GB",
+      "url": "https://signaltechnews.com/blog/why-llm-decoding-is-memory-bound",
+      "image": "https://signaltechnews.com/assets/share/guide-why-llm-decoding-is-memory-bound.png",
+      "articleSection": "Inference & GPUs",
+      "keywords": "ai, inference, hardware, developers",
+      "author": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://signaltechnews.com/blog#page",
+        "url": "https://signaltechnews.com/blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://signaltechnews.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://signaltechnews.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Why LLM Decoding Is Memory-Bound: A Back-of-the-Envelope Ceiling for Tokens per Second",
+          "item": "https://signaltechnews.com/blog/why-llm-decoding-is-memory-bound"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/assets/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=3">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<link rel="manifest" href="/site.webmanifest?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/home.css?v=5">
+<link rel="stylesheet" href="/assets/pages.css?v=2">
+<link rel="stylesheet" href="/assets/masthead.css?v=3">
+<link rel="stylesheet" href="/assets/signup.css?v=2">
+
+<link rel="stylesheet" href="/assets/signup.css?v=9da4733ea162">
+<link rel="stylesheet" href="/assets/story-cards.css?v=26b02110de58">
+<link rel="stylesheet" href="/assets/publication.css?v=cc820daf4aa2">
+<link rel="stylesheet" href="/assets/distribution.css?v=6625d1a78a0e">
+</head>
+<body class="site-page blog-post publication-page">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="mast site-mast">
+  <div class="mast-inner">
+    <a href="/" class="wordmark" aria-label="Signal Tech home">
+      <svg class="wordmark-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Signal Tech">
+        <rect x="3" y="15" width="4" height="9" rx="2" fill="currentColor" fill-opacity="0.45"/>
+        <rect x="9.5" y="10" width="4" height="14" rx="2" fill="currentColor" fill-opacity="0.75"/>
+        <rect x="16" y="5" width="4" height="19" rx="2" fill="currentColor"/>
+        <circle cx="24" cy="7" r="2.25" fill="#10B981"/>
+      </svg>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="mast-link" href="/feed">Live Feed</a>
+      <a class="mast-link" href="/blog" aria-current="location">Guides</a>
+      <a class="mast-link" href="/engine">Signal Engine</a>
+      <a class="mast-link" href="/digests">Newsletter</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap page-wrap">
+  <main class="page-main" id="main" tabindex="-1">
+<article class="guide-article">
+    <header class="publication-mast guide-article-mast">
+      <div class="guide-back-row"><a class="publication-link" href="/blog">&larr; Engineering guides</a></div>
+      <h1 class="page-title">Why LLM Decoding Is Memory-Bound: A Back-of-the-Envelope Ceiling for Tokens per Second</h1>
+      <div class="guide-byline">
+        <span>Innocent Ncube, based in Poland</span>
+        <div class="guide-meta">
+    <span class="guide-topic">Inference &amp; GPUs</span>
+    <time datetime="2026-12-20">Dec 20, 2026</time>
+    <span class="guide-read-time">5 min read</span>
+  </div>
+      </div>
+    </header>
+    <div class="guide-reading-layout">
+      <div class="guide-reading">
+        <details class="guide-toc guide-toc-mobile"><summary>On this page</summary><nav aria-label="On this page"><ul><li class="guide-toc-level-2"><a href="#guide-1-separate-prefill-from-decode">1. Separate prefill from decode</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-divide-bandwidth-by-bytes-per-token">2. Divide bandwidth by bytes per token</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-batch-requests-to-share-weight-traffic">3. Batch requests to share weight traffic</a></li>
+<li class="guide-toc-level-2"><a href="#guide-4-match-the-lever-to-the-traffic-you-want-to-cut">4. Match the lever to the traffic you want to cut</a></li>
+<li class="guide-toc-level-2"><a href="#guide-decode-measurement-checklist">Decode measurement checklist</a></li></ul></nav></details>
+        <aside class="guide-takeaway" aria-labelledby="guide-takeaway-title">
+          <h2 id="guide-takeaway-title">Key takeaway</h2>
+          <p>Estimate a bandwidth ceiling for single-stream LLM decoding, then see how batching, quantisation and attention change what your server can deliver.</p>
+        </aside>
+        <div class="issue-body blog-body">
+<p>A model fits comfortably in accelerator memory and starts answering quickly. Then you watch the reply come out more slowly than expected. The device has spare compute. During generation, much of the time can go into moving weights and attention data to the units that do the calculation.</p>
+<p>Separate the wait for the first token from the pace of the reply. Estimate the bytes the device has to move for each decode step, then use measured bandwidth and realistic traffic to see which limit you are approaching.</p>
+<h2 id="guide-1-separate-prefill-from-decode">1. Separate prefill from decode <a class="guide-anchor" href="#guide-1-separate-prefill-from-decode" aria-label="Link to 1. Separate prefill from decode">#</a></h2>
+<p>In prefill, the model has the input tokens already, so it can process them in parallel and compute the keys and values used by attention. This work helps determine the wait for the first new token. In ordinary autoregressive decoding, the model generates a token and then uses it to produce the next one. A single sequence keeps the decode steps in order. NVIDIA describes how loading weights, keys, values and activations can dominate latency in this phase. <a href="https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/" rel="noopener">NVIDIA inference guide</a></p>
+<p>The key-value cache keeps the attention tensors from previous tokens so the server can reuse them during decoding. Each new token adds state. When you profile an endpoint, record prompt length and context at the measurement point. Two requests that stream replies of the same length can start with very different amounts of cached state to read. Record queueing separately from prefill and decode if your runtime exposes it. <a href="https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/" rel="noopener">NVIDIA inference guide</a></p>
+<h2 id="guide-2-divide-bandwidth-by-bytes-per-token">2. Divide bandwidth by bytes per token <a class="guide-anchor" href="#guide-2-divide-bandwidth-by-bytes-per-token" aria-label="Link to 2. Divide bandwidth by bytes per token">#</a></h2>
+<p>For one sequence on a device with a given memory bandwidth, a bandwidth ceiling is bytes per second divided by bytes moved per output token. In a simple dense model with weights streamed from device memory each step, the weight bytes make a starting estimate. A fuller count includes reads from the key-value cache and other traffic. Use the weight-only figure as an optimistic ceiling for that execution path. <a href="https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/" rel="noopener">NVIDIA inference guide</a></p>
+<p><strong>Illustrative example.</strong> Assume a dense model with eight billion parameters, one active sequence and one output token per step. Every step reads each weight once from device memory. Assume an invented memory bandwidth of 800 GB/s. Use decimal units, with one GB equal to one billion bytes and eight bits to a byte. Ignore key-value cache reads, weight metadata, other overhead and kernel efficiency.</p>
+<div class="blog-table">
+<table>
+<thead>
+<tr><th>Bits per weight</th><th>Weight traffic per token</th><th>Weight-only ceiling</th></tr>
+</thead>
+<tbody>
+<tr><td>16</td><td>16 GB</td><td>50 tokens/s</td></tr>
+<tr><td>8</td><td>8 GB</td><td>100 tokens/s</td></tr>
+<tr><td>4</td><td>4 GB</td><td>200 tokens/s</td></tr>
+</tbody>
+</table>
+</div>
+<p>Multiply the parameter count by the bits per weight and divide by eight to get bytes per step. At 16 bits, 800 GB/s divided by 16 GB per token gives 50 tokens/s. These are ideal upper bounds for the stated assumptions. Use the hardware’s sustained bandwidth and account for the actual format and context when you estimate a production rate.</p>
+<p>Keep the capacity calculation beside the bandwidth calculation. Capacity tells you whether the weights and cache fit at the same time. Bandwidth tells you how fast the device can move the data that each step reads. A model that fits can still stream slowly if the step keeps moving a large fraction of that memory. <a href="https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/" rel="noopener">NVIDIA inference guide</a></p>
+<h2 id="guide-3-batch-requests-to-share-weight-traffic">3. Batch requests to share weight traffic <a class="guide-anchor" href="#guide-3-batch-requests-to-share-weight-traffic" aria-label="Link to 3. Batch requests to share weight traffic">#</a></h2>
+<p>A decode step can use the same loaded weights for several active sequences. You spread the weight reads over more output tokens and can raise total throughput. At a fixed model configuration and precision, key-value memory grows linearly with batch size for equal-length sequences and linearly with the length of those sequences. At longer contexts, the key-value cache uses more of the device’s capacity and its additional traffic can limit throughput. <a href="https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/" rel="noopener">NVIDIA inference guide</a></p>
+<p>Use your expected mix of short and long requests when you sweep concurrency. Record both output tokens per second across the server and the pace each user sees. Include the delay before the first token and the slow end of the latency distribution. Pick an operating point that meets your latency target and leaves enough room for requests with longer contexts.</p>
+<h2 id="guide-4-match-the-lever-to-the-traffic-you-want-to-cut">4. Match the lever to the traffic you want to cut <a class="guide-anchor" href="#guide-4-match-the-lever-to-the-traffic-you-want-to-cut" aria-label="Link to 4. Match the lever to the traffic you want to cut">#</a></h2>
+<p><strong>Quantisation</strong> represents weights with fewer bits. This shrinks the weight traffic if the runtime reads the lower-precision representation. Check which kernels handle the format and measure output quality with your own inputs when changing precision. The weight-only arithmetic is one input to that change. <a href="https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/" rel="noopener">NVIDIA inference guide</a></p>
+<p><strong>Multi-query attention</strong> shares one key-value head across the query heads. <strong>Grouped-query attention</strong> shares a key-value head within each group of query heads. Both reduce key-value storage compared with a head for each query head. The GQA paper reports quality close to multi-head attention for its uptrained models, while the MQA paper describes a quality trade-off in its experiments. Check the architecture of the model you intend to serve. <a href="https://arxiv.org/abs/1911.02150" rel="noopener">Multi-query attention, abstract</a> · <a href="https://arxiv.org/abs/2305.13245" rel="noopener">Grouped-query attention, abstract</a></p>
+<p><strong>PagedAttention</strong> divides the key-value cache into fixed-size blocks that can live in non-contiguous memory. Allocate blocks as a request grows and the server can waste less space on reserved cache, leaving room for larger batches. <strong>FlashAttention</strong> tiles exact attention work to reduce reads and writes between high-bandwidth device memory and on-chip memory. These changes address cache allocation and memory movement within attention, respectively. <a href="https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/" rel="noopener">NVIDIA inference guide</a> · <a href="https://arxiv.org/abs/2309.06180" rel="noopener">PagedAttention, abstract</a> · <a href="https://arxiv.org/abs/2205.14135" rel="noopener">FlashAttention, abstract</a></p>
+<p>Recent <a href="/issues">Friday briefings</a> have followed the hardware behind inference and how cloud providers offer it. Set the workload and latency target first when you compare what each platform can deliver.</p>
+<h2 id="guide-decode-measurement-checklist">Decode measurement checklist <a class="guide-anchor" href="#guide-decode-measurement-checklist" aria-label="Link to Decode measurement checklist">#</a></h2>
+<ul>
+<li><strong>Timing.</strong> Log time to first token and time between later tokens. Capture queueing separately where the runtime reports it.</li>
+<li><strong>Bytes.</strong> Record the model’s actual weight format and size, available device memory and the key-value cache footprint at your context lengths.</li>
+<li><strong>Bandwidth.</strong> Compare against sustained bandwidth and capture device memory traffic during decode where profiling is available.</li>
+<li><strong>Concurrency.</strong> Sweep active sequences and prompt lengths. Record aggregate throughput, per-request speed and peak memory.</li>
+<li><strong>Quality.</strong> Use the same inputs and quality checks when you compare precision, models or runtimes.</li>
+</ul>
+<p>Make a bandwidth estimate for one model you intend to serve and save it alongside the measurements from the same workload. Use the <a href="/toolkit">AI Engineering Toolkit</a> to record the decision, the <a href="/blog/8b-vs-70b-open-weights-production">weights and KV cache guide</a> for capacity planning, and <a href="/engine">Signal Engine</a> for the cost comparison.</p>
+        </div>
+
+        <section class="guide-resources" aria-label="Engineering resources">
+          <a href="/engine"><strong>Signal Engine</strong><span>Plug your own numbers into Signal Engine &rarr;</span></a>
+          <a href="/toolkit"><strong>Engineering Toolkit</strong><span>Download the decision checklists &rarr;</span></a>
+        </section>
+        <section class="guide-related" aria-labelledby="related-guides">
+          <h2 id="related-guides">Related Guides</h2>
+          <div class="guide-resources">
+            <a href="/blog/vllm-chunked-prefill-queue-limits"><strong>Continuous Batching in vLLM: Fit Prefill Between Streaming Tokens</strong><span>Read guide &rarr;</span></a>
+            <a href="/blog/speculative-decoding-draft-models"><strong>Speculative Decoding: How Many Draft Tokens Have to Survive?</strong><span>Read guide &rarr;</span></a>
+          </div>
+        </section>
+        <section class="newsletter-card page-newsletter lead-magnet" id="newsletterCard" aria-labelledby="newsletterTitle">
+    <h2 id="newsletterTitle">Friday Signal Briefing + free checklists</h2>
+    <p class="newsletter-note">Subscribe for the Friday Signal Briefing and get the free AI Engineering Decision Checklists for API rewrite verification and inference selection.</p>
+    <form class="signup-form" data-signup-form data-source="newsletter_card" data-medium="blog" data-campaign="why-llm-decoding-is-memory-bound" data-loading-label="Sending…" data-success-message="You are in. Check your inbox to confirm the Friday Signal Briefing." action="/form/subscribe" method="post" novalidate>
+      <div class="signup-field">
+        <label class="visually-hidden" for="newsletterEmail">Work email</label>
+        <input id="newsletterEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required>
+      </div>
+      <input class="signup-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="utm_source" value="signaltechnews">
+      <input type="hidden" name="utm_medium" value="blog">
+      <input type="hidden" name="utm_campaign" value="why-llm-decoding-is-memory-bound">
+      <button type="submit">Subscribe free</button>
+      <p class="signup-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+        <nav class="page-actions issue-nav" aria-label="More guides">
+          <a class="publication-link" rel="prev" href="/blog/harden-github-actions-workflows">&larr; Previous</a>
+        <a class="publication-link" href="/blog">All guides</a>
+        </nav>
+      </div>
+      <nav class="guide-toc guide-toc-desktop" aria-label="On this page"><p class="publication-kicker">On this page</p><ul><li class="guide-toc-level-2"><a href="#guide-1-separate-prefill-from-decode">1. Separate prefill from decode</a></li>
+<li class="guide-toc-level-2"><a href="#guide-2-divide-bandwidth-by-bytes-per-token">2. Divide bandwidth by bytes per token</a></li>
+<li class="guide-toc-level-2"><a href="#guide-3-batch-requests-to-share-weight-traffic">3. Batch requests to share weight traffic</a></li>
+<li class="guide-toc-level-2"><a href="#guide-4-match-the-lever-to-the-traffic-you-want-to-cut">4. Match the lever to the traffic you want to cut</a></li>
+<li class="guide-toc-level-2"><a href="#guide-decode-measurement-checklist">Decode measurement checklist</a></li></ul></nav>
+    </div>
+  </article>
+  </main>
+
+  <footer class="signal-footer">
+    <div class="footer-inner">
+      <div class="footer-main">
+        <div class="footer-brand"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Signal Tech">
+        <rect x="3" y="15" width="4" height="9" rx="2" fill="currentColor" fill-opacity="0.45"/>
+        <rect x="9.5" y="10" width="4" height="14" rx="2" fill="currentColor" fill-opacity="0.75"/>
+        <rect x="16" y="5" width="4" height="19" rx="2" fill="currentColor"/>
+        <circle cx="24" cy="7" r="2.25" fill="#10B981"/>
+      </svg>Built for software &amp; AI engineers</div>
+        <nav aria-label="Publication">
+          <a href="/feed">Live Feed</a>
+          <a href="/blog">Guides</a>
+          <a href="/engine">Signal Engine</a>
+          <a href="/issues">Archive</a>
+          <a href="/rss.xml">RSS</a>
+        </nav>
+      </div>
+      <div class="footer-info">
+        <a href="/methodology" title="How stories are selected and ranked">Methodology</a>
+        <a href="/privacy">Privacy</a>
+        <span class="footer-note">No spam · 1-click unsubscribe</span>
+        <a href="mailto:desk@signaltechnews.com?subject=Tool%20submission">Submit a tool</a>
+        <details>
+          <summary>More</summary>
+          <div class="footer-more">
+            <span>Curated by <a href="https://innocentncube.pages.dev" rel="author">Innocent Ncube</a></span>
+            <a href="/toolkit">Toolkit</a>
+            <a href="/about">About</a>
+            <a href="/editorial">Editorial</a>
+            <a href="/contact">Contact</a>
+            <a href="/terms">Terms</a>
+            <a href="/advertise">Sponsorships</a>
+            <a data-contact-email href="mailto:desk@signaltechnews.com">desk@signaltechnews.com</a>
+            <a href="https://x.com/SignalTechNews" rel="me noopener">X</a>
+            <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="/assets/site-chrome.js?v=18dabebf4b1a" defer></script>
+<script src="/assets/signup.js?v=95d16ef81248" defer></script>
+
+<script src="/assets/share.js?v=f8c54d27e141" defer></script>
+</body>
+</html>
