@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T01:27:10.116Z",
+  "updated": "2026-12-20T05:16:38.794Z",
   "count": 20,
   "items": [
     {
@@ -22,7 +22,7 @@
     },
     {
       "title": "Self-Sparsifying Representations in Joint-Embedding Predictive Architectures",
-      "summary": "The paper introduces Rectified LpJEPA, a method to control sparsity in joint-embedding predictive architectures, and analyzes why extreme sparsity hurts performance.",
+      "summary": "The paper studies how enforcing sparsity in joint-embedding predictive architectures affects performance, showing degradation is mainly due to optimization challenges.",
       "link": "http://arxiv.org/abs/2612.29447v1",
       "published": "2026-12-17T18:59:58Z",
       "authors": [
@@ -36,7 +36,7 @@
         "cs.CV",
         "cs.LG"
       ],
-      "whyItMatters": "Understanding sparsity trade-offs helps build more efficient, interpretable models for large-scale representation learning."
+      "whyItMatters": "Tech readers care because it informs how to balance sparsity and learning efficiency in self-supervised models."
     },
     {
       "title": "Accelerating Video World Models at the Edge via Defect-Adaptive Reanchoring",
@@ -58,7 +58,7 @@
     },
     {
       "title": "Joint Discrete Diffusion",
-      "summary": "Joint Discrete Diffusion (JoDD) enhances parallel token generation by modeling joint token distributions with a CRF head, improving quality at low step counts.",
+      "summary": "Joint Discrete Diffusion (JoDD) enhances parallel token generation by modeling joint token distribution with a CRF head on a frozen diffusion backbone.",
       "link": "http://arxiv.org/abs/2612.29437v1",
       "published": "2026-12-17T18:59:35Z",
       "authors": [
@@ -70,7 +70,7 @@
         "cs.AI",
         "cs.CL"
       ],
-      "whyItMatters": "It boosts efficiency and output quality for large-scale language models, appealing to developers seeking faster, higher-fidelity generation."
+      "whyItMatters": "It improves generation quality at low steps, appealing to developers needing efficient, high‑fidelity language models."
     },
     {
       "title": "Inside a Visual Token: Modeling Bit Dependencies with Walsh Amplitudes",
@@ -88,7 +88,7 @@
     },
     {
       "title": "Hybrid Analytic Differentiability for Physics Simulation",
-      "summary": "The article discusses hybrid analytic differentiability in physics simulation, highlighting challenges of stable gradients and the need for smoothing in GPU-batched differentiable simulators.",
+      "summary": "The article discusses hybrid analytic differentiability, combining source-to-source auto‑differentiation with analytical gradients to improve stability in GPU‑batched physics simulators.",
       "link": "http://arxiv.org/abs/2612.29429v1",
       "published": "2026-12-17T18:58:36Z",
       "authors": [
@@ -100,7 +100,7 @@
         "cs.RO",
         "cs.LG"
       ],
-      "whyItMatters": "Tech-savvy readers care because it impacts accurate, efficient gradient computation for physics-based machine learning and simulation tasks."
+      "whyItMatters": "Tech‑savvy readers care because it offers more accurate, stable gradients for training physics‑based models without altering simulation fidelity."
     },
     {
       "title": "FrontierCutBench: Benchmarking AI Agents for Professional Video Editing and Creation",
@@ -138,7 +138,7 @@
     },
     {
       "title": "Tokens Where it Matters: Surprise-Driven Adaptive Tokenization for 3D Masked Autoencoding",
-      "summary": "The paper introduces ATOM, an adaptive tokenization method for 3D point clouds that selects tokens based on content complexity rather than fixed geometry, improving masked autoencoding.",
+      "summary": "The paper examines how tokenization choices influence self‑supervised 3D scene learning and introduces ATOM, an adaptive tokenization method driven by surprise.",
       "link": "http://arxiv.org/abs/2612.29421v1",
       "published": "2026-12-17T18:57:40Z",
       "authors": [
@@ -151,7 +151,7 @@
         "cs.AI",
         "cs.CL"
       ],
-      "whyItMatters": "It enables more efficient, content-aware 3D representation learning, potentially boosting performance in autonomous driving and robotics."
+      "whyItMatters": "Tech‑savvy readers care because adaptive tokens can improve representation quality and efficiency in 3D vision tasks."
     },
     {
       "title": "Executable annotations of SAE features",
@@ -169,7 +169,7 @@
     },
     {
       "title": "DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models",
-      "summary": "The article examines how full-duplex speech models grow their KV cache over time and analyzes eviction strategies for MiniCPM‑o 4.5 and Raon‑SpeechChat.",
+      "summary": "The article examines how full-duplex speech models grow their KV cache over time and analyzes the impact of cache eviction on token loss.",
       "link": "http://arxiv.org/abs/2612.29415v1",
       "published": "2026-12-17T18:56:48Z",
       "authors": [
@@ -183,7 +183,7 @@
         "cs.LG",
         "cs.SD"
       ],
-      "whyItMatters": "Understanding cache eviction helps optimize memory and performance in real‑time conversational AI."
+      "whyItMatters": "Understanding cache behavior helps optimize memory usage and improve real‑time dialogue performance."
     },
     {
       "title": "What Your Policy Cannot See: Robot Data Curation via Observability Estimation",
@@ -206,7 +206,7 @@
     },
     {
       "title": "Ask Twice: Bidirectional Cross-Encoder Scoring for Faithfulness Evaluation",
-      "summary": "The paper introduces a bidirectional cross‑encoder scoring method to assess if LLM‑generated claims are fully supported by cited evidence.",
+      "summary": "The paper proposes a bidirectional cross‑encoder scoring method to assess how faithfully LLM‑generated answers cite evidence.",
       "link": "http://arxiv.org/abs/2612.29410v1",
       "published": "2026-12-17T18:55:38Z",
       "authors": [
@@ -217,7 +217,7 @@
         "cs.CL",
         "cs.AI"
       ],
-      "whyItMatters": "It improves QA reliability, helping developers build trustworthy AI that accurately cites sources."
+      "whyItMatters": "Improving faithfulness helps build trustworthy AI that accurately references source material."
     },
     {
       "title": "Minimal Front-Door Adjustment Sets: Fast Algorithms for a Generalized Complete Criterion",
