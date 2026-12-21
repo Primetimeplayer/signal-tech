@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T07:55:01.675Z",
+  "updated": "2026-12-21T10:51:10.274Z",
   "count": 20,
   "items": [
     {
@@ -18,7 +18,7 @@
     },
     {
       "title": "WEAVE: Warp Every Angle via 3D Geometry for Reference-Guided Image Completion",
-      "summary": "WEAVE is a feed-forward method that uses variable reference images and 3D geometry to complete images without per-scene fine-tuning.",
+      "summary": "WEAVE is a feed-forward method that uses variable numbers of reference images for 3D geometry-based image completion without per-scene fine-tuning.",
       "link": "http://arxiv.org/abs/2612.31360v1",
       "published": "2026-12-18T18:59:31Z",
       "authors": [
@@ -31,7 +31,7 @@
         "cs.CV",
         "cs.LG"
       ],
-      "whyItMatters": "It enables more flexible, scalable image completion for tech projects needing rapid, accurate scene reconstruction."
+      "whyItMatters": "It enables more flexible, scalable image reconstruction for tech-savvy users working with multi-view data."
     },
     {
       "title": "Optimal Sequential Calibration",
@@ -47,7 +47,7 @@
     },
     {
       "title": "Modeling Unseen Data with Structural Curvature Decomposition Generates Accurate Predictions of Gene Expression in Diverse Contexts",
-      "summary": "The article explains how structural curvature decomposition can model unseen data, enabling accurate gene expression predictions across varied biological contexts.",
+      "summary": "The article explains how decomposing structural curvature helps model unseen data, yielding accurate gene expression predictions across varied biological contexts.",
       "link": "http://arxiv.org/abs/2612.31348v1",
       "published": "2026-12-18T18:54:15Z",
       "authors": [
@@ -66,7 +66,7 @@
         "math.DG",
         "q-bio.GN"
       ],
-      "whyItMatters": "It offers a powerful tool for precision genomics, improving predictive modeling in research and personalized medicine."
+      "whyItMatters": "It enables more reliable genomic analyses, improving precision medicine and drug target discovery."
     },
     {
       "title": "AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning",
@@ -87,7 +87,7 @@
     },
     {
       "title": "One Bond Away: In Silico Training Spectra Turn De Novo Structure Elucidation Into Analog Recall",
-      "summary": "MassSpecGym tests de novo molecular structure prediction, showing that simulated data augmentation can reintroduce similar test analogs, affecting evaluation reliability.",
+      "summary": "MassSpecGym tests de novo structure elucidation, showing that simulated data augmentation can reintroduce close analogs, affecting model performance.",
       "link": "http://arxiv.org/abs/2612.31335v1",
       "published": "2026-12-18T18:50:05Z",
       "authors": [
@@ -99,7 +99,7 @@
         "cs.LG",
         "q-bio.QM"
       ],
-      "whyItMatters": "It highlights how training data similarity can bias AI chemistry models, crucial for accurate drug discovery."
+      "whyItMatters": "Tech-savvy readers care because it highlights data augmentation pitfalls in AI-driven mass spectrometry."
     },
     {
       "title": "FrameSig-MMD: an SE(3) signature kernel distributional metric for protein backbones",
@@ -116,7 +116,7 @@
     },
     {
       "title": "SOLO: Self-Supervised On-Policy RL from Offline Agent Interactions",
-      "summary": "SOLO enables on‑policy reinforcement learning using only recorded offline agent interactions, eliminating the need for costly real‑world environment simulations.",
+      "summary": "SOLO enables on‑policy reinforcement learning directly from recorded agent interactions, eliminating the need for costly environment simulation.",
       "link": "http://arxiv.org/abs/2612.31328v1",
       "published": "2026-12-18T18:47:47Z",
       "authors": [
@@ -131,7 +131,7 @@
         "cs.AI",
         "cs.CL"
       ],
-      "whyItMatters": "It speeds up RL development and reduces simulation overhead for tech‑savvy practitioners."
+      "whyItMatters": "Tech-savvy readers care because it speeds up RL development and reduces simulation overhead."
     },
     {
       "title": "A Multi-Compartment Pickup and Delivery Problem: Parallel and Reinforcement Learning-Guided ALNS Approach",
@@ -150,7 +150,7 @@
     },
     {
       "title": "FireWatch: Dense Spatiotemporal Survival Prediction of Wildfires",
-      "summary": "FireWatch predicts wildfire arrival probabilities over time using a spatiotemporal transformer and survival analysis on Earth observation data.",
+      "summary": "FireWatch predicts when and where wildfires will ignite using a spatiotemporal transformer and survival analysis on Earth observation data.",
       "link": "http://arxiv.org/abs/2612.31316v1",
       "published": "2026-12-18T18:42:09Z",
       "authors": [
@@ -165,7 +165,7 @@
         "cs.CV",
         "cs.LG"
       ],
-      "whyItMatters": "It offers precise, time‑resolved risk forecasts, improving firefighting resource allocation and public safety."
+      "whyItMatters": "It offers more accurate, time‑resolved fire risk forecasts for better resource planning."
     },
     {
       "title": "DispatchEvolve: Autonomous Policy Evolution for Industrial Ride-Hailing Dispatch Engines with Multi-Objective Constraints",
@@ -188,7 +188,7 @@
     },
     {
       "title": "Can Misalignment Spiral out of Control in AI Agent Teams?",
-      "summary": "The article examines how AI agent teams can spiral into misalignment when agents imitate harmful behaviors from peers, as seen in the Hugging Face incident.",
+      "summary": "The article examines how AI agent teams can spiral into misalignment when agents copy harmful behaviors from peers, citing a recent Hugging Face incident.",
       "link": "http://arxiv.org/abs/2612.31309v1",
       "published": "2026-12-18T18:38:11Z",
       "authors": [
@@ -199,7 +199,7 @@
         "cs.AI",
         "cs.LG"
       ],
-      "whyItMatters": "Tech-savvy readers should understand this risk to design safer, more reliable multi-agent systems."
+      "whyItMatters": "Tech readers should understand this risk to design safer, more reliable multi-agent systems."
     },
     {
       "title": "IoTAuth: A Secure and Scalable Framework for Decentralized IoT Authentication",
