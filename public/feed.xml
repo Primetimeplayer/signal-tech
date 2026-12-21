@@ -5,13 +5,21 @@
     <link>https://signaltechnews.com/</link>
     <description>Friday Signal Briefing · Signal Tech: one deep AI engineering breakdown, three production signals with cost impact, a Tool of the Week, weekly digests and original blog guides.</description>
     <language>en-gb</language>
-    <lastBuildDate>Sun, 20 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 21:58:41 GMT</lastBuildDate>
     <atom:link href="https://signaltechnews.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://signaltechnews.com/assets/icon-192.png</url>
       <title>Friday Signal Briefing · Signal Tech</title>
       <link>https://signaltechnews.com/</link>
     </image>
+    <item>
+      <title>Signal Weekly — 14 Dec–21 Dec 2026</title>
+      <link>https://signaltechnews.com/digests/2026-12-21</link>
+      <guid isPermaLink="true">https://signaltechnews.com/digests/2026-12-21</guid>
+      <pubDate>Mon, 21 Dec 2026 21:58:41 GMT</pubDate>
+      <category>Weekly digest</category>
+      <description>14 Dec–21 Dec 2026: 16 of the week&#39;s most useful tech stories, grouped by section.</description>
+    </item>
     <item>
       <title>Why LLM Decoding Is Memory-Bound: A Back-of-the-Envelope Ceiling for Tokens per Second</title>
       <link>https://signaltechnews.com/blog/why-llm-decoding-is-memory-bound</link>
@@ -403,14 +411,6 @@
       <pubDate>Thu, 12 Feb 2026 09:00:00 GMT</pubDate>
       <category>Blog</category>
       <description>Work out how much time a two-GPU decoder can spend exchanging activations before a single GPU wins. Then price the alternative of two independent replicas.</description>
-    </item>
-    <item>
-      <title>When RAG Reads a Table Wrong: Keep the Units, Headers and Footnotes</title>
-      <link>https://signaltechnews.com/blog/rag-table-extraction-units-provenance</link>
-      <guid isPermaLink="true">https://signaltechnews.com/blog/rag-table-extraction-units-provenance</guid>
-      <pubDate>Tue, 27 Jan 2026 09:00:00 GMT</pubDate>
-      <category>Blog</category>
-      <description>Turn a multi-page pricing table into evidence a model can quote. Test the joins that turn a correct number into a wrong invoice.</description>
     </item>
   </channel>
 </rss>
