@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T19:27:10.090Z",
+  "updated": "2026-12-23T01:28:48.187Z",
   "count": 20,
   "items": [
     {
@@ -24,7 +24,7 @@
     },
     {
       "title": "StrideKV: Accelerating Batched Long-Context Decoding via Periodic Reuse of Retrieved KV Cache",
-      "summary": "StrideKV speeds up long‑context decoding by reusing retrieved key‑value caches, reducing GPU memory use and decoding time.",
+      "summary": "StrideKV speeds up batched long‑context decoding by reusing retrieved key‑value caches, reducing GPU memory use and decoding time.",
       "link": "http://arxiv.org/abs/2612.35527v1",
       "published": "2026-12-21T18:59:57Z",
       "authors": [
@@ -39,7 +39,7 @@
         "cs.AI",
         "cs.LG"
       ],
-      "whyItMatters": "It lets tech‑savvy users run larger models faster with lower GPU memory requirements."
+      "whyItMatters": "It lets large‑context models run faster and cheaper on GPUs, benefiting developers of real‑time AI services."
     },
     {
       "title": "OmegaLoop: Towards Scalable Deep Looping in Language Models",
@@ -63,7 +63,7 @@
     },
     {
       "title": "Signals and Limits of Black-Box Text Watermark Detection",
-      "summary": "The article examines black-box methods for detecting text watermarks in large language models, focusing on the SRI test that probes token bias after prompting.",
+      "summary": "The article discusses black-box detection of text watermarks in LLM outputs, highlighting the SRI test that probes model bias toward specific tokens.",
       "link": "http://arxiv.org/abs/2612.35509v1",
       "published": "2026-12-21T18:58:36Z",
       "authors": [
@@ -91,7 +91,7 @@
     },
     {
       "title": "LLM Agents Can Beat Commercial EDA Tool from Scratch",
-      "summary": "LLM agents can autonomously design placement and routing algorithms for chip design, outperforming commercial EDA tools from scratch.",
+      "summary": "LLM agents can design placement and routing algorithms from scratch, outperforming commercial EDA tools in chip design.",
       "link": "http://arxiv.org/abs/2612.35488v1",
       "published": "2026-12-21T18:53:11Z",
       "authors": [
@@ -114,7 +114,7 @@
         "cs.CE",
         "cs.SE"
       ],
-      "whyItMatters": "Shows AI can replace complex EDA software, speeding innovation and reducing costs for chip designers."
+      "whyItMatters": "Shows AI can replace complex EDA workflows, saving time and reducing reliance on proprietary software."
     },
     {
       "title": "R^3 = RSI Freedom? One Model, Three Roles, and the Ability to Improve the Improver",
@@ -140,7 +140,7 @@
     },
     {
       "title": "SyncStream: Implicit Two-View Video Streaming",
-      "summary": "SyncStream jointly generates synchronized two-view video in just four denoising steps, delivering first frames in about a second without reconstructing scene geometry.",
+      "summary": "SyncStream streams synchronized two-view video in few denoising steps, generating both views jointly and enabling quick first-frame availability.",
       "link": "http://arxiv.org/abs/2612.35477v1",
       "published": "2026-12-21T18:50:11Z",
       "authors": [
@@ -153,7 +153,7 @@
         "cs.CV",
         "cs.LG"
       ],
-      "whyItMatters": "Fast, geometry-free dual-view streaming could streamline AR/VR content creation and reduce computational load."
+      "whyItMatters": "It offers faster, geometry-free two-view video generation, useful for immersive media and AR/VR content creation."
     },
     {
       "title": "When the Model Holds the Scalpel: Breaking and Locking LLM Alignment in Weight Space",
@@ -183,7 +183,7 @@
         "cs.LG",
         "cs.MS"
       ],
-      "whyItMatters": "It extends scikit-learn’s API with flexible Bayesian models for better handling of mixed data types."
+      "whyItMatters": "It extends scikit-learn’s API with flexible Bayesian models for more accurate, scalable classification."
     },
     {
       "title": "Multi-Agent Negotiation: Disentangling Role-Based Social Biases from Incentives in LLMs",
@@ -201,7 +201,7 @@
     },
     {
       "title": "Learning Hierarchical Matrix Operators for Spatially-Varying Deconvolution",
-      "summary": "The article discusses learning hierarchical matrix operators to efficiently model spatially-varying imaging operators for high-quality image reconstruction.",
+      "summary": "The article discusses learning hierarchical matrix operators to efficiently model spatially-varying imaging operators for better image reconstruction.",
       "link": "http://arxiv.org/abs/2612.35469v1",
       "published": "2026-12-21T18:48:15Z",
       "authors": [
@@ -213,7 +213,7 @@
         "cs.CV",
         "cs.LG"
       ],
-      "whyItMatters": "Tech-savvy readers care because it enables faster, memory‑efficient deconvolution in complex imaging systems."
+      "whyItMatters": "Tech-savvy readers care because it offers scalable, high-quality deconvolution for complex imaging systems."
     },
     {
       "title": "Statistical and numerical precision for scaling classical IQP training on GPUs",
