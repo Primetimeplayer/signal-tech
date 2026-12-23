@@ -5,7 +5,7 @@
    with a 308 to /page, so redirects are passed through to the browser and
    cached copies are stored without the redirected flag. */
 // BEGIN GENERATED GUIDE PRECACHE
-const GUIDE_REVISION = 'd56bcfd81f96';
+const GUIDE_REVISION = 'fbc3cb791611';
 const GUIDE_PAGES = [
   "./blog/8b-vs-70b-open-weights-production.html",
   "./blog/ai-accelerator-portability-checklist.html",
@@ -31,6 +31,7 @@ const GUIDE_PAGES = [
   "./blog/speculative-decoding-draft-models.html",
   "./blog/structured-outputs-tool-schema-overhead.html",
   "./blog/tensor-parallel-gpu-interconnect.html",
+  "./blog/treat-llm-output-as-untrusted-input.html",
   "./blog/vector-index-ram-hnsw-diskann.html",
   "./blog/vllm-chunked-prefill-queue-limits.html",
   "./blog/why-llm-decoding-is-memory-bound.html"
