@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T19:07:14.864Z",
+  "updated": "2026-12-23T23:51:48.939Z",
   "count": 20,
   "items": [
     {
@@ -23,7 +23,7 @@
     },
     {
       "title": "Demographic Bias in Text-to-Image Generation: A Cross-Model Assessment of Occupational Stereotypes and Mitigation Strategies",
-      "summary": "The paper evaluates how text‑to‑image models reproduce occupational stereotypes across gender, age, and race, and tests mitigation techniques.",
+      "summary": "The paper evaluates how text‑to‑image models perpetuate occupational stereotypes across gender, age, and race, and tests mitigation techniques.",
       "link": "http://arxiv.org/abs/2612.37735v1",
       "published": "2026-12-22T18:57:35Z",
       "authors": [
@@ -36,7 +36,7 @@
         "cs.AI",
         "cs.CY"
       ],
-      "whyItMatters": "Tech readers should know these biases affect AI‑driven media and can perpetuate harmful stereotypes."
+      "whyItMatters": "Tech users should know these biases affect content fairness and can mislead audiences in education and advertising."
     },
     {
       "title": "FARM: Cost-Effective Compiler Bug Detection via Agentic Reasoning and CPU Co-Allocation",
@@ -57,7 +57,7 @@
     },
     {
       "title": "Is Holm Correction the New \"Delve\"? Tracing AI Influence on Research Design in ICLR Submissions",
-      "summary": "The article examines how large language models influence AI research design by analyzing 100,000 ICLR submissions from 2017-2027.",
+      "summary": "The article examines how large language models influence AI research design by analyzing 100K ICLR submissions from 2017‑2027.",
       "link": "http://arxiv.org/abs/2612.37726v1",
       "published": "2026-12-22T18:55:53Z",
       "authors": [
@@ -71,7 +71,7 @@
         "cs.AI",
         "cs.CL"
       ],
-      "whyItMatters": "It reveals how LLMs shape research trends, informing tech leaders about future AI development directions."
+      "whyItMatters": "Tech readers should know LLMs may steer research trends and outcomes, affecting innovation and reproducibility."
     },
     {
       "title": "DReg: Distributional Registration for Dynamic Risk Prediction with an Unknown Time Origin",
@@ -92,7 +92,7 @@
     },
     {
       "title": "FuseSpec: Draft and Verify in Parallel with a Unified Model for Efficient Self-Speculative Decoding",
-      "summary": "FuseSpec uses the target model itself to draft and verify proposals in a single forward pass, improving speculative decoding quality.",
+      "summary": "FuseSpec uses the target model itself to draft and verify proposals in one pass, improving speculative decoding quality.",
       "link": "http://arxiv.org/abs/2612.37709v1",
       "published": "2026-12-22T18:51:19Z",
       "authors": [
@@ -112,7 +112,7 @@
       "categories": [
         "cs.LG"
       ],
-      "whyItMatters": "It boosts decoding efficiency and accuracy for large language models, appealing to developers seeking faster, higher-quality inference."
+      "whyItMatters": "It boosts generation efficiency and accuracy by leveraging the main model instead of separate lightweight drafters."
     },
     {
       "title": "VoxWM: A Self-Evolving Voxel World Model",
@@ -135,7 +135,7 @@
     },
     {
       "title": "Learning Conditional and Joint Transmitter Placement from City Maps",
-      "summary": "The paper trains neural networks to place transmitters on city maps, eliminating exhaustive search by ranking candidate deployments directly.",
+      "summary": "The paper trains neural networks to directly place transmitters on city maps, eliminating exhaustive search for new deployments.",
       "link": "http://arxiv.org/abs/2612.37681v1",
       "published": "2026-12-22T18:38:49Z",
       "authors": [
@@ -146,7 +146,7 @@
         "cs.NI",
         "eess.SP"
       ],
-      "whyItMatters": "It speeds up network planning, saving time and computational resources for telecom engineers."
+      "whyItMatters": "It speeds up network planning, saving time and computational resources for telecom operators."
     },
     {
       "title": "Source-Relative Conditioning for Learning Solution Operators in Heterogeneous Media",
@@ -165,7 +165,7 @@
     },
     {
       "title": "Arguing about Responsibility: Defeasible Responsibility Attribution in Probabilistic Multiagent Systems with Imperfect Information",
-      "summary": "The paper explores how to attribute responsibility in probabilistic multi-agent systems with imperfect information, distinguishing causal contribution from information asymmetry.",
+      "summary": "The paper explores how to assign responsibility in probabilistic multi-agent systems where agents have unequal information, using concurrent stochastic games and perception records.",
       "link": "http://arxiv.org/abs/2612.37674v1",
       "published": "2026-12-22T18:36:09Z",
       "authors": [
@@ -176,7 +176,7 @@
       "categories": [
         "cs.AI"
       ],
-      "whyItMatters": "Understanding nuanced responsibility helps design fair AI systems and improve accountability in complex, uncertain environments."
+      "whyItMatters": "Tech readers care because it refines accountability models for AI systems operating under uncertainty and partial knowledge."
     },
     {
       "title": "OTLA: Weighted Layer Alignment via Optimal Transport for Model Transfer Across Depths",
@@ -212,7 +212,7 @@
         "cs.AI",
         "cs.DC"
       ],
-      "whyItMatters": "Tech-savvy readers care because it improves efficiency and scalability of collaborative learning across diverse devices."
+      "whyItMatters": "It cuts computational overhead, making collaborative learning more efficient for edge devices."
     },
     {
       "title": "Certainly Rational? What LLM Uncertainty Quantification Can Reveal in Strategic Games",
