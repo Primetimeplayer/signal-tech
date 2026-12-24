@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T18:55:36.057Z",
+  "updated": "2026-12-24T23:47:16.196Z",
   "count": 20,
   "items": [
     {
@@ -20,7 +20,7 @@
     },
     {
       "title": "MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula",
-      "summary": "MimicNow trains a humanoid motion tracker in 15 minutes on a single GPU, achieving zero failures across 129,514 simulation clips.",
+      "summary": "MimicNow trains a humanoid motion tracker in 15 minutes on a single GPU, achieving zero failures across 129,514 simulated clips.",
       "link": "http://arxiv.org/abs/2612.39768v1",
       "published": "2026-12-23T18:59:52Z",
       "authors": [
@@ -36,7 +36,7 @@
         "cs.AI",
         "eess.SY"
       ],
-      "whyItMatters": "It dramatically reduces training time and cost, enabling rapid, reliable motion tracking for AI and robotics developers."
+      "whyItMatters": "It drastically cuts training time and cost, enabling rapid, reliable motion tracking for AI and robotics."
     },
     {
       "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
@@ -107,7 +107,7 @@
     },
     {
       "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
-      "summary": "The article introduces a benchmark evaluating web agents that balance helpfulness to users with harmlessness to others, focusing on controllability of agent behavior.",
+      "summary": "The article introduces a benchmark for evaluating web agents that balance helpfulness to users with harmlessness to others, emphasizing controllability based on operator policy.",
       "link": "http://arxiv.org/abs/2612.39754v1",
       "published": "2026-12-23T18:58:02Z",
       "authors": [
@@ -118,7 +118,7 @@
       "categories": [
         "cs.AI"
       ],
-      "whyItMatters": "Tech readers should know how to design agents that act responsibly on real websites."
+      "whyItMatters": "Tech readers care because it addresses ethical AI behavior in real‑world web interactions."
     },
     {
       "title": "New Record Variational Energy Certificate for FeMoCo via an AI-Discovered Orbital Basis",
@@ -139,7 +139,7 @@
     },
     {
       "title": "Timestamp Leakage in Flow-Based Intrusion Detection Datasets: Root Cause, Prevalence, and Impact",
-      "summary": "The article reveals that timestamp leakage persists in cleaned flow-based intrusion detection datasets, affecting detection results through five identified channels.",
+      "summary": "The article investigates how timestamp leakage persists in cleaned flow-based intrusion detection datasets, affecting detection performance.",
       "link": "http://arxiv.org/abs/2612.39747v1",
       "published": "2026-12-23T18:54:28Z",
       "authors": [
@@ -149,7 +149,7 @@
         "cs.CR",
         "cs.LG"
       ],
-      "whyItMatters": "Tech-savvy readers should know this flaw can bias IDS evaluations and compromise security research accuracy."
+      "whyItMatters": "Tech-savvy readers should know this flaw can skew model accuracy and compromise security evaluations."
     },
     {
       "title": "Belief in Hand: Purely Tactile Object Reorientation from Unknown Initial Poses",
@@ -169,7 +169,7 @@
     },
     {
       "title": "DESA: Delivered-Energy Spectral Allocation for Merging Reinforced Experts",
-      "summary": "The paper introduces a method for merging reinforcement learning experts into one model, addressing limitations of prior supervised merging techniques.",
+      "summary": "The paper introduces a method to merge reinforcement learning experts into one model, addressing unique RL reward structures.",
       "link": "http://arxiv.org/abs/2612.39741v1",
       "published": "2026-12-23T18:53:21Z",
       "authors": [
@@ -187,7 +187,7 @@
         "cs.AI",
         "cs.CL"
       ],
-      "whyItMatters": "Tech-savvy readers benefit from efficient RL model consolidation without retraining, saving compute and enabling scalable deployments."
+      "whyItMatters": "It enables efficient, cost‑free model consolidation for RL applications."
     },
     {
       "title": "The Harness: One Agent Harness for Anything that Acts",
@@ -217,7 +217,7 @@
     },
     {
       "title": "Characterizing and Optimizing LLM Serving on Chiplet GPUs",
-      "summary": "The paper examines how moving from monolithic to chiplet GPUs disrupts LLM serving, highlighting performance issues from distributed compute, memory, and I/O interference.",
+      "summary": "The paper studies how moving from monolithic to chiplet GPUs affects large language model serving, revealing new performance issues across distributed compute, memory, and I/O.",
       "link": "http://arxiv.org/abs/2612.39729v1",
       "published": "2026-12-23T18:48:25Z",
       "authors": [
@@ -231,7 +231,7 @@
         "cs.LG",
         "cs.OS"
       ],
-      "whyItMatters": "Tech-savvy readers should know chiplet design can cause hidden bottlenecks, affecting AI inference efficiency and cost."
+      "whyItMatters": "Tech-savvy readers need to understand these challenges to design efficient, scalable AI inference pipelines on next‑generation GPUs."
     },
     {
       "title": "A harness for evaluating coding agents that build surrogate models",
@@ -250,7 +250,7 @@
     },
     {
       "title": "Axisymmetry-informed Neural Operators",
-      "summary": "The paper introduces axisymmetry-informed neural operators that build models directly from known physical responses, extending beyond symmetry-based constraints on spherical data.",
+      "summary": "The paper introduces axisymmetry-informed neural operators that build models directly from known physical responses, extending beyond symmetry-based methods on spherical domains.",
       "link": "http://arxiv.org/abs/2612.39725v1",
       "published": "2026-12-23T18:46:55Z",
       "authors": [
@@ -263,7 +263,7 @@
       "categories": [
         "cs.LG"
       ],
-      "whyItMatters": "It offers more flexible, physics‑aligned inductive biases for accurate operator learning in geophysical and engineering applications."
+      "whyItMatters": "Tech-savvy readers benefit from more accurate, physics‑aligned models for spherical simulations."
     },
     {
       "title": "Marlin: Recurrent KV Memory for Looped Language Models",
