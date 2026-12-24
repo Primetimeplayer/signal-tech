@@ -6891,13 +6891,16 @@ main .grid,
 
 /* Reserve space for the byline and two-line headlines while the issue loads. */
 #signalStrip {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
   align-items: center;
-  gap: 16px;
+  column-gap: 20px;
+  row-gap: 10px;
   box-sizing: border-box;
   min-height: 126px;
   margin: 12px 0 0;
-  padding: 10px 18px;
+  padding: 14px 18px;
   overflow: hidden;
   background: var(--panel-raised);
   color: var(--text);
@@ -6916,29 +6919,32 @@ main .grid,
   display: none !important;
 }
 #signalStrip .signal-main {
-  flex: 1 1 auto;
+  grid-column: 1;
+  grid-row: 1 / span 2;
   min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 2px;
+  gap: 0;
+  padding-right: 20px;
+  border-right: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
 }
 #signalStrip .signal-kicker {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 0;
+  row-gap: 2px;
   min-width: 0;
-  margin: 0;
+  margin: 0 0 4px;
   overflow: hidden;
   color: var(--accent);
   font-family: 'Space Grotesk', sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  line-height: 1.2;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  line-height: 1.25;
+  white-space: normal;
 }
 #signalStrip .signal-kicker-label {
   text-transform: uppercase;
@@ -6955,21 +6961,44 @@ main .grid,
 }
 #signalStrip .signal-title {
   margin: 0;
+  min-width: 0;
   overflow: hidden;
   color: var(--text);
   font-family: 'Space Grotesk', sans-serif;
   font-size: 18px;
   font-weight: 650;
-  line-height: 1.15;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  line-height: 1.22;
+  white-space: normal;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 #signalStrip .signal-stories {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  align-items: start;
+  gap: 0;
   min-width: 0;
   margin-top: 2px;
+}
+#signalStrip .signal-stories:not(:empty) {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+}
+#signalStrip .signal-story {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+#signalStrip .signal-story + .signal-story {
+  padding-left: 14px;
+  border-left: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+}
+#signalStrip .signal-story:not(:last-child) {
+  padding-right: 14px;
 }
 #signalStrip .signal-headline,
 #signalStrip .signal-why {
@@ -6979,27 +7008,42 @@ main .grid,
   line-clamp: 2;
   overflow: hidden;
   margin: 0;
+  min-width: 0;
 }
 #signalStrip .signal-headline {
   color: var(--text);
   font-family: 'Space Grotesk', sans-serif;
   font-size: 13px;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.28;
 }
 #signalStrip .signal-why {
-  margin-top: 1px;
+  margin-top: 2px;
   color: var(--text-muted);
   font-size: 12px;
   font-weight: 400;
-  line-height: 1.25;
+  line-height: 1.35;
+}
+#signalStrip .signal-why:first-child {
+  margin-top: 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
 }
 #signalStrip .signal-actions {
+  grid-column: 2;
+  grid-row: 2;
   display: flex;
   flex: 0 0 auto;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 4px;
+  min-width: 0;
+}
+#signalStrip:not(.is-stack) .signal-actions {
+  grid-row: 1 / span 2;
 }
 #signalStrip .signal-btn {
   display: inline-flex;
@@ -7039,13 +7083,21 @@ main .grid,
 }
 @media (max-width: 640px) {
   #signalStrip {
-    flex-direction: column;
-    align-items: stretch;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-items: center;
     height: auto;
     min-height: 240px;
     max-height: none;
-    padding: 14px 18px;
-    gap: 10px;
+    padding: 14px 16px;
+    column-gap: 8px;
+    row-gap: 12px;
+  }
+  #signalStrip .signal-main {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding-right: 0;
+    border-right: 0;
   }
   #signalStrip .signal-kicker {
     flex-wrap: wrap;
@@ -7059,19 +7111,45 @@ main .grid,
     line-clamp: 2;
   }
   #signalStrip .signal-stories {
-    grid-template-columns: 1fr;
-    gap: 8px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  #signalStrip .signal-story + .signal-story {
+    padding-left: 0;
+    padding-top: 10px;
+    border-left: 0;
+    border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+  }
+  #signalStrip .signal-story:not(:last-child) {
+    padding-right: 0;
   }
   #signalStrip .signal-story:nth-child(n + 3) {
     display: none;
   }
   #signalStrip .signal-actions {
+    grid-column: 1;
+    grid-row: 2;
     flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 6px 8px;
+  }
+  #signalStrip:not(.is-stack) .signal-actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
   #signalStrip .signal-btn {
-    flex: 1 1 0;
+    flex: 0 1 auto;
     min-width: 0;
-    padding: 0 10px;
+    padding: 0 12px;
+  }
+  #signalStrip .signal-btn-free {
+    padding: 0 6px;
+  }
+  #signalStrip .signal-actions .copy-link {
+    width: 34px;
+    height: 34px;
   }
 }
 /* Tablets and narrow desktops: three columns are too narrow for a story's
@@ -7079,6 +7157,9 @@ main .grid,
 @media (min-width: 641px) and (max-width: 1023px) {
   #signalStrip .signal-stories {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #signalStrip .signal-story:nth-child(2) {
+    padding-right: 0;
   }
   #signalStrip .signal-story:nth-child(n + 3) {
     display: none;
@@ -7499,6 +7580,10 @@ html:has(.signal-brief[open]) { overflow: hidden; }
   white-space: pre;
 }
 #signalStrip .signal-nav {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  align-self: start;
   display: flex;
   flex: 0 0 auto;
   background: var(--accent-soft);
@@ -7576,15 +7661,17 @@ html:has(.signal-brief[open]) { overflow: hidden; }
     flex-direction: column;
     align-items: flex-start;
     gap: 2px;
-    padding-right: 84px;
+    padding-right: 0;
   }
   #signalStrip.is-stack .signal-kicker-meta:not(:empty)::before {
     content: none;
   }
   #signalStrip .signal-nav {
-    position: absolute;
-    top: 10px;
-    right: 12px;
+    position: static;
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+    align-self: center;
   }
 }
 @media (prefers-reduced-motion: reduce) {
