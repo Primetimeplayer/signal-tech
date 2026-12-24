@@ -21,37 +21,12 @@ jobs:
           set -eu
           python3 - <<'PY'
           from pathlib import Path
-
           css_path = Path('public/assets/home.css')
           css = css_path.read_text()
           marker = '/* Laptop and desktop feed frame'
-          addition = '''
-
-/* Laptop and desktop feed frame: a wider centered measure with symmetric
-   32px gutters. Everything below 1024px keeps its existing layout. */
-@media (min-width: 1024px) {
-  body.home-page .wrap:not(.latest-wrap) {
-    width: 100% !important;
-    max-width: 1480px !important;
-    margin-inline: auto !important;
-    padding-inline: 32px !important;
-    box-sizing: border-box !important;
-  }
-}
-
-/* Wide laptop screens: keep the lower story grids at three tracks so the
-   cards stay compact instead of stretching across the wider measure. */
-@media (min-width: 1440px) {
-  body.home-page #feed .lower-grid,
-  body.home-page #feed .lower-grid.pair-row,
-  body.home-page #feed .lower-grid.cols-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
-}
-'''
+          addition = '\n\n/* Laptop and desktop feed frame: a wider centered measure with symmetric\n   32px gutters. Everything below 1024px keeps its existing layout. */\n@media (min-width: 1024px) {\n  body.home-page .wrap:not(.latest-wrap) {\n    width: 100% !important;\n    max-width: 1480px !important;\n    margin-inline: auto !important;\n    padding-inline: 32px !important;\n    box-sizing: border-box !important;\n  }\n}\n\n/* Wide laptop screens: keep the lower story grids at three tracks so the\n   cards stay compact instead of stretching across the wider measure. */\n@media (min-width: 1440px) {\n  body.home-page #feed .lower-grid,\n  body.home-page #feed .lower-grid.pair-row,\n  body.home-page #feed .lower-grid.cols-3 {\n    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;\n  }\n}\n'
           if marker not in css:
-              css_path.write_text(css.rstrip() + '\n' + addition)
-
+              css_path.write_text(css.rstrip() + addition)
           feed_path = Path('public/feed.html')
           feed = feed_path.read_text()
           old_copy = 'One email every Friday at 9:00 (CET): one big story, quick hits and a Tool of the Week.'
@@ -60,7 +35,6 @@ jobs:
               feed = feed.replace(old_copy, new_copy)
           feed = feed.replace('<link rel="stylesheet" href="/assets/home.css?v=8">', '<link rel="stylesheet" href="/assets/home.css?v=9">')
           feed_path.write_text(feed)
-
           sw_path = Path('public/sw.js')
           sw = sw_path.read_text()
           sw = sw.replace("const VERSION = 'signal-tech-v65-' + GUIDE_REVISION;", "const VERSION = 'signal-tech-v66-' + GUIDE_REVISION;")
