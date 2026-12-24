@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T10:38:43.947Z",
+  "updated": "2026-12-24T17:27:21.482Z",
   "count": 20,
   "items": [
     {
@@ -20,7 +20,7 @@
     },
     {
       "title": "MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula",
-      "summary": "MimicNow trains a humanoid motion tracker in 15 minutes on a single GPU, achieving zero failures across 129,514 simulation clips, outperforming prior methods.",
+      "summary": "MimicNow trains a humanoid motion tracker in 15 minutes on a single GPU, achieving zero failures on all 129,514 simulation clips.",
       "link": "http://arxiv.org/abs/2612.39768v1",
       "published": "2026-12-23T18:59:52Z",
       "authors": [
@@ -36,7 +36,7 @@
         "cs.AI",
         "eess.SY"
       ],
-      "whyItMatters": "Fast, cost‑effective full‑coverage tracking boosts realistic animation and robotics research efficiency."
+      "whyItMatters": "It drastically cuts training time and cost, enabling rapid, comprehensive motion tracking for robotics and animation."
     },
     {
       "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
@@ -107,7 +107,7 @@
     },
     {
       "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
-      "summary": "The article introduces a benchmark evaluating web agents’ ability to balance helpfulness to users with harmlessness to others, emphasizing controllability based on operator policy.",
+      "summary": "The article introduces a benchmark for evaluating web agents that balance helpfulness to users with harmlessness to others, focusing on controllability of agent actions.",
       "link": "http://arxiv.org/abs/2612.39754v1",
       "published": "2026-12-23T18:58:02Z",
       "authors": [
@@ -139,7 +139,7 @@
     },
     {
       "title": "Timestamp Leakage in Flow-Based Intrusion Detection Datasets: Root Cause, Prevalence, and Impact",
-      "summary": "The article reveals that timestamp leakage persists in cleaned flow-based intrusion detection datasets, affecting detection accuracy.",
+      "summary": "The article reveals that removing timestamps from flow-based intrusion detection datasets still leaks capture time through five channels, affecting detection results.",
       "link": "http://arxiv.org/abs/2612.39747v1",
       "published": "2026-12-23T18:54:28Z",
       "authors": [
@@ -149,7 +149,7 @@
         "cs.CR",
         "cs.LG"
       ],
-      "whyItMatters": "Tech-savvy readers should know this flaw can compromise model reliability and security evaluations."
+      "whyItMatters": "Tech-savvy readers should know this flaw can bias IDS evaluations and compromise security research."
     },
     {
       "title": "Belief in Hand: Purely Tactile Object Reorientation from Unknown Initial Poses",
@@ -169,7 +169,7 @@
     },
     {
       "title": "DESA: Delivered-Energy Spectral Allocation for Merging Reinforced Experts",
-      "summary": "The paper introduces a method for merging reinforcement learning experts by addressing unique RLVR update structures.",
+      "summary": "The paper introduces a method for merging reinforcement learning experts, addressing unique RLVR update structures and preserving reward verifiability.",
       "link": "http://arxiv.org/abs/2612.39741v1",
       "published": "2026-12-23T18:53:21Z",
       "authors": [
@@ -187,7 +187,7 @@
         "cs.AI",
         "cs.CL"
       ],
-      "whyItMatters": "Tech-savvy readers benefit from efficient, cost‑free model consolidation in RL applications."
+      "whyItMatters": "It enables efficient, cost‑free integration of RL models, boosting deployment speed and reliability for AI practitioners."
     },
     {
       "title": "The Harness: One Agent Harness for Anything that Acts",
@@ -217,7 +217,7 @@
     },
     {
       "title": "Characterizing and Optimizing LLM Serving on Chiplet GPUs",
-      "summary": "The paper studies how moving to chiplet GPUs disrupts traditional LLM serving, highlighting performance issues from distributed compute, memory, and I/O across chiplets.",
+      "summary": "The paper studies how moving from monolithic to chiplet GPUs disrupts LLM serving, revealing performance issues from distributed compute, memory, and I/O across chiplets.",
       "link": "http://arxiv.org/abs/2612.39729v1",
       "published": "2026-12-23T18:48:25Z",
       "authors": [
@@ -231,7 +231,7 @@
         "cs.LG",
         "cs.OS"
       ],
-      "whyItMatters": "Tech-savvy readers need to adapt LLM deployment strategies for emerging chiplet GPU architectures."
+      "whyItMatters": "Tech-savvy readers care because it highlights hidden bottlenecks that affect AI inference efficiency on next-gen GPUs."
     },
     {
       "title": "A harness for evaluating coding agents that build surrogate models",
@@ -250,7 +250,7 @@
     },
     {
       "title": "Axisymmetry-informed Neural Operators",
-      "summary": "The paper introduces neural operators that incorporate axisymmetry to better model physical responses on spherical domains.",
+      "summary": "The paper introduces axisymmetry-informed neural operators that build models directly from known physical responses, enhancing operator learning beyond symmetry-based constraints.",
       "link": "http://arxiv.org/abs/2612.39725v1",
       "published": "2026-12-23T18:46:55Z",
       "authors": [
@@ -263,7 +263,7 @@
       "categories": [
         "cs.LG"
       ],
-      "whyItMatters": "It offers stronger inductive biases for geophysical and climate modeling tasks."
+      "whyItMatters": "Tech-savvy readers gain more accurate, physics‑aligned models for complex spherical systems, improving simulation efficiency and predictive power."
     },
     {
       "title": "Marlin: Recurrent KV Memory for Looped Language Models",
