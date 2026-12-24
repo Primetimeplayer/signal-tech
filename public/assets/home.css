@@ -9114,3 +9114,25 @@ html:has(.signal-brief[open]) { overflow: hidden; }
       0 -5px 0 0 var(--signal-newer-edge);
   }
 }
+
+/* Laptop and desktop feed frame: a wider centered measure with symmetric
+   32px gutters. Everything below 1024px keeps its existing layout. */
+@media (min-width: 1024px) {
+  body.home-page .wrap:not(.latest-wrap) {
+    width: 100% !important;
+    max-width: 1480px !important;
+    margin-inline: auto !important;
+    padding-inline: 32px !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* Wide laptop screens: keep the lower story grids at three tracks so the
+   cards stay compact instead of stretching across the wider measure. */
+@media (min-width: 1440px) {
+  body.home-page #feed .lower-grid,
+  body.home-page #feed .lower-grid.pair-row,
+  body.home-page #feed .lower-grid.cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
