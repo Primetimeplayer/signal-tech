@@ -5,7 +5,7 @@
    with a 308 to /page, so redirects are passed through to the browser and
    cached copies are stored without the redirected flag. */
 // BEGIN GENERATED GUIDE PRECACHE
-const GUIDE_REVISION = 'fbc3cb791611';
+const GUIDE_REVISION = 'f9653ded055e';
 const GUIDE_PAGES = [
   "./blog/8b-vs-70b-open-weights-production.html",
   "./blog/ai-accelerator-portability-checklist.html",
@@ -55,14 +55,14 @@ const DIGEST_PAGES = [
 const PUBLICATION_ASSETS = [
   "./assets/distribution.css?v=6625d1a78a0e",
   "./assets/share.js?v=f8c54d27e141",
-  "./assets/publication.css?v=494f8bd97ca2",
+  "./assets/publication.css?v=fcb75671c401",
   "./assets/story-cards.css?v=26b02110de58",
   "./assets/bookmarks.js?v=3f01ed49d9e5",
   "./assets/blog.js?v=dfaa414b6f05",
   "./assets/signup.css?v=9da4733ea162"
 ];
 // END GENERATED GUIDE PRECACHE
-const VERSION = 'signal-tech-v66-' + GUIDE_REVISION;
+const VERSION = 'signal-tech-v67-' + GUIDE_REVISION;
 const CACHE = VERSION;
 const IMAGE_CACHE = VERSION + '-images';
 const IMAGE_LIMIT = 60;
@@ -75,7 +75,7 @@ const SHELL = [
   './index.html',
   './feed.html',
   './assets/homepage.css',
-  './assets/homepage.css?v=4',
+  './assets/homepage.css?v=5',
   './assets/signup.css',
   './assets/signup.css?v=2',
   './assets/signup.js',
@@ -94,13 +94,13 @@ const SHELL = [
   './offline.html',
   './privacy.html',
   './terms.html',
-  './assets/masthead.css?v=3',
-  './assets/home.css?v=9',
+  './assets/masthead.css?v=4',
+  './assets/home.css?v=10',
   './assets/home.css',
   './assets/home.js',
   './assets/home.js?v=8',
   './assets/pages.css',
-  './assets/pages.css?v=2',
+  './assets/pages.css?v=3',
   ...PUBLICATION_ASSETS,
   './assets/site-chrome.js',
   './assets/digests.js',

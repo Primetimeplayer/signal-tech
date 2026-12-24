@@ -256,3 +256,20 @@
 .builder-stack li a { font-weight: 650; }
 .builder-stack li p { margin: 5px 0 0; font-size: 14px; line-height: 1.45; }
 .stack-category, .stack-affiliate { margin-right: 4px; color: var(--text-muted); font-size: 12px; font-weight: 650; }
+
+/* Laptop and desktop frame: drop the inner caps so main, cards and tables use
+   the full 1480px page frame. Reading prose stays near 80ch. */
+@media (min-width: 1024px) {
+  .advertise-page .page-main,
+  .toolkit-page .page-main {
+    max-width: none;
+    margin-inline: 0;
+  }
+  .issue-article { max-width: none; }
+  .issue-body > :is(p, ul:not(.week-glance), ol, blockquote, h2, h3, h4, hr),
+  .issue-article > .issue-source { max-width: 80ch; }
+}
+
+@media (min-width: 1440px) {
+  .toolkit-offers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

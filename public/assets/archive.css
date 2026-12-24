@@ -65,3 +65,11 @@
 @media (min-width: 640px) {
   .archive-card { padding: 20px; }
 }
+
+/* Laptop and desktop archive grid. */
+@media (min-width: 1024px) {
+  .archive-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1440px) {
+  .archive-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

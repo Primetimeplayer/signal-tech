@@ -212,3 +212,17 @@
   .engine-table tbody { font-size: 13px; }
   .engine-table .engine-detail { font-size: 12px; }
 }
+
+/* Laptop and desktop workspace: fill the 1480px site frame and give the
+   controls, break-even chart and results panel more room. Below 1024px the
+   existing layout stays the same. */
+@media (min-width: 1024px) {
+  .engine-page .page-main {
+    max-width: none !important;
+    margin-inline: 0 !important;
+  }
+  .engine-workspace {
+    grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+    gap: clamp(18px, 2vw, 28px);
+  }
+}

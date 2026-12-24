@@ -112,3 +112,15 @@ html {
   .mast-inner .theme-toggle { margin-left: auto; }
   .site-nav { order: 1; flex-basis: 100%; justify-content: space-between; overflow-x: auto; padding-inline: 4px; }
 }
+
+/* Laptop and desktop masthead frame: match the 1480px site measure with
+   symmetric 32px gutters. Everything below 1024px keeps its layout. */
+@media (min-width: 1024px) {
+  body .mast-inner {
+    width: 100%;
+    max-width: 1480px;
+    margin-inline: auto;
+    padding-inline: 32px;
+    box-sizing: border-box;
+  }
+}

@@ -470,3 +470,26 @@
   .publication-page .edition-story h3 { font-size: 1.08rem; }
   .edition-switch-actions { gap: 4px 9px; }
 }
+
+/* Laptop and desktop publication frame: 1480px outer measure, wider reading
+   frame with the TOC sidebar, callouts and tables using the extra room while
+   paragraphs keep a readable measure. Below 1024px nothing changes. */
+@media (min-width: 1024px) {
+  .publication-page .page-wrap {
+    max-width: 1480px !important;
+    padding-inline: 32px !important;
+    box-sizing: border-box;
+  }
+  .guide-reading-layout {
+    grid-template-columns: minmax(0, 1fr) clamp(13rem, 20vw, 18rem);
+    gap: clamp(28px, 4vw, 64px);
+  }
+  .guide-article .blog-body > :is(p, ul, ol, h2, h3, h4, blockquote) { max-width: 80ch; }
+  .guide-article .guide-takeaway p,
+  .guide-article .builder-stack li p { max-width: 80ch; }
+}
+
+@media (min-width: 1440px) {
+  .guide-grid,
+  .edition-stories { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

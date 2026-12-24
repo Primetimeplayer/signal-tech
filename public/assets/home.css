@@ -9115,10 +9115,11 @@ html:has(.signal-brief[open]) { overflow: hidden; }
   }
 }
 
-/* Laptop and desktop feed frame: a wider centered measure with symmetric
-   32px gutters. Everything below 1024px keeps its existing layout. */
+/* Laptop and desktop frame for every page that loads this sheet: a wider
+   centered measure with symmetric 32px gutters. Everything below 1024px
+   keeps its existing layout. */
 @media (min-width: 1024px) {
-  body.home-page .wrap:not(.latest-wrap) {
+  body .wrap:not(.latest-wrap) {
     width: 100% !important;
     max-width: 1480px !important;
     margin-inline: auto !important;

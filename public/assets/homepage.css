@@ -98,6 +98,7 @@ body.home-v2 .mast-inner {
   text-wrap: balance;
 }
 .hero h1 span { color: var(--home-green); }
+.hero h1 .hero-nowrap { white-space: nowrap; }
 .hero-sub {
   margin: 18px 0 0; max-width: 58ch; color: #c7d8ee;
   font-size: clamp(1rem, 1.5vw, 1.14rem); line-height: 1.58;
@@ -235,4 +236,17 @@ body.home-v2 .mast-inner {
   .hero-form-wrap { margin-top: 18px; }
   .hero-links { margin-top: 14px; gap: 8px 16px; }
   .hero-note { margin-top: 10px; font-size: 13px; }
+}
+
+/* Laptop and desktop frame: match the 1480px site measure with symmetric
+   32px gutters. Everything below 1024px keeps its existing layout. */
+@media (min-width: 1024px) {
+  body.home-v2 .wrap,
+  body.home-v2 .mast-inner {
+    width: 100%;
+    max-width: 1480px;
+    margin-inline: auto;
+    padding-inline: 32px;
+    box-sizing: border-box;
+  }
 }
