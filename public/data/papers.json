@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T23:51:48.939Z",
+  "updated": "2026-12-24T01:33:31.281Z",
   "count": 20,
   "items": [
     {
@@ -23,7 +23,7 @@
     },
     {
       "title": "Demographic Bias in Text-to-Image Generation: A Cross-Model Assessment of Occupational Stereotypes and Mitigation Strategies",
-      "summary": "The paper evaluates how text‑to‑image models perpetuate occupational stereotypes across gender, age, and race, and tests mitigation techniques.",
+      "summary": "The article evaluates how text‑to‑image models perpetuate occupational stereotypes across gender, age, and race, and explores mitigation techniques.",
       "link": "http://arxiv.org/abs/2612.37735v1",
       "published": "2026-12-22T18:57:35Z",
       "authors": [
@@ -36,7 +36,7 @@
         "cs.AI",
         "cs.CY"
       ],
-      "whyItMatters": "Tech users should know these biases affect content fairness and can mislead audiences in education and advertising."
+      "whyItMatters": "Tech readers should understand bias risks in AI visuals to ensure fair, inclusive content creation."
     },
     {
       "title": "FARM: Cost-Effective Compiler Bug Detection via Agentic Reasoning and CPU Co-Allocation",
@@ -57,7 +57,7 @@
     },
     {
       "title": "Is Holm Correction the New \"Delve\"? Tracing AI Influence on Research Design in ICLR Submissions",
-      "summary": "The article examines how large language models influence AI research design by analyzing 100K ICLR submissions from 2017‑2027.",
+      "summary": "The article examines how large language models influence research design in ICLR submissions, analyzing 100K papers from 2017-2027 to track changes in ideas, methods, and evaluations.",
       "link": "http://arxiv.org/abs/2612.37726v1",
       "published": "2026-12-22T18:55:53Z",
       "authors": [
@@ -71,7 +71,7 @@
         "cs.AI",
         "cs.CL"
       ],
-      "whyItMatters": "Tech readers should know LLMs may steer research trends and outcomes, affecting innovation and reproducibility."
+      "whyItMatters": "It shows how AI tools reshape scientific discovery, informing researchers about evolving methodologies and potential biases."
     },
     {
       "title": "DReg: Distributional Registration for Dynamic Risk Prediction with an Unknown Time Origin",
@@ -92,7 +92,7 @@
     },
     {
       "title": "FuseSpec: Draft and Verify in Parallel with a Unified Model for Efficient Self-Speculative Decoding",
-      "summary": "FuseSpec uses the target model itself to draft and verify proposals in one pass, improving speculative decoding quality.",
+      "summary": "FuseSpec uses the target model itself to draft and verify proposals in one forward pass, improving speculative decoding quality.",
       "link": "http://arxiv.org/abs/2612.37709v1",
       "published": "2026-12-22T18:51:19Z",
       "authors": [
@@ -112,7 +112,7 @@
       "categories": [
         "cs.LG"
       ],
-      "whyItMatters": "It boosts generation efficiency and accuracy by leveraging the main model instead of separate lightweight drafters."
+      "whyItMatters": "It boosts generation efficiency and accuracy, appealing to developers building high-performance language models."
     },
     {
       "title": "VoxWM: A Self-Evolving Voxel World Model",
@@ -165,7 +165,7 @@
     },
     {
       "title": "Arguing about Responsibility: Defeasible Responsibility Attribution in Probabilistic Multiagent Systems with Imperfect Information",
-      "summary": "The paper explores how to assign responsibility in probabilistic multi-agent systems where agents have unequal information, using concurrent stochastic games and perception records.",
+      "summary": "The paper examines how to assign responsibility in probabilistic multiagent systems where agents have unequal information, using concurrent stochastic games and perception records.",
       "link": "http://arxiv.org/abs/2612.37674v1",
       "published": "2026-12-22T18:36:09Z",
       "authors": [
@@ -176,7 +176,7 @@
       "categories": [
         "cs.AI"
       ],
-      "whyItMatters": "Tech readers care because it refines accountability models for AI systems operating under uncertainty and partial knowledge."
+      "whyItMatters": "It offers a nuanced framework for fair accountability in AI systems with imperfect knowledge, crucial for trustworthy autonomous decision-making."
     },
     {
       "title": "OTLA: Weighted Layer Alignment via Optimal Transport for Model Transfer Across Depths",
@@ -212,7 +212,7 @@
         "cs.AI",
         "cs.DC"
       ],
-      "whyItMatters": "It cuts computational overhead, making collaborative learning more efficient for edge devices."
+      "whyItMatters": "It cuts computational overhead, making federated learning more efficient for edge devices."
     },
     {
       "title": "Certainly Rational? What LLM Uncertainty Quantification Can Reveal in Strategic Games",
