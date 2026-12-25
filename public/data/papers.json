@@ -1,166 +1,179 @@
 {
-  "updated": "2026-12-25T01:26:24.122Z",
+  "updated": "2026-12-25T08:06:51.460Z",
   "count": 20,
   "items": [
     {
-      "title": "Busy Agents Act Like Humans: Embedding Psychology Experiments in Ordinary Work",
-      "summary": "Classic psychology experiments are increasingly used to study language-model agents, but agents may already know them from their training data. The usual fix disguises the experiment as a new task, but the agent is still given this task alone, whereas in real use such a request arrives in the middle of other work. We build a simulated food-delivery platform and run six classic experiments on…",
-      "link": "http://arxiv.org/abs/2612.39769v1",
-      "published": "2026-12-23T18:59:57Z",
+      "title": "WorldShop: Training-Free Scene Editing for Interactive World Models",
+      "summary": "Autoregressive world models turn a single reference image into an explorable environment, generating unseen content chunk by chunk as the user navigates. However, while these models allow users to control how a world is explored, revising content that has already been generated remains challenging. Existing approaches either require specialized training or rely on offline editing pipelines that…",
+      "link": "http://arxiv.org/abs/2612.41455v1",
+      "published": "2026-12-24T18:59:54Z",
       "authors": [
-        "Weijie Lyu",
-        "Dingyi Dai",
-        "Ming-Hsuan Yang"
+        "Kiymet Akdemir",
+        "Yusuf Dalva",
+        "Pinar Yanardag"
       ],
       "categories": [
-        "cs.AI",
-        "cs.CL",
-        "cs.CY"
+        "cs.CV",
+        "cs.AI"
       ]
     },
     {
-      "title": "MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula",
-      "summary": "MimicNow trains a humanoid motion tracker in 15 minutes on a single GPU, achieving zero failures across 129,514 simulated clips.",
-      "link": "http://arxiv.org/abs/2612.39768v1",
-      "published": "2026-12-23T18:59:52Z",
+      "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+      "summary": "The article reports that a world action model (WAM) outperforms a vision-language-action model (VLA) across most tasks in a controlled study.",
+      "link": "http://arxiv.org/abs/2612.41454v1",
+      "published": "2026-12-24T18:59:52Z",
       "authors": [
-        "Yen-Jen Wang",
-        "Shuying Deng",
-        "Haozhe Jiang",
-        "S. Shankar Sastry",
-        "Haozhi Qi",
-        "Pieter Abbeel"
+        "Ying Wu",
+        "Boxuan Dong",
+        "Heshuai Li",
+        "Xuanchen Liu",
+        "Yuanhao Guo",
+        "Junyi Hu",
+        "Weijia Wu",
+        "Zhenxiong Tan",
+        "Weihao Yu"
       ],
       "categories": [
         "cs.RO",
         "cs.AI",
-        "eess.SY"
+        "cs.CV"
       ],
-      "whyItMatters": "It dramatically reduces training time and cost for full-coverage motion tracking, enabling faster deployment in robotics and animation."
+      "whyItMatters": "Tech readers should note WAMs’ superior performance, indicating a shift toward more effective action modeling in AI systems."
     },
     {
-      "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
-      "summary": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access…",
-      "link": "http://arxiv.org/abs/2612.39766v1",
-      "published": "2026-12-23T18:59:41Z",
+      "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "summary": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks…",
+      "link": "http://arxiv.org/abs/2612.41450v1",
+      "published": "2026-12-24T18:59:37Z",
       "authors": [
         "Yuxuan Zhang",
-        "Yiwen Xie",
         "Haoxiang Cao",
-        "Shaoyong Li",
-        "Hao Zhang",
-        "Dingjie Song",
-        "Junwen Miao",
-        "Tianlin Qu",
-        "Xinyang Bai",
-        "Yuxuan Wu",
-        "Jiarong Liang",
-        "Songcheng Cai",
-        "Qiulin Shang",
-        "Qiqi Lin",
-        "Rui-Jie Zhu",
-        "Cong Wei",
-        "Ruoxi Ning",
-        "Ziyang Wu",
-        "Yubo Wang",
-        "Cheng Luo",
-        "Haowen Xue",
-        "Yanfu Chen",
-        "Yulin Qiu",
-        "Liya Zhu",
-        "Zonglin Wu",
-        "Yipeng Zhu",
-        "Xinrui Qin",
-        "Xiangchao Chen",
-        "Zelin Zhao",
-        "Zining Huang",
-        "Yueyang Wang",
-        "Zehao Jin",
-        "Wenlong Deng",
-        "Jingyuan Zhang",
-        "Mingyang Gao",
-        "Jingzhe Ding",
-        "Xingwei Qu",
-        "Jiajun Shi",
-        "Keming Wu",
-        "Ziyan Jiang",
         "Weicheng Gu",
-        "Xian Wu",
-        "Xueguang Ma",
-        "Wentao Ma",
-        "Yi Lu",
-        "Yuyu Zhang",
-        "Jimmy Lin",
+        "Weichu Xie",
+        "Hao Zhang",
+        "Yiwen Xie",
+        "Zhishang Xiang",
+        "Junwen Miao",
+        "Dingjie Song",
+        "Zining Huang",
+        "Liya Zhu",
+        "Jiarong Liang",
+        "Cong Wei",
+        "Rui-Jie Zhu",
+        "Ruoxi Ning",
+        "Haohang Huang",
+        "Xuan Lu",
+        "Wenlong Deng",
+        "Jingzhe Ding",
+        "Yifu Luo",
+        "Zehao Jin",
+        "Zelin Zhao",
+        "Hao Yu",
+        "Shukai Liu",
+        "Siwei Wu",
+        "Zhiheng Lyu",
+        "Jiajun Shi",
+        "Yu Wang",
+        "Yueyang Wang",
+        "Yuxuan Wu",
+        "Jingyuan Zhang",
+        "Han Zhou",
+        "Penghui Du",
+        "Xingwei Qu",
         "Haodong Duan",
-        "Rui Meng",
+        "Ziyang Wu",
+        "Cheng Luo",
+        "Jun Feng",
+        "Yuyu Zhang",
+        "Mohan Zhang",
+        "Xiaoyu Shen",
+        "Yaxin Du",
+        "Chengyi Yang",
+        "Zhiling Yan",
+        "Yuwen Li",
+        "Haotian Luo",
+        "Xian Wu",
+        "Jiajun Wu",
+        "Shaoyong Li",
+        "Yipeng Zhu",
+        "Zhengkang Guo",
+        "Tuney Zheng",
+        "Jian Yang",
+        "Yuhao Wu",
+        "Chenghua Lin",
         "Ge Zhang",
         "Dongfu Jiang",
-        "Wenhu Chen",
         "Ping Nie",
+        "Rui Meng",
+        "Wenhu Chen",
         "Shen Yan",
         "Kelsey R. Allen"
       ],
       "categories": [
-        "cs.CL",
-        "cs.SE"
+        "cs.CL"
       ]
     },
     {
-      "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
-      "summary": "The article introduces a benchmark for web agents that balances helpfulness to users with harmlessness to others, emphasizing controllability based on operator policy.",
-      "link": "http://arxiv.org/abs/2612.39754v1",
-      "published": "2026-12-23T18:58:02Z",
+      "title": "Strongly Language-Centric Causal World Models",
+      "summary": "The article discusses building causal world models that use detailed, frequent text descriptions to predict scene changes, moving beyond shallow language prompts.",
+      "link": "http://arxiv.org/abs/2612.41447v1",
+      "published": "2026-12-24T18:59:21Z",
       "authors": [
-        "Jihyuk Byun",
-        "Jungmyung Wi",
-        "Geewook Kim"
+        "Shengqu Cai",
+        "Jiuhai Chen",
+        "Zhiyang Xu",
+        "Hansheng Chen",
+        "Boyang Deng",
+        "Ceyuan Yang",
+        "Zhengzhong Liu",
+        "Lvmin Zhang",
+        "Maneesh Agrawala",
+        "Leonidas Guibas",
+        "Gordon Wetzstein"
       ],
       "categories": [
+        "cs.CV",
         "cs.AI"
       ],
-      "whyItMatters": "Tech readers care because it addresses ethical limits of autonomous agents in real-world interactions."
+      "whyItMatters": "It offers richer, more interpretable AI that can understand and generate complex visual narratives."
     },
     {
-      "title": "New Record Variational Energy Certificate for FeMoCo via an AI-Discovered Orbital Basis",
-      "summary": "We asked two teams of AI agents to tighten the ground-state energy bound for the 76-orbital model of nitrogenase's iron-molybdenum cofactor (FeMoCo). Although the exact energy is unknown, each trial wavefunction gives a verifiable upper bound. One team discovered response compression, a method for choosing orbitals in density matrix renormalization group (DMRG) calculations. Small-scale DMRG…",
-      "link": "http://arxiv.org/abs/2612.39749v1",
-      "published": "2026-12-23T18:56:11Z",
+      "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+      "summary": "Recent advances in robot-use agents (RUAs) show that vision-language models can learn manipulation via online reinforcement learning (RL) without costly teacher demonstrations. Yet scaling tasks within a single simulator still shares one physical model; training across simulators introduces variations in appearance, dynamics, and embodiment that complicate exploration and training, but can…",
+      "link": "http://arxiv.org/abs/2612.41437v1",
+      "published": "2026-12-24T18:58:11Z",
       "authors": [
-        "Shang Li",
-        "Muheng Li",
-        "Mohan Jiang",
-        "Dequan Wang",
-        "Wenlong Mou"
-      ],
-      "categories": [
-        "physics.chem-ph",
-        "cs.AI"
-      ]
-    },
-    {
-      "title": "Timestamp Leakage in Flow-Based Intrusion Detection Datasets: Root Cause, Prevalence, and Impact",
-      "summary": "The article reveals that timestamp leakage persists in cleaned flow-based intrusion detection datasets, affecting detection accuracy.",
-      "link": "http://arxiv.org/abs/2612.39747v1",
-      "published": "2026-12-23T18:54:28Z",
-      "authors": [
-        "Kamrul Hasan"
-      ],
-      "categories": [
-        "cs.CR",
-        "cs.LG"
-      ],
-      "whyItMatters": "Tech-savvy readers should know this flaw can bias security models and compromise evaluation reliability."
-    },
-    {
-      "title": "Belief in Hand: Purely Tactile Object Reorientation from Unknown Initial Poses",
-      "summary": "We study purely tactile, goal-conditioned in-hand reorientation: a multi-fingered robotic hand manipulates an object to a desired goal pose using only joint position and torque measurements, without vision. Unlike prior work, we give the agent no information about the initial object pose, so it must identify the pose through manipulation before it can reorient the object, all without dropping it…",
-      "link": "http://arxiv.org/abs/2612.39744v1",
-      "published": "2026-12-23T18:53:43Z",
-      "authors": [
-        "Lennart Röstel",
-        "Johannes Pitz",
-        "Leon Sievers",
-        "Berthold Bäuml"
+        "Zhexuan Xu",
+        "Yuchen Yan",
+        "Zuojun Li",
+        "Ke Cheng",
+        "Changwei Peng",
+        "Hao Lin",
+        "Chunyang Zhu",
+        "Zhen Guo",
+        "Zhanpeng Huang",
+        "Ranwen Jia",
+        "Caizimu Shen",
+        "Jialin Zhang",
+        "Xu Fu",
+        "Lei Ke",
+        "Zhijun Chen",
+        "Yanghao Li",
+        "Wenhao Tang",
+        "Wenbo Li",
+        "Yinuo Chen",
+        "Qi Yao",
+        "Ke Yang",
+        "Weiyang Wang",
+        "Shengbang Liu",
+        "Yufan Chen",
+        "Haoyang Yu",
+        "Tianlin Li",
+        "Quanlu Zhang",
+        "Boxun Li",
+        "Feng Gao",
+        "Chao Yu",
+        "Yu Wang"
       ],
       "categories": [
         "cs.RO",
@@ -168,248 +181,238 @@
       ]
     },
     {
-      "title": "DESA: Delivered-Energy Spectral Allocation for Merging Reinforced Experts",
-      "summary": "The paper introduces a method for merging reinforcement learning experts while preserving verifiable reward structure.",
-      "link": "http://arxiv.org/abs/2612.39741v1",
-      "published": "2026-12-23T18:53:21Z",
+      "title": "Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure",
+      "summary": "Ramulus proposes a multi‑agent system that manages long‑term research projects, enabling continuous progress from initial question to final closure.",
+      "link": "http://arxiv.org/abs/2612.41435v1",
+      "published": "2026-12-24T18:57:07Z",
       "authors": [
-        "Hongbo Zhao",
-        "Fanhu Zeng",
-        "Mingkun Yang",
-        "Fei Zhu",
-        "Zhibo Yang",
-        "Shuai Bai",
-        "Gaofeng Meng",
-        "Zhaoxiang Zhang"
+        "Guanlin Mo",
+        "Kangke Cheng",
+        "Hu Ding"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "whyItMatters": "It could streamline complex research, saving time and improving collaboration for tech‑savvy scientists."
+    },
+    {
+      "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
+      "summary": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs. We call this looped weight-space programming. On Maze-Hard, a written transformer with 20K weights solves 100% of the…",
+      "link": "http://arxiv.org/abs/2612.41432v1",
+      "published": "2026-12-24T18:56:31Z",
+      "authors": [
+        "Abdelrahman Elsayed",
+        "Ahmed Heakl",
+        "Abdelrahman Shaker",
+        "Fahad Khan",
+        "Salman Khan"
       ],
       "categories": [
         "cs.LG",
         "cs.AI",
         "cs.CL"
-      ],
-      "whyItMatters": "It enables efficient model consolidation without retraining, benefiting RL practitioners seeking scalable deployment."
+      ]
     },
     {
-      "title": "The Harness: One Agent Harness for Anything that Acts",
-      "summary": "Agents that act from pixels, whether they move a robot arm or operate desktop applications, are usually built around one model in one role: a trained action model maps observations to actions, or a foundation model is asked for every action. Trained models are skilled and fast but narrow; foundation models are general but slow, costly, and unsafe when every action waits on them. We present The…",
-      "link": "http://arxiv.org/abs/2612.39739v1",
-      "published": "2026-12-23T18:52:51Z",
+      "title": "Auditing LLM-as-a-Judge Biases in Decision Models",
+      "summary": "The article examines whether large language models used as judges in decision systems inherit biases from their training data and influence outcomes.",
+      "link": "http://arxiv.org/abs/2612.41429v1",
+      "published": "2026-12-24T18:55:20Z",
       "authors": [
-        "Sihan Xu",
-        "Zilin Wang",
-        "Hui Shen",
-        "Zhengjie Xu",
-        "Weiyang Jin",
-        "Yuwei Niu",
-        "Ye Li",
-        "Jiechen Zhang",
-        "Yinpei Dai",
-        "Yunhao Luo",
-        "Wenhao Chai",
-        "Xuweiyi Chen",
-        "Ziwei Liu",
-        "Stella X. Yu"
+        "Wanqiong Deng",
+        "Zixiang Xu",
+        "Yue Zhao"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "whyItMatters": "Tech readers should know if AI judges could skew decisions, affecting fairness and trust in automated systems."
+    },
+    {
+      "title": "MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution",
+      "summary": "Large language models are highly sensitive to prompt design, motivating reflective optimization methods that automate prompt refinement. Recent approaches such as GEPA use natural-language reflection to diagnose failures and propose prompt mutations. However, practical optimization often involves competing objectives, such as maximizing task accuracy while minimizing inference cost. We propose…",
+      "link": "http://arxiv.org/abs/2612.41428v1",
+      "published": "2026-12-24T18:55:17Z",
+      "authors": [
+        "Shabnam Hassani",
+        "Amin Nikanjam",
+        "Soroosh Shahtalebi"
       ],
       "categories": [
         "cs.AI",
-        "cs.CV"
-      ]
-    },
-    {
-      "title": "Characterizing and Optimizing LLM Serving on Chiplet GPUs",
-      "summary": "The article examines how moving from monolithic to chiplet GPUs complicates LLM serving, highlighting performance issues from distributed compute, memory, and I/O.",
-      "link": "http://arxiv.org/abs/2612.39729v1",
-      "published": "2026-12-23T18:48:25Z",
-      "authors": [
-        "Chihan Cui",
-        "Yang Zhou",
-        "Ming Liu"
-      ],
-      "categories": [
-        "cs.DC",
-        "cs.AR",
-        "cs.LG",
-        "cs.OS"
-      ],
-      "whyItMatters": "Tech-savvy readers need to understand these challenges to optimize AI workloads on next‑gen GPU architectures."
-    },
-    {
-      "title": "A harness for evaluating coding agents that build surrogate models",
-      "summary": "Common engineering tasks, such as optimization and uncertainty quantification, require a large number of forward model solves and are often infeasible for expensive simulators. Approximating these simulators with machine learning surrogates pays the cost of training upfront to create an approximate model that computes a forward solve in milliseconds. Powerful reasoning large language models with…",
-      "link": "http://arxiv.org/abs/2612.39727v1",
-      "published": "2026-12-23T18:47:43Z",
-      "authors": [
-        "Maxwell Bolt",
-        "Maurice Reimer",
-        "Ilias Bilionis"
-      ],
-      "categories": [
-        "cs.CE",
         "cs.LG"
       ]
     },
     {
-      "title": "Axisymmetry-informed Neural Operators",
-      "summary": "The paper introduces axisymmetry-informed neural operators that build models directly from known physical responses, enhancing operator learning beyond symmetry-based methods.",
-      "link": "http://arxiv.org/abs/2612.39725v1",
-      "published": "2026-12-23T18:46:55Z",
+      "title": "At the Edge of Medical Understanding: Benchmark for Prediction and Insight Generation on Anomalous Cases",
+      "summary": "The article introduces EdgeCase-EHR, a knowledge base of clinical case reports to enhance AI detection of rare medical anomalies and outcome prediction.",
+      "link": "http://arxiv.org/abs/2612.41423v1",
+      "published": "2026-12-24T18:54:27Z",
       "authors": [
-        "Hao Tang",
-        "Jianwei Chen",
-        "Jiongyu Zhu",
-        "Hao Chen",
-        "Chao Li"
-      ],
-      "categories": [
-        "cs.LG"
-      ],
-      "whyItMatters": "Tech-savvy readers benefit from more accurate, physics‑aware models for spherical data."
-    },
-    {
-      "title": "Marlin: Recurrent KV Memory for Looped Language Models",
-      "summary": "Pretrained looped language models reuse shared Transformer blocks per token, but achieve 0.0% accuracy on unseen zero-leakage two-hop queries without chain-of-thought (CoT). This failure stems from two bottlenecks. Hidden states exiting a loop lie off the input embedding manifold, and in-place updates lack key-value (KV) memory slots separating intermediate state from the prompt. We introduce…",
-      "link": "http://arxiv.org/abs/2612.39723v1",
-      "published": "2026-12-23T18:46:32Z",
-      "authors": [
-        "Konstantinos Sarantinos",
-        "Gregory Sarantinos"
+        "Mika Littor",
+        "Aakanksha Naik",
+        "Eric Horvitz",
+        "Tom Hope"
       ],
       "categories": [
         "cs.CL",
+        "cs.AI",
+        "cs.DL"
+      ],
+      "whyItMatters": "It could improve AI diagnostics for uncommon conditions, benefiting tech-savvy clinicians and researchers."
+    },
+    {
+      "title": "Learning to Trade Efficiently with Financial World Models",
+      "summary": "Given a fixed compute budget, can learning to predict the world outperform directly learning to act in it? We investigate this question in financial markets, where decision-making decomposes into predicting market outcomes and optimizing a portfolio given that knowledge. Despite known downstream objectives and readily available supervision, the signal-to-noise ratio is exceptionally low. We…",
+      "link": "http://arxiv.org/abs/2612.41421v1",
+      "published": "2026-12-24T18:52:48Z",
+      "authors": [
+        "Humzah Merchant",
+        "Bradford Levy",
+        "Randall Balestriero"
+      ],
+      "categories": [
         "cs.LG"
       ]
     },
     {
-      "title": "Auditing language models trained to deny their behaviors: What statement likelihoods reveal",
-      "summary": "Developers and auditors need to detect behaviors that language models were trained to deny. Current auditing techniques typically require either prompting the model to generate revealing text or accessing its internal activations. We present a black-box method that requires neither, and we evaluate it in four preregistered experiments. Given a list of candidate hidden behaviors, we write…",
-      "link": "http://arxiv.org/abs/2612.39708v1",
-      "published": "2026-12-23T18:37:52Z",
+      "title": "Optimal Last-Iterate Rates for Strongly Convex Stochastic Gradient Descent",
+      "summary": "The paper shows that for strongly convex, possibly nonsmooth functions, SGD’s last iterate converges at an optimal (log t)/t rate with fixed steps.",
+      "link": "http://arxiv.org/abs/2612.41420v1",
+      "published": "2026-12-24T18:52:35Z",
       "authors": [
-        "Yosef Sokol"
+        "Filippo de Feo"
       ],
       "categories": [
+        "math.OC",
         "cs.LG",
-        "cs.AI",
-        "cs.CL"
-      ]
+        "math.PR"
+      ],
+      "whyItMatters": "Tech-savvy readers care because it gives the best guaranteed performance for SGD without averaging."
     },
     {
-      "title": "Deriving communication, navigation, and surveillance requirements from a loss-of-separation target: mixed-variable level-set estimation for decentralised UAV separation assurance",
-      "summary": "Decentralised separation assurance for uncrewed aerial vehicles (UAVs) relies on communication, navigation, and surveillance (CNS) systems to provide the state information used by conflict detection and resolution (CDR). Deriving CNS requirements therefore requires identifying combinations of performance that allow a given CDR system to meet a safety target. This paper formulates the requirement…",
-      "link": "http://arxiv.org/abs/2612.39707v1",
-      "published": "2026-12-23T18:37:43Z",
+      "title": "Finite Groups have no Nontrivial Periodic Automorphism Towers",
+      "summary": "We show that, up to isomorphism, the automorphism tower Aut^n(G) of a finite group G cannot be periodic unless it is constant. This answers a question of Simon Thomas in the negative. In other words, if the n-fold iterated automorphism group Aut^n(G) is isomorphic to G for some n≥ 1, then already Aut(G)cong G. The core of the proof is a pair of inequalities for finite p-groups that may be of…",
+      "link": "http://arxiv.org/abs/2612.41408v1",
+      "published": "2026-12-24T18:43:56Z",
       "authors": [
-        "Muhammad Fazlur Rahman",
-        "Kemas Zakaria",
-        "Joost Ellerbroek",
-        "Jacco Hoekstra"
+        "Hazel Mak"
       ],
       "categories": [
-        "eess.SY",
-        "cs.LG",
-        "cs.RO"
-      ]
-    },
-    {
-      "title": "EditRL: Adapting Coding Agents to Proprietary Code with Static Analysis and Execution Feedback",
-      "summary": "Reinforcement learning (RL) with execution feedback has improved coding agents on public benchmarks, where each task comes with a test. Such feedback could help agents adapt to languages and frameworks underrepresented in their training data. In proprietary codebases, however, most real-world editing tasks come without tests. Even when available, tests can miss a common consequence of…",
-      "link": "http://arxiv.org/abs/2612.39703v1",
-      "published": "2026-12-23T18:36:21Z",
-      "authors": [
-        "Vijayaraghavan Murali",
-        "Shubham Ugare",
-        "Pengcheng Yin",
-        "Satish Chandra"
-      ],
-      "categories": [
-        "cs.SE",
+        "math.GR",
         "cs.AI"
       ]
     },
     {
-      "title": "ResearchTree: Measuring the Research Horizon of Language Models",
-      "summary": "How capable are language models at research? We measure how much of existing human research a model can reconstruct on its own, from a single step up to a whole paper. We introduce ResearchTree, which turns a research paper into a tree of self-contained problems, from its main result down to atomic steps with solutions taken from the paper. The model under test answers every problem…",
-      "link": "http://arxiv.org/abs/2612.39702v1",
-      "published": "2026-12-23T18:35:56Z",
+      "title": "Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss",
+      "summary": "Large language model (LLM) coding agents retrieve records of earlier issues as memory. An unsuitable record can make an agent fail tasks it would solve alone. For agents with memory, known guarantees hold in expectation or with high probability, not in every run. In this study, a last-place memory rule with a prepaid loss account is developed. The LLM first works without memory. Only when all its…",
+      "link": "http://arxiv.org/abs/2612.41406v1",
+      "published": "2026-12-24T18:43:14Z",
       "authors": [
-        "Zechen Zhang",
-        "Yikun Ding",
-        "Junkai Wang",
-        "Junyuan Hong",
-        "Jingjia Peng",
-        "Takuma Akimoto",
-        "Fien Apers",
-        "Sk Ruhul Azgor",
-        "Andrea Crisanti",
-        "Emine Ertugrul",
-        "Zhen-Mu Hong",
-        "Tomoi Koide",
-        "Matthias Lanzinger",
-        "Yao Li",
-        "Juan Miguel Nieto García",
-        "Matteo Paoluzzi",
-        "Trifce Sandev",
-        "Zhanchun Tu",
-        "Antoine Vinciguerra",
-        "Pengcheng Wei",
-        "Kewen Wu",
-        "Yilin Ye",
-        "Xin Zheng",
-        "Yan Zhong",
-        "Hong Zhou",
-        "Dianzhuo Wang"
+        "Mehmet Iscan"
       ],
       "categories": [
         "cs.AI",
+        "cs.CL"
+      ]
+    },
+    {
+      "title": "Distance based feature selection for microRNA-cancer classification",
+      "summary": "MicroRNA (miRNA) expression profiles are of interest as potential cancer biomarkers, but the large number of measured miRNAs and the need to consider combinations of features make informative panel selection challenging. We develop a geometry-driven feature selection framework that can be used to find subsets of miRNAs with significant distributional differences between groups in case/control…",
+      "link": "http://arxiv.org/abs/2612.41404v1",
+      "published": "2026-12-24T18:41:13Z",
+      "authors": [
+        "Aljosa Marjanovic",
+        "Annika Betken",
+        "Catharina Gerarda Maria Groothuis-Oudshoorn",
+        "Johan de Rooij",
+        "Katharina Proksch"
+      ],
+      "categories": [
+        "stat.ML",
         "cs.LG"
       ]
     },
     {
-      "title": "Compact Spatiotemporal Representations via Summary Tokens for Human Intracranial Recordings",
-      "summary": "Intracranial EEG (iEEG) provides high-resolution measurements of human brain activity, but building models that transfer across subjects and tasks is complicated by irregular electrode placement and by downstream tasks that rely on within-channel temporal dynamics and cross-channel population activity to different degrees. Existing iEEG foundation models typically preserve channel-level structure…",
-      "link": "http://arxiv.org/abs/2612.39699v1",
-      "published": "2026-12-23T18:34:36Z",
+      "title": "Improved Analysis of Stein Variational Gradient Descent",
+      "summary": "Stein Variational Gradient Descent (SVGD) is a particle-based variational inference method that transports a collection of particles toward a target distribution through deterministic interacting updates. Existing convergence analyses of SVGD can broadly be divided into two regimes: Mean-Field SVGD, which studies the population (infinite-particle) limit of the algorithm, and Finite-Particle SVGD…",
+      "link": "http://arxiv.org/abs/2612.41400v1",
+      "published": "2026-12-24T18:38:45Z",
       "authors": [
-        "Mohammad Hosseini",
-        "Enes Burak Bilgin",
-        "Eray Erturk",
-        "Alireza Habibzadeh",
-        "Alper Ozdemir",
-        "Saba Hashemi",
-        "Parastoo Azizeddin",
-        "Didem Zeynep Unal",
-        "Lucine L. Oganesian",
-        "Maryam M. Shanechi"
+        "Zijian Liu",
+        "Soumyadip Ghosh",
+        "Yingdong Lu",
+        "Tomasz Nowicki"
       ],
       "categories": [
         "cs.LG",
-        "cs.AI",
-        "q-bio.NC"
+        "math.OC",
+        "stat.ML"
       ]
     },
     {
-      "title": "What Does Domain Knowledge Add to a Small Protein Language Model?",
-      "summary": "Protein language models (pLMs) learn from sequences alone, while much of what is known about proteins is held in curated resources such as the Gene Ontology (GO) and UniProt. Adding such knowledge is common; what it adds is often unclear. We give a formal account that separates knowledge computed from the sequence, knowledge from independent evidence and knowledge that shares its source with the…",
-      "link": "http://arxiv.org/abs/2612.39698v1",
-      "published": "2026-12-23T18:34:03Z",
+      "title": "Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses",
+      "summary": "A pluggable LLM agent harness extends its capabilities with third-party components from different carriers, namely skills, memory, and MCP tools. Prior work has proposed defenses for such components, but most apply to a single carrier. In this paper, we reveal cross-carrier composition attacks, a new class of threats in which two modified components from different carriers each pass their own…",
+      "link": "http://arxiv.org/abs/2612.41397v1",
+      "published": "2026-12-24T18:37:23Z",
       "authors": [
-        "Ramayanam Naga Achyuth",
-        "Hitaeshi Sehgal",
-        "Tirtharaj Dash",
-        "Nilanjana Maji"
+        "Muchan Deng",
+        "Xiaoyu Zhang",
+        "Shuai Wang",
+        "Chao Shen"
       ],
       "categories": [
-        "q-bio.QM",
-        "cs.LG"
+        "cs.CR",
+        "cs.AI",
+        "cs.CL"
       ]
     },
     {
-      "title": "Session Master Kit: Running a Long-Lived Autonomous Loop",
-      "summary": "Coding agents based on large language models (LLMs) can work for hours, but a session ends or is summarized when its context window is full, and every later request processes the text in the window again. This paper presents Session Master Kit, an open-source coordination kit that keeps an autonomous loop of such agents running across many sessions. One long-lived master session plans and…",
-      "link": "http://arxiv.org/abs/2612.39690v1",
-      "published": "2026-12-23T18:30:34Z",
+      "title": "Waterproof River: An AI Tutor for Waterproof",
+      "summary": "We introduce Waterproof River: An LLM-based tutor that augments the educational software Waterproof. In Waterproof, students can write proofs in controlled natural language. Waterproof River gives additional support with writing proofs in this form. We give an overview of its features, such as helping with syntax, asking for a hint, translating a free-form natural language proof to Waterproof…",
+      "link": "http://arxiv.org/abs/2612.41392v1",
+      "published": "2026-12-24T18:33:29Z",
       "authors": [
-        "Leszek Sliwko"
+        "Dick Arends",
+        "Pim Otte",
+        "Mikołaj Pujanek",
+        "Jim Portegies"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.HC"
+      ]
+    },
+    {
+      "title": "CoreCalc: A Core Sequent Calculus Tool",
+      "summary": "We present a tool for teaching classical propositional logic using the sequent calculus. The tool is a concise formalization in the Isabelle proof assistant. The formalization shows that the proof system is sound and complete. The tool has been used for several years as a gentle introduction to propositional logic and automated reasoning in courses for computer science students.",
+      "link": "http://arxiv.org/abs/2612.41391v1",
+      "published": "2026-12-24T18:33:08Z",
+      "authors": [
+        "Jørgen Villadsen"
+      ],
+      "categories": [
+        "cs.LO",
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
+      "summary": "Reliable execution of long-horizon LLM agents in complex tool-use environments depends decisively on the surrounding agent harness - the scaffold governing prompts, planning, tools, memory, and context engineering. We address this in RSI-Galaxy (Evolve, Scale and Internalize Harness for General Agents), a recursive self-improvement framework unifying three coupled stages. First, Evolve pins…",
+      "link": "http://arxiv.org/abs/2612.41368v1",
+      "published": "2026-12-24T18:21:59Z",
+      "authors": [
+        "Yingxin Li",
+        "Mingqiao Liu",
+        "Kaiyu Jiang",
+        "Yiyang Fan",
+        "Muxi Diao",
+        "Lele Yang",
+        "Chunyang Li",
+        "Xikai Liu",
+        "Xiaohui Chen",
+        "Bin Wen",
+        "Tingting Gao"
       ],
       "categories": [
         "cs.AI"
