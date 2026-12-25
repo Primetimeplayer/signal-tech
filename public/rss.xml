@@ -5,13 +5,21 @@
     <link>https://signaltechnews.com/</link>
     <description>Original AI engineering guides and the Friday Signal Briefing.</description>
     <language>en-gb</language>
-    <lastBuildDate>Wed, 23 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 07:00:00 GMT</lastBuildDate>
     <atom:link href="https://signaltechnews.com/rss.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://signaltechnews.com/assets/icon-192.png</url>
       <title>Friday Signal Briefing · Signal Tech</title>
       <link>https://signaltechnews.com/</link>
     </image>
+    <item>
+      <title>Issue #12: Why 70B 4-Bit Fits on 48 GiB — and Still OOMs at 16 Requests</title>
+      <link>https://signaltechnews.com/issues/2026-12-30</link>
+      <guid isPermaLink="true">https://signaltechnews.com/issues/2026-12-30</guid>
+      <pubDate>Wed, 30 Dec 2026 07:00:00 GMT</pubDate>
+      <category>Newsletter</category>
+      <description>Why 70B 4-bit OOMs at 16 requests on 48 GiB: Weights fit once; the KV cache grows with every live token and session. · Nvidia AI chips hit glut after US export limits: Oversupply and fewer buyers push used AI server prices down. · Tool of the week: llama-bench: Measure prompt and generation speed at your quantization and context.</description>
+    </item>
     <item>
       <title>Treat LLM Output as Untrusted Input: Schemas, Validation and Safe Handoffs</title>
       <link>https://signaltechnews.com/blog/treat-llm-output-as-untrusted-input</link>

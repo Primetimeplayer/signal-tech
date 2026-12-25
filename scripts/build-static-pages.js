@@ -1801,7 +1801,14 @@ export async function buildStaticPages({ offline = false, request = fetch, log =
   card(OG.feed, 'Live Feed — AI engineering, chips & dev tools', 'Updated every 3 hours');
   card(OG.blog, 'Engineering Guides', `${posts.length} published guides`);
   card(OG.issues, 'Friday Signal Briefing archive', issues.length ? `Latest issue #${issues[0].issueNumber}` : 'Every Friday');
-  for (const issue of issues) card(OG.issue(issue.date), issue.title, `Issue #${issue.issueNumber}`);
+  for (const issue of issues) {
+    // A hand-made og-issue-N.png is the design source for the share card too.
+    const specific = Number(issue.issueNumber) > 0
+      ? path.join(PUBLIC, 'assets', `og-issue-${Number(issue.issueNumber)}.png`)
+      : '';
+    if (specific && fs.existsSync(specific)) put(`assets/${OG.issue(issue.date)}`, fs.readFileSync(specific));
+    else card(OG.issue(issue.date), issue.title, `Issue #${issue.issueNumber}`);
+  }
   for (const post of posts) {
     if (!postImage(post.image)) card(OG.guide(post.slug), post.title,
       post.stat || GUIDE_STATS[post.slug] || `${guideTopic(post).label} · ${estimatedMinutes(post.body)} min read`);

@@ -1,6 +1,26 @@
 {
-  "updated": "2026-12-20T09:00:00.000Z",
+  "updated": "2026-12-25T12:30:00.000Z",
   "issues": [
+    {
+      "issueNumber": 12,
+      "title": "Why 70B 4-Bit Fits on 48 GiB — and Still OOMs at 16 Requests",
+      "date": "2026-12-30",
+      "url": "https://signaltechnews.com/issues/2026-12-30",
+      "stories": [
+        {
+          "headline": "Why 70B 4-bit OOMs at 16 requests on 48 GiB",
+          "whyItMatters": "Weights fit once; the KV cache grows with every live token and session."
+        },
+        {
+          "headline": "Nvidia AI chips hit glut after US export limits",
+          "whyItMatters": "Oversupply and fewer buyers push used AI server prices down."
+        },
+        {
+          "headline": "Tool of the week: llama-bench",
+          "whyItMatters": "Measure prompt and generation speed at your quantization and context."
+        }
+      ]
+    },
     {
       "issueNumber": 11,
       "title": "Why a 29% Utilization Miss Erases the Dedicated GPU Win Band",

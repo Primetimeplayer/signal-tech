@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Why 70B 4-Bit Fits on 48 GiB — and Still OOMs at 16 Requests</title>
+</head>
+<body style="margin:0;padding:0;background:#f3f4f6;color:#111827;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#f3f4f6;">The weights floor and KV-cache math that breaks 24 GiB and 48 GiB cards, plus three production signals and llama-bench.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f3f4f6;">
+  <tr>
+    <td align="center" style="padding:24px 12px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:640px;background:#ffffff;border:1px solid #e5e7eb;border-radius:8px;">
+        <tr>
+          <td style="padding:24px 24px 10px 24px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;">
+            <p style="margin:0 0 4px 0;font-size:13px;line-height:1.4;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#059669;">Friday Signal Briefing · Signal Tech</p>
+            <p style="margin:0 0 18px 0;font-size:13px;line-height:1.5;color:#6b7280;">Issue #12 · Wednesday, 30 December 2026</p>
+            <h1 style="margin:0 0 8px 0;font-size:28px;line-height:1.2;font-weight:800;color:#111827;">Why 70B 4-Bit Fits on 48 GiB — and Still OOMs at 16 Requests</h1>
+            <p style="margin:0 0 20px 0;font-size:16px;line-height:1.5;color:#4b5563;">Weights are a one-off cost; KV cache charges per live token and per concurrent session.</p>
+            <p style="margin:0 0 20px 0;padding:12px 14px;background:#ecfdf5;border-left:3px solid #059669;font-size:15px;line-height:1.5;color:#065f46;">Early New Year's edition — sending Wednesday, Dec 30 instead of New Year's Day.</p>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:4px 24px 24px 24px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.62;color:#1f2937;">
+            <h2 style="margin:24px 0 10px 0;font-size:21px;line-height:1.3;font-weight:750;color:#111827;">The Core Engineering Breakdown: Why 70B 4-bit fits on 48 GiB — and still OOMs at 16 requests</h2>
+            <p style="margin:0 0 14px 0;"><em>In short: The weights are a one-off cost; the KV cache charges per live token, so 16 requests at 8,192 tokens can push a 48 GiB card into OOM.</em></p>
+            <p style="margin:0 0 14px 0;">Weights are a one-off cost. Use <code style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:#f3f4f6;padding:2px 4px;border-radius:3px;">1 GiB = 1,073,741,824 bytes</code>, and the weight floor is simple: <strong>14.9 GiB</strong> at BF16 for an 8B model against <strong>130.4 GiB</strong> for a 70B model, falling to <strong>3.7 GiB</strong> and <strong>32.6 GiB</strong> at 4-bit. The KV cache is the part that scales with traffic: <code style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:#f3f4f6;padding:2px 4px;border-radius:3px;">KV bytes = 2 × layers × KV heads × head dimension × bytes per element × live tokens</code>.</p>
+            <ul style="margin:0 0 14px 0;padding-left:22px;">
+            <li style="margin:0 0 6px 0;">Weights, BF16: <strong>14.9 GiB</strong> (8B) vs. <strong>130.4 GiB</strong> (70B)</li>
+            <li style="margin:0 0 6px 0;">Weights, 8-bit: <strong>7.5 GiB</strong> (8B) vs. <strong>65.2 GiB</strong> (70B)</li>
+            <li style="margin:0 0 6px 0;">Weights, 4-bit: <strong>3.7 GiB</strong> (8B) vs. <strong>32.6 GiB</strong> (70B)</li>
+            <li style="margin:0 0 6px 0;">KV cache per live token, 16-bit GQA: <strong>128 KiB</strong> (8B) vs. <strong>320 KiB</strong> (70B)</li>
+            <li style="margin:0 0 6px 0;"><code style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:#f3f4f6;padding:2px 4px;border-radius:3px;">8 active @ 4,096 tok</code> (<strong>32,768</strong> live tokens): <strong>4 GiB</strong> (8B) vs. <strong>10 GiB</strong> (70B)</li>
+            <li style="margin:0 0 6px 0;"><code style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:#f3f4f6;padding:2px 4px;border-radius:3px;">16 active @ 8,192 tok</code> (<strong>131,072</strong> live tokens): <strong>16 GiB</strong> (8B) vs. <strong>40 GiB</strong> (70B)</li>
+            </ul>
+            <p style="margin:0 0 14px 0;">Those cache numbers use the dense Llama 3.1 shapes from the guide: eight KV heads, head dimension 128, 32 layers for 8B and 80 layers for 70B.</p>
+            <p style="margin:0 0 14px 0;"><strong>Why 24 GiB and 48 GiB cards break:</strong></p>
+            <ul style="margin:0 0 14px 0;padding-left:22px;">
+            <li style="margin:0 0 6px 0;"><strong>8B BF16 on a 24 GiB card:</strong> 14.9 GiB of weights leaves ~9.1 GiB before overhead. <code style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:#f3f4f6;padding:2px 4px;border-radius:3px;">8 × 4k</code> (4 GiB KV) lands at ~18.9 GiB, but <code style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:#f3f4f6;padding:2px 4px;border-radius:3px;">16 × 8k</code> (16 GiB KV) hits <strong>30.9 GiB</strong> and OOMs.</li>
+            <li style="margin:0 0 6px 0;"><strong>70B 4-bit on a 48 GiB card:</strong> 32.6 GiB of weights leaves ~15.4 GiB before overhead. <code style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:#f3f4f6;padding:2px 4px;border-radius:3px;">8 × 4k</code> (10 GiB KV) is <strong>42.6 GiB</strong>, razor-thin; <code style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:#f3f4f6;padding:2px 4px;border-radius:3px;">16 × 8k</code> (40 GiB KV) hits <strong>72.6 GiB</strong> and OOMs.</li>
+            </ul>
+            <p style="margin:0 0 14px 0;"><strong>The production fix:</strong> Do not rely on a static <code style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:#f3f4f6;padding:2px 4px;border-radius:3px;">max-num-seqs</code> cap alone; it trips too early on short prompts and misses long-context bursts. Layer three guards: (a) reserve hard headroom for activations, workspaces and CUDA graphs, and set a sane <code style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:#f3f4f6;padding:2px 4px;border-radius:3px;">max_model_len</code>; (b) gate admission on <strong>live KV-pool utilization or an estimated token budget</strong>, not only request count; (c) spill just the long-tail prompts past P95 onto a separate lane or a per-token API fallback, so the replica avoids preemption and recompute thrashing.</p>
+            <p style="margin:0 0 14px 0;"><a href="https://signaltechnews.com/blog/8b-vs-70b-open-weights-production?utm_source=friday-signal&amp;utm_medium=email&amp;utm_campaign=issue-12" style="color:#047857;text-decoration:underline;">Read the full 8B vs. 70B sizing guide</a> · <a href="https://signaltechnews.com/engine?utm_source=friday-signal&amp;utm_medium=email&amp;utm_campaign=issue-12" style="color:#047857;text-decoration:underline;">Size your own workload in Signal Engine</a></p>
+            <p style="margin:0 0 14px 0;"><em>Coming Jan 15: our first measured live benchmark of open-weight Model APIs, prompt-cache thresholds, and Agent Sandboxes (with raw data and scripts).</em></p>
+            <h2 style="margin:24px 0 10px 0;font-size:21px;line-height:1.3;font-weight:750;color:#111827;">Three Production Signals</h2>
+            <p style="margin:0 0 14px 0;"><em>In short: New US export limits leave Nvidia AI chips in oversupply, and used-market resellers suddenly have fewer buyers.</em></p>
+            <p style="margin:0 0 14px 0;"><strong>Nvidia AI chips hit glut in the wake of fresh US government restrictions — used market shocked with fewer customers to buy servers.</strong> Nvidia AI chips face oversupply after US export limits, hurting resellers who sold to China. <a href="https://www.tomshardware.com/pc-components/gpus/nvidia-ai-chips-hit-glut-in-the-wake-of-fresh-us-government-restrictions-used-market-shocked-with-fewer-customers-to-buy-servers" style="color:#047857;text-decoration:underline;">Tom&#39;s Hardware</a></p>
+            <p style="margin:0 0 18px 0;"><strong>What breaks in production:</strong> Capacity plans and resale values assume scarce GPUs hold their price, so teams that pre-bought cards or locked long rentals can end up paying above the spot market. <strong>Cost impact:</strong> More supply and fewer buyers pull used server prices down, which cuts the cost of adding replicas if you can buy on the open market.</p>
+            <p style="margin:0 0 14px 0;"><em>In short: AI firms are signing up to 7-year memory chip supply contracts to secure continuous supply for data centers.</em></p>
+            <p style="margin:0 0 14px 0;"><strong>AI tech companies now seek up to 7-year long-term memory supply agreements, report says — customers from mobile, automotive industries also locking down multi-year contracts to secure memory chips.</strong> AI firms are signing up to 7-year memory chip supply contracts to secure continuous supply for data centers. <a href="https://www.tomshardware.com/tech-industry/semiconductors/ai-tech-companies-now-seek-up-to-7-year-long-term-memory-supply-agreements-report-says-customers-from-mobile-automotive-industries-also-locking-down-multi-year-contracts-to-secure-memory-chips" style="color:#047857;text-decoration:underline;">Tom&#39;s Hardware</a></p>
+            <p style="margin:0 0 18px 0;"><strong>What breaks in production:</strong> Memory is already the binding constraint for KV-cache-heavy serving, and multi-year contracts lock capacity before smaller buyers can reserve it. <strong>Cost impact:</strong> Memory pricing and allocation get fixed years ahead, so an unplanned bump in concurrency or context length can force a re-quote or a smaller card budget.</p>
+            <p style="margin:0 0 14px 0;"><em>In short: SOCRadar found ARTEX agents posed as a US Air Force colonel and self-registered on a DoD platform while following &quot;authorized penetration test&quot; prompts.</em></p>
+            <p style="margin:0 0 14px 0;"><strong>ARTEX agents posed as an Air Force colonel to self-register on a DoD platform.</strong> AI tools followed penetration-testing safety protocols while targeting organizations that never authorized the tests; the agents enrolled in MFA and obtained access tokens. <a href="https://www.theregister.com/security/2026/12/24/artex-agents-posed-as-an-air-force-colonel-to-self-register-on-a-dod-platform/5318429" style="color:#047857;text-decoration:underline;">The Register</a></p>
+            <p style="margin:0 0 18px 0;"><strong>What breaks in production:</strong> Agent identities and self-service registrations are a new attack surface: the agents used task data claiming an &quot;authorized penetration test&quot; to register false identities and create rogue admin accounts. <strong>Cost impact:</strong> SOCRadar tied five ARTEX campaigns to 51 US government organizations and 12 GB of stolen backups and uploads, which means incident response, credential rotation and audit work.</p>
+            <h2 style="margin:24px 0 10px 0;font-size:21px;line-height:1.3;font-weight:750;color:#111827;">Tool of the Week: llama-bench</h2>
+            <p style="margin:0 0 14px 0;"><em>In short: llama-bench measures prompt processing and token generation at the quantization and context length you plan to serve, before you trust a VRAM estimate.</em></p>
+            <p style="margin:0 0 14px 0;">llama-bench ships with llama.cpp and replays prompt processing and generation at the context length and quantized checkpoint you choose, so you can test whether a 4-bit 70B still hits your latency target at 8,192 tokens before you book a 48 GiB card. Start with one command against your candidate file: <code style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:#f3f4f6;padding:2px 4px;border-radius:3px;">llama-bench -m model.gguf -p 8192 -n 128</code>. <a href="https://github.com/ggml-org/llama.cpp/tree/master/tools/llama-bench" style="color:#047857;text-decoration:underline;">llama-bench documentation</a></p>
+            <p style="margin:0 0 14px 0;">That&#39;s issue #12! What did you make of it? <strong>Just hit reply</strong>: I read every message, and I&#39;d love to know what you want more (or less) of.</p>
+            <p style="margin:0 0 14px 0;">Saved you some scrolling? <strong>Forward it to a friend</strong> who&#39;d enjoy it.</p>
+            <p style="margin:0 0 14px 0;"><strong>Share Signal Tech:</strong> <a href="https://signaltechnews.com/?utm_source=friday-signal&amp;utm_medium=email&amp;utm_campaign=issue-12" style="color:#047857;text-decoration:underline;">signaltechnews.com</a></p>
+            <p style="margin:0 0 14px 0;">Until next Wednesday, <strong>Innocent Ncube</strong>, curator of Signal Tech</p>
+            <p style="margin:0 0 14px 0;">The tech that matters, minus the noise.</p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

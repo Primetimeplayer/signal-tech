@@ -41,7 +41,8 @@ test('Issue #11 is in the issue card and archive schema with real news sources a
   assert.equal(issue.url, ISSUE_URL);
   assert.equal(issue.stories.length, 3);
   for (const story of issue.stories) assert.ok(story.whyItMatters.length <= 110);
-  assert.equal(signal.issues[0].issueNumber, 11);
+  assert.ok(signal.issues.some((item) => item.issueNumber === 11));
+  assert.ok(signal.issues[0].issueNumber >= 11);
 
   const archive = readJson('public/data/issue-archive.json');
   const archived = archive.issues.find((item) => item.issueNumber === 11);
@@ -49,7 +50,8 @@ test('Issue #11 is in the issue card and archive schema with real news sources a
   assert.equal(archived.date, DATE);
   assert.equal(archived.title, TITLE);
   assert.equal(archived.url, ISSUE_URL);
-  assert.equal(archive.issues[0].issueNumber, 11);
+  assert.ok(archive.issues.some((item) => item.issueNumber === 11));
+  assert.ok(archive.issues[0].issueNumber >= 11);
   assert.match(archived.html, /Early holiday edition — sending Wednesday, Dec 23 instead of Christmas Day\./);
 
   const html = prepareIssueHtml(archived.html);
@@ -141,13 +143,14 @@ test('Issue #11 has a static page, archive card, sitemap entry, feed entry and m
 
   const home = new JSDOM(read('public/index.html')).window.document;
   assert.equal(clean(home.querySelector('h1#heroTitle').textContent), 'Production AI engineering math, inference benchmarks, and the 5-minute Friday briefing.');
-  assert.ok(home.querySelector('main a[href="/issues/2026-12-23"]'));
+  const newest = readJson('public/data/issue-archive.json').issues[0];
+  assert.ok(home.querySelector(`main a[href="/issues/${newest.date}"]`));
   const homeCard = [...home.querySelectorAll('.issue-card')].find((item) => /Latest issue/.test(item.textContent));
   assert.ok(homeCard);
-  assert.match(clean(homeCard.textContent), /Latest issue · #11 · Dec 23, 2026/);
-  const readIssue = homeCard.querySelector('a[href="/issues/2026-12-23"]');
+  assert.match(clean(homeCard.textContent), new RegExp(`Latest issue · #${newest.issueNumber} ·`));
+  const readIssue = homeCard.querySelector(`a[href="/issues/${newest.date}"]`);
   assert.ok(readIssue);
-  assert.match(clean(readIssue.textContent), /Read issue #11/);
+  assert.match(clean(readIssue.textContent), new RegExp(`Read issue #${newest.issueNumber}`));
   home.defaultView.close();
 
   assert.match(read('public/sitemap.xml'), new RegExp(`<loc>${ISSUE_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</loc>`));

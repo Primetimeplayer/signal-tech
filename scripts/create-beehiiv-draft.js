@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // scripts/create-beehiiv-draft.js
-// Creates a DRAFT-only beehiiv post for Issue #11. It never publishes,
-// confirms or schedules a post. Without --execute it prints the exact
-// payload and sends nothing.
+// Creates a DRAFT-only beehiiv post for a Signal Tech issue (default 11).
+// It never publishes, confirms or schedules a post. Without --execute it
+// prints the exact payload and sends nothing.
 //
 //   BEEHIIV_API_KEY=... BEEHIIV_PUBLICATION_ID=pub_... \
-//     node scripts/create-beehiiv-draft.js --execute
+//     node scripts/create-beehiiv-draft.js --issue 12 --execute
 //
 // Reads credentials from environment variables only. Never hardcode keys.
 
@@ -14,9 +14,32 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const DEFAULT_ISSUE = 11;
 export const ISSUE_DIR = path.join(ROOT, 'content', 'newsletter', 'issue-11');
 export const DRAFT_PATH = path.join(ISSUE_DIR, 'beehiiv-draft.md');
 export const EMAIL_PATH = path.join(ISSUE_DIR, 'beehiiv-email.html');
+
+// Paths for any issue folder, e.g. content/newsletter/issue-12/.
+export function issuePaths(issue = DEFAULT_ISSUE) {
+  const number = Number(issue);
+  if (!Number.isInteger(number) || number < 1) throw new Error(`Invalid issue number: ${issue}`);
+  const dir = path.join(ROOT, 'content', 'newsletter', `issue-${number}`);
+  return {
+    dir,
+    draftPath: path.join(dir, 'beehiiv-draft.md'),
+    emailPath: path.join(dir, 'beehiiv-email.html'),
+  };
+}
+
+// Read --issue N (or --issue=N) from the CLI; defaults to Issue #11.
+export function issueFromArgs(args = process.argv.slice(2)) {
+  for (let i = 0; i < args.length; i += 1) {
+    const arg = args[i];
+    if (arg === '--issue') return Number(args[i + 1]);
+    if (arg.startsWith('--issue=')) return Number(arg.slice('--issue='.length));
+  }
+  return DEFAULT_ISSUE;
+}
 export const API_BASE = 'https://api.beehiiv.com/v2/publications';
 export const DRAFT_STATUS = 'draft';
 
@@ -142,7 +165,8 @@ export async function runBeehiivDraft({
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   try {
-    const result = await runBeehiivDraft({ execute: process.argv.includes('--execute') });
+    const { draftPath, emailPath } = issuePaths(issueFromArgs());
+    const result = await runBeehiivDraft({ execute: process.argv.includes('--execute'), draftPath, emailPath });
     if (!result.ok && !result.handled) process.exitCode = 1;
   } catch (err) {
     console.error(err.message);

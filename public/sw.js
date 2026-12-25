@@ -64,7 +64,7 @@ const PUBLICATION_ASSETS = [
   "./assets/signup.css?v=9da4733ea162"
 ];
 // END GENERATED GUIDE PRECACHE
-const VERSION = 'signal-tech-v67-' + GUIDE_REVISION;
+const VERSION = 'signal-tech-v68-' + GUIDE_REVISION;
 const CACHE = VERSION;
 const IMAGE_CACHE = VERSION + '-images';
 const IMAGE_LIMIT = 60;
