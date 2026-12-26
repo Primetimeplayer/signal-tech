@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T07:49:26.191Z",
+  "updated": "2026-12-26T10:16:20.839Z",
   "count": 20,
   "items": [
     {
@@ -19,7 +19,7 @@
     },
     {
       "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
-      "summary": "The article reports a controlled benchmark where a world action model (WAM) outperforms a vision-language-action model (VLA) across most tasks, using matched backbones and training setups.",
+      "summary": "The article reports a controlled benchmark where a world action model (WAM) outperforms a vision-language-action model (VLA) across most tasks using comparable backbones.",
       "link": "http://arxiv.org/abs/2612.41454v1",
       "published": "2026-12-24T18:59:52Z",
       "authors": [
@@ -38,7 +38,7 @@
         "cs.AI",
         "cs.CV"
       ],
-      "whyItMatters": "It shows WAMs can be more effective than VLAs, guiding model choice for advanced AI applications."
+      "whyItMatters": "It shows that WAMs can be more effective than VLAs, guiding future model selection for action-oriented AI."
     },
     {
       "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
@@ -115,7 +115,7 @@
     },
     {
       "title": "Strongly Language-Centric Causal World Models",
-      "summary": "The article discusses how world models can use detailed, frequent textual descriptions to better predict scene changes, moving beyond shallow language prompts.",
+      "summary": "The article explores language-centric causal world models that use detailed, frequent textual descriptions to predict scene changes, contrasting with current video models that rely on sparse prompts.",
       "link": "http://arxiv.org/abs/2612.41447v1",
       "published": "2026-12-24T18:59:21Z",
       "authors": [
@@ -135,7 +135,7 @@
         "cs.CV",
         "cs.AI"
       ],
-      "whyItMatters": "Tech readers care because richer language integration can improve AI’s understanding and generation of dynamic visual content."
+      "whyItMatters": "Tech-savvy readers may find richer text integration improves model interpretability and action planning in dynamic environments."
     },
     {
       "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
@@ -182,7 +182,7 @@
     },
     {
       "title": "Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure",
-      "summary": "Ramulus introduces a multi-agent system that sustains long-term research, overcoming single-agent limitations by maintaining progress across extended sessions.",
+      "summary": "Ramulus proposes a multi‑agent system that manages long‑term research projects, enabling continuous progress from initial question to final closure.",
       "link": "http://arxiv.org/abs/2612.41435v1",
       "published": "2026-12-24T18:57:07Z",
       "authors": [
@@ -193,7 +193,7 @@
       "categories": [
         "cs.AI"
       ],
-      "whyItMatters": "It enables continuous, scalable AI-driven research, appealing to tech-savvy readers interested in advanced LLM applications."
+      "whyItMatters": "It could streamline complex research, saving time and reducing human oversight for tech‑savvy scientists."
     },
     {
       "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
@@ -215,7 +215,7 @@
     },
     {
       "title": "Auditing LLM-as-a-Judge Biases in Decision Models",
-      "summary": "The article examines whether decision-making models built on large language models inherit biases from their generative judge training.",
+      "summary": "The article examines whether large language models used as judges in decision systems inherit biases from their training data and affect outcomes.",
       "link": "http://arxiv.org/abs/2612.41429v1",
       "published": "2026-12-24T18:55:20Z",
       "authors": [
@@ -226,7 +226,7 @@
       "categories": [
         "cs.CL"
       ],
-      "whyItMatters": "Tech readers should know bias risks affect automated legal or policy decisions."
+      "whyItMatters": "Tech-savvy readers should know if AI decision tools reflect and amplify existing biases."
     },
     {
       "title": "MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution",
@@ -245,7 +245,7 @@
     },
     {
       "title": "At the Edge of Medical Understanding: Benchmark for Prediction and Insight Generation on Anomalous Cases",
-      "summary": "The paper presents EdgeCase-EHR, a knowledge base of clinical case reports to help AI detect anomalies and predict severe outcomes.",
+      "summary": "The paper introduces EdgeCase-EHR, a knowledge base of case reports to help AI detect and understand atypical medical cases.",
       "link": "http://arxiv.org/abs/2612.41423v1",
       "published": "2026-12-24T18:54:27Z",
       "authors": [
@@ -259,7 +259,7 @@
         "cs.AI",
         "cs.DL"
       ],
-      "whyItMatters": "It could boost AI’s diagnostic accuracy for rare or atypical conditions."
+      "whyItMatters": "It could improve AI’s ability to spot rare conditions and predict severe outcomes."
     },
     {
       "title": "Learning to Trade Efficiently with Financial World Models",
@@ -277,7 +277,7 @@
     },
     {
       "title": "Optimal Last-Iterate Rates for Strongly Convex Stochastic Gradient Descent",
-      "summary": "The paper proves the last-iterate convergence rate of SGD on strongly convex functions is (log t)/t, independent of dimension.",
+      "summary": "The paper proves that stochastic gradient descent’s last iterate converges at an optimal (log t)/t rate for strongly convex, possibly nonsmooth functions with fixed step sizes.",
       "link": "http://arxiv.org/abs/2612.41420v1",
       "published": "2026-12-24T18:52:35Z",
       "authors": [
@@ -288,7 +288,7 @@
         "cs.LG",
         "math.PR"
       ],
-      "whyItMatters": "Shows tighter guarantees for SGD, informing step‑size choices in high‑dimensional machine‑learning tasks."
+      "whyItMatters": "It gives tech-savvy readers a tighter guarantee on SGD’s practical performance in high-dimensional settings."
     },
     {
       "title": "Finite Groups have no Nontrivial Periodic Automorphism Towers",
