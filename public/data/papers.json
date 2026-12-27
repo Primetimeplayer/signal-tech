@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T18:36:10.112Z",
+  "updated": "2026-12-27T19:52:00.626Z",
   "count": 20,
   "items": [
     {
@@ -19,7 +19,7 @@
     },
     {
       "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
-      "summary": "The article reports a controlled study showing WAMs outperform VLA models on most tasks using comparable backbones and training setups.",
+      "summary": "The article reports a controlled study where a world action model (WAM) outperforms a vision-language-action model (VLA) across most tasks, using comparable backbones and training setups.",
       "link": "http://arxiv.org/abs/2612.41454v1",
       "published": "2026-12-24T18:59:52Z",
       "authors": [
@@ -38,7 +38,7 @@
         "cs.AI",
         "cs.CV"
       ],
-      "whyItMatters": "It highlights WAMs’ superior performance, guiding developers toward more effective action-oriented AI models."
+      "whyItMatters": "Tech readers care because it shows WAMs can beat VLAs, impacting future AI model design and deployment."
     },
     {
       "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
@@ -135,7 +135,7 @@
         "cs.CV",
         "cs.AI"
       ],
-      "whyItMatters": "It offers richer, text‑driven control for AI agents, improving interpretability and flexibility in dynamic environments."
+      "whyItMatters": "Tech‑savvy readers may want richer text‑based predictions for robotics and simulation."
     },
     {
       "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
@@ -182,7 +182,7 @@
     },
     {
       "title": "Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure",
-      "summary": "Ramulus introduces a multi‑agent system that manages long‑term research projects, sustaining progress from initial question to final closure.",
+      "summary": "Ramulus proposes a multi‑agent system that manages long‑term research projects, enabling continuous progress from initial question to final closure.",
       "link": "http://arxiv.org/abs/2612.41435v1",
       "published": "2026-12-24T18:57:07Z",
       "authors": [
@@ -193,7 +193,7 @@
       "categories": [
         "cs.AI"
       ],
-      "whyItMatters": "It enables continuous, reliable research workflows, overcoming single‑session limits of current LLM agents."
+      "whyItMatters": "Tech‑savvy readers care because it extends LLM capabilities beyond single sessions, improving sustained scientific discovery."
     },
     {
       "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
@@ -215,7 +215,7 @@
     },
     {
       "title": "Auditing LLM-as-a-Judge Biases in Decision Models",
-      "summary": "The article examines whether large language models used as judges in decision systems inherit biases from their generative training data.",
+      "summary": "The article examines whether large language models used as judges in decision systems inherit biases from their generative training, affecting outcome thresholds.",
       "link": "http://arxiv.org/abs/2612.41429v1",
       "published": "2026-12-24T18:55:20Z",
       "authors": [
@@ -226,7 +226,7 @@
       "categories": [
         "cs.CL"
       ],
-      "whyItMatters": "Tech-savvy readers should know these biases could affect automated decision fairness and reliability."
+      "whyItMatters": "Tech-savvy readers should know bias risks in AI decision-making that could influence fairness and accountability."
     },
     {
       "title": "MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution",
@@ -245,7 +245,7 @@
     },
     {
       "title": "At the Edge of Medical Understanding: Benchmark for Prediction and Insight Generation on Anomalous Cases",
-      "summary": "The paper introduces EdgeCase-EHR, a knowledge base of clinical case reports to help AI detect anomalies and predict severe outcomes.",
+      "summary": "The paper introduces EdgeCase-EHR, a knowledge base of case reports to help AI detect and learn from rare medical anomalies.",
       "link": "http://arxiv.org/abs/2612.41423v1",
       "published": "2026-12-24T18:54:27Z",
       "authors": [
@@ -259,7 +259,7 @@
         "cs.AI",
         "cs.DL"
       ],
-      "whyItMatters": "It could boost AI diagnostics by learning from rare, atypical patient data."
+      "whyItMatters": "It could improve AI’s ability to spot rare conditions and predict severe outcomes."
     },
     {
       "title": "Learning to Trade Efficiently with Financial World Models",
@@ -277,7 +277,7 @@
     },
     {
       "title": "Optimal Last-Iterate Rates for Strongly Convex Stochastic Gradient Descent",
-      "summary": "The paper proves that stochastic gradient descent’s last iterate converges at a (log t)/t rate for strongly convex, possibly nonsmooth functions with fixed step sizes.",
+      "summary": "The paper proves that stochastic gradient descent’s last iterate converges at a (log t)/t rate for nonsmooth strongly convex functions with fixed step sizes.",
       "link": "http://arxiv.org/abs/2612.41420v1",
       "published": "2026-12-24T18:52:35Z",
       "authors": [
@@ -288,7 +288,7 @@
         "cs.LG",
         "math.PR"
       ],
-      "whyItMatters": "It gives the best possible guarantee for real‑time SGD performance, informing step‑size choices in high‑dimensional ML."
+      "whyItMatters": "It gives the best possible convergence guarantee for practical SGD implementations on convex problems."
     },
     {
       "title": "Finite Groups have no Nontrivial Periodic Automorphism Towers",
