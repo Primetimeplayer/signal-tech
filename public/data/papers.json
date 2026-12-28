@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-27T23:16:26.862Z",
+  "updated": "2026-12-28T01:20:02.296Z",
   "count": 20,
   "items": [
     {
       "title": "WorldShop: Training-Free Scene Editing for Interactive World Models",
-      "summary": "WorldShop enables on‑the‑fly editing of scenes in autoregressive world models without extra training, allowing users to modify generated content during exploration.",
+      "summary": "Autoregressive world models turn a single reference image into an explorable environment, generating unseen content chunk by chunk as the user navigates. However, while these models allow users to control how a world is explored, revising content that has already been generated remains challenging. Existing approaches either require specialized training or rely on offline editing pipelines that…",
       "link": "http://arxiv.org/abs/2612.41455v1",
       "published": "2026-12-24T18:59:54Z",
       "authors": [
@@ -15,12 +15,11 @@
       "categories": [
         "cs.CV",
         "cs.AI"
-      ],
-      "whyItMatters": "It simplifies interactive world creation, saving time and resources for developers and designers."
+      ]
     },
     {
       "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
-      "summary": "Comparisons between vision-language-action models (VLAs) and world action models (WAMs) usually conflate differences in pretrained backbones, action experts, and training data. We present a controlled comparison built on two pretrained backbones of comparable scale: Qwen3-VL-8B, and Wan2.2-TI2V-5B with its frozen 5.7B UMT5-XXL text encoder. We pair each backbone with an independently trained…",
+      "summary": "The article reports a controlled study where a world action model (WAM) outperforms a vision-language-action model (VLA) across most tasks, using matched backbones and training setups.",
       "link": "http://arxiv.org/abs/2612.41454v1",
       "published": "2026-12-24T18:59:52Z",
       "authors": [
@@ -38,11 +37,12 @@
         "cs.RO",
         "cs.AI",
         "cs.CV"
-      ]
+      ],
+      "whyItMatters": "Tech readers should note WAMs may offer superior performance with comparable resources, impacting future AI system design."
     },
     {
       "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
-      "summary": "The article explores whether current AI agents can self‑improve their own harnesses, potentially enabling recursive self‑improvement loops.",
+      "summary": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks…",
       "link": "http://arxiv.org/abs/2612.41450v1",
       "published": "2026-12-24T18:59:37Z",
       "authors": [
@@ -111,12 +111,11 @@
       ],
       "categories": [
         "cs.CL"
-      ],
-      "whyItMatters": "It hints at faster, more adaptable AI systems that could outperform humans on new tasks."
+      ]
     },
     {
       "title": "Strongly Language-Centric Causal World Models",
-      "summary": "World models predict how a scene progresses given actions, instructions, or goals. Much of this progression can be effectively modeled in text, yet today's video world models mostly use language as a shallow prompt or a plan written once per clip. We define language centricity along two dimensions: language granularity, measured by text tokens per frame and text update frequency, and language…",
+      "summary": "The paper proposes language‑centric causal world models that use dense, frequent textual descriptions to predict scene evolution, moving beyond shallow prompts.",
       "link": "http://arxiv.org/abs/2612.41447v1",
       "published": "2026-12-24T18:59:21Z",
       "authors": [
@@ -135,11 +134,12 @@
       "categories": [
         "cs.CV",
         "cs.AI"
-      ]
+      ],
+      "whyItMatters": "Tech‑savvy readers care because richer language integration could improve AI understanding of multimodal dynamics."
     },
     {
       "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
-      "summary": "The paper explores scaling reinforcement learning for robot-use agents by training across multiple heterogeneous simulators to handle varied appearance, dynamics, and embodiment.",
+      "summary": "Recent advances in robot-use agents (RUAs) show that vision-language models can learn manipulation via online reinforcement learning (RL) without costly teacher demonstrations. Yet scaling tasks within a single simulator still shares one physical model; training across simulators introduces variations in appearance, dynamics, and embodiment that complicate exploration and training, but can…",
       "link": "http://arxiv.org/abs/2612.41437v1",
       "published": "2026-12-24T18:58:11Z",
       "authors": [
@@ -178,12 +178,11 @@
       "categories": [
         "cs.RO",
         "cs.AI"
-      ],
-      "whyItMatters": "It enables more robust, generalizable robot learning without expensive real-world demonstrations."
+      ]
     },
     {
       "title": "Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure",
-      "summary": "Hard research problems are solved over the long term. A question is posed, partial results accumulate over years, and the line of research ends only when the question is closed. Agents built on large language models can now prove research-level theorems, but one agent covers only a short part of such a line: its judgment degrades over a long session, and its work ends with the session. Here we…",
+      "summary": "Ramulus proposes a multi‑agent system that uses LLM‑based agents to sustain long‑term research, from initial question to final closure.",
       "link": "http://arxiv.org/abs/2612.41435v1",
       "published": "2026-12-24T18:57:07Z",
       "authors": [
@@ -193,11 +192,12 @@
       ],
       "categories": [
         "cs.AI"
-      ]
+      ],
+      "whyItMatters": "It enables continuous, collaborative theorem proving beyond single‑session limits, benefiting researchers needing persistent AI support."
     },
     {
       "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
-      "summary": "The paper introduces looped weight-space programming, where an LLM writes a single algorithmic step into a transformer block’s weights, and the block loops to solve tasks like Maze-Hard.",
+      "summary": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs. We call this looped weight-space programming. On Maze-Hard, a written transformer with 20K weights solves 100% of the…",
       "link": "http://arxiv.org/abs/2612.41432v1",
       "published": "2026-12-24T18:56:31Z",
       "authors": [
@@ -211,12 +211,11 @@
         "cs.LG",
         "cs.AI",
         "cs.CL"
-      ],
-      "whyItMatters": "It shows LLMs can generate reusable, efficient code-like modules, potentially reducing inference cost and improving algorithmic reasoning."
+      ]
     },
     {
       "title": "Auditing LLM-as-a-Judge Biases in Decision Models",
-      "summary": "Recent decision models, or System One models, are LLMs trained to judge, which return each option's probability directly. Systems act when a probability crosses a threshold, so a cue that moves it changes the outcome. Generative LLM judges favor an answer for its position, a majority, an authority, or self-authorship; decision models are trained from such LLMs, their backbones. Do they carry…",
+      "summary": "The article examines whether large language models used as judges in decision systems inherit biases from their training data and affect outcomes when thresholds are crossed.",
       "link": "http://arxiv.org/abs/2612.41429v1",
       "published": "2026-12-24T18:55:20Z",
       "authors": [
@@ -226,11 +225,12 @@
       ],
       "categories": [
         "cs.CL"
-      ]
+      ],
+      "whyItMatters": "Tech-savvy readers should know if AI decision tools may propagate bias, impacting fairness and reliability in automated judgments."
     },
     {
       "title": "MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution",
-      "summary": "The paper introduces MO-GEPA, a multi-objective search method that refines LLM prompts to balance accuracy and inference cost using natural-language reflection.",
+      "summary": "Large language models are highly sensitive to prompt design, motivating reflective optimization methods that automate prompt refinement. Recent approaches such as GEPA use natural-language reflection to diagnose failures and propose prompt mutations. However, practical optimization often involves competing objectives, such as maximizing task accuracy while minimizing inference cost. We propose…",
       "link": "http://arxiv.org/abs/2612.41428v1",
       "published": "2026-12-24T18:55:17Z",
       "authors": [
@@ -241,12 +241,11 @@
       "categories": [
         "cs.AI",
         "cs.LG"
-      ],
-      "whyItMatters": "It offers a systematic way to optimize prompts for performance and efficiency, crucial for deploying LLMs at scale."
+      ]
     },
     {
       "title": "At the Edge of Medical Understanding: Benchmark for Prediction and Insight Generation on Anomalous Cases",
-      "summary": "Every year, physicians publish thousands of case reports documenting clinical anomalies that extend current understandings of disease, diagnosis, and therapy. These community-curated signals about atypical patients could be used to improve AI systems' ability to detect unusual cases, anticipate severe outcomes, and generate insights. We build EdgeCase-EHR, a knowledge base of case reports…",
+      "summary": "The article introduces EdgeCase-EHR, a knowledge base of rare medical case reports to enhance AI detection of atypical patients and outcomes.",
       "link": "http://arxiv.org/abs/2612.41423v1",
       "published": "2026-12-24T18:54:27Z",
       "authors": [
@@ -259,11 +258,12 @@
         "cs.CL",
         "cs.AI",
         "cs.DL"
-      ]
+      ],
+      "whyItMatters": "It could improve AI diagnostics and risk prediction for uncommon medical conditions."
     },
     {
       "title": "Learning to Trade Efficiently with Financial World Models",
-      "summary": "The article examines whether predicting market outcomes first, then optimizing portfolios, yields better results than learning actions directly under limited compute.",
+      "summary": "Given a fixed compute budget, can learning to predict the world outperform directly learning to act in it? We investigate this question in financial markets, where decision-making decomposes into predicting market outcomes and optimizing a portfolio given that knowledge. Despite known downstream objectives and readily available supervision, the signal-to-noise ratio is exceptionally low. We…",
       "link": "http://arxiv.org/abs/2612.41421v1",
       "published": "2026-12-24T18:52:48Z",
       "authors": [
@@ -273,12 +273,11 @@
       ],
       "categories": [
         "cs.LG"
-      ],
-      "whyItMatters": "It informs how to allocate compute in algorithmic trading, potentially improving returns with fewer resources."
+      ]
     },
     {
       "title": "Optimal Last-Iterate Rates for Strongly Convex Stochastic Gradient Descent",
-      "summary": "We study the optimal anytime convergence rate of the last iterate of stochastic gradient descent for nonsmooth strongly convex functions with predetermined step sizes. We prove that the optimal dimension-free anytime rate is (log t)/t for both deterministic and stochastic subgradients.",
+      "summary": "The paper proves that for nonsmooth strongly convex functions, SGD’s last iterate converges at an optimal (log t)/t rate with fixed step sizes.",
       "link": "http://arxiv.org/abs/2612.41420v1",
       "published": "2026-12-24T18:52:35Z",
       "authors": [
@@ -288,7 +287,8 @@
         "math.OC",
         "cs.LG",
         "math.PR"
-      ]
+      ],
+      "whyItMatters": "It shows the best achievable performance of simple SGD, guiding hyperparameter choices for efficient training."
     },
     {
       "title": "Finite Groups have no Nontrivial Periodic Automorphism Towers",
