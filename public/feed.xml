@@ -5,13 +5,21 @@
     <link>https://signaltechnews.com/</link>
     <description>Friday Signal Briefing · Signal Tech: one deep AI engineering breakdown, three production signals with cost impact, a Tool of the Week, weekly digests and original blog guides.</description>
     <language>en-gb</language>
-    <lastBuildDate>Wed, 23 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 23:41:53 GMT</lastBuildDate>
     <atom:link href="https://signaltechnews.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://signaltechnews.com/assets/icon-192.png</url>
       <title>Friday Signal Briefing · Signal Tech</title>
       <link>https://signaltechnews.com/</link>
     </image>
+    <item>
+      <title>Signal Weekly — 21 Dec–28 Dec 2026</title>
+      <link>https://signaltechnews.com/digests/2026-12-28</link>
+      <guid isPermaLink="true">https://signaltechnews.com/digests/2026-12-28</guid>
+      <pubDate>Mon, 28 Dec 2026 23:41:53 GMT</pubDate>
+      <category>Weekly digest</category>
+      <description>21 Dec–28 Dec 2026: 16 of the week&#39;s most useful tech stories, grouped by section.</description>
+    </item>
     <item>
       <title>Treat LLM Output as Untrusted Input: Schemas, Validation and Safe Handoffs</title>
       <link>https://signaltechnews.com/blog/treat-llm-output-as-untrusted-input</link>
@@ -403,14 +411,6 @@
       <pubDate>Thu, 07 May 2026 09:00:00 GMT</pubDate>
       <category>Blog</category>
       <description>Calculate the useful tokens per verification pass, include the draft model’s cost and find the batch size where ordinary decoding catches up.</description>
-    </item>
-    <item>
-      <title>When Should a RAG Assistant Say It Cannot Answer?</title>
-      <link>https://signaltechnews.com/blog/rag-abstention-evidence-threshold</link>
-      <guid isPermaLink="true">https://signaltechnews.com/blog/rag-abstention-evidence-threshold</guid>
-      <pubDate>Thu, 23 Apr 2026 09:00:00 GMT</pubDate>
-      <category>Blog</category>
-      <description>Choose an evidence threshold using the cost of a wrong answer and a handoff. Measure coverage, false answers and the cases hidden by a good average.</description>
     </item>
   </channel>
 </rss>

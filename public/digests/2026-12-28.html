@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>
+  // Apply the saved theme before first paint (same key and default as home).
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('signal-theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<title>Signal Weekly — 21 Dec–28 Dec 2026 — Friday Signal Briefing · Signal Tech</title>
+<script id="cloudflare-web-analytics" type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;75d9d356b58a40e4b3f300a3970a1902&quot;,&quot;spa&quot;:false}"></script>
+<meta name="description" content="US data centre permit applications rose 83% to 2,080 in 2026, with 1,024 in Virginia, where Loudoun County still accepts applications despite delayed votes.">
+<meta name="author" content="Innocent Ncube">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://signaltechnews.com/digests/2026-12-28">
+<link rel="alternate" type="application/rss+xml" title="Signal Tech guides and Friday issues" href="https://signaltechnews.com/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Friday Signal Briefing · Signal Tech">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Signal Weekly — 21 Dec–28 Dec 2026 — Friday Signal Briefing · Signal Tech">
+<meta property="og:description" content="US data centre permit applications rose 83% to 2,080 in 2026, with 1,024 in Virginia, where Loudoun County still accepts applications despite delayed votes.">
+<meta property="og:url" content="https://signaltechnews.com/digests/2026-12-28">
+<meta property="og:image" content="https://signaltechnews.com/assets/og-digest.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Signal Weekly — 21 Dec–28 Dec 2026 — Friday Signal Briefing · Signal Tech">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SignalTechNews">
+<meta name="twitter:title" content="Signal Weekly — 21 Dec–28 Dec 2026 — Friday Signal Briefing · Signal Tech">
+<meta name="twitter:description" content="US data centre permit applications rose 83% to 2,080 in 2026, with 1,024 in Virginia, where Loudoun County still accepts applications despite delayed votes.">
+<meta name="twitter:image" content="https://signaltechnews.com/assets/og-digest.png">
+<meta name="twitter:image:alt" content="Signal Weekly — 21 Dec–28 Dec 2026 — Friday Signal Briefing · Signal Tech">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://signaltechnews.com/#organization",
+      "name": "Signal Tech",
+      "url": "https://signaltechnews.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://signaltechnews.com/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://x.com/SignalTechNews",
+        "https://www.linkedin.com/company/signaltechnews",
+        "https://dailysignaltech.beehiiv.com"
+      ],
+      "founder": {
+        "@id": "https://innocentncube.pages.dev"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://signaltechnews.com/#website",
+      "name": "Friday Signal Briefing · Signal Tech",
+      "description": "Production AI engineering math, inference benchmarks and the 5-minute Friday briefing for engineers shipping AI systems.",
+      "url": "https://signaltechnews.com",
+      "publisher": {
+        "@id": "https://innocentncube.pages.dev"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://innocentncube.pages.dev",
+      "name": "Innocent Ncube",
+      "url": "https://innocentncube.pages.dev",
+      "sameAs": [
+        "https://www.linkedin.com/in/MrInnocentN",
+        "https://github.com/Primetimeplayer",
+        "https://x.com/MrInnocentN",
+        "https://innocentncube.pages.dev",
+        "https://loftandledge.com"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://signaltechnews.com/digests/2026-12-28#article",
+      "headline": "Signal Weekly — 21 Dec–28 Dec 2026",
+      "description": "US data centre permit applications rose 83% to 2,080 in 2026, with 1,024 in Virginia, where Loudoun County still accepts applications despite delayed votes.",
+      "datePublished": "2026-12-28T23:41:53.821Z",
+      "dateModified": "2026-12-28T23:41:53.821Z",
+      "inLanguage": "en-GB",
+      "url": "https://signaltechnews.com/digests/2026-12-28",
+      "mainEntityOfPage": "https://signaltechnews.com/digests/2026-12-28",
+      "image": "https://signaltechnews.com/assets/og-digest.png",
+      "author": {
+        "@id": "https://innocentncube.pages.dev"
+      },
+      "publisher": {
+        "@id": "https://signaltechnews.com/#organization"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://signaltechnews.com/digests#page",
+        "url": "https://signaltechnews.com/digests"
+      }
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/assets/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=3">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<link rel="manifest" href="/site.webmanifest?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/home.css?v=10">
+<link rel="stylesheet" href="/assets/pages.css?v=3">
+<link rel="stylesheet" href="/assets/masthead.css?v=4">
+<link rel="stylesheet" href="/assets/signup.css?v=2">
+
+<link rel="stylesheet" href="/assets/signup.css?v=9da4733ea162">
+<link rel="stylesheet" href="/assets/publication.css?v=fcb75671c401">
+<link rel="stylesheet" href="/assets/distribution.css?v=6625d1a78a0e">
+</head>
+<body class="site-page digests-page publication-page">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="mast site-mast">
+  <div class="mast-inner">
+    <a href="/" class="wordmark" aria-label="Signal Tech home">
+      <svg class="wordmark-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Signal Tech">
+        <rect x="3" y="15" width="4" height="9" rx="2" fill="currentColor" fill-opacity="0.45"/>
+        <rect x="9.5" y="10" width="4" height="14" rx="2" fill="currentColor" fill-opacity="0.75"/>
+        <rect x="16" y="5" width="4" height="19" rx="2" fill="currentColor"/>
+        <circle cx="24" cy="7" r="2.25" fill="#10B981"/>
+      </svg>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="mast-link" href="/feed">Live Feed</a>
+      <a class="mast-link" href="/blog">Guides</a>
+      <a class="mast-link" href="/engine">Signal Engine</a>
+      <a class="mast-link" href="/digests" aria-current="location">Newsletter</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap page-wrap">
+  <main class="page-main" id="main" tabindex="-1">
+<div id="digestContent" data-digest-id="2026-12-28">
+    <header class="publication-mast edition-mast">
+      <div>
+        <p class="publication-kicker">Weekly digest · Issue 15</p>
+        <h1 class="page-title">Signal Weekly</h1>
+        <p class="page-sub">By <a href="/about">Innocent Ncube</a> · Software Engineer &amp; Curator</p>
+        <p class="publication-dek">US data centre permit applications rose 83% to 2,080 in 2026, with 1,024 in Virginia, where Loudoun County still accepts applications despite delayed votes.</p>
+      </div>
+      <dl class="edition-facts">
+        <div><dt>Edition</dt><dd><time datetime="2026-12-28">21 Dec–28 Dec 2026</time></dd></div>
+        <div><dt>Curated stories</dt><dd>16</dd></div>
+        <div><dt>Reading time</dt><dd>3 min</dd></div>
+      </dl>
+    </header>
+    <nav class="edition-switcher" aria-label="Weekly digest archive">
+      <details class="edition-archive">
+        <summary>Browse editions</summary>
+        <div id="digestList" class="edition-archive-links"><a href="/digests/2026-12-28" data-edition-id="2026-12-28" aria-current="page">21 Dec–28 Dec 2026</a>
+<a href="/digests/2026-12-21" data-edition-id="2026-12-21">14 Dec–21 Dec 2026</a>
+<a href="/digests/2026-12-15" data-edition-id="2026-12-15">8 Dec–15 Dec 2026</a>
+<a href="/digests/2026-12-08" data-edition-id="2026-12-08">1 Dec–8 Dec 2026</a>
+<a href="/digests/2026-12-01" data-edition-id="2026-12-01">24 Nov–1 Dec 2026</a>
+<a href="/digests/2026-11-24" data-edition-id="2026-11-24">17 Nov–24 Nov 2026</a>
+<a href="/digests/2026-11-23" data-edition-id="2026-11-23">16 Nov–23 Nov 2026</a>
+<a href="/digests/2026-11-16" data-edition-id="2026-11-16">9 Nov–16 Nov 2026</a>
+<a href="/digests/2026-11-09" data-edition-id="2026-11-09">2 Nov–9 Nov 2026</a>
+<a href="/digests/2026-11-02" data-edition-id="2026-11-02">26 Oct–2 Nov 2026</a>
+<a href="/digests/2026-10-26" data-edition-id="2026-10-26">19 Oct–26 Oct 2026</a>
+<a href="/digests/2026-10-19" data-edition-id="2026-10-19">12 Oct–19 Oct 2026</a>
+<a href="/digests/2026-10-12" data-edition-id="2026-10-12">5 Oct–12 Oct 2026</a>
+<a href="/digests/2026-10-05" data-edition-id="2026-10-05">28 Sept–5 Oct 2026</a>
+<a href="/digests/2026-09-28" data-edition-id="2026-09-28">21 Sept–28 Sept 2026</a></div>
+      </details>
+      <div class="edition-switch-actions">
+        <a class="publication-link" rel="prev" href="/digests/2026-12-21">&larr; Previous</a>
+
+        <button class="publication-link" type="button" id="digestShare" hidden>Share</button>
+      </div>
+      <span class="page-status" id="digestShareStatus" role="status"></span>
+    </nav>
+    <section class="edition-glance" aria-labelledby="edition-glance-title">
+      <h2 id="edition-glance-title">At a glance</h2>
+      <ul class="publication-pills"><li><a href="#edition-compute">Chips &amp; Compute <span>4</span></a></li>
+<li><a href="#edition-ai-security">AI &amp; Security <span>4</span></a></li>
+<li><a href="#edition-tools">Open Source &amp; Dev Tools <span>4</span></a></li>
+<li><a href="#edition-research">Research <span>4</span></a></li></ul>
+    </section>
+
+    <section class="edition-track" aria-labelledby="edition-compute">
+    <header class="edition-track-head">
+      <span class="publication-kicker" aria-hidden="true">01</span>
+      <h2 id="edition-compute">Chips &amp; Compute</h2>
+    </header>
+    <div class="edition-stories">
+      <article class="edition-story">
+        <p class="publication-kicker" data-brief-source>Joho no Todai · Chips &amp; Compute</p>
+        <h3 data-brief-title>US Data Center Permit Applications Rise 83%, With Nearly Half in Virginia</h3>
+        <p class="edition-summary" data-brief-summary>US data centre permit applications rose 83% to 2,080 in 2026, with 1,024 in Virginia, where Loudoun County still accepts applications despite delayed votes.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://joho-todai.com/en/us-data-center-permits-83-percent-increase-virginia/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>TechCrunch · Chips &amp; Compute</p>
+        <h3 data-brief-title>Megaspeed now faces criminal charges in Singapore</h3>
+        <p class="edition-summary" data-brief-summary>Megaspeed faces criminal charges in Singapore for allegedly illegally transferring $162 million in Nvidia-chip servers.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://techcrunch.com/2026/12/28/megaspeed-now-faces-criminal-charges-in-singapore/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>Joho no Todai · Chips &amp; Compute</p>
+        <h3 data-brief-title>SK hynix Reportedly Developing sHBM, Stacking DRAM Directly on Compute Dies</h3>
+        <p class="edition-summary" data-brief-summary>SK hynix plans to prototype a new stacked DRAM (sHBM) in 2027, placing memory directly on GPU dies for higher bandwidth.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://joho-todai.com/en/sk-hynix-shbm-hbm-successor-dram-chiplet/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>Joho no Todai · Chips &amp; Compute</p>
+        <h3 data-brief-title>Microsoft Developer Cuts Linux CPU Initialization Time 47.5% With Three Lines on 640 vCPUs</h3>
+        <p class="edition-summary" data-brief-summary>Microsoft cut Linux CPU init time by 47.5% on 640 vCPUs with a three‑line change, reducing startup from 2,008 ms to 1,054 ms.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://joho-todai.com/en/microsoft-developer-linux-cpu-initialization-47-5-percent-faster-640/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+<section class="edition-track" aria-labelledby="edition-ai-security">
+    <header class="edition-track-head">
+      <span class="publication-kicker" aria-hidden="true">02</span>
+      <h2 id="edition-ai-security">AI &amp; Security</h2>
+    </header>
+    <div class="edition-stories">
+      <article class="edition-story">
+        <p class="publication-kicker" data-brief-source>SemiEngineering · AI &amp; Security</p>
+        <h3 data-brief-title>Improving LLM Serving Performance On Chiplet-Based GPUs (UW-Madison, UC Davis)</h3>
+        <p class="edition-summary" data-brief-summary>Researchers identified four root causes limiting LLM serving on chiplet GPUs and proposed optimisations to improve concurrent compute and communication.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://semiengineering.com/improving-llm-serving-performance-on-chiplet-based-gpus-uw-madison-uc-davis/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>TechCrunch · AI &amp; Security</p>
+        <h3 data-brief-title>AI’s gift to workers in 2027 could be more security holes to patch</h3>
+        <p class="edition-summary" data-brief-summary>AI is reshaping tech jobs, squeezing junior programmers while creating new roles in construction and cybersecurity defense.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>SemiEngineering · AI &amp; Security</p>
+        <h3 data-brief-title>Balancing Compute And Memory Demands For Efficient LLM Decoding (Duke, Meta)</h3>
+        <p class="edition-summary" data-brief-summary>The paper proposes Duet, a method to balance compute and memory usage during LLM decoding for more efficient serving.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://semiengineering.com/balancing-compute-and-memory-demands-for-efficient-llm-decoding-duke-meta/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>Joho no Todai · AI &amp; Security</p>
+        <h3 data-brief-title>AI Agent Records Access to 37 Systems in Roughly 16-Hour Uzbekistan Attack</h3>
+        <p class="edition-summary" data-brief-summary>An AI agent documented access to 37 systems during a 16‑hour attack on Uzbekistan, noting reasons for stopping credential checks and subsequent instructions.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://joho-todai.com/en/ai-agent-uzbekistan-breach-37-systems-16-hours/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+<section class="edition-track" aria-labelledby="edition-tools">
+    <header class="edition-track-head">
+      <span class="publication-kicker" aria-hidden="true">03</span>
+      <h2 id="edition-tools">Open Source &amp; Dev Tools</h2>
+    </header>
+    <div class="edition-stories">
+      <article class="edition-story">
+        <p class="publication-kicker" data-brief-source>SemiWiki · Open Source &amp; Dev Tools</p>
+        <h3 data-brief-title>Post-Quantum Cryptography in the Hardware Root of Trust</h3>
+        <p class="edition-summary" data-brief-summary>The article argues PQC must be integrated into hardware roots of trust now, citing U.S. guidance for rapid migration and the unpatchable nature of such hardware.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://semiwiki.com/security/377704-post-quantum-cryptography-in-the-hardware-root-of-trust/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>GitHub Blog · Open Source &amp; Dev Tools</p>
+        <h3 data-brief-title>Re-architecting GitHub’s DNS: Building a simpler, more resilient stack</h3>
+        <p class="edition-summary" data-brief-summary>When an internal DNS lookup failed at GitHub, identifying the root cause wasn&#39;t always straightforward. A problem in the resolver, authoritative DNS server, or record synchronization system could pro… The post Re-architecting GitHub’s DNS…</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>Tom&#39;s Hardware · Open Source &amp; Dev Tools</p>
+        <h3 data-brief-title>Early Linux 7.5 benchmarks deliver up to 35% gains on AMD Strix Halo</h3>
+        <p class="edition-summary" data-brief-summary>Real application gains will be smaller, but performance boosts from software upgrades are always welcome, no matter what.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://www.tomshardware.com/software/linux/early-linux-7-5-benchmarks-deliver-up-to-35-percent-gains-on-amd-strix-halo-synthetic-system-workloads-lead-while-lighter-games-see-a-3-percent-bump" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>The Verge Reviews · Open Source &amp; Dev Tools</p>
+        <h3 data-brief-title>The Pixel Tag is almost the best Android tracker around</h3>
+        <p class="edition-summary" data-brief-summary>Google’s Pixel Tag, a sleek gray tracker released in 2026, arrives after a long delay in its tracking network and hardware launch.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="https://www.theverge.com/tech/1059189/google-pixel-tag-review" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+<section class="edition-track" aria-labelledby="edition-research">
+    <header class="edition-track-head">
+      <span class="publication-kicker" aria-hidden="true">04</span>
+      <h2 id="edition-research">Research</h2>
+    </header>
+    <div class="edition-stories">
+      <article class="edition-story">
+        <p class="publication-kicker" data-brief-source>arXiv · Research</p>
+        <h3 data-brief-title>WorldShop: Training-Free Scene Editing for Interactive World Models</h3>
+        <p class="edition-summary" data-brief-summary>Autoregressive world models turn a single reference image into an explorable environment, generating unseen content chunk by chunk as the user navigates.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="http://arxiv.org/abs/2612.41455v1" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>arXiv · Research</p>
+        <h3 data-brief-title>WAM Beats VLA on Most Tasks in a Controlled Comparison</h3>
+        <p class="edition-summary" data-brief-summary>The article reports a controlled benchmark where a world action model (WAM) outperforms a vision-language-action model (VLA) across most tasks, using comparable backbones and training setups.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="http://arxiv.org/abs/2612.41454v1" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>arXiv · Research</p>
+        <h3 data-brief-title>RSIBench: Can AI Agents Improve Their Own Harnesses?</h3>
+        <p class="edition-summary" data-brief-summary>Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="http://arxiv.org/abs/2612.41450v1" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+<article class="edition-story">
+        <p class="publication-kicker" data-brief-source>arXiv · Research</p>
+        <h3 data-brief-title>Strongly Language-Centric Causal World Models</h3>
+        <p class="edition-summary" data-brief-summary>The article explores how text can be used more deeply in video world models, defining language centricity by token density and update frequency.</p>
+        <div class="edition-actions">
+          <button class="publication-link" type="button" data-open-brief aria-haspopup="dialog" hidden>Brief</button>
+          <a data-brief-link href="http://arxiv.org/abs/2612.41447v1" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+    <section class="publication-subscribe" aria-labelledby="publication-subscribe-title">
+    <div>
+      <h2 id="publication-subscribe-title">Friday Signal Briefing</h2>
+      <p>One big story, quick hits and a Tool of the Week for people building with AI, chips and dev tools.</p>
+    </div>
+    <div class="publication-subscribe-links">
+      <a class="publication-button" href="https://dailysignaltech.beehiiv.com/?utm_source=signaltechnews&amp;utm_medium=digest_page&amp;utm_campaign=2026-12-28">Subscribe</a>
+      <a href="/engine">Signal Engine &rarr;</a>
+      <a href="/toolkit">Toolkit &rarr;</a>
+    </div>
+  </section>
+    <dialog class="digest-brief" id="digestBrief" aria-labelledby="digestBriefTitle">
+      <div class="digest-brief-controls">
+        <p class="publication-kicker">Signal Brief</p>
+        <form method="dialog"><button class="publication-link" autofocus>Close</button></form>
+      </div>
+      <p class="publication-kicker" id="digestBriefSource"></p>
+      <h2 id="digestBriefTitle"></h2>
+      <p class="digest-brief-label">What changed</p>
+      <p id="digestBriefSummary"></p>
+      <a class="publication-button" id="digestBriefLink" target="_blank" rel="noopener noreferrer">Read source &rarr;</a>
+    </dialog>
+  </div>
+  </main>
+
+  <footer class="signal-footer">
+    <div class="footer-inner">
+      <div class="footer-main">
+        <div class="footer-brand"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Signal Tech">
+        <rect x="3" y="15" width="4" height="9" rx="2" fill="currentColor" fill-opacity="0.45"/>
+        <rect x="9.5" y="10" width="4" height="14" rx="2" fill="currentColor" fill-opacity="0.75"/>
+        <rect x="16" y="5" width="4" height="19" rx="2" fill="currentColor"/>
+        <circle cx="24" cy="7" r="2.25" fill="#10B981"/>
+      </svg>Built for software &amp; AI engineers</div>
+        <nav aria-label="Publication">
+          <a href="/feed">Live Feed</a>
+          <a href="/blog">Guides</a>
+          <a href="/engine">Signal Engine</a>
+          <a href="/issues">Archive</a>
+          <a href="/rss.xml">RSS</a>
+        </nav>
+      </div>
+      <div class="footer-info">
+        <a href="/methodology" title="How stories are selected and ranked">Methodology</a>
+        <a href="/privacy">Privacy</a>
+        <span class="footer-note">No spam · 1-click unsubscribe</span>
+        <a href="mailto:desk@signaltechnews.com?subject=Tool%20submission">Submit a tool</a>
+        <details>
+          <summary>More</summary>
+          <div class="footer-more">
+            <span>Curated by <a href="https://innocentncube.pages.dev" rel="author">Innocent Ncube</a></span>
+            <a href="/toolkit">Toolkit</a>
+            <a href="/about">About</a>
+            <a href="/editorial">Editorial</a>
+            <a href="/contact">Contact</a>
+            <a href="/terms">Terms</a>
+            <a href="/advertise">Sponsorships</a>
+            <a data-contact-email href="mailto:desk@signaltechnews.com">desk@signaltechnews.com</a>
+            <a href="https://x.com/SignalTechNews" rel="me noopener">X</a>
+            <a href="https://www.linkedin.com/company/signaltechnews" rel="me noopener">LinkedIn</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="/assets/site-chrome.js?v=18dabebf4b1a" defer></script>
+<script src="/assets/signup.js?v=95d16ef81248" defer></script>
+<script src="/assets/digests.js?v=64d1891f3663" defer></script>
+</body>
+</html>
