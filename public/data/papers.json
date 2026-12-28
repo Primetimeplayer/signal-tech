@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T11:50:04.058Z",
+  "updated": "2026-12-28T21:09:59.175Z",
   "count": 20,
   "items": [
     {
@@ -19,7 +19,7 @@
     },
     {
       "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
-      "summary": "The article reports a controlled study where a world action model (WAM) outperforms a vision-language-action model (VLA) across most tasks using comparable backbones and training setups.",
+      "summary": "The article reports a controlled study where a world action model (WAM) outperforms a vision-language-action model (VLA) across most tasks, using comparable backbones and training setups.",
       "link": "http://arxiv.org/abs/2612.41454v1",
       "published": "2026-12-24T18:59:52Z",
       "authors": [
@@ -38,7 +38,7 @@
         "cs.AI",
         "cs.CV"
       ],
-      "whyItMatters": "It shows that WAMs can be more effective than VLAs, guiding future model design and resource allocation."
+      "whyItMatters": "Tech readers should note WAMs may offer superior performance with similar resources, impacting future AI architecture choices."
     },
     {
       "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
@@ -115,7 +115,7 @@
     },
     {
       "title": "Strongly Language-Centric Causal World Models",
-      "summary": "The paper proposes language‑centric causal world models that use dense, frequent text to predict scene dynamics, moving beyond shallow prompts.",
+      "summary": "The paper proposes language‑centric causal world models that use dense, frequent text tokens to predict scene dynamics, moving beyond shallow prompts.",
       "link": "http://arxiv.org/abs/2612.41447v1",
       "published": "2026-12-24T18:59:21Z",
       "authors": [
@@ -135,7 +135,7 @@
         "cs.CV",
         "cs.AI"
       ],
-      "whyItMatters": "It could improve AI’s ability to understand and generate complex visual narratives through richer textual representations."
+      "whyItMatters": "It offers richer, more interpretable video predictions for AI systems that rely on natural language understanding."
     },
     {
       "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
@@ -193,7 +193,7 @@
       "categories": [
         "cs.AI"
       ],
-      "whyItMatters": "It enables continuous, collaborative AI research, improving productivity for tech‑savvy scientists and developers."
+      "whyItMatters": "It enables continuous, collaborative AI research, improving efficiency and reliability for complex, multi‑year projects."
     },
     {
       "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
@@ -215,7 +215,7 @@
     },
     {
       "title": "Auditing LLM-as-a-Judge Biases in Decision Models",
-      "summary": "The article examines whether large language models used as judges in decision systems inherit biases from their generative training data.",
+      "summary": "The article examines whether large language models used as judges in decision systems inherit biases from their training data, affecting outcome thresholds.",
       "link": "http://arxiv.org/abs/2612.41429v1",
       "published": "2026-12-24T18:55:20Z",
       "authors": [
@@ -226,7 +226,7 @@
       "categories": [
         "cs.CL"
       ],
-      "whyItMatters": "Tech-savvy readers should know if AI decision tools reflect biased judgments, impacting fairness and reliability."
+      "whyItMatters": "Tech-savvy readers should know bias risks in AI decision tools that influence automated judgments."
     },
     {
       "title": "MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution",
@@ -245,7 +245,7 @@
     },
     {
       "title": "At the Edge of Medical Understanding: Benchmark for Prediction and Insight Generation on Anomalous Cases",
-      "summary": "The paper introduces EdgeCase-EHR, a knowledge base of case reports to help AI detect and understand rare medical anomalies.",
+      "summary": "The article introduces EdgeCase-EHR, a knowledge base of rare medical case reports to enhance AI detection of atypical cases and outcome prediction.",
       "link": "http://arxiv.org/abs/2612.41423v1",
       "published": "2026-12-24T18:54:27Z",
       "authors": [
@@ -259,7 +259,7 @@
         "cs.AI",
         "cs.DL"
       ],
-      "whyItMatters": "It could improve AI diagnostics for uncommon conditions, benefiting clinicians and patients."
+      "whyItMatters": "It could improve AI diagnostics and risk assessment for uncommon patient presentations."
     },
     {
       "title": "Learning to Trade Efficiently with Financial World Models",
@@ -277,7 +277,7 @@
     },
     {
       "title": "Optimal Last-Iterate Rates for Strongly Convex Stochastic Gradient Descent",
-      "summary": "The paper proves that stochastic gradient descent achieves a (log t)/t convergence rate for the last iterate on nonsmooth strongly convex functions with fixed step sizes.",
+      "summary": "The paper establishes that SGD’s last iterate converges at an optimal (log t)/t rate for strongly convex, possibly nonsmooth functions with fixed steps.",
       "link": "http://arxiv.org/abs/2612.41420v1",
       "published": "2026-12-24T18:52:35Z",
       "authors": [
@@ -288,7 +288,7 @@
         "cs.LG",
         "math.PR"
       ],
-      "whyItMatters": "It shows optimal, dimension‑free guarantees for practical SGD implementations in high‑dimensional machine learning."
+      "whyItMatters": "It informs algorithm design by showing the best achievable performance for practical SGD implementations."
     },
     {
       "title": "Finite Groups have no Nontrivial Periodic Automorphism Towers",
