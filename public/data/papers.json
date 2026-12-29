@@ -1,346 +1,357 @@
 {
-  "updated": "2026-12-29T07:22:16.698Z",
+  "updated": "2026-12-29T13:06:13.504Z",
   "count": 20,
   "items": [
     {
-      "title": "ShiftMind: Dual-System Reinforcement Learning for NMR Structure Elucidation",
-      "summary": "A decade of research on molecular, protein and crystal structure prediction has yielded specialist models and, more recently, LLM agents, but how best to combine them in a unified training framework remains open. We introduce dual-system reinforcement learning (RL) and use it to train ShiftMind, an agent that infers molecular structures from nuclear magnetic resonance (NMR) spectra. A frozen…",
-      "link": "http://arxiv.org/abs/2612.44685v1",
-      "published": "2026-12-28T11:33:29Z",
+      "title": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
+      "summary": "Code-video agents use 3D programs to stage scenes and render proxy videos that guide video foundation models. However, collaboration between code and video models still faces the dual challenges of under-following and over-following. The generated video may deviate from the interaction timing specified in code while faithfully reproducing the proxy video's crude appearance. This makes it…",
+      "link": "http://arxiv.org/abs/2612.45391v1",
+      "published": "2026-12-28T18:59:43Z",
       "authors": [
-        "Jiarun Liu",
-        "Yutang Ge",
-        "Xueqing Chen",
-        "Changhao Nai",
-        "Boxiao Wang",
-        "Zhaoran Feng",
-        "Yaning Cui",
-        "Hanzheng Li",
-        "Peng Jin",
-        "Fanjie Xu",
-        "Xiaohong Ji",
-        "Tianci Yangfeng",
-        "Junjie Wang",
-        "Yongqi Jin",
-        "Zheng Zhang",
-        "Hongshuai Wang",
-        "Muhao Ge",
-        "Dongxu Cui",
-        "Qi Wen",
-        "Zexu Xiao",
-        "Kun Liu",
-        "Jiankun Wang",
-        "Jinbo Hu",
-        "Wenbo Shen",
-        "Baoshuo Jia",
-        "Ye Li",
-        "Ruoxue Liao",
-        "Linfeng Zhang",
-        "Weinan E",
-        "Guojiang Zhao",
-        "Zhifeng Gao"
+        "Merrick Lei",
+        "Yujia Zhang",
+        "Longbin Ji",
+        "Kaifei Wang",
+        "Xiaodi Li",
+        "Le Wang",
+        "Quande Liu",
+        "Xi Chen"
+      ],
+      "categories": [
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
+      "summary": "The paper proposes a shared predictive model enabling multi-robot coordination by balancing decentralized control with global interaction awareness.",
+      "link": "http://arxiv.org/abs/2612.45387v1",
+      "published": "2026-12-28T18:59:09Z",
+      "authors": [
+        "Yu-Yang Sheng",
+        "Chang-Hsun Wu",
+        "Kuei-Chun Wang",
+        "Hung-Kai Chung",
+        "Sheng-Yu Huang",
+        "Chi-Pin Huang",
+        "Yu-Chiang Frank Wang"
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.CV",
+        "cs.LG"
+      ],
+      "whyItMatters": "It offers a scalable framework for collaborative robot tasks, improving efficiency and reliability in complex environments."
+    },
+    {
+      "title": "LexA: Scaling Language Model Adaptation Beyond GPU Memory",
+      "summary": "Parameter-efficient fine-tuning (PEFT) enables adaptation of pretrained language models, but scaling trainable capacity typically increases GPU memory costs. We introduce LexA, a CPU-backed lexical adapter that scales post-training capacity through a CPU-resident embedding bank coupled with a compact GPU-resident module. LexA selects informative lexical patterns from the adaptation corpus and…",
+      "link": "http://arxiv.org/abs/2612.45385v1",
+      "published": "2026-12-28T18:59:05Z",
+      "authors": [
+        "Woomin Song",
+        "JB Kim",
+        "Daewon Choi",
+        "Saket Dingliwal",
+        "Jinwoo Shin",
+        "Aram Galstyan"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "Beyond Benchmark Scores: A Paired Audit of Acceptance and Correctness After Fine-Tuning Small Language Models",
+      "summary": "The paper shows fine-tuning can boost benchmark scores but reduce true answer accuracy, introducing a paired audit to measure both acceptance and correctness.",
+      "link": "http://arxiv.org/abs/2612.45380v1",
+      "published": "2026-12-28T18:58:01Z",
+      "authors": [
+        "Kinga Tshering",
+        "Sumon Das",
+        "Shahriyar Zaman Ridoy",
+        "Md. Samiul Alim",
+        "Azmine Toushik Wasi",
+        "Dong-Kyu Chae",
+        "Mohammad Ali Moni"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "whyItMatters": "Tech readers should know fine-tuning may mislead performance metrics and impact real-world reliability."
+    },
+    {
+      "title": "RL Can Be Unscrambled: LLM Checkpoints Show What Was Really Rewarded",
+      "summary": "Developers say what their language models were rewarded for, and outsiders have to take it on trust; even the log can be lost, incomplete or wrong. Copies saved during reinforcement learning hold a second record, and it can be unscrambled. Between two copies, training mixes thousands of responses into one weight change. Each trained response pushes its words up if it scored above average and down…",
+      "link": "http://arxiv.org/abs/2612.45376v1",
+      "published": "2026-12-28T18:56:44Z",
+      "authors": [
+        "Ely Sheikh"
       ],
       "categories": [
         "cs.LG"
       ]
     },
     {
-      "title": "Internet of Artifacts: An Artifact-Centric Paradigm for Networked Autonomous AI Systems",
-      "summary": "The paper proposes shifting focus from agent coordination to artifact-centric collaboration in autonomous AI systems.",
-      "link": "http://arxiv.org/abs/2612.44684v1",
-      "published": "2026-12-28T11:33:28Z",
+      "title": "Trading Off Autonomy and Learning with Adaptive LLM Cascades",
+      "summary": "An adaptive cascade uses a teacher and student model, routing queries to the teacher only when needed and distilling knowledge to the student during deployment.",
+      "link": "http://arxiv.org/abs/2612.45373v1",
+      "published": "2026-12-28T18:56:11Z",
       "authors": [
-        "Raoul Raftopoulos",
-        "Giacomo Morabito"
+        "Yilun Hua",
+        "Yoav Artzi"
       ],
       "categories": [
-        "cs.NI",
-        "cs.AI",
-        "cs.MA"
+        "cs.LG",
+        "cs.AI"
       ],
-      "whyItMatters": "It could streamline AI workflows by prioritizing end results over underlying agent interactions."
+      "whyItMatters": "It reduces cost while maintaining performance, appealing to engineers optimizing AI inference pipelines."
     },
     {
-      "title": "Reduced DM-RS Overhead in 6G NTNs with EP2D Channel Prediction",
-      "summary": "Sixth-generation (6G) non-terrestrial networks promise ubiquitous coverage but operate under link-budget-limited spectral efficiency. Channel prediction emerges as a key technique to reduce pilot overhead at the 6G air interface, allowing the transmission of pilot-free slots by tracking slot-wise channel variations through artificial intelligence algorithms. However, the spectral efficiency gains…",
-      "link": "http://arxiv.org/abs/2612.44678v1",
-      "published": "2026-12-28T11:27:49Z",
+      "title": "Molecular Dynamics with Universal Hamiltonian Flow Maps Across Chemical Space",
+      "summary": "Machine-learned force fields (MLFFs) have substantially reduced the cost of predicting quantum-mechanical forces, yet molecular dynamics remains limited by the need for sequential femtosecond integration steps. Here, we show that the same static datasets used to train general-purpose MLFFs suffice to train a transferable, large-timestep molecular propagator, without generating reference…",
+      "link": "http://arxiv.org/abs/2612.45361v1",
+      "published": "2026-12-28T18:50:34Z",
       "authors": [
-        "Bruno De Filippo",
-        "Carla Amatetti",
-        "Alessandro Vanelli-Coralli"
+        "Winfried Ripken",
+        "Michael Plainer",
+        "Gregor Lied",
+        "J. Thorben Frank",
+        "Max Eissler",
+        "Oliver T. Unke",
+        "Frank Noé",
+        "Klaus-Robert Müller",
+        "Stefan Chmiela"
       ],
       "categories": [
-        "eess.SP",
+        "physics.chem-ph",
+        "cs.LG",
+        "physics.comp-ph",
+        "q-bio.BM"
+      ]
+    },
+    {
+      "title": "A predictive framework for non-stationary change-point detection",
+      "summary": "The paper introduces a predictive framework combining CUSUM and window-limited estimation for detecting non‑stationary change points with evolving post‑change distributions.",
+      "link": "http://arxiv.org/abs/2612.45359v1",
+      "published": "2026-12-28T18:49:54Z",
+      "authors": [
+        "Alex Huang",
+        "Jonghyeok Lee",
+        "Yao Xie"
+      ],
+      "categories": [
+        "cs.LG",
+        "math.ST",
+        "stat.ME"
+      ],
+      "whyItMatters": "It offers a robust method for real‑time anomaly detection in dynamic systems, crucial for adaptive monitoring."
+    },
+    {
+      "title": "RISTO and Intraday Context: Factored Order Book Tokenization and Session Memory for Predicting Limit Order Book Mid-Price Direction",
+      "summary": "We study two aspects of predicting mid-price direction from limit order book (LOB) events: input representation and temporal modeling. We evaluate discrimination, discrimination by confidence, calibration, and inference latency on 94 days of LOBSTER data for AAPL, TSLA, and NVDA. To isolate the representation, we fix an LSTM and a Transformer classifier and vary only the input. We introduce RISTO…",
+      "link": "http://arxiv.org/abs/2612.45357v1",
+      "published": "2026-12-28T18:49:10Z",
+      "authors": [
+        "Jeremias Shadbolt",
+        "Henri Hansen",
+        "Juho Kanniainen"
+      ],
+      "categories": [
+        "cs.CE",
         "cs.AI"
       ]
     },
     {
-      "title": "AthenaTTS-Bench: Evaluation Framework for Complex Linguistic Challenges in Modern Greek",
-      "summary": "AthenaTTS-Bench is a benchmark for evaluating Greek TTS on complex linguistic phenomena like numeral expansion, acronyms, and code-switching.",
-      "link": "http://arxiv.org/abs/2612.44674v1",
-      "published": "2026-12-28T11:27:08Z",
+      "title": "DSparse: Long-Context KV Retrieval for Parallel Speculative Decoding",
+      "summary": "DSparse introduces long-context key-value retrieval to reduce cost in parallel speculative decoding by limiting attention to a sparse subset of past hidden states.",
+      "link": "http://arxiv.org/abs/2612.45354v1",
+      "published": "2026-12-28T18:48:13Z",
       "authors": [
-        "Georgios Syllas",
-        "Kosmas Kritsis",
-        "Georgios Paraskevopoulos",
-        "Vassilis Katsouros"
+        "Jiakun Fan",
+        "Min Xiao",
+        "Jiahao Liu",
+        "Zhichao Liu",
+        "Neiwen Ling",
+        "Zhihao Jia",
+        "Dimitrios S. Nikolopoulos",
+        "Zijun Wei"
       ],
       "categories": [
-        "cs.LG",
-        "cs.CL"
+        "cs.CL",
+        "cs.LG"
       ],
-      "whyItMatters": "It helps improve Greek TTS quality, a key need for Greek-speaking tech users and developers."
+      "whyItMatters": "It speeds up generation for long sequences, benefiting developers building efficient large‑language‑model applications."
     },
     {
-      "title": "ModuleFit: Preserving Module Composition in Model Merge",
-      "summary": "Model merging combines fine-tuned experts into a single model without joint retraining. However, existing merging methods still fall well short of the experts they combine and remain less competitive than training-based integration such as multi-teacher on-policy distillation (MOPD). We find that the composition of modules within each decoder layer is critical: resetting one projection of an…",
-      "link": "http://arxiv.org/abs/2612.44671v1",
-      "published": "2026-12-28T11:25:56Z",
+      "title": "Piece by Piece: Automatic Multimodal Registration of Unplaced Image Tiles",
+      "summary": "We address the problem of registering infrared image tiles to a high-resolution color image, without known tile positions or lens distortion. Infrared reflectography, widely used in cultural heritage imaging, reveals artists' preparatory sketches through reduced absorption and scattering of paint in the near and shortwave infrared. Comparing the underdrawing with the painted surface requires…",
+      "link": "http://arxiv.org/abs/2612.45350v1",
+      "published": "2026-12-28T18:47:21Z",
       "authors": [
-        "Ziheng Peng",
-        "Yan Hong",
-        "Jun Lan",
-        "Huijia Zhu",
-        "Weiqiang Wang",
-        "Xiting Wang"
-      ],
-      "categories": [
-        "cs.AI"
-      ]
-    },
-    {
-      "title": "Calibrated uncertainty for the discovery of superionic solid electrolytes: a regime-routed cascade on a multimodal pretrained model",
-      "summary": "The paper presents a multimodal pretrained model with a regime‑routed cascade that predicts calibrated ionic conductivity for discovering superionic solid electrolytes.",
-      "link": "http://arxiv.org/abs/2612.44665v1",
-      "published": "2026-12-28T11:20:21Z",
-      "authors": [
-        "Igor Gabriel Ito Iwakiri",
-        "Rafael Bessa Loureiro",
-        "Nuno M. Delgado",
-        "Erick Giovani Sperandio Nascimento",
-        "Idelfonso B. R. Nogueira"
-      ],
-      "categories": [
-        "cs.LG",
-        "cond-mat.mtrl-sci"
-      ],
-      "whyItMatters": "It enables reliable, uncertainty‑aware predictions, improving efficiency in materials discovery for energy storage."
-    },
-    {
-      "title": "Go-MLLM-Bench: Perception, Decisions, and State Updates in $19× 19$ Go",
-      "summary": "Multimodal models are increasingly expected to act on what they see, but reading a scene, choosing an action from it and updating it after the action are different skills that one success rate mixes together. We introduce Go-MLLM-Bench, which pairs images, exact board matrices and move histories for 300 positions from distinct games of $19× 19$ Go. We score board reading and move prediction on…",
-      "link": "http://arxiv.org/abs/2612.44651v1",
-      "published": "2026-12-28T11:07:18Z",
-      "authors": [
-        "Jiaqing Xie",
-        "Ziheng Chi",
-        "Shifan Zhao"
+        "Alex Saraev",
+        "John K. Delaney",
+        "Martin C. Fischer",
+        "Shira Faigenbaum-Golovin"
       ],
       "categories": [
         "cs.CV",
-        "cs.AI"
-      ]
-    },
-    {
-      "title": "From Predictive Information to Intervention Value in Time Series Foundation Models",
-      "summary": "The article examines how adding companion time series data can improve forecasting accuracy in foundation models, using Gaussian tasks to quantify the benefit.",
-      "link": "http://arxiv.org/abs/2612.44650v1",
-      "published": "2026-12-28T11:05:53Z",
-      "authors": [
-        "Lilian Xu",
-        "Bertrand Hassani"
-      ],
-      "categories": [
-        "cs.CL"
-      ],
-      "whyItMatters": "It shows how extra data streams can boost model performance, informing data strategy for tech-savvy practitioners."
-    },
-    {
-      "title": "FLARE: Flight Length and Reward Estimation from LLM Preferences in Drone Swarms",
-      "summary": "We study preference learning for teams of seven simulated drones. Under neutral instructions, a language model chose the longer flight in 55.9% of 143 comparisons with step counts hidden and 93.7% on the same pairs with counts shown. We trained policies on separate judgments that prioritized survival. Averaging step scores left their offset undetermined. Shifting that offset changed survival…",
-      "link": "http://arxiv.org/abs/2612.44648v1",
-      "published": "2026-12-28T11:02:20Z",
-      "authors": [
-        "Hadi Fares",
-        "Ammar Mohanna"
-      ],
-      "categories": [
-        "cs.MA",
         "cs.LG"
       ]
     },
     {
-      "title": "Minimax Regret and Uniqueness of Optimal Stepsizes for Projected Online Gradient Descent",
-      "summary": "The paper proves projected online gradient descent achieves minimal worst‑case static regret for deterministic projected span methods over a known horizon, given μ‑strongly convex losses and bounded subgradients.",
-      "link": "http://arxiv.org/abs/2612.44646v1",
-      "published": "2026-12-28T11:01:34Z",
+      "title": "SWWC-BNF: A Computable Six-Writings Formalism for Chinese Word-Level Morphology, from In-Context Learning to Fine-Tuned Internalization in LLMs",
+      "summary": "SWWC-BNF encodes Chinese compound words as explicit tree structures, revealing character relationships that LLMs normally miss.",
+      "link": "http://arxiv.org/abs/2612.45349v1",
+      "published": "2026-12-28T18:46:47Z",
       "authors": [
-        "Erwan Meunier",
-        "Julien M. Hendrickx"
+        "Li Weigang",
+        "Felipe Ofugi Hara",
+        "Ana Sofia Schweizer Silvestre",
+        "Jaqueline Vasconcelos Braga",
+        "Claudio Reis Rodrigues",
+        "Wellington Jonathan de Souza Rodrigues"
       ],
       "categories": [
-        "cs.LG",
-        "math.OC"
-      ],
-      "whyItMatters": "It identifies the optimal step‑size strategy for online convex optimization, guiding efficient algorithm design in high‑dimensional settings."
-    },
-    {
-      "title": "Stability of human review allocation under shared Wasserstein uncertainty",
-      "summary": "In classification workflows that combine artificial intelligence (AI) with human review, a team must allocate a fixed number of reviews using benefit estimates drawn from selectively recorded judgments. How far can the underlying error distributions change before a different review list becomes preferable? For finite outcome spaces and matroid-base constraints, we derive the largest shared…",
-      "link": "http://arxiv.org/abs/2612.44638v1",
-      "published": "2026-12-28T10:53:11Z",
-      "authors": [
-        "Renlong Jie",
-        "Chen Chu",
-        "Zhiqi Shao"
-      ],
-      "categories": [
-        "cs.LG"
-      ]
-    },
-    {
-      "title": "Suppression or Relocation? Safe-Anchored Relocation for LLM Unlearning",
-      "summary": "The paper proposes safe-anchored relocation to unlearn knowledge in LLMs, avoiding suppression that shifts probability mass to unwanted outputs.",
-      "link": "http://arxiv.org/abs/2612.44629v1",
-      "published": "2026-12-28T10:46:39Z",
-      "authors": [
-        "Peng Cui",
-        "Xiaotian Lin",
-        "Hongcheng Gao",
-        "Luqing Wang",
-        "Yuyu Luo",
-        "Lijie Hu"
-      ],
-      "categories": [
+        "cs.CL",
         "cs.AI"
       ],
-      "whyItMatters": "It offers a more efficient, less disruptive way to remove harmful content from AI models."
+      "whyItMatters": "It improves Chinese language understanding in LLMs, boosting accuracy for tasks like translation and NLP."
     },
     {
-      "title": "GoodRUA: A Practical Recipe for Efficient Post-Training of Robot-Use Agents",
-      "summary": "Robot-use agents (RUAs) leverage the reasoning and coding capabilities of vision-language models to perform robotic manipulation through closed-loop interactions. While online reinforcement learning (RL) has shown promise in improving RUAs, low learning efficiency and limited generalization remain key challenges. Under binary terminal rewards, group relative policy optimization (GRPO) suffers…",
-      "link": "http://arxiv.org/abs/2612.44628v1",
-      "published": "2026-12-28T10:45:10Z",
+      "title": "CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis",
+      "summary": "In code-to-video generation, a coding agent writes a scene program whose rendering guides video synthesis. Providing a reference animation lets us test how well a generator follows a plan, but creating that plan is itself part of the task. To evaluate the full pipeline, we introduce CodeWorld-Bench, which pairs recordings of the intended shots with editable reference programs across six task…",
+      "link": "http://arxiv.org/abs/2612.45348v1",
+      "published": "2026-12-28T18:46:40Z",
       "authors": [
-        "Jianlei Chang",
-        "Weiyu Guo",
-        "Xiangyu Xu"
+        "Yunqiao Yang",
+        "Yuhao Liu",
+        "Jiale Yuan",
+        "Rongjin Guo",
+        "Dong Liang",
+        "Yanghao Wang",
+        "Ka Chun Leung",
+        "Yiling Kuang",
+        "Hongrui Wang",
+        "Rui Liu",
+        "Hongsheng Li"
       ],
       "categories": [
-        "cs.RO",
-        "cs.AI",
-        "cs.LG"
-      ]
-    },
-    {
-      "title": "Where Should This Agent Go? Path-Directed Testing for LLM Agent Execution",
-      "summary": "Path-directed testing for large language model (LLM) agents is an essential yet unmet need. Enterprises govern agent workflows with natural-language directives (e.g., skills, system prompts, and standard operating procedures), yet verifying specific conditional paths remains hard because directives are unstructured and traces require auditing for both path adherence and rule compliance. We…",
-      "link": "http://arxiv.org/abs/2612.44623v1",
-      "published": "2026-12-28T10:41:20Z",
-      "authors": [
-        "Jincheng Wang",
-        "Min Zheng"
-      ],
-      "categories": [
-        "cs.AI",
-        "cs.SE"
-      ]
-    },
-    {
-      "title": "Inverse Forcing for World Action Modeling",
-      "summary": "World Action Models (WAMs) unify visual prediction and robotic control by jointly modeling future observations and actions. However, accurate forward prediction can rely on statistical patterns in demonstrations that are sufficient to reproduce familiar trajectories without capturing the physical processes underlying the observed changes. We introduce Inverse Forcing (IF), a simple and broadly…",
-      "link": "http://arxiv.org/abs/2612.44619v1",
-      "published": "2026-12-28T10:38:57Z",
-      "authors": [
-        "Lihong Lin",
-        "Kaining Ying",
-        "Guanglu Wan",
-        "Jie Hu",
-        "Henghui Ding"
-      ],
-      "categories": [
-        "cs.RO",
-        "cs.AI",
-        "cs.CV"
-      ]
-    },
-    {
-      "title": "PrivRepair: Defending LLM Agents against Privacy Leakage in Multi-Skill Workflows via Task-Aware Bidirectional Tracing and Repair",
-      "summary": "When LLM agents combine specialized skills, intermediate outputs may contain both the findings needed for subsequent decisions and sensitive records. Cross-skill authorization ambiguity arises when users authorize each step of a workflow without specifying which parts of these outputs the agent may share with a given recipient. This ambiguity can lead to privacy leakage even when the agent…",
-      "link": "http://arxiv.org/abs/2612.44616v1",
-      "published": "2026-12-28T10:34:10Z",
-      "authors": [
-        "Peng Ying",
-        "Zhongnian Li",
-        "Xinzheng Xu",
-        "Zhixiao Wang"
-      ],
-      "categories": [
-        "cs.CR",
-        "cs.AI"
-      ]
-    },
-    {
-      "title": "Gradient-Guided Fine-Tuning",
-      "summary": "Supervised fine-tuning (SFT) trains language models to reproduce reference responses token by token, although different reasoning trajectories can support the same correct answer. We introduce Gradient-guided Fine-Tuning (GFT), a method for learning from reference solutions through task-relevant activation alignment. GFT generates a student response and replays both reference and student…",
-      "link": "http://arxiv.org/abs/2612.44613v1",
-      "published": "2026-12-28T10:32:26Z",
-      "authors": [
-        "Dushyant Singh Chauhan",
-        "Nils Lukas"
-      ],
-      "categories": [
-        "cs.LG",
         "cs.CL"
       ]
     },
     {
-      "title": "Approximate Graph Networks Contain Exact Dynamic Programs",
-      "summary": "Neural algorithmic reasoning trains networks to execute algorithms, in the hope that they inherit their properties: exact answers, on inputs of any size. Whether this happens is usually judged by accuracy on larger inputs, which measures how well a network imitates the algorithm. We ask a different question: does the network contain the algorithm? The difficulty is that the algorithm may be split…",
-      "link": "http://arxiv.org/abs/2612.44607v1",
-      "published": "2026-12-28T10:22:13Z",
+      "title": "Constant Share: Compute-Optimal Recursive Self-Improvement",
+      "summary": "Self-improving AI systems rewrite their own prompts, code and agents, yet there is no principled answer to when to stop improving and start deployment. Both draw on one total budget of model calls. Across hundreds of logged runs of prompt optimizers, GEPA and HyperAgents, running self-improvement to completion (the full-run baseline) can yield fewer correct answers than the no-improvement…",
+      "link": "http://arxiv.org/abs/2612.45343v1",
+      "published": "2026-12-28T18:43:47Z",
       "authors": [
-        "Danilo Numeroso"
+        "Erfan Darzi",
+        "Aliasghar Pourghani",
+        "Shahab Rahimirad",
+        "Sheng He"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "RoPE-Filter: Identifying Long-Range Dependencies for Long-Context Data Selection",
+      "summary": "Long-context modeling is a core capability of large language models. Continued pretraining on long-context data is a standard approach for extending model context windows. Effective long-context extension requires data with strong long-range dependencies, but simply increasing the length of training sequences does not reliably improve long-context capabilities. In this work, we introduce the…",
+      "link": "http://arxiv.org/abs/2612.45342v1",
+      "published": "2026-12-28T18:43:22Z",
+      "authors": [
+        "Suyu Zhang",
+        "Pengtao Ma",
+        "Jinlin Yu",
+        "Junhao Feng",
+        "Yakun Hu",
+        "Wanru Zhang",
+        "Runlong Li",
+        "Yi Liu",
+        "Weichong Yin",
+        "Dianhai Yu"
+      ],
+      "categories": [
+        "cs.CL"
+      ]
+    },
+    {
+      "title": "When a Phonological Deficit Becomes Dyslexia: Grain Size as Cost Minimization Across Orthographies",
+      "summary": "The same phonological deficit may lead to dyslexia in one writing system but not another. The granularity-and-transparency hypothesis predicts this from the size of written units and how consistently they map to sounds. We formalize this account as a cost readers minimize by choosing a grain size, the unit size used to pronounce every word. A grain's cost adds three parts: uncertainty about…",
+      "link": "http://arxiv.org/abs/2612.45337v1",
+      "published": "2026-12-28T18:37:24Z",
+      "authors": [
+        "Adam Y. Shavit"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.CL",
+        "stat.AP"
+      ]
+    },
+    {
+      "title": "Probabilistic Reasoning Over Visual Evidence for Compositional VQA",
+      "summary": "Training-free compositional methods answer visual questions by chaining pretrained vision and language models to collect intermediate evidence and compose answers. Methods that execute a program to answer a question make hard decisions on each perception, discarding its uncertainty, while methods that keep perceptions uncertain follow a fixed evidence collection strategy. We introduce PROVE…",
+      "link": "http://arxiv.org/abs/2612.45335v1",
+      "published": "2026-12-28T18:35:53Z",
+      "authors": [
+        "Maxwell Nickell",
+        "Zhi Tu",
+        "Jimson Huang",
+        "Tianyi Zhang"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.LG"
+      ]
+    },
+    {
+      "title": "AcceleGrad#: Adaptive Geometry-Aware Acceleration",
+      "summary": "Modern neural-network optimizers occupy a three-way design space: online adaptivity, architecture-aware geometry, and acceleration. We introduce AcceleGrad#, an accelerated linear-coupling template that couples an adaptive anchor with a norm-induced sharp, mirror, or linear-minimization geometry branch. The scalar-anchor specialization recovers the accelerated O(1/K^2) rate for smooth convex…",
+      "link": "http://arxiv.org/abs/2612.45328v1",
+      "published": "2026-12-28T18:34:09Z",
+      "authors": [
+        "Hanka Goralija",
+        "Francesco Tonin",
+        "Kimon Antonakopoulos",
+        "Alp Yurtsever",
+        "Volkan Cevher"
       ],
       "categories": [
         "cs.LG"
       ]
     },
     {
-      "title": "Sobol-leverage collocation sets for the quasi-Newton phase of physics-informed neural network training",
-      "summary": "Physics-informed neural networks minimize a residual functional discretized at collocation points, and two-phase training pipelines continue pre-training with a quasi-Newton (QN) phase. Existing pipelines keep the collocation set fixed without choosing it, or redraw it uniformly or by residual-based rules. In this work, we propose the Sobol-leverage design (SLED), a domain-importance adaptation…",
-      "link": "http://arxiv.org/abs/2612.44597v1",
-      "published": "2026-12-28T10:14:31Z",
+      "title": "CoDiet: What went wrong? A methodological retrospective",
+      "summary": "CoDiet undertook to develop causal models from its initial study and use them to guide personalised nutrition. A search through 28 December 2026 found no paper identifying the effect of a specified dietary change on a biological or disease endpoint from the observational pilot. The project's own reports explain the failure. The investigators fitted graphical models to 16 sleep, activity and…",
+      "link": "http://arxiv.org/abs/2612.45322v1",
+      "published": "2026-12-28T18:32:30Z",
       "authors": [
-        "Kevin von Bargen"
+        "Vyacheslav Kungurtsev"
       ],
       "categories": [
-        "cs.LG",
-        "math.NA"
+        "stat.ML",
+        "cs.LG"
       ]
     },
     {
-      "title": "GameLoop: Recurrent Decision Model for Real-Time Visual Game Control",
-      "summary": "Real-time visual control requires balancing deliberate reasoning against strict reaction budgets. Existing vision-language-action (VLA) policies face a sharp trade-off: autoregressive controllers suffer serial decoding bottlenecks, whereas fixed-depth parallel policies spend uniform compute regardless of ambiguity. We present GameLoop, a 1B recurrent VLA controller pairing a weight-shared Loop…",
-      "link": "http://arxiv.org/abs/2612.44595v1",
-      "published": "2026-12-28T10:13:13Z",
+      "title": "Nearly Minimax Optimal Reinforcement Learning for Two-Player Zero-Sum Linear Markov Games",
+      "summary": "We study online reinforcement learning in episodic two-player zero-sum Markov games with linear function approximation, where the transition kernel and the reward function are linear in a known d-dimensional feature map. For K episodes of horizon H, the best known computationally efficient algorithm has O(d^3/2H^2sqrtK) regret, which is a factor of sqrtdH larger than the lower bound Ω(dsqrtH^3K)…",
+      "link": "http://arxiv.org/abs/2612.45316v1",
+      "published": "2026-12-28T18:27:41Z",
       "authors": [
-        "Jiacheng Sui",
-        "Zhongxu Sun",
-        "Zhicheng Liu",
-        "Wenlin Liu",
-        "Ting-Bing Xu",
-        "Huilin Deng",
-        "Kangning Niu",
-        "Junjun Hu",
-        "Zhongliang Zhang",
-        "Hongyu Pan",
-        "Fan Jiang",
-        "Mu Xu"
+        "Xuheng Li",
+        "Qiwei Di",
+        "Qingyue Zhao",
+        "Quanquan Gu"
       ],
       "categories": [
-        "cs.AI"
+        "cs.LG",
+        "cs.GT",
+        "math.OC",
+        "stat.ML"
       ]
     }
   ]
