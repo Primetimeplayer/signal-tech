@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T17:23:14.567Z",
+  "updated": "2026-12-29T20:58:01.316Z",
   "count": 20,
   "items": [
     {
@@ -23,7 +23,7 @@
     },
     {
       "title": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
-      "summary": "The paper proposes a shared predictive brain that enables multi-robot manipulation by balancing decentralized control with global coordination.",
+      "summary": "The paper proposes a shared predictive brain for multi-robot manipulation, balancing decentralized control with global coordination to improve joint task performance.",
       "link": "http://arxiv.org/abs/2612.45387v1",
       "published": "2026-12-28T18:59:09Z",
       "authors": [
@@ -40,7 +40,7 @@
         "cs.CV",
         "cs.LG"
       ],
-      "whyItMatters": "It offers a scalable approach for coordinated robot teams, improving efficiency and flexibility in complex tasks."
+      "whyItMatters": "It offers a scalable framework for coordinated robot teams, enhancing efficiency in complex manipulation tasks."
     },
     {
       "title": "LexA: Scaling Language Model Adaptation Beyond GPU Memory",
@@ -62,7 +62,7 @@
     },
     {
       "title": "Beyond Benchmark Scores: A Paired Audit of Acceptance and Correctness After Fine-Tuning Small Language Models",
-      "summary": "The paper shows fine-tuning can improve benchmark scores but hurt actual answer accuracy, introducing a new audit method to measure both acceptance and correctness.",
+      "summary": "The paper shows fine‑tuning can boost benchmark scores but hurt answer accuracy, and proposes the Paired Acceptance‑Correctness Audit to evaluate both.",
       "link": "http://arxiv.org/abs/2612.45380v1",
       "published": "2026-12-28T18:58:01Z",
       "authors": [
@@ -77,7 +77,7 @@
       "categories": [
         "cs.CL"
       ],
-      "whyItMatters": "Tech readers should know that higher scores don’t always mean better real-world performance."
+      "whyItMatters": "It warns that higher scores may mask lower real‑world correctness, crucial for deploying reliable language models."
     },
     {
       "title": "RL Can Be Unscrambled: LLM Checkpoints Show What Was Really Rewarded",
@@ -93,7 +93,7 @@
     },
     {
       "title": "Trading Off Autonomy and Learning with Adaptive LLM Cascades",
-      "summary": "An adaptive cascade system uses a router to decide when a large teacher model is needed, distilling knowledge to a smaller student in real time.",
+      "summary": "An adaptive cascade uses a router to decide when to invoke a large teacher model, distilling knowledge to a small student in real time.",
       "link": "http://arxiv.org/abs/2612.45373v1",
       "published": "2026-12-28T18:56:11Z",
       "authors": [
@@ -104,7 +104,7 @@
         "cs.LG",
         "cs.AI"
       ],
-      "whyItMatters": "It offers cost‑effective, dynamic AI deployment while maintaining performance."
+      "whyItMatters": "It optimizes cost and latency while maintaining accuracy in live AI deployments."
     },
     {
       "title": "Molecular Dynamics with Universal Hamiltonian Flow Maps Across Chemical Space",
@@ -131,7 +131,7 @@
     },
     {
       "title": "A predictive framework for non-stationary change-point detection",
-      "summary": "The paper introduces a predictive framework combining CUSUM and window-limited estimation for detecting non‑stationary change points with unknown evolving post‑change distributions.",
+      "summary": "The paper introduces a predictive framework that blends CUSUM with window-limited estimation for detecting non-stationary change points when post-change distributions evolve.",
       "link": "http://arxiv.org/abs/2612.45359v1",
       "published": "2026-12-28T18:49:54Z",
       "authors": [
@@ -144,7 +144,7 @@
         "math.ST",
         "stat.ME"
       ],
-      "whyItMatters": "It offers a robust method for real‑time anomaly detection in dynamic systems, crucial for adaptive monitoring and AI safety."
+      "whyItMatters": "It offers a robust method for real-time anomaly detection in dynamic systems, crucial for adaptive monitoring."
     },
     {
       "title": "RISTO and Intraday Context: Factored Order Book Tokenization and Session Memory for Predicting Limit Order Book Mid-Price Direction",
@@ -163,7 +163,7 @@
     },
     {
       "title": "DSparse: Long-Context KV Retrieval for Parallel Speculative Decoding",
-      "summary": "DSparse introduces long-context key-value retrieval to reduce cost of parallel speculative decoding by limiting attention to a sparse subset of past hidden states.",
+      "summary": "DSparse introduces a sparse key‑value retrieval method that limits speculative decoding to a local window, reducing cost while retaining key long‑context information.",
       "link": "http://arxiv.org/abs/2612.45354v1",
       "published": "2026-12-28T18:48:13Z",
       "authors": [
@@ -180,7 +180,7 @@
         "cs.CL",
         "cs.LG"
       ],
-      "whyItMatters": "It speeds up large-language-model inference, enabling faster, cheaper generation for tech developers."
+      "whyItMatters": "It enables faster, cheaper generation for long sequences, appealing to developers building efficient language models."
     },
     {
       "title": "Piece by Piece: Automatic Multimodal Registration of Unplaced Image Tiles",
@@ -200,7 +200,7 @@
     },
     {
       "title": "SWWC-BNF: A Computable Six-Writings Formalism for Chinese Word-Level Morphology, from In-Context Learning to Fine-Tuned Internalization in LLMs",
-      "summary": "SWWC-BNF explicitly encodes Chinese compound structure as operator trees, improving LLM understanding of character relationships.",
+      "summary": "SWWC-BNF encodes Chinese compound words as explicit operator trees, revealing character structure for LLMs.",
       "link": "http://arxiv.org/abs/2612.45349v1",
       "published": "2026-12-28T18:46:47Z",
       "authors": [
@@ -215,7 +215,7 @@
         "cs.CL",
         "cs.AI"
       ],
-      "whyItMatters": "Better Chinese morphology handling boosts LLM accuracy and interpretability for tech-savvy users."
+      "whyItMatters": "It improves Chinese language modeling by making hidden morphological relations visible to LLMs."
     },
     {
       "title": "CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis",
