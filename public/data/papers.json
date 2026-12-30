@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T20:26:36.567Z",
+  "updated": "2026-12-30T23:45:04.604Z",
   "count": 20,
   "items": [
     {
@@ -18,7 +18,7 @@
     },
     {
       "title": "Toner: Improving Muon and AdamW with Input Geometry",
-      "summary": "Toner preconditions transformer updates using layer input second moments to better match anisotropic input geometry, improving Muon and AdamW optimizers.",
+      "summary": "Toner preconditions transformer updates using layer input second moments to better match anisotropic input geometry.",
       "link": "http://arxiv.org/abs/2612.47176v1",
       "published": "2026-12-29T18:55:38Z",
       "authors": [
@@ -30,7 +30,7 @@
       "categories": [
         "cs.LG"
       ],
-      "whyItMatters": "It can boost training efficiency and stability for large language models by respecting input directionality."
+      "whyItMatters": "It can improve training stability and speed for large language models."
     },
     {
       "title": "Which Interventions Leave the Training Set? Guidance and Composition in Exact Conditional Flow Matching",
@@ -49,7 +49,7 @@
     },
     {
       "title": "Selection Regret: Validating Automatic Evaluators for Robot Policies",
-      "summary": "The paper critiques current robot policy evaluators that rely on rank correlation, proposing a decision-level audit to measure selection regret of chosen policies.",
+      "summary": "The article critiques automatic robot policy evaluators that rely on rank correlation, proposing a decision-level audit to assess selection regret.",
       "link": "http://arxiv.org/abs/2612.47170v1",
       "published": "2026-12-29T18:53:44Z",
       "authors": [
@@ -61,7 +61,7 @@
         "cs.AI",
         "cs.LG"
       ],
-      "whyItMatters": "It helps engineers avoid costly misdeployments by quantifying how much worse a chosen policy is than the best."
+      "whyItMatters": "Tech readers care because it improves reliability of robot deployments by revealing hidden evaluation errors."
     },
     {
       "title": "Towards a Universal Sequence Embedding: A Multi-Domain, Multi-Task Benchmark for Self-Supervised Methods",
@@ -88,7 +88,7 @@
     },
     {
       "title": "Poisson Limits of Bernoulli Bandits",
-      "summary": "The paper shows that in low‑success‑probability Bernoulli bandits, many randomized policies behave like Poisson processes over long horizons.",
+      "summary": "The paper shows that in low‑success Bernoulli bandits, many randomized policies behave like Poisson processes when the horizon scales with success probability.",
       "link": "http://arxiv.org/abs/2612.47167v1",
       "published": "2026-12-29T18:52:23Z",
       "authors": [
@@ -101,7 +101,7 @@
         "stat.ML",
         "cs.LG"
       ],
-      "whyItMatters": "It simplifies analysis of exploration strategies when rewards are rare, aiding design of efficient algorithms."
+      "whyItMatters": "It simplifies analysis of exploration strategies in sparse‑reward settings, aiding design of efficient algorithms."
     },
     {
       "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
@@ -147,7 +147,7 @@
         "cs.LG",
         "cs.AI"
       ],
-      "whyItMatters": "It enables collaborative AI on sensitive medical data without compromising patient confidentiality."
+      "whyItMatters": "It enables collaborative, privacy‑preserving AI for medical imaging without centralizing sensitive patient information."
     },
     {
       "title": "Trojan Workers in Decentralized LLM Inference",
@@ -165,7 +165,7 @@
     },
     {
       "title": "Which Noise Levels Matter in Diffusion on Discrete Data? Learning and Sampling via Log-Sobolev Inequalities",
-      "summary": "The paper studies which noise levels are critical for learning and sampling in diffusion models on discrete data, using log‑Sobolev inequalities to bound errors.",
+      "summary": "The paper studies which noise levels are critical for learning and sampling in diffusion models on discrete data, using log‑Sobolev inequalities to analyze error propagation.",
       "link": "http://arxiv.org/abs/2612.47148v1",
       "published": "2026-12-29T18:44:15Z",
       "authors": [
@@ -178,7 +178,7 @@
         "math.PR",
         "math.ST"
       ],
-      "whyItMatters": "It guides efficient training by identifying key noise scales that most impact generative quality."
+      "whyItMatters": "Understanding key noise levels helps optimize model training and improve generation quality for discrete data tasks."
     },
     {
       "title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
@@ -208,7 +208,7 @@
     },
     {
       "title": "uFedProto: Unsupervised Prototype Based Federated Learning for Non-IID Load Forecasting",
-      "summary": "The paper proposes uFedProto, an unsupervised prototype‑based federated learning method for improving non‑IID energy load forecasting while preserving data privacy.",
+      "summary": "The paper proposes uFedProto, an unsupervised prototype‑based federated learning method for improving non‑IID energy load forecasting while preserving privacy.",
       "link": "http://arxiv.org/abs/2612.47137v1",
       "published": "2026-12-29T18:35:46Z",
       "authors": [
@@ -219,7 +219,7 @@
       "categories": [
         "cs.LG"
       ],
-      "whyItMatters": "Tech‑savvy readers care because it enables accurate, privacy‑preserving forecasting across distributed smart‑meter data."
+      "whyItMatters": "Tech‑savvy readers care because it enhances forecasting accuracy without compromising sensitive smart‑meter data."
     },
     {
       "title": "Grounding Video Understanding in 4D Motion Evidence",
