@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T20:42:11.418Z",
+  "updated": "2026-12-31T23:43:00.048Z",
   "count": 20,
   "items": [
     {
@@ -50,7 +50,7 @@
         "q-bio.NC",
         "cs.LG"
       ],
-      "whyItMatters": "It reduces the need for retraining, speeding up brain‑computer interface deployment."
+      "whyItMatters": "It reduces the need for costly fine‑tuning in brain‑computer interfaces."
     },
     {
       "title": "Threat Protection Configuration for AI-Assisted Programming",
@@ -69,7 +69,7 @@
     },
     {
       "title": "Weight-Space 3D Object Localization on Real-World NeRFs",
-      "summary": "The paper extends weight-space learning to localize 3D objects in real-world NeRFs using a fast, high-quality triplane-based model.",
+      "summary": "The paper adapts weight-space learning to localize 3D objects in real-world NeRFs using a fast, high-quality triplane-based Tri-MipRF model.",
       "link": "http://arxiv.org/abs/2612.49149v1",
       "published": "2026-12-30T18:58:13Z",
       "authors": [
@@ -81,7 +81,7 @@
         "cs.CV",
         "cs.LG"
       ],
-      "whyItMatters": "It enables efficient, accurate object detection directly from NeRF weights, useful for AR/VR and robotics."
+      "whyItMatters": "It enables quick, accurate 3D bounding box predictions directly from NeRF weights, useful for AR/VR and robotics."
     },
     {
       "title": "Steering and certified editing with nearest prototypes",
@@ -98,7 +98,7 @@
     },
     {
       "title": "Loocas: a skillful small looped neural network for global weather forecasting",
-      "summary": "Loocas introduces a compact neural network that reuses a single small looped module across forecast steps, reducing parameters while maintaining global weather prediction skill.",
+      "summary": "Loocas introduces a compact neural network that reuses a small looped architecture across forecast steps, reducing parameters while maintaining skillful global weather predictions.",
       "link": "http://arxiv.org/abs/2612.49145v1",
       "published": "2026-12-30T18:57:17Z",
       "authors": [
@@ -109,7 +109,7 @@
         "physics.ao-ph",
         "cs.LG"
       ],
-      "whyItMatters": "Tech-savvy readers care because it offers efficient, scalable weather models with fewer parameters, lowering compute costs."
+      "whyItMatters": "Tech-savvy readers care because it offers efficient, parameter‑light models for faster, more accessible climate forecasting."
     },
     {
       "title": "Evaluating Compression Techniques for 3D Gaussian Splatting-based Immersive Scene Streaming over 5G/B5G Networks",
@@ -131,7 +131,7 @@
     },
     {
       "title": "FocusBranch 2: Fast Few-Pixel Robustness Verification on GPUs",
-      "summary": "FocusBranch 2 uses GPU-accelerated branch-and-bound to efficiently verify image classifiers against few-pixel adversarial attacks.",
+      "summary": "FocusBranch uses branch-and-bound on GPUs to efficiently verify image classifiers against few-pixel adversarial changes, outperforming prior tools.",
       "link": "http://arxiv.org/abs/2612.49125v1",
       "published": "2026-12-30T18:52:48Z",
       "authors": [
@@ -144,7 +144,7 @@
         "cs.LO",
         "cs.SE"
       ],
-      "whyItMatters": "It speeds up robustness checks, helping developers ensure models resist subtle pixel changes."
+      "whyItMatters": "It speeds up robustness checks, crucial for deploying reliable AI in safety-critical applications."
     },
     {
       "title": "Optimizing Differentially Private Inference for Heterogeneous Data Partitions",
@@ -166,7 +166,7 @@
     },
     {
       "title": "An Optimal Memory Lower Bound for Learning Parity with Noise",
-      "summary": "The paper establishes a memory lower bound for learning parity with noise, showing learners need Ω(n^2) bits of memory or exponentially many equations.",
+      "summary": "The article establishes a memory lower bound for learning parity with noise, showing learners need Ω(n^2) bits of memory or exponentially many equations.",
       "link": "http://arxiv.org/abs/2612.49123v1",
       "published": "2026-12-30T18:52:30Z",
       "authors": [
@@ -178,7 +178,7 @@
         "cs.CR",
         "cs.LG"
       ],
-      "whyItMatters": "It informs limits of efficient learning algorithms in noisy settings, guiding design of memory‑constrained AI systems."
+      "whyItMatters": "It highlights fundamental limits for efficient noisy parity learning, crucial for cryptography and learning theory."
     },
     {
       "title": "GraphSim: A Library for GNN-based Rigid-Body Physics Prediction",
@@ -209,7 +209,7 @@
         "cs.RO",
         "cs.LG"
       ],
-      "whyItMatters": "It cuts training time and removes the need for complex simulators, speeding up humanoid motion research."
+      "whyItMatters": "It cuts development time and hardware needs, enabling faster, more accessible humanoid motion learning."
     },
     {
       "title": "Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models",
