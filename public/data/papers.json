@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T12:44:30.388Z",
+  "updated": "2026-12-31T17:19:50.726Z",
   "count": 20,
   "items": [
     {
@@ -69,7 +69,7 @@
     },
     {
       "title": "Weight-Space 3D Object Localization on Real-World NeRFs",
-      "summary": "The paper extends weight-space learning to localize 3D objects in real-world NeRFs using a fast, high-quality triplane-based model.",
+      "summary": "The paper extends weight-space learning to localize 3D objects in real-world NeRFs using a fast, high-quality triplane-based Tri-MipRF model.",
       "link": "http://arxiv.org/abs/2612.49149v1",
       "published": "2026-12-30T18:58:13Z",
       "authors": [
@@ -98,7 +98,7 @@
     },
     {
       "title": "Loocas: a skillful small looped neural network for global weather forecasting",
-      "summary": "Loocas introduces a compact neural network that reuses a small looped architecture for weather forecasting, reducing parameters while maintaining skillful predictions.",
+      "summary": "Loocas introduces a compact neural network that reuses a small looped architecture for each forecast step, reducing parameters while maintaining global weather prediction skill.",
       "link": "http://arxiv.org/abs/2612.49145v1",
       "published": "2026-12-30T18:57:17Z",
       "authors": [
@@ -109,7 +109,7 @@
         "physics.ao-ph",
         "cs.LG"
       ],
-      "whyItMatters": "Tech-savvy readers value Loocas for its efficient, low‑parameter design that could speed up and lower costs of global weather models."
+      "whyItMatters": "Tech-savvy readers care because it offers efficient, high-accuracy weather forecasting with far fewer parameters, cutting compute costs."
     },
     {
       "title": "Evaluating Compression Techniques for 3D Gaussian Splatting-based Immersive Scene Streaming over 5G/B5G Networks",
@@ -131,7 +131,7 @@
     },
     {
       "title": "FocusBranch 2: Fast Few-Pixel Robustness Verification on GPUs",
-      "summary": "FocusBranch 2 uses branch‑and‑bound on GPUs to verify image classifiers against few‑pixel adversarial changes, outperforming prior tools.",
+      "summary": "FocusBranch 2 uses GPU-accelerated branch-and-bound to verify image classifiers against few-pixel adversarial attacks, outperforming prior tools.",
       "link": "http://arxiv.org/abs/2612.49125v1",
       "published": "2026-12-30T18:52:48Z",
       "authors": [
@@ -144,7 +144,7 @@
         "cs.LO",
         "cs.SE"
       ],
-      "whyItMatters": "It speeds up robustness checks, helping developers trust AI models in safety‑critical applications."
+      "whyItMatters": "It enables faster, scalable robustness checks for AI models, critical for safety-sensitive deployments."
     },
     {
       "title": "Optimizing Differentially Private Inference for Heterogeneous Data Partitions",
@@ -166,7 +166,7 @@
     },
     {
       "title": "An Optimal Memory Lower Bound for Learning Parity with Noise",
-      "summary": "The article establishes a memory lower bound for learning parity with noise, showing learners need Ω(n²) bits of memory or an exponential number of equations.",
+      "summary": "The article proves a memory lower bound for learning parity with noise, showing learners need Ω(n^2) bits of memory or exponential equations.",
       "link": "http://arxiv.org/abs/2612.49123v1",
       "published": "2026-12-30T18:52:30Z",
       "authors": [
@@ -178,7 +178,7 @@
         "cs.CR",
         "cs.LG"
       ],
-      "whyItMatters": "It informs limits of efficient algorithms for noisy parity, crucial for cryptography and learning theory."
+      "whyItMatters": "It informs limits of efficient noisy parity learning, crucial for cryptography and learning theory."
     },
     {
       "title": "GraphSim: A Library for GNN-based Rigid-Body Physics Prediction",
@@ -197,7 +197,7 @@
     },
     {
       "title": "QMimic: Simple and Fast Humanoid Motion Tracking with Model-Free Off-Policy Reinforcement Learning",
-      "summary": "QMimic trains a single policy to track 100,000 humanoid motions in minutes on one GPU using model-free off-policy RL.",
+      "summary": "QMimic trains a single policy to track 100,000+ humanoid motions in minutes on one GPU using model-free off-policy RL.",
       "link": "http://arxiv.org/abs/2612.49114v1",
       "published": "2026-12-30T18:50:47Z",
       "authors": [
@@ -209,7 +209,7 @@
         "cs.RO",
         "cs.LG"
       ],
-      "whyItMatters": "It cuts training time and removes the need for complex simulators, speeding up humanoid motion research."
+      "whyItMatters": "It speeds up motion learning, reducing reliance on costly simulators for robotics and animation."
     },
     {
       "title": "Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models",
