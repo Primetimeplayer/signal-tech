@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T13:13:19.619Z",
+  "updated": "2027-01-01T17:35:01.795Z",
   "count": 20,
   "items": [
     {
@@ -24,7 +24,7 @@
     },
     {
       "title": "High-dimensional Bayesian Inversion with Black-box Simulators",
-      "summary": "The article discusses using efficient black-box simulation models in hydrology for Bayesian inversion, highlighting their lack of derivative information that hinders advanced MCMC methods.",
+      "summary": "The article discusses using efficient black-box simulation models in hydrology for Bayesian inversion, highlighting their lack of derivative support for advanced MCMC methods.",
       "link": "http://arxiv.org/abs/2612.51164v1",
       "published": "2026-12-31T18:53:58Z",
       "authors": [
@@ -39,7 +39,7 @@
         "cs.CE",
         "cs.LG"
       ],
-      "whyItMatters": "Tech-savvy readers care because it reveals a key limitation in applying state‑of‑the‑art Bayesian inference to complex subsurface models."
+      "whyItMatters": "Tech-savvy readers need this to understand limitations of black-box models in high-dimensional Bayesian inference and explore alternative approaches."
     },
     {
       "title": "Supervised extrapolation of quantum many-body eigenstates with neural networks",
@@ -60,7 +60,7 @@
     },
     {
       "title": "Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning",
-      "summary": "Sapience combines a transformer reader with a persistent, versioned store to handle long-context reasoning and continual learning.",
+      "summary": "Sapience combines a transformer reader with a persistent versioned store to enable long-context reasoning and continual learning, addressing limits of single-substrate models.",
       "link": "http://arxiv.org/abs/2612.51130v1",
       "published": "2026-12-31T18:45:25Z",
       "authors": [
@@ -70,7 +70,7 @@
         "cs.LG",
         "cs.AI"
       ],
-      "whyItMatters": "It offers a more brain‑like architecture, improving memory and adaptability for AI systems."
+      "whyItMatters": "It offers a scalable way to integrate fast recall and slow generalization, appealing for advanced AI research and applications."
     },
     {
       "title": "LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models",
@@ -90,7 +90,7 @@
     },
     {
       "title": "Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning",
-      "summary": "The paper examines how multimodal LLMs track state changes, showing that accuracy alone misses differences in answer likelihood across update orders and proposes final-state sufficiency as a new benchmark.",
+      "summary": "The paper examines how multimodal LLMs track state changes, showing they can answer correctly under different update orders, and proposes final-state sufficiency.",
       "link": "http://arxiv.org/abs/2612.51117v1",
       "published": "2026-12-31T18:41:19Z",
       "authors": [
@@ -105,7 +105,7 @@
         "cs.AI",
         "cs.LG"
       ],
-      "whyItMatters": "It highlights limitations of current evaluation metrics, guiding researchers to design better tests for state tracking in AI systems."
+      "whyItMatters": "Tech readers should know that order‑sensitive reasoning can mislead accuracy metrics, impacting model reliability."
     },
     {
       "title": "Modeling Longitudinal Patient States with an EHR World Model",
@@ -130,7 +130,7 @@
     },
     {
       "title": "Sign-Symmetric Perturbation Credit for RLVR: Reward-Free Neutrality and Conflict Reasoning Without CoT Grading",
-      "summary": "The paper introduces a sign-symmetric perturbation credit method for RLVR, improving reward-free reasoning and addressing issues with uniform credit and CoT grading.",
+      "summary": "The paper introduces a sign-symmetric perturbation credit method for RLVR, addressing reward-free neutrality and conflict reasoning while avoiding CoT grading pitfalls.",
       "link": "http://arxiv.org/abs/2612.51113v1",
       "published": "2026-12-31T18:39:34Z",
       "authors": [
@@ -147,7 +147,7 @@
         "cs.AI",
         "cs.CL"
       ],
-      "whyItMatters": "It enhances AI reasoning reliability, crucial for developers building trustworthy, reward-free models."
+      "whyItMatters": "It offers a more reliable reward-free RL approach, improving AI reasoning accuracy and transparency for tech developers."
     },
     {
       "title": "Forgetting Is the Easy Part: What Continual Learning Actually Requires, from Corrections to Shared Memory",
@@ -164,7 +164,7 @@
     },
     {
       "title": "Scaffolding Compression, Not Latent Composition: Controlled GRPO Token Squeezing on a Variable-Loop Transformer",
-      "summary": "The article examines how variable-loop transformers use vertical compute to shift reasoning into hidden loops, testing this with controlled GRPO reinforcement learning.",
+      "summary": "The article explores how variable-loop transformers use vertical compute to shift reasoning into hidden loops via controlled GRPO reinforcement learning.",
       "link": "http://arxiv.org/abs/2612.51096v1",
       "published": "2026-12-31T18:32:32Z",
       "authors": [
@@ -174,7 +174,7 @@
         "cs.CL",
         "cs.LG"
       ],
-      "whyItMatters": "It shows a new way to optimize transformer inference, potentially improving efficiency for complex reasoning tasks."
+      "whyItMatters": "Tech readers care because it offers a new way to optimize transformer inference and reasoning efficiency."
     },
     {
       "title": "Generalization Under Imperfect Geometry: An Empirical Study of LLM-Based Robot Coding Agents",
@@ -196,7 +196,7 @@
     },
     {
       "title": "Same Procedure, Different Rules: Continuous Error-Driven Adaptation Across Contexts",
-      "summary": "The paper introduces the Scoped Error Repair Graph, a correction layer that adapts agents across different organizational contexts without retraining model weights.",
+      "summary": "The paper presents the Scoped Error Repair Graph, a correction layer that lets agents adapt to different organizational rules without retraining their models.",
       "link": "http://arxiv.org/abs/2612.51092v1",
       "published": "2026-12-31T18:31:18Z",
       "authors": [
@@ -207,7 +207,7 @@
       "categories": [
         "cs.AI"
       ],
-      "whyItMatters": "It enables safer, context‑specific policy adjustments for AI agents in multi‑org deployments."
+      "whyItMatters": "It enables safer, faster deployment of AI across varied contexts by localizing policy exceptions."
     },
     {
       "title": "Understanding the Principles and Techniques of Efficient LLM Inference",
