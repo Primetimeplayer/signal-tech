@@ -1,337 +1,325 @@
 {
-  "updated": "2026-12-31T23:43:00.048Z",
+  "updated": "2027-01-01T03:15:49.255Z",
   "count": 20,
   "items": [
     {
-      "title": "AnthroVLA: Towards Human-Like Whole-Body Intelligence",
-      "summary": "Humanoid loco-manipulation systems have steadily improved in task success, yet on real robots their motion often remains jerky, pauses between action chunks, and deviates from the planned trajectory during locomotion. Humans, in contrast, show whole-body intelligence (WBI): spatially, they coordinate the whole body to accomplish a task, and temporally, they move smoothly and continuously. We…",
-      "link": "http://arxiv.org/abs/2612.49157v1",
-      "published": "2026-12-30T18:59:49Z",
+      "title": "RoGE: Benchmarking Robot Adaptation in a Changing World",
+      "summary": "A longstanding goal of robotics is to develop intelligent systems that operate autonomously in a complex and ever-changing world. As a task unfolds, users may revise their instructions, rendering previously completed work unnecessary, while changes in the physical environment may help or hinder progress. We argue that a hallmark of robotic intelligence is the ability to interpret these changes…",
+      "link": "http://arxiv.org/abs/2612.49708v1",
+      "published": "2026-12-31T03:48:38Z",
       "authors": [
-        "Xuchuan Chen",
-        "Zekun Qi",
-        "Yintianrun Zhang",
-        "Ruixi Yu",
-        "Dairu Liu",
-        "Luyang Niu",
-        "Yuxuan Wan",
-        "Weiheng Liu",
-        "Zekai Li",
-        "Chenghuai Lin",
-        "Yingsheng Zhang",
-        "Zhuo Cao",
-        "He Wang",
-        "Li Yi"
+        "Xuanya Zhu",
+        "Feifan Song",
+        "Wenqing Wang",
+        "Haosen Yang",
+        "Da Li",
+        "Xiatian Zhu"
       ],
       "categories": [
         "cs.RO",
-        "cs.AI",
-        "cs.CV"
+        "cs.LG"
       ]
     },
     {
-      "title": "In-context calibration enables universal motor decoding across individuals, tasks and species",
-      "summary": "PANEA is a motor decoder that generalizes across brains, tasks, and species using in-context calibration.",
-      "link": "http://arxiv.org/abs/2612.49156v1",
-      "published": "2026-12-30T18:59:37Z",
+      "title": "Two Histograms Can Match a Full Adaptive Log",
+      "summary": "The article shows that two histograms can replicate the accuracy of a fully ordered log for tree path queries, enabling efficient adaptive analysis.",
+      "link": "http://arxiv.org/abs/2612.49703v1",
+      "published": "2026-12-31T03:42:53Z",
       "authors": [
-        "Mu Nan",
-        "Changmin Chen",
-        "Chenghan Xie",
-        "Yujie Sun",
-        "Yiheng Zhang",
-        "Chunfeng Song",
-        "Michael Häusser",
-        "Zhiguo Zhang",
-        "He Cui",
-        "Andrew F. Luo"
+        "Jianghong Zhou",
+        "Hao Rong",
+        "Chen Lin"
       ],
       "categories": [
-        "q-bio.NC",
         "cs.LG"
       ],
-      "whyItMatters": "It reduces the need for costly fine‑tuning in brain‑computer interfaces."
+      "whyItMatters": "It offers a simpler, faster way to handle adaptive queries without sacrificing accuracy."
     },
     {
-      "title": "Threat Protection Configuration for AI-Assisted Programming",
-      "summary": "AI coding assistants reduce programming effort, but over-reliance on them can bypass the attention, understanding, and judgment that programmers would otherwise exercise when writing code themselves. A programmer prompting an AI may reasonably want to finish the task at hand with little effort, even when longer-term goals, such as learning and software quality, call for more. Other stakeholders…",
-      "link": "http://arxiv.org/abs/2612.49152v1",
-      "published": "2026-12-30T18:58:26Z",
+      "title": "When Membership Queries Match the Cost of Coding",
+      "summary": "A prefix code identifies a target of prior probability p_x with at most lceillog_2(1/p_x)rceil binary questions. A learner asking for labels can spend arbitrarily many queries even when p_x=0.99. We prove that a bounded star number is necessary and sufficient to close this gap to an additive constant on every finite pool. The star number t counts how many labels one target can force us to check…",
+      "link": "http://arxiv.org/abs/2612.49698v1",
+      "published": "2026-12-31T03:40:41Z",
       "authors": [
-        "Chao Zhang",
-        "Abe Davis"
+        "Jianghong Zhou",
+        "Hao Rong",
+        "Chen Lin"
       ],
       "categories": [
-        "cs.HC",
-        "cs.AI",
-        "cs.SE"
-      ]
-    },
-    {
-      "title": "Weight-Space 3D Object Localization on Real-World NeRFs",
-      "summary": "The paper adapts weight-space learning to localize 3D objects in real-world NeRFs using a fast, high-quality triplane-based Tri-MipRF model.",
-      "link": "http://arxiv.org/abs/2612.49149v1",
-      "published": "2026-12-30T18:58:13Z",
-      "authors": [
-        "Azeez Abdikarim",
-        "Simon Matern",
-        "Olaf Hellwich"
-      ],
-      "categories": [
-        "cs.CV",
         "cs.LG"
-      ],
-      "whyItMatters": "It enables quick, accurate 3D bounding box predictions directly from NeRF weights, useful for AR/VR and robotics."
-    },
-    {
-      "title": "Steering and certified editing with nearest prototypes",
-      "summary": "Editing a fact in a language model, or steering its hidden states, can disturb answers that should stay the same. We limit this with a few stored points in the model's representation space, called prototypes. To edit a fact, we store points for its subject and a vector that brings out the new answer. A vector is added only where a text's representation comes close to a stored point, and it is the…",
-      "link": "http://arxiv.org/abs/2612.49148v1",
-      "published": "2026-12-30T18:58:07Z",
-      "authors": [
-        "Akshay Balsubramani"
-      ],
-      "categories": [
-        "cs.LG",
-        "cs.CL"
       ]
     },
     {
-      "title": "Loocas: a skillful small looped neural network for global weather forecasting",
-      "summary": "Loocas introduces a compact neural network that reuses a small looped architecture across forecast steps, reducing parameters while maintaining skillful global weather predictions.",
-      "link": "http://arxiv.org/abs/2612.49145v1",
-      "published": "2026-12-30T18:57:17Z",
+      "title": "Effective climate simulations underpin AI-based ENSO prediction",
+      "summary": "AI climate models use large simulation archives to predict ENSO, but archive size alone doesn't guarantee better real-world forecasts.",
+      "link": "http://arxiv.org/abs/2612.49687v1",
+      "published": "2026-12-31T03:31:07Z",
       "authors": [
-        "Zhanxiang Hua",
-        "Chengqian Ma"
+        "Jianan Wei",
+        "Yipeng Chen",
+        "Chenxi Yu",
+        "Wen Xu",
+        "Yi Yang",
+        "Xianyao Chen",
+        "Wenguan Wang"
       ],
       "categories": [
         "physics.ao-ph",
         "cs.LG"
       ],
-      "whyItMatters": "Tech-savvy readers care because it offers efficient, parameter‑light models for faster, more accessible climate forecasting."
+      "whyItMatters": "Understanding data limits helps improve AI-driven climate predictions for tech-savvy readers."
     },
     {
-      "title": "Evaluating Compression Techniques for 3D Gaussian Splatting-based Immersive Scene Streaming over 5G/B5G Networks",
-      "summary": "Immersive 3D scene streaming over fifth-generation and beyond (5G/B5G) networks is expected to support demanding applications such as extended reality, holographic communication,and interactive volumetric visualization.Gaussian-based scene representations, including 3D Gaussian Splatting and its dynamic extensions, provide high visual quality and real-time rendering capabilities, but their…",
-      "link": "http://arxiv.org/abs/2612.49141v1",
-      "published": "2026-12-30T18:57:00Z",
+      "title": "Matched-Yield Comparisons of Small Language Models and Copy Scripts for Checkable Telemetry Anomaly Explanations",
+      "summary": "Can a script that copies a detector's evidence table into cited claims describe a spacecraft telemetry anomaly as well as a language model? On a rebuilt 300-event test split, we compare prompted and fine-tuned Qwen2.5 3B and 7B models with plain and filtered copy scripts. At full output under the oracle and robust z detectors, the prompted models and the fine-tuned 3B model trail the plain…",
+      "link": "http://arxiv.org/abs/2612.49682v1",
+      "published": "2026-12-31T03:25:43Z",
       "authors": [
-        "Jhojan Asdrubal Orozco Mompotes",
-        "Andres Felipe Muñoz Prado",
-        "Daniela Andrea Diaz Medina",
-        "Carlos Hernan Tobar Arteaga"
+        "Jorge Ramón Fonseca Cacho"
       ],
       "categories": [
-        "cs.AI",
-        "cs.CV",
-        "cs.NI",
-        "eess.IV"
+        "cs.CL",
+        "cs.LG"
       ]
     },
     {
-      "title": "FocusBranch 2: Fast Few-Pixel Robustness Verification on GPUs",
-      "summary": "FocusBranch uses branch-and-bound on GPUs to efficiently verify image classifiers against few-pixel adversarial changes, outperforming prior tools.",
-      "link": "http://arxiv.org/abs/2612.49125v1",
-      "published": "2026-12-30T18:52:48Z",
+      "title": "Overthinking Contagion Collapse: Finite-Budget Thinking-Mode Distillation Failure and Zero-Teacher RL Recovery",
+      "summary": "The article examines how on‑policy distillation from large reasoning teachers can fail, causing overthinking contagion collapse and performance drops in small language models.",
+      "link": "http://arxiv.org/abs/2612.49677v1",
+      "published": "2026-12-31T03:22:46Z",
       "authors": [
-        "Renwei Deng",
-        "Yang He",
-        "Linyi Li"
+        "Yuanshuo Wang",
+        "Xiaolei Hou"
       ],
       "categories": [
+        "cs.CL"
+      ],
+      "whyItMatters": "Tech readers should know distillation limits to avoid unexpected accuracy losses in compact AI systems."
+    },
+    {
+      "title": "SMART: Verifiable LLM-Agent Calculations for Interacting Electrons in Low-Dimensional Materials",
+      "summary": "Systematic studies of competing electronic phases often require adapting and validating numerical implementations across a diverse range of many-body Hamiltonians. Large language model agents offer a promising route to automating these tasks, but even a calculation that runs to completion and converges may solve the wrong physical problem. We introduce SMART, a framework in which coding agents…",
+      "link": "http://arxiv.org/abs/2612.49673v1",
+      "published": "2026-12-31T03:20:12Z",
+      "authors": [
+        "Wangqian Miao",
+        "Mu-Yang Chen",
+        "Kaifa Luo",
+        "Yiyang Jiang",
+        "Hyeonhu Bae",
+        "Yufei Zhao",
+        "Chao-Xing Liu",
+        "Binghai Yan"
+      ],
+      "categories": [
+        "cond-mat.str-el",
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "Models Need Degrees: Teaching a Small Medical Language Model a Job's Skills Before the Job",
+      "summary": "The study tests if pre‑training a small medical language model on job‑specific skills improves its ability to interpret clinical trial summaries and compare treatments.",
+      "link": "http://arxiv.org/abs/2612.49664v1",
+      "published": "2026-12-31T03:14:00Z",
+      "authors": [
+        "Ali Rahbar",
+        "Shahdad Kompani"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "whyItMatters": "It shows how targeted skill teaching can boost AI performance in specialized medical tasks."
+    },
+    {
+      "title": "A Coupled-Graph Theory of Foundation-Model Post-Training: Composition, Self-Training, and Inference",
+      "summary": "The order of two fine-tuning stages can change a model's predictions. When a model generates its own training data, each update also changes the distribution that drives the next one. We represent these dependencies in a graph whose interventions read and write four components of a deployed system: parameters, data, activation interventions, and inference configuration. We use this representation…",
+      "link": "http://arxiv.org/abs/2612.49660v1",
+      "published": "2026-12-31T03:10:54Z",
+      "authors": [
+        "Tahir Qasim Syed",
+        "Behraj Khan"
+      ],
+      "categories": [
+        "stat.ML",
+        "cs.LG"
+      ]
+    },
+    {
+      "title": "On the Meaning of Uncertainty in Machine-Learning-Based Full-Waveform Inversion",
+      "summary": "The paper examines how machine learning methods quantify uncertainty in full-waveform inversion for subsurface energy and environmental decisions.",
+      "link": "http://arxiv.org/abs/2612.49659v1",
+      "published": "2026-12-31T03:10:47Z",
+      "authors": [
+        "Sihong Wu",
+        "Mauricio Araya-Polo",
+        "Laurent Demanet",
+        "Aimé Fournier"
+      ],
+      "categories": [
+        "physics.geo-ph",
+        "cs.LG"
+      ],
+      "whyItMatters": "Understanding ML uncertainty in FWI helps improve reliability of subsurface modeling for tech-savvy geophysicists."
+    },
+    {
+      "title": "Progress-Aware Action Generation and Selection for Web Agents",
+      "summary": "Despite recent advances in large language models, state-of-the-art web agents still suffer from high failure rates and lag behind human performance in diverse web environments. We attribute this limitation to greedy reasoning without explicit awareness of task progress, i.e., which essential steps have been completed and which remain. This often leads agents to skip key steps or produce…",
+      "link": "http://arxiv.org/abs/2612.49652v1",
+      "published": "2026-12-31T03:03:02Z",
+      "authors": [
+        "Joonhyun Jeong",
+        "Gilhyun Nam",
+        "Yeonsung Jung",
+        "Eunho Yang"
+      ],
+      "categories": [
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "How Much of the Teacher Survives? Student Capacity and Transfer Data in Distilling Anti-Spoofing Capability from XLS-R",
+      "summary": "The article explores distilling anti-spoofing knowledge from a large XLS‑R model into smaller models via task‑agnostic representation transfer.",
+      "link": "http://arxiv.org/abs/2612.49651v1",
+      "published": "2026-12-31T03:02:44Z",
+      "authors": [
+        "Jaskirat Sudan",
+        "Surya Subramani",
+        "Hafiz Malik"
+      ],
+      "categories": [
+        "eess.AS",
         "cs.LG",
-        "cs.LO",
-        "cs.SE"
+        "cs.SD"
       ],
-      "whyItMatters": "It speeds up robustness checks, crucial for deploying reliable AI in safety-critical applications."
+      "whyItMatters": "Tech readers care because it could enable efficient deepfake detection on edge devices."
     },
     {
-      "title": "Optimizing Differentially Private Inference for Heterogeneous Data Partitions",
-      "summary": "We study hypothesis testing and mean estimation from N observations partitioned across m centers that cannot pool records. Center i privatizes a statistic of its n_i observations under ε_i-differential privacy. For Gaussian mean testing, each center sums bounded transformations of individual observations and adds Laplace noise calibrated to the transformation's range. As the number of independent…",
-      "link": "http://arxiv.org/abs/2612.49124v1",
-      "published": "2026-12-30T18:52:35Z",
+      "title": "The Geometry of Tail Coverage in Multi-Step Forecasting",
+      "summary": "A prediction region can meet its overall coverage target yet miss every trajectory with a large forecast error. On Argoverse, only 0.56% of test trajectories cross the large-error boundary, but our shared-shape baseline (TAG-Fixed) allocates over 99.99% of its prediction volume beyond that boundary. Tail-Aware Geometry (TAG) learns the directions in which large errors concentrate and fits a…",
+      "link": "http://arxiv.org/abs/2612.49647v1",
+      "published": "2026-12-31T02:57:48Z",
       "authors": [
-        "M. Amin Rahimian",
-        "Marios Papachristou",
-        "Yuxin Liu"
+        "Yanlin Liu",
+        "Zhicheng Li"
       ],
       "categories": [
-        "math.ST",
-        "cs.AI",
-        "cs.SI",
-        "stat.ME",
-        "stat.ML"
-      ]
-    },
-    {
-      "title": "An Optimal Memory Lower Bound for Learning Parity with Noise",
-      "summary": "The article establishes a memory lower bound for learning parity with noise, showing learners need Ω(n^2) bits of memory or exponentially many equations.",
-      "link": "http://arxiv.org/abs/2612.49123v1",
-      "published": "2026-12-30T18:52:30Z",
-      "authors": [
-        "Alexander A. Sherstov",
-        "Andrey A. Storozhenko"
-      ],
-      "categories": [
-        "cs.CC",
-        "cs.CR",
-        "cs.LG"
-      ],
-      "whyItMatters": "It highlights fundamental limits for efficient noisy parity learning, crucial for cryptography and learning theory."
-    },
-    {
-      "title": "GraphSim: A Library for GNN-based Rigid-Body Physics Prediction",
-      "summary": "Graph neural network (GNN) simulators predict the motion of rigid objects in contact by encoding a scene as a graph of interacting mesh or object nodes and processing it with message passing. This encode-process-decode pipeline is shared by several published methods, but only as separate codebases, if publicly available at all, which makes them hard to compare and benchmark. We present GraphSim…",
-      "link": "http://arxiv.org/abs/2612.49119v1",
-      "published": "2026-12-30T18:51:43Z",
-      "authors": [
-        "Zongyao Yi",
-        "Joachim Hertzberg",
-        "Martin Atzmueller"
-      ],
-      "categories": [
-        "cs.RO",
         "cs.LG"
       ]
     },
     {
-      "title": "QMimic: Simple and Fast Humanoid Motion Tracking with Model-Free Off-Policy Reinforcement Learning",
-      "summary": "QMimic trains a single policy to track 100,000+ humanoid motions in minutes on one GPU using model-free off-policy RL.",
-      "link": "http://arxiv.org/abs/2612.49114v1",
-      "published": "2026-12-30T18:50:47Z",
+      "title": "Values Drift, Stories Converge: Value Reconstruction and Convergence in Recursive LLM Story Adaptation",
+      "summary": "Can large language models faithfully transmit the values embedded in traditional stories when adapting them repeatedly for different audiences? We address this question by proposing Multi-round, Audience-conditioned Recursive Story Adaptation (MARS), which combines three cultural relationships with five audience needs to define 15 contexts. We conduct six rounds of adaptation on 100 traditional…",
+      "link": "http://arxiv.org/abs/2612.49645v1",
+      "published": "2026-12-31T02:56:44Z",
       "authors": [
-        "Thomas Bi",
-        "Carmelo Sferrazza",
-        "Raffaello D'Andrea"
+        "Zhiyu Zhu",
+        "Yani An",
+        "Pengyuan Liu"
       ],
       "categories": [
-        "cs.RO",
-        "cs.LG"
-      ],
-      "whyItMatters": "It cuts development time and hardware needs, enabling faster, more accessible humanoid motion learning."
-    },
-    {
-      "title": "Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models",
-      "summary": "Looped language models scale test-time computation by repeatedly applying a block of transformer layers. Despite weight sharing across loops, we find that a model can recall seemingly forgotten facts by running for fewer or more loops. On TOFU, negative preference optimization (NPO) induces forgetting at whichever loop we supervise in Ouro-2.6B, but not at all four loops. Even when we inject and…",
-      "link": "http://arxiv.org/abs/2612.49111v1",
-      "published": "2026-12-30T18:50:05Z",
-      "authors": [
-        "Tongyao Zhu",
-        "Wai Hong Teh",
-        "Timothy Baldwin",
-        "Min-Yen Kan"
-      ],
-      "categories": [
-        "cs.LG",
         "cs.CL"
       ]
     },
     {
-      "title": "Learning When to Forget at Long Contexts",
-      "summary": "Decay-based position encodings such as ALiBi and FoX favor nearby tokens by down-weighting distant ones. This recency bias aids language modeling and extrapolation beyond the training length, where rotation-based encodings such as RoPE fail. However, this bias also makes the model forget distant information, hurting recall at long contexts. At the other extreme, removing the position encoding…",
-      "link": "http://arxiv.org/abs/2612.49109v1",
-      "published": "2026-12-30T18:49:49Z",
+      "title": "When Identity-Discriminative Features Hurt Vehicle Retrieval:Subspace Calibration Without Target Labels",
+      "summary": "A feature that helps distinguish vehicles in isolation can push a look-alike ahead of the correct match when combined with other features. At a new camera site, operators often lack the vehicle identity labels needed to diagnose such ranking errors. Concatenating multiple branch outputs increases storage, while principal component analysis (PCA) measures overall variation without distinguishing…",
+      "link": "http://arxiv.org/abs/2612.49642v1",
+      "published": "2026-12-31T02:54:33Z",
       "authors": [
-        "Jatin Prakash",
-        "Aviv Bick",
-        "Luke McDermott",
-        "Rajesh Ranganath",
-        "Albert Gu",
-        "Nimit Sohoni"
+        "Yu Wang",
+        "Hongyu Yang"
       ],
       "categories": [
+        "cs.CV",
         "cs.LG"
       ]
     },
     {
-      "title": "When a Load-Balancing Loss Rewards Dead Experts: Sharp Global Geometry of Switch Routing",
-      "summary": "Top-1 mixture-of-experts routers are commonly regularized by the Switch auxiliary loss L_rm sw=Nsum_i f_iP_i, which couples hard expert frequencies f with mean soft routing probabilities P. It is widely believed that the loss attains its minimum value of 1 under uniform routing. We show that this claim is false. We prove the sharp infimum inf L_rm…",
-      "link": "http://arxiv.org/abs/2612.49105v1",
-      "published": "2026-12-30T18:47:31Z",
+      "title": "The System--Specification Alignment Problem: Forming, Assessing, and Warranting Competence in Artificial Agents",
+      "summary": "An artificial agent acquires competence through the entire system that forms it, and the evidence for that competence depends on the same system. We introduce the System--Specification Alignment Problem (SSAP) as a constructive design problem: given an intended competence and the conditions under which it must hold, design and iteratively revise the entire system---from environment and learning…",
+      "link": "http://arxiv.org/abs/2612.49639v1",
+      "published": "2026-12-31T02:53:00Z",
       "authors": [
-        "Kehan Liu",
-        "Zhaoyun Chen",
-        "Jingxi Wu",
-        "Xinqi Chen",
-        "Xianquan Yan"
+        "Kobe Knowles",
+        "Michael Witbrock",
+        "Gillian Dobbie"
       ],
       "categories": [
+        "cs.AI",
         "cs.LG"
       ]
     },
     {
-      "title": "Multiscale Label Manifolds for Label Distribution Learning",
-      "summary": "Label correlations are widely exploited in label distribution learning (LDL), yet the relationship between two labels can shift or even invert between broad sample groups and finer subgroups. Standard label manifolds fitted to raw label distributions cannot separate these patterns because larger between-group variations dominate within-group deviations. We propose Coarse-to-Fine Multiscale Label…",
-      "link": "http://arxiv.org/abs/2612.49103v1",
-      "published": "2026-12-30T18:47:21Z",
+      "title": "BPEByte: Reusing BPE Vocabulary Priors for Robust Patching in Hierarchical Byte-Level Language Models",
+      "summary": "Modern language models use Byte Pair Encoding (BPE) tokens as both input and prediction units, which makes their behavior depend on tokenizer-specific segmentation and causes sensitivity to prompt boundaries and character-level perturbations. Hierarchical byte-level models avoid this issue by operating on raw bytes while grouping them into patches for global processing. However, they typically…",
+      "link": "http://arxiv.org/abs/2612.49633v1",
+      "published": "2026-12-31T02:48:32Z",
       "authors": [
-        "Chuyi Dai",
-        "Suping Xu",
-        "Minglei Yuan",
-        "Ding Liu"
+        "Hyunwoong Bae",
+        "Jihwan Kwak",
+        "Taesup Moon"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ]
+    },
+    {
+      "title": "ReCast: Compressing Recurrent Checkpoints with Three Inputs",
+      "summary": "Hybrid language models must recover a recurrent matrix at each cached branch point. We introduce ReCast, a checkpoint codec that predicts this matrix from the three inputs already stored for the layer's short convolution. Learned measurements correct the forecast, with adaptive per-head scales and sparse protection for outliers. On 320 held-out requests with Qwen3.5-2B, ReCast-3 uses 40% less…",
+      "link": "http://arxiv.org/abs/2612.49620v1",
+      "published": "2026-12-31T02:39:38Z",
+      "authors": [
+        "Kezhuo Yang",
+        "Xiaobing Ma",
+        "Guangyou Wang",
+        "Junqi Yang"
+      ],
+      "categories": [
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "PanAgretti: A Panel-Scale Computing Substrate for Agentic AI Serving",
+      "summary": "Agentic large language model (LLM) serving requires growing capacity for model weights and persistent session state while maintaining low response latency. Meeting these demands requires both a larger integration footprint and efficient communication across it. We propose PanAgretti, a heterogeneous architecture that integrates compute and memory resources on a $600~mm × 600~mm$ glass panel, with…",
+      "link": "http://arxiv.org/abs/2612.49614v1",
+      "published": "2026-12-31T02:32:17Z",
+      "authors": [
+        "Tianqi Zhang",
+        "Jason Kong",
+        "Ryan Baum",
+        "Benjamin Scott",
+        "Yuyang Wang",
+        "Yue Pan",
+        "Junda Chen",
+        "Chien-Yi Yang",
+        "Mingu Kang",
+        "Alex Meng",
+        "Keren Bergman",
+        "Tajana Rosing"
+      ],
+      "categories": [
+        "cs.AR",
+        "cs.AI",
+        "cs.ET"
+      ]
+    },
+    {
+      "title": "Information-Constrained Memory Evolution for Self-Improving Language Agents",
+      "summary": "External memory helps language agents improve through experience without retraining their acting models, but seemingly useful lessons can harm decisions and repeated feedback can encourage overfitting. We aim to learn memory edits that improve task performance while controlling how much information the editor receives from reused feedback tasks. We propose Information-Constrained Memory Evolution…",
+      "link": "http://arxiv.org/abs/2612.49604v1",
+      "published": "2026-12-31T02:25:22Z",
+      "authors": [
+        "Yiyi Lu",
+        "Jiayi Qiu",
+        "Wanru Shao",
+        "Ruihan Zhu",
+        "Saisai Hu",
+        "Xander Zhang"
       ],
       "categories": [
         "cs.LG"
-      ]
-    },
-    {
-      "title": "Understanding Hidden-State Structure for Latent Communication in Multi-Agent LLMs",
-      "summary": "Latent communication methods for multi-agent LLMs often split hidden states into shared and private components, yet how agents' internal representations differ, how shared context reshapes them, and whether private-labeled features capture agent-specific information remain unclear. We study three same-model agents on GSM8K and MATH. After answering independently, each agent answers again after…",
-      "link": "http://arxiv.org/abs/2612.49102v1",
-      "published": "2026-12-30T18:47:00Z",
-      "authors": [
-        "Weibo Li",
-        "Xiyang Hu"
-      ],
-      "categories": [
-        "cs.AI",
-        "cs.CL",
-        "cs.MA"
-      ]
-    },
-    {
-      "title": "Cooked Data, Clean Report: Language Models Vouch for Fabricated Research Results",
-      "summary": "Language models are increasingly used to check scientific papers. When a model reports that it has checked a results table and found nothing wrong, how much is that worth? We test 14 current models on 240 fabricated and 120 genuine results tables. In each fabricated table we planted flaws of a known kind and kept everything else consistent. Models solve 70.8% of the items in which the numbers…",
-      "link": "http://arxiv.org/abs/2612.49090v1",
-      "published": "2026-12-30T18:43:50Z",
-      "authors": [
-        "Zhen Yang"
-      ],
-      "categories": [
-        "cs.CL",
-        "cs.DL"
-      ]
-    },
-    {
-      "title": "Generic Identification in Tree-Shaped Structural Causal Models: A Complete Graphical Criterion",
-      "summary": "In a linear structural causal model, every directed edge carries a direct causal effect, and confounding is modeled by correlated error terms (bidirected edges). An effect is generically identifiable if, for almost all parameter values, it can be recovered from the covariances of the observed variables. For models whose directed edges form a tree, recent randomized polynomial-time algorithms…",
-      "link": "http://arxiv.org/abs/2612.49087v1",
-      "published": "2026-12-30T18:43:21Z",
-      "authors": [
-        "Benito van der Zander"
-      ],
-      "categories": [
-        "cs.AI",
-        "cs.DS"
-      ]
-    },
-    {
-      "title": "Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation",
-      "summary": "Large language model (LLM) agents are increasingly deployed in open-ended environments where task objectives are under-specified and no task-specific evaluator is available. Reinforcement learning (RL) and inference-time search have driven major gains in verifiable domains such as math and coding, but these gains rely on a verification-generation (VG) gap: checking a solution is easier than…",
-      "link": "http://arxiv.org/abs/2612.49083v1",
-      "published": "2026-12-30T18:41:28Z",
-      "authors": [
-        "Anikait Singh",
-        "Chelsea Finn",
-        "Aviral Kumar",
-        "Rémi Munos"
-      ],
-      "categories": [
-        "cs.LG",
-        "cs.AI",
-        "cs.CL",
-        "cs.MA"
       ]
     }
   ]
