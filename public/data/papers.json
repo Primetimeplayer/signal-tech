@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T17:35:01.795Z",
+  "updated": "2027-01-01T21:01:07.380Z",
   "count": 20,
   "items": [
     {
@@ -39,7 +39,7 @@
         "cs.CE",
         "cs.LG"
       ],
-      "whyItMatters": "Tech-savvy readers need this to understand limitations of black-box models in high-dimensional Bayesian inference and explore alternative approaches."
+      "whyItMatters": "Tech-savvy readers care because it reveals a key limitation in applying state‑of‑the‑art Bayesian inference to realistic subsurface models."
     },
     {
       "title": "Supervised extrapolation of quantum many-body eigenstates with neural networks",
@@ -60,7 +60,7 @@
     },
     {
       "title": "Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning",
-      "summary": "Sapience combines a transformer reader with a persistent versioned store to enable long-context reasoning and continual learning, addressing limits of single-substrate models.",
+      "summary": "Sapience combines a transformer reader with a persistent, versioned store to enable long-context reasoning and continual learning, addressing limits of single-substrate models.",
       "link": "http://arxiv.org/abs/2612.51130v1",
       "published": "2026-12-31T18:45:25Z",
       "authors": [
@@ -70,7 +70,7 @@
         "cs.LG",
         "cs.AI"
       ],
-      "whyItMatters": "It offers a scalable way to integrate fast recall and slow generalization, appealing for advanced AI research and applications."
+      "whyItMatters": "Tech-savvy readers care because it promises scalable, lifelong AI that balances fast recall with deep generalization."
     },
     {
       "title": "LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models",
@@ -90,7 +90,7 @@
     },
     {
       "title": "Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning",
-      "summary": "The paper examines how multimodal LLMs track state changes, showing they can answer correctly under different update orders, and proposes final-state sufficiency.",
+      "summary": "The paper studies how multimodal LLMs track state changes and introduces a final-state sufficiency criterion for accurate state tracking.",
       "link": "http://arxiv.org/abs/2612.51117v1",
       "published": "2026-12-31T18:41:19Z",
       "authors": [
@@ -105,7 +105,7 @@
         "cs.AI",
         "cs.LG"
       ],
-      "whyItMatters": "Tech readers should know that order‑sensitive reasoning can mislead accuracy metrics, impacting model reliability."
+      "whyItMatters": "It reveals hidden inconsistencies in LLM reasoning, important for reliable AI systems."
     },
     {
       "title": "Modeling Longitudinal Patient States with an EHR World Model",
@@ -130,7 +130,7 @@
     },
     {
       "title": "Sign-Symmetric Perturbation Credit for RLVR: Reward-Free Neutrality and Conflict Reasoning Without CoT Grading",
-      "summary": "The paper introduces a sign-symmetric perturbation credit method for RLVR, addressing reward-free neutrality and conflict reasoning while avoiding CoT grading pitfalls.",
+      "summary": "The paper introduces a sign-symmetric perturbation credit method for outcome-supervised RLVR, addressing uniform credit issues and avoiding chain-of-thought grading pitfalls.",
       "link": "http://arxiv.org/abs/2612.51113v1",
       "published": "2026-12-31T18:39:34Z",
       "authors": [
@@ -147,7 +147,7 @@
         "cs.AI",
         "cs.CL"
       ],
-      "whyItMatters": "It offers a more reliable reward-free RL approach, improving AI reasoning accuracy and transparency for tech developers."
+      "whyItMatters": "It enhances reward-free reasoning accuracy and stability, crucial for reliable AI decision-making."
     },
     {
       "title": "Forgetting Is the Easy Part: What Continual Learning Actually Requires, from Corrections to Shared Memory",
@@ -164,7 +164,7 @@
     },
     {
       "title": "Scaffolding Compression, Not Latent Composition: Controlled GRPO Token Squeezing on a Variable-Loop Transformer",
-      "summary": "The article explores how variable-loop transformers use vertical compute to shift reasoning into hidden loops via controlled GRPO reinforcement learning.",
+      "summary": "The article examines how variable-loop transformers use vertical compute repetition and tests if RL encourages hidden-loop reasoning via controlled GRPO.",
       "link": "http://arxiv.org/abs/2612.51096v1",
       "published": "2026-12-31T18:32:32Z",
       "authors": [
@@ -174,7 +174,7 @@
         "cs.CL",
         "cs.LG"
       ],
-      "whyItMatters": "Tech readers care because it offers a new way to optimize transformer inference and reasoning efficiency."
+      "whyItMatters": "It explores efficient reasoning strategies that could reduce inference time for complex AI models."
     },
     {
       "title": "Generalization Under Imperfect Geometry: An Empirical Study of LLM-Based Robot Coding Agents",
@@ -196,7 +196,7 @@
     },
     {
       "title": "Same Procedure, Different Rules: Continuous Error-Driven Adaptation Across Contexts",
-      "summary": "The paper presents the Scoped Error Repair Graph, a correction layer that lets agents adapt to different organizational rules without retraining their models.",
+      "summary": "The article introduces the Scoped Error Repair Graph, a correction layer that adapts agents across different organizational contexts without changing model weights.",
       "link": "http://arxiv.org/abs/2612.51092v1",
       "published": "2026-12-31T18:31:18Z",
       "authors": [
@@ -207,7 +207,7 @@
       "categories": [
         "cs.AI"
       ],
-      "whyItMatters": "It enables safer, faster deployment of AI across varied contexts by localizing policy exceptions."
+      "whyItMatters": "It enables safer, context‑specific AI behavior while preserving core policies, appealing to developers managing multi‑tenant deployments."
     },
     {
       "title": "Understanding the Principles and Techniques of Efficient LLM Inference",
