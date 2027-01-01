@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T21:01:07.380Z",
+  "updated": "2027-01-01T23:50:14.204Z",
   "count": 20,
   "items": [
     {
@@ -24,7 +24,7 @@
     },
     {
       "title": "High-dimensional Bayesian Inversion with Black-box Simulators",
-      "summary": "The article discusses using efficient black-box simulation models in hydrology for Bayesian inversion, highlighting their lack of derivative support for advanced MCMC methods.",
+      "summary": "The article discusses using efficient black-box simulation models in hydrology for Bayesian inversion, highlighting their lack of derivatives and impact on advanced MCMC methods.",
       "link": "http://arxiv.org/abs/2612.51164v1",
       "published": "2026-12-31T18:53:58Z",
       "authors": [
@@ -39,7 +39,7 @@
         "cs.CE",
         "cs.LG"
       ],
-      "whyItMatters": "Tech-savvy readers care because it reveals a key limitation in applying state‑of‑the‑art Bayesian inference to realistic subsurface models."
+      "whyItMatters": "Tech-savvy readers care because it reveals limitations in applying Hamiltonian Monte Carlo to complex subsurface models."
     },
     {
       "title": "Supervised extrapolation of quantum many-body eigenstates with neural networks",
@@ -70,7 +70,7 @@
         "cs.LG",
         "cs.AI"
       ],
-      "whyItMatters": "Tech-savvy readers care because it promises scalable, lifelong AI that balances fast recall with deep generalization."
+      "whyItMatters": "Tech-savvy readers care because it improves AI’s ability to handle extended inputs and learn continuously, enhancing real-world applicability."
     },
     {
       "title": "LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models",
@@ -90,7 +90,7 @@
     },
     {
       "title": "Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning",
-      "summary": "The paper studies how multimodal LLMs track state changes and introduces a final-state sufficiency criterion for accurate state tracking.",
+      "summary": "The paper examines how multimodal LLMs track state changes, introducing final-state sufficiency to ensure accurate reasoning regardless of update order.",
       "link": "http://arxiv.org/abs/2612.51117v1",
       "published": "2026-12-31T18:41:19Z",
       "authors": [
@@ -105,7 +105,7 @@
         "cs.AI",
         "cs.LG"
       ],
-      "whyItMatters": "It reveals hidden inconsistencies in LLM reasoning, important for reliable AI systems."
+      "whyItMatters": "It highlights a key reliability issue for AI systems that must track evolving contexts."
     },
     {
       "title": "Modeling Longitudinal Patient States with an EHR World Model",
@@ -130,7 +130,7 @@
     },
     {
       "title": "Sign-Symmetric Perturbation Credit for RLVR: Reward-Free Neutrality and Conflict Reasoning Without CoT Grading",
-      "summary": "The paper introduces a sign-symmetric perturbation credit method for outcome-supervised RLVR, addressing uniform credit issues and avoiding chain-of-thought grading pitfalls.",
+      "summary": "The paper shows how outcome‑supervised RLVR can be improved by sign‑symmetric perturbation credit, avoiding uniform credit issues and CoT grading pitfalls.",
       "link": "http://arxiv.org/abs/2612.51113v1",
       "published": "2026-12-31T18:39:34Z",
       "authors": [
@@ -147,7 +147,7 @@
         "cs.AI",
         "cs.CL"
       ],
-      "whyItMatters": "It enhances reward-free reasoning accuracy and stability, crucial for reliable AI decision-making."
+      "whyItMatters": "Tech‑savvy readers gain a more reliable, reward‑free RL method that better handles noisy premises and reduces entropy blow‑up."
     },
     {
       "title": "Forgetting Is the Easy Part: What Continual Learning Actually Requires, from Corrections to Shared Memory",
@@ -174,7 +174,7 @@
         "cs.CL",
         "cs.LG"
       ],
-      "whyItMatters": "It explores efficient reasoning strategies that could reduce inference time for complex AI models."
+      "whyItMatters": "It explores efficient reasoning architectures that could reduce inference cost for advanced AI models."
     },
     {
       "title": "Generalization Under Imperfect Geometry: An Empirical Study of LLM-Based Robot Coding Agents",
@@ -196,7 +196,7 @@
     },
     {
       "title": "Same Procedure, Different Rules: Continuous Error-Driven Adaptation Across Contexts",
-      "summary": "The article introduces the Scoped Error Repair Graph, a correction layer that adapts agents across different organizational contexts without changing model weights.",
+      "summary": "The paper proposes the Scoped Error Repair Graph, a correction layer that adapts agents across organizations without retraining, using two knowledge graphs to manage local policy exceptions.",
       "link": "http://arxiv.org/abs/2612.51092v1",
       "published": "2026-12-31T18:31:18Z",
       "authors": [
@@ -207,7 +207,7 @@
       "categories": [
         "cs.AI"
       ],
-      "whyItMatters": "It enables safer, context‑specific AI behavior while preserving core policies, appealing to developers managing multi‑tenant deployments."
+      "whyItMatters": "It enables safer, faster deployment of AI agents in diverse corporate settings by preserving core behavior while respecting local rules."
     },
     {
       "title": "Understanding the Principles and Techniques of Efficient LLM Inference",
